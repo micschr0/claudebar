@@ -3,166 +3,108 @@ min_version = "2026.11.14"
 [settings]
 task.run_auto_install = false
 
-# Preserve Go Task's default status for task-command failures.
-[task_templates.legacy-status]
-run = '''
-#!/bin/sh -e
-trap '[ "$?" -eq 0 ] || exit 201' EXIT
-{{ vars.body }}
-'''
+[task_config]
+shell = "sh -ec"
 
+# A trailing && : consumes mise's appended arguments without changing the exit status.
 [tasks.build]
 description = "Debug build"
-extends = "legacy-status"
-vars.body = '''
-cargo build
-'''
-
-[tasks.build-release]
-description = "Optimized release build"
-extends = "legacy-status"
-vars.body = '''
-cargo build --release
-'''
-
-[tasks.build-minimal]
-description = "Release build without TUI (render-only)"
-extends = "legacy-status"
-vars.body = '''
-cargo build --release --no-default-features
-'''
+run = "cargo build && :"
 
 [tasks.test]
 description = "Run tests"
-extends = "legacy-status"
-vars.body = '''
-cargo test
-'''
+run = "cargo test && :"
 
 [tasks.test-update]
 description = "Update insta snapshots"
-extends = "legacy-status"
-vars.body = '''
+run = '''
 if ! printenv INSTA_UPDATE >/dev/null; then
   INSTA_UPDATE=always
   export INSTA_UPDATE
 fi
-cargo test
-'''
+cargo test && :'''
 
 [tasks.coverage]
 description = "Run tests with coverage and show summary"
-extends = "legacy-status"
-vars.body = '''
-cargo llvm-cov --locked --all-features
-'''
+run = "cargo llvm-cov --locked --all-features && :"
 
 [tasks.coverage-html]
 description = "Generate HTML coverage report (target/llvm-cov/html/index.html)"
-extends = "legacy-status"
-vars.body = '''
-cargo llvm-cov --locked --all-features --html --output-dir target/llvm-cov
-'''
+run = "cargo llvm-cov --locked --all-features --html --output-dir target/llvm-cov && :"
 
 [tasks.coverage-lcov]
 description = "Generate lcov.info (for Codecov/Coveralls upload)"
-extends = "legacy-status"
-vars.body = '''
-cargo llvm-cov --locked --all-features --lcov --output-path lcov.info
-'''
+run = "cargo llvm-cov --locked --all-features --lcov --output-path lcov.info && :"
 
 [tasks.lint]
 description = "Clippy + shellcheck + ruff + actionlint + zizmor + gitleaks"
-extends = "legacy-status"
-vars.body = '''
-cargo clippy -- -D warnings
-shellcheck -S warning install.sh scripts/*.sh
-ruff check scripts/
-actionlint .github/workflows/*.yml
-zizmor .github/workflows/*.yml
-gitleaks detect -v
-'''
+run = [
+  "cargo clippy -- -D warnings",
+  "shellcheck -S warning install.sh scripts/*.sh",
+  "ruff check scripts/",
+  "actionlint .github/workflows/*.yml",
+  "zizmor .github/workflows/*.yml",
+  "gitleaks detect -v && :",
+]
 
 [tasks.render]
 description = "Render a fixture: mise run render -- typical"
-extends = "legacy-status"
-vars.body = '''
+# Use sh -c for positional arguments without executing a script from TMPDIR.
+run = '''
+exec sh -ec '
 if [ -z "$*" ]; then set -- typical; fi
 cargo run --quiet -- render < "fixtures/$*.json"
-'''
+' render'''
 
 [tasks.render-all]
 description = "Render all fixtures"
-extends = "legacy-status"
-vars.body = '''
+run = '''
 for f in fixtures/*.json; do
   name=$(basename "$f" .json)
   printf '\n--- %s ---\n' "$name"
   cat "$f" | cargo run --quiet -- render
 done
-'''
+:'''
 
 [tasks.screenshots]
 description = "Regenerate all screenshots (Docker or host Chrome via CLAUDEBAR_CHROME)"
-extends = "legacy-status"
-vars.body = '''
-python3 scripts/gen_screenshots.py
-'''
+run = "python3 scripts/gen_screenshots.py && :"
 
 [tasks.screenshots-svg]
 description = "Regenerate animated SVG only (no Docker needed)"
-extends = "legacy-status"
-vars.body = '''
-python3 scripts/gen_screenshots.py --svg
-'''
+run = "python3 scripts/gen_screenshots.py --svg && :"
 
 [tasks.screenshots-strips]
 description = "Regenerate README strip images only"
-extends = "legacy-status"
-vars.body = '''
-python3 scripts/gen_screenshots.py --strips
-'''
+run = "python3 scripts/gen_screenshots.py --strips && :"
 
 [tasks.social-preview]
 description = "Regenerate the GitHub social-preview card (Pillow only)"
-extends = "legacy-status"
-vars.body = '''
-python3 scripts/gen_social_preview.py
-'''
+run = "python3 scripts/gen_social_preview.py && :"
 
 [tasks.release]
 description = "Open a release PR; defaults to today's CalVer: mise run release [-- 2026.8.20]"
-extends = "legacy-status"
-vars.body = '''
+run = '''
+exec sh -ec '
 if [ "$#" -eq 0 ]; then
   gh workflow run release-prep.yml
 else
   gh workflow run release-prep.yml -f "version=$*"
 fi
-'''
+' release'''
 
 [tasks.release-beta]
 description = "Open a prerelease PR: mise run release-beta -- 2026.8.20-beta.1"
-extends = "legacy-status"
-vars.body = '''
+run = '''
+exec sh -ec '
 # The workflow cannot infer -beta.N because old prerelease tags are pruned.
 if [ "$#" -eq 0 ]; then
-  printf '%s\n' 'usage: mise run release-beta -- 2026.8.20-beta.1' >&2
+  printf "%s\n" "usage: mise run release-beta -- 2026.8.20-beta.1" >&2
   exit 1
 fi
 gh workflow run release-prep.yml -f "version=$*"
-'''
-
-[tasks.install]
-description = "Install claudebar into ~/.claude"
-extends = "legacy-status"
-vars.body = '''
-bash install.sh
-'''
+' release-beta'''
 
 [tasks.demo-repos]
 description = "Create demo git repos used by screenshot generator"
-extends = "legacy-status"
-vars.body = '''
-bash scripts/make_demo_repos.sh
-'''
+run = "bash scripts/make_demo_repos.sh && :"

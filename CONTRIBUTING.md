@@ -32,32 +32,39 @@ local discipline we run before reviewers get involved.
 Gitleaks. To match the CI severity threshold for actionlint's ShellCheck
 integration, run `SHELLCHECK_OPTS="-S warning" mise run lint`.
 
+For an optimized build, run `cargo build --release`; for a render-only build,
+run `cargo build --release --no-default-features`. To install claudebar into
+`~/.claude`, run `bash install.sh`.
+
 Use `mise run render` for the `typical` fixture, `mise run render -- over_limit_5h`
 for an explicit fixture, and `mise run render-all` for every fixture.
 
-To regenerate demo repositories before taking screenshots, run
-`mise run demo-repos && mise run screenshots`. This replaces the old sequential
-Go Task invocation and skips screenshots if demo repository generation fails.
-A second task name without a separator is passed as an argument; `:::` can run
-the two tasks in parallel.
+To regenerate the README screenshots, see the
+[generator prerequisites](scripts/gen_screenshots.py#L11-L25), then run:
+
+```bash
+cargo build --release && mise run demo-repos && mise run screenshots
+```
+
+The tasks run in order and stop on the first failure. A second task name without
+a separator is passed as an argument; `:::` can run the tasks in parallel.
 
 `mise run release` starts the release-prep workflow with today's CalVer as its
-default. Pass an explicit version with `mise run release -- 2026.8.20` or
-`mise run release-beta -- 2026.8.20-beta.1`.
+default. Pass an explicit version with `mise run release -- 2026.8.20`.
+For a prerelease, the version is required: `mise run release-beta -- 2026.8.20-beta.1`.
 
 ## Coverage discipline
 
-CI runs `cargo llvm-cov` on the `check` job (Ubuntu, all features), generates
-`lcov.info`, and posts a per-PR coverage summary + line annotations via
-[`scttnlsn/covrs`](https://github.com/scttnlsn/covrs). The HTML report is
-uploaded as a workflow artifact (`coverage-html`) and is downloadable from the
-Actions run page.
+The Rust verification job runs `cargo llvm-cov` on Ubuntu with all features
+and generates `lcov.info`. [`scttnlsn/covrs`](https://github.com/scttnlsn/covrs)
+uses it for coverage summaries and line annotations on same-repository PRs.
+Generate the HTML report locally with `mise run coverage-html`.
 
 With `cargo-llvm-cov` on your `PATH`, run the matching coverage tasks locally
 before pushing:
 
 ```bash
-mise run coverage         # summary line, current baseline is 74.02%
+mise run coverage         # summary line
 mise run coverage-html    # browseable HTML at target/llvm-cov/html/index.html
 mise run coverage-lcov    # lcov.info at repo root
 ```
@@ -73,8 +80,7 @@ merged; just call it out in the PR description. There is no project-wide
 
 PRs opened from forks do **not** get the bot comment. GitHub's `${{ github.token }}`
 is read-only on fork PRs by design. As an external contributor, run
-`mise run coverage` locally and read the diff before pushing — the maintainer can
-still see your coverage in the upload-artifact tab of the CI run.
+`mise run coverage` locally and check the results before pushing.
 
 ### Discipline
 
