@@ -60,9 +60,13 @@ cargo run --quiet -- render < "fixtures/$*.json"
 description = "Render all fixtures"
 run = '''
 for f in fixtures/*.json; do
+  if [ ! -f "$f" ]; then
+    printf 'Missing or invalid fixture: %s\n' "$f" >&2
+    exit 1
+  fi
   name=$(basename "$f" .json)
   printf '\n--- %s ---\n' "$name"
-  cat "$f" | cargo run --quiet -- render
+  cargo run --quiet -- render < "$f"
 done
 :'''
 
@@ -97,12 +101,18 @@ fi
 description = "Open a prerelease PR: mise run release-beta -- 2026.8.20-beta.1"
 run = '''
 exec sh -ec '
-# The workflow cannot infer -beta.N because old prerelease tags are pruned.
-if [ "$#" -eq 0 ]; then
-  printf "%s\n" "usage: mise run release-beta -- 2026.8.20-beta.1" >&2
-  exit 1
+if [ "$#" -eq 1 ]; then
+  case "$1" in
+    ?*-beta.*)
+      case "${1##*-beta.}" in
+        ""|*[!0123456789]*) ;;
+        *) exec gh workflow run release-prep.yml -f "version=$1" ;;
+      esac
+      ;;
+  esac
 fi
-gh workflow run release-prep.yml -f "version=$*"
+printf "%s\n" "usage: mise run release-beta -- 2026.8.20-beta.1 (one version ending in -beta.<digits>)" >&2
+exit 1
 ' release-beta'''
 
 [tasks.demo-repos]

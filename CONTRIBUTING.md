@@ -37,7 +37,8 @@ run `cargo build --release --no-default-features`. To install claudebar into
 `~/.claude`, run `bash install.sh`.
 
 Use `mise run render` for the `typical` fixture, `mise run render -- over_limit_5h`
-for an explicit fixture, and `mise run render-all` for every fixture.
+for an explicit fixture, and `mise run render-all` for every fixture. `render-all`
+stops if a fixture cannot be read or rendering fails.
 
 To regenerate the README screenshots, see the
 [generator prerequisites](scripts/gen_screenshots.py#L11-L25), then run:
@@ -51,7 +52,8 @@ a separator is passed as an argument; `:::` can run the tasks in parallel.
 
 `mise run release` starts the release-prep workflow with today's CalVer as its
 default. Pass an explicit version with `mise run release -- 2026.8.20`.
-For a prerelease, the version is required: `mise run release-beta -- 2026.8.20-beta.1`.
+For a prerelease, pass one version ending in `-beta.<digits>`, for example
+`mise run release-beta -- 2026.8.20-beta.1`. The workflow validates the full CalVer.
 
 ## Coverage discipline
 
