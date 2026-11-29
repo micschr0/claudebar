@@ -17,8 +17,53 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: fmt, clippy, test, build
+  paths:
+    name: Documentation paths
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        continue-on-error: true
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Detect documentation-only changes
+        id: classify
+        if: steps.checkout.outcome == 'success'
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/pull/*/merge ]] ||
+             ! shallow=$(git rev-parse --is-shallow-repository) || [[ "$shallow" != false ]] ||
+             ! checked_out=$(git show -s --format='%H %P' HEAD) ||
+             [[ "$checked_out" != "$GITHUB_SHA $BASE_SHA $HEAD_SHA" ]]; then
+            exit 0
+          fi
+
+          # Match the PR three-dot diff; ambiguous or missing history needs full CI.
+          if ! merge_base=$(git merge-base --all HEAD^1 HEAD^2) ||
+             [[ ! "$merge_base" =~ ^[0-9a-f]{40}$ ]]; then
+            exit 0
+          fi
+
+          # Compare both sides of renames and let Git match paths, including unusual filenames.
+          diff=(git diff --name-only --no-renames --no-ext-diff --ignore-submodules=none "$merge_base" HEAD^2 --)
+          if non_docs=$("${diff[@]}" ':(top,glob,exclude)docs/**' ':(top,glob,exclude)**/*.md') &&
+             [[ -z "$non_docs" ]] &&
+             changed_paths=$("${diff[@]}") && [[ -n "$changed_paths" ]]; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  test:
+    name: Rust verification
+    needs: paths
+    if: ${{ !cancelled() && (needs.paths.result != 'success' || needs.paths.outputs.docs_only != 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -94,8 +139,33 @@ jobs:
       - name: dist workflow drift check
         run: dist generate --check
 
+  check:
+    name: fmt, clippy, test, build
+    needs: [paths, test]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Report Rust verification result
+        shell: bash
+        env:
+          DOCS_ONLY: ${{ needs.paths.result == 'success' && needs.paths.outputs.docs_only == 'true' }}
+          RUST_RESULT: ${{ needs.test.result }}
+        run: |
+          if [[ "$RUST_RESULT" == success ]]; then
+            echo "Rust verification passed."
+          elif [[ "$DOCS_ONLY" == true && "$RUST_RESULT" == skipped ]]; then
+            echo "Documentation-only pull request; Rust verification was not needed."
+          else
+            echo "::error::Rust verification did not pass ($RUST_RESULT)."
+            exit 1
+          fi
+
   build-matrix:
     name: build (${{ matrix.target }})
+    needs: paths
+    if: ${{ !cancelled() && (needs.paths.result != 'success' || needs.paths.outputs.docs_only != 'true') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
