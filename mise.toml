@@ -1,0 +1,120 @@
+min_version = "2026.11.14"
+
+[settings]
+task.run_auto_install = false
+
+[task_config]
+shell = "sh -ec"
+
+# A trailing && : consumes mise's appended arguments without changing the exit status.
+[tasks.build]
+description = "Debug build"
+run = "cargo build && :"
+
+[tasks.test]
+description = "Run tests"
+run = "cargo test && :"
+
+[tasks.test-update]
+description = "Update insta snapshots"
+run = '''
+if ! printenv INSTA_UPDATE >/dev/null; then
+  INSTA_UPDATE=always
+  export INSTA_UPDATE
+fi
+cargo test && :'''
+
+[tasks.coverage]
+description = "Run tests with coverage and show summary"
+run = "cargo llvm-cov --locked --all-features && :"
+
+[tasks.coverage-html]
+description = "Generate HTML coverage report (target/llvm-cov/html/index.html)"
+run = "cargo llvm-cov --locked --all-features --html --output-dir target/llvm-cov && :"
+
+[tasks.coverage-lcov]
+description = "Generate lcov.info (for Codecov/Coveralls upload)"
+run = "cargo llvm-cov --locked --all-features --lcov --output-path lcov.info && :"
+
+[tasks.lint]
+description = "Clippy + shellcheck + ruff + actionlint + zizmor + gitleaks"
+run = [
+  "cargo clippy -- -D warnings",
+  "shellcheck -S warning install.sh scripts/*.sh",
+  "ruff check scripts/",
+  "actionlint .github/workflows/*.yml",
+  "zizmor .github/workflows/*.yml",
+  "gitleaks detect -v && :",
+]
+
+[tasks.render]
+description = "Render a fixture: mise run render -- typical"
+# Use sh -c for positional arguments without executing a script from TMPDIR.
+run = '''
+exec sh -ec '
+if [ -z "$*" ]; then set -- typical; fi
+cargo run --quiet -- render < "fixtures/$*.json"
+' render'''
+
+[tasks.render-all]
+description = "Render all fixtures"
+run = '''
+for f in fixtures/*.json; do
+  if [ ! -f "$f" ]; then
+    printf 'Missing or invalid fixture: %s\n' "$f" >&2
+    exit 1
+  fi
+  name=$(basename "$f" .json)
+  printf '\n--- %s ---\n' "$name"
+  cargo run --quiet -- render < "$f"
+done
+:'''
+
+[tasks.screenshots]
+description = "Regenerate all screenshots (Docker or host Chrome via CLAUDEBAR_CHROME)"
+run = "python3 scripts/gen_screenshots.py && :"
+
+[tasks.screenshots-svg]
+description = "Regenerate animated SVG only (no Docker needed)"
+run = "python3 scripts/gen_screenshots.py --svg && :"
+
+[tasks.screenshots-strips]
+description = "Regenerate README strip images only"
+run = "python3 scripts/gen_screenshots.py --strips && :"
+
+[tasks.social-preview]
+description = "Regenerate the GitHub social-preview card (Pillow only)"
+run = "python3 scripts/gen_social_preview.py && :"
+
+[tasks.release]
+description = "Open a release PR; defaults to today's CalVer: mise run release [-- 2026.8.20]"
+run = '''
+exec sh -ec '
+if [ "$#" -eq 0 ]; then
+  gh workflow run release-prep.yml
+else
+  gh workflow run release-prep.yml -f "version=$*"
+fi
+' release'''
+
+[tasks.release-beta]
+description = "Open a prerelease PR: mise run release-beta -- 2026.8.20-beta.1"
+run = '''
+exec sh -ec '
+if [ "$#" -eq 1 ]; then
+  case "$1" in
+    ?*-beta.*)
+      case "${1##*-beta.}" in
+        ""|*[!0123456789]*) ;;
+        *) exec gh workflow run release-prep.yml -f "version=$1" ;;
+      esac
+      ;;
+  esac
+fi
+printf "%s\n" "usage: mise run release-beta -- 2026.8.20-beta.1 (one version ending in -beta.<digits>)" >&2
+exit 1
+' release-beta'''
+
+[tasks.demo-repos]
+description = "Create demo git repos used by screenshot generator"
+run = "bash scripts/make_demo_repos.sh && :"
