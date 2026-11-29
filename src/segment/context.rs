@@ -2,8 +2,7 @@
 //!
 //! Contract (matches the bash script's "session tokens + context bar"):
 //! ```text
-//!   (each via Coerce::or_default). Always renders — even at zero tokens,
-//!   so new users meet the segment in its most benign form.
+//! A single available token count is labelled `in` or `out`; both are summed.
 //! Format the count with crate::sanitize::fmt_tokens.
 //! If used_percentage present and in range 0..=999 (round to nearest int first):
 //!   pick the bar color by threshold:
@@ -13,9 +12,7 @@
 //!   fill = chosen color) + " " + "<pct>%" in the chosen color + " " +
 //!   token icon (style.glyphs.token) + count in theme.token.
 //!   Bash: ${C_DIM}<ctx> %bar% ${cc}%d%%${R} ${C_TOK}<tok> %s${R}
-//! If used_percentage absent/out-of-range: emit only the token part
-//!   (token icon + count in theme.token).
-//! Return true.
+//! If used_percentage absent/out-of-range: emit only the available token count.
 //! ```
 
 use crate::render::SegmentWriter;
@@ -27,11 +24,13 @@ pub struct Context;
 impl Segment for Context {
     fn render(&self, ctx: &RenderCtx, out: &mut SegmentWriter) -> bool {
         let cw = &ctx.input.context_window;
-        let total = cw
-            .total_input_tokens
-            .or_default()
-            .saturating_add(cw.total_output_tokens.or_default());
-        let count = fmt_tokens(total);
+        let count = match (cw.total_input_tokens.get(), cw.total_output_tokens.get()) {
+            (Some(input), Some(output)) => Some(fmt_tokens(input.saturating_add(output))),
+            (Some(input), None) => Some(format!("in {}", fmt_tokens(input))),
+            (None, Some(output)) => Some(format!("out {}", fmt_tokens(output))),
+            (None, None) => None,
+        };
+        let mut rendered = false;
 
         // The bar + percent only render when a usable percentage is present.
         if let Some(raw) = cw.used_percentage.get() {
@@ -51,13 +50,19 @@ impl Segment for Context {
                 };
                 out.icon(ctx.style.glyphs.context);
                 out.bar_pct(pct, ctx.th.bar_width, color);
-                out.raw(" ");
+                rendered = true;
             }
         }
 
-        out.icon(ctx.style.glyphs.token);
-        out.colored(ctx.theme.token, &count);
-        true
+        if let Some(count) = count {
+            if rendered {
+                out.raw(" ");
+            }
+            out.icon(ctx.style.glyphs.token);
+            out.colored(ctx.theme.token, &count);
+            rendered = true;
+        }
+        rendered
     }
 }
 
@@ -83,6 +88,7 @@ mod tests {
         };
         let cfg = Config {
             segments: vec![SegmentKind::Context],
+            style: "ascii".into(),
             ..Default::default()
         };
         let theme = themes::get(&cfg.theme);
@@ -91,17 +97,47 @@ mod tests {
     }
 
     #[test]
+    fn missing_token_counts_do_not_display_a_fabricated_zero() {
+        let out = render_ctx(None, None, None);
+        assert!(crate::render::strip_ansi(&out).trim().is_empty(), "{out:?}");
+        let out = render_ctx(None, None, Some(67.0));
+        assert_eq!(crate::render::strip_ansi(&out), "####-- 67%");
+    }
+
+    #[test]
+    fn partial_counts_identify_the_known_direction() {
+        assert_eq!(
+            crate::render::strip_ansi(&render_ctx(Some(42), None, None)),
+            "in 42"
+        );
+        assert_eq!(
+            crate::render::strip_ansi(&render_ctx(None, Some(17), None)),
+            "out 17"
+        );
+        assert_eq!(
+            crate::render::strip_ansi(&render_ctx(Some(0), None, None)),
+            "in 0"
+        );
+        assert_eq!(
+            crate::render::strip_ansi(&render_ctx(None, Some(0), None)),
+            "out 0"
+        );
+        let with_pct = crate::render::strip_ansi(&render_ctx(Some(42), None, Some(67.0)));
+        assert_eq!(with_pct, "####-- 67% in 42");
+    }
+
+    #[test]
     fn zero_tokens_renders_count() {
         // Context now renders at zero tokens so new users meet it immediately.
         let out = render_ctx(Some(0), Some(0), Some(67.0));
-        assert!(out.contains("0"), "zero count missing: {out:?}");
+        assert_eq!(crate::render::strip_ansi(&out), "####-- 67% 0");
     }
 
     #[test]
     fn zero_tokens_without_percentage_renders_count_only() {
         // No percentage → bar branch skipped, just the count.
         let out = render_ctx(Some(0), Some(0), None);
-        assert!(out.contains("0"), "zero count missing: {out:?}");
+        assert_eq!(crate::render::strip_ansi(&out), "0");
         assert!(!out.contains('%'), "unexpected percent bar: {out:?}");
     }
 
@@ -109,6 +145,7 @@ mod tests {
     fn renders_count_and_percent_in_token_color() {
         // 35000 + 7300 = 42300 -> 42.3k, 67% in warn band.
         let out = render_ctx(Some(35000), Some(7300), Some(67.0));
+        assert_eq!(crate::render::strip_ansi(&out), "####-- 67% 42.3k");
         assert!(out.contains("42.3k"), "count missing: {out:?}");
         assert!(out.contains("67%"), "percent missing: {out:?}");
         // token color 117 in tokyo-night.

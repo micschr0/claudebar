@@ -37,6 +37,28 @@ fn render_fixture(json: &str) -> String {
 }
 
 #[test]
+fn partial_context_counts_survive_invalid_counterparts() {
+    let input = render_combo(
+        r#"{"context_window":{"total_input_tokens":42,"total_output_tokens":true}}"#,
+        "tokyo-night",
+        "ascii",
+    );
+    assert_eq!(
+        claudebar::render::strip_ansi(&input.replace("\\e", "\x1b")),
+        "in 42"
+    );
+    let output = render_combo(
+        r#"{"context_window":{"total_input_tokens":true,"total_output_tokens":0,"used_percentage":67}}"#,
+        "tokyo-night",
+        "ascii",
+    );
+    assert_eq!(
+        claudebar::render::strip_ansi(&output.replace("\\e", "\x1b")),
+        "####-- 67% out 0"
+    );
+}
+
+#[test]
 fn golden_lines() {
     insta::glob!(env!("CARGO_MANIFEST_DIR"), "fixtures/*.json", |path| {
         let json = std::fs::read_to_string(path).unwrap();
