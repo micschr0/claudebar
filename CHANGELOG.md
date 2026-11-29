@@ -8,6 +8,17 @@ see `RELEASING.md` for the release ritual.
 
 <!-- next-release -->
 
+## [2026.11.29-beta.1](https://github.com/micschr0/claudebar/compare/2026.11.22-beta.2...2026.11.29-beta.1)
+
+### Fixed
+- Hide Homebrew rustup in installer tests (#218)
+- Preserve context token counts (#225)
+- Update ansi-to-tui to v9 (#216)
+
+### CI
+- Run Rust checks on every pull request (#217)
+- Skip Rust jobs for documentation-only PRs (#219)
+
 ## [2026.11.22-beta.2](https://github.com/micschr0/claudebar/compare/2026.10.29-beta.2...2026.11.22-beta.2)
 
 ### Fixed
