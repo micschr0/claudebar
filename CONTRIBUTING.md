@@ -5,16 +5,45 @@ local discipline we run before reviewers get involved.
 
 ## Development setup
 
-- Rust toolchain: pin via the project's `rust-toolchain.toml` (CI uses the same).
-- Edit `src/`, run `cargo test`. Snapshots live in `tests/snapshots/`; use
-  `cargo insta review` after a snapshot diff to accept intentional changes.
+- [Install mise](https://mise.jdx.dev/installing-mise.html) 2026.11.14 or newer
+  and make sure it is on your `PATH`. From the repository root, review
+  `mise.toml`, then run:
+
+  ```bash
+  mise tasks ls
+  mise run build
+  mise run test
+  ```
+
+- `mise run` does not automatically install tools before starting tasks. Use
+  your existing tool setup with stable Rust and Cargo; Linux x86_64 builds
+  also use the `mold` linker.
+- Snapshots live in `tests/snapshots/`. Use `cargo insta review` to accept
+  intentional changes or `mise run test-update` to regenerate snapshots.
 - Pre-PR gate (must pass locally before opening a PR):
 
   ```bash
   cargo fmt --check
   cargo clippy --all-features -- -D warnings
-  cargo test
+  mise run test
   ```
+
+`mise run lint` also requires ShellCheck, Ruff, actionlint, zizmor, and
+Gitleaks. To match the CI severity threshold for actionlint's ShellCheck
+integration, run `SHELLCHECK_OPTS="-S warning" mise run lint`.
+
+Use `mise run render` for the `typical` fixture, `mise run render -- over_limit_5h`
+for an explicit fixture, and `mise run render-all` for every fixture.
+
+To regenerate demo repositories before taking screenshots, run
+`mise run demo-repos && mise run screenshots`. This replaces the old sequential
+Go Task invocation and skips screenshots if demo repository generation fails.
+A second task name without a separator is passed as an argument; `:::` can run
+the two tasks in parallel.
+
+`mise run release` starts the release-prep workflow with today's CalVer as its
+default. Pass an explicit version with `mise run release -- 2026.8.20` or
+`mise run release-beta -- 2026.8.20-beta.1`.
 
 ## Coverage discipline
 
@@ -24,12 +53,13 @@ CI runs `cargo llvm-cov` on the `check` job (Ubuntu, all features), generates
 uploaded as a workflow artifact (`coverage-html`) and is downloadable from the
 Actions run page.
 
-Run the same locally before pushing:
+With `cargo-llvm-cov` on your `PATH`, run the matching coverage tasks locally
+before pushing:
 
 ```bash
-task coverage         # summary line, current baseline is 74.02%
-task coverage-html    # browseable HTML at target/llvm-cov/html/index.html
-task coverage-lcov    # lcov.info at repo root
+mise run coverage         # summary line, current baseline is 74.02%
+mise run coverage-html    # browseable HTML at target/llvm-cov/html/index.html
+mise run coverage-lcov    # lcov.info at repo root
 ```
 
 ### What the bot tells you
@@ -43,7 +73,7 @@ merged; just call it out in the PR description. There is no project-wide
 
 PRs opened from forks do **not** get the bot comment. GitHub's `${{ github.token }}`
 is read-only on fork PRs by design. As an external contributor, run
-`task coverage` locally and read the diff before pushing — the maintainer can
+`mise run coverage` locally and read the diff before pushing — the maintainer can
 still see your coverage in the upload-artifact tab of the CI run.
 
 ### Discipline
