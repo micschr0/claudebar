@@ -3,3 +3,11 @@
 self-hosted-runner:
   labels:
     - ubuntu-26.04
+
+paths:
+  .github/workflows/npm-release.yml:
+    ignore:
+      # GitHub supports queue: max; actionlint 1.7.12 does not parse queue yet.
+      # Remove this exception when the pinned actionlint supports it.
+      # https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+      - '^unexpected key "queue" for "concurrency" section\. expected one of "cancel-in-progress", "group"$'
