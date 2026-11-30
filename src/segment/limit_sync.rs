@@ -135,14 +135,22 @@ pub fn record_7d(now: i64, pct: f64, resets_at: i64) {
 /// The highest `(pct, resets_at)` any session has seen for the 5-hour window, or
 /// `None` when the store is empty, unreadable, or has an implausible reset.
 #[must_use]
-pub fn latest_5h(now: i64) -> Option<(f64, i64)> {
+pub fn latest_5h() -> Option<(f64, i64)> {
+    latest_5h_at(time::OffsetDateTime::now_utc().unix_timestamp())
+}
+
+pub(crate) fn latest_5h_at(now: i64) -> Option<(f64, i64)> {
     cache_dir().and_then(|c| latest(&c, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS))
 }
 
 /// The highest `(pct, resets_at)` any session has seen for the 7-day window, or
 /// `None` when the store is empty, unreadable, or has an implausible reset.
 #[must_use]
-pub fn latest_7d(now: i64) -> Option<(f64, i64)> {
+pub fn latest_7d() -> Option<(f64, i64)> {
+    latest_7d_at(time::OffsetDateTime::now_utc().unix_timestamp())
+}
+
+pub(crate) fn latest_7d_at(now: i64) -> Option<(f64, i64)> {
     cache_dir().and_then(|c| latest(&c, "7d", now, SEVEN_DAY_MAX_AHEAD_SECS))
 }
 

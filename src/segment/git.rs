@@ -319,7 +319,6 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
-            live: false,
             update: None,
         };
         let mut out = SegmentWriter::new(&theme, &style);
@@ -351,7 +350,6 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
-            live: false,
             update: None,
         };
         let mut out = SegmentWriter::new(&theme, &style);
@@ -376,7 +374,6 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
-            live: false,
             update: None,
         };
         let mut out = SegmentWriter::new(&theme, &style);
@@ -452,7 +449,6 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
-            live: false,
             update: None,
         };
         let mut out = SegmentWriter::new(&theme, &style);
@@ -487,7 +483,6 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
-            live: false,
             update: None,
         };
         let mut out = SegmentWriter::new(&theme, &style);

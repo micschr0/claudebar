@@ -40,6 +40,12 @@ pub struct Burn;
 
 impl Segment for Burn {
     fn render(&self, ctx: &RenderCtx, out: &mut SegmentWriter) -> bool {
+        Self::render_mode(ctx, out, true)
+    }
+}
+
+impl Burn {
+    pub(crate) fn render_mode(ctx: &RenderCtx, out: &mut SegmentWriter, live: bool) -> bool {
         // Resolve the 5h window data.
         let fh = ctx.input.rate_limits.five_hour.as_ref();
         let wd = ctx.input.rate_limits.seven_day.as_ref();
@@ -55,9 +61,7 @@ impl Segment for Burn {
         }
 
         // Sample the 5h window (the one we project from).
-        if ctx.live
-            && let (Some(pct), Some(rst)) = (fh_pct, fh_rst)
-        {
+        if live && let (Some(pct), Some(rst)) = (fh_pct, fh_rst) {
             // Reject implausibly-far-future resets (corrupt/sentinel snapshots).
             let max_future = 6 * 3600; // 5h window resets within ~5h; 6h = +1h margin
             if rst <= ctx.now + max_future {
@@ -469,7 +473,6 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
-            live: true,
             update: None,
         };
         let mut w = SegmentWriter::new(&theme, &style);
@@ -537,7 +540,6 @@ mod tests {
             now: 10,
             home: None,
             tz_offset_seconds: 0,
-            live: true,
             update: None,
         };
         let mut out = SegmentWriter::new(&theme, &style);
@@ -564,7 +566,6 @@ mod tests {
             now: 10,
             home: None,
             tz_offset_seconds: 0,
-            live: true,
             update: None,
         };
         let mut out = SegmentWriter::new(&theme, &style);
@@ -647,7 +648,6 @@ mod tests {
             now: 10,
             home: None,
             tz_offset_seconds: 0,
-            live: true,
             update: None,
         };
         let mut out = SegmentWriter::new(&theme, &style);
@@ -747,7 +747,6 @@ mod tests {
             now,
             home: None,
             tz_offset_seconds: 0,
-            live: true,
             update: None,
         };
 
@@ -812,7 +811,6 @@ mod tests {
             now,
             home: None,
             tz_offset_seconds: 0,
-            live: true,
             update: None,
         };
         let mut w = SegmentWriter::new(&theme, &style);
@@ -880,7 +878,6 @@ mod tests {
             now,
             home: None,
             tz_offset_seconds: 0,
-            live: true,
             update: None,
         };
 

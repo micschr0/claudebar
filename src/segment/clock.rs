@@ -293,7 +293,6 @@ mod tests {
             now: epoch,
             home: None,
             tz_offset_seconds: offset_seconds,
-            live: false,
             update: None,
         };
         let mut w = SegmentWriter::new(&theme, &style);
@@ -347,7 +346,6 @@ mod tests {
             now: -1,
             home: None,
             tz_offset_seconds: 0,
-            live: false,
             update: None,
         };
         let mut w = SegmentWriter::new(&theme, &style);
@@ -376,7 +374,6 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
-            live: false,
             update: None,
         };
         let mut w = SegmentWriter::new(&theme, &style);

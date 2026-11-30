@@ -51,9 +51,8 @@ fn render_configured(input: &InputData, cfg: &Config, now: i64, live: bool) -> S
         now,
         home: home.as_deref(),
         tz_offset_seconds: tz_offset,
-        live,
     };
-    let line = render_resolved(&ctx, cfg);
+    let line = render_resolved(&ctx, cfg, live);
     if live && cfg.thresholds.float {
         float::emit_float(input, cfg, now, home.as_deref(), tz_offset);
     }
@@ -85,16 +84,25 @@ pub fn render_with(
         now,
         home,
         tz_offset_seconds,
-        live: false,
     };
-    render_resolved(&ctx, cfg)
+    render_resolved(&ctx, cfg, false)
 }
 
-fn render_resolved(ctx: &RenderCtx, cfg: &Config) -> String {
+fn render_resolved(ctx: &RenderCtx, cfg: &Config, live: bool) -> String {
     if cfg.thresholds.layout == "auto" {
-        render_auto(ctx, cfg, ctx.theme, ctx.style)
+        render_auto(ctx, cfg, live)
     } else {
-        render_fixed(ctx, cfg, ctx.theme, ctx.style)
+        render_fixed(ctx, cfg, live)
+    }
+}
+
+fn render_segment(kind: SegmentKind, ctx: &RenderCtx, out: &mut SegmentWriter, live: bool) -> bool {
+    match (kind, live) {
+        (SegmentKind::Burn, false) => crate::segment::burn::Burn::render_mode(ctx, out, false),
+        (SegmentKind::RateLimits, false) => {
+            crate::segment::rate_limits::RateLimits::render_mode(ctx, out, false)
+        }
+        _ => kind.as_segment().render(ctx, out),
     }
 }
 
@@ -118,7 +126,8 @@ fn newer_than(
 
 /// Fixed layout: a single line, segments joined by separators. The original
 /// behavior — used whenever `layout` is not `"auto"`.
-fn render_fixed(ctx: &RenderCtx, cfg: &Config, theme: &Theme, style: &Style) -> String {
+fn render_fixed(ctx: &RenderCtx, cfg: &Config, live: bool) -> String {
+    let (theme, style) = (ctx.theme, ctx.style);
     let mut line = String::with_capacity(256);
     let mut first = true;
     for kind in cfg
@@ -128,7 +137,7 @@ fn render_fixed(ctx: &RenderCtx, cfg: &Config, theme: &Theme, style: &Style) -> 
         .chain(std::iter::once(&SegmentKind::UpdateNotice))
     {
         let mut w = SegmentWriter::new(theme, style);
-        let emitted = kind.as_segment().render(ctx, &mut w);
+        let emitted = render_segment(*kind, ctx, &mut w, live);
         if emitted && !w.is_empty() {
             if !first {
                 separator(&mut line, theme, style);
@@ -145,7 +154,8 @@ fn render_fixed(ctx: &RenderCtx, cfg: &Config, theme: &Theme, style: &Style) -> 
 /// line takes as many segments as fit; once `max_lines` is reached remaining
 /// segments are packed onto the last line. A width of 0 (unknown terminal)
 /// disables wrapping and falls back to a single line.
-fn render_auto(ctx: &RenderCtx, cfg: &Config, theme: &Theme, style: &Style) -> String {
+fn render_auto(ctx: &RenderCtx, cfg: &Config, live: bool) -> String {
+    let (theme, style) = (ctx.theme, ctx.style);
     // Collect each rendered segment as its own owned string; segments that
     // emit nothing are dropped so they never cost a line or a separator.
     let segments: Vec<String> = cfg
@@ -155,7 +165,7 @@ fn render_auto(ctx: &RenderCtx, cfg: &Config, theme: &Theme, style: &Style) -> S
         .chain(std::iter::once(&SegmentKind::UpdateNotice))
         .filter_map(|kind| {
             let mut w = SegmentWriter::new(theme, style);
-            let emitted = kind.as_segment().render(ctx, &mut w);
+            let emitted = render_segment(*kind, ctx, &mut w, live);
             (emitted && !w.is_empty()).then(|| w.as_str().to_owned())
         })
         .collect();

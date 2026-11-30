@@ -66,7 +66,6 @@ fn render_float(
         now,
         home,
         tz_offset_seconds,
-        live: true,
         // The float readout is a plain-text mirror of the session state; an
         // update badge belongs on the status line only.
         update: None,

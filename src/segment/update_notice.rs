@@ -48,7 +48,6 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
-            live: false,
             update,
         };
         let mut w = SegmentWriter::new(&theme, &style);
@@ -84,7 +83,6 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
-            live: false,
             update: Some(&v),
         };
         let mut w = SegmentWriter::new(&theme, &style);
