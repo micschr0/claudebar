@@ -1,8 +1,9 @@
 //! Regressions for setup and edit shell command handling.
 use std::fs;
+use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::process::{Command, Output, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 static NEXT: AtomicUsize = AtomicUsize::new(0);
@@ -109,6 +110,104 @@ fn setup_can_create_a_destination_named_like_its_staging_file() {
         claudebar::setup::load_settings(&created).unwrap()["statusLine"],
         claudebar::setup::desired_status_line(None)
     );
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn setup_and_smoke_samples_do_not_write_render_state() {
+    let dir = temp_dir("sample");
+    let config = dir.join("config.toml");
+    let settings = dir.join("settings.json");
+    fs::write(
+        &config,
+        "segments = [\"rate-limits\", \"burn\", \"model\"]\n\
+         [thresholds]\nlimit_sync = true\nfloat = true\n",
+    )
+    .unwrap();
+    let mut smoke = bin();
+    smoke.arg("smoke");
+    let mut setup = bin();
+    setup
+        .args(["setup", "--config"])
+        .arg(&config)
+        .arg("--settings-path")
+        .arg(&settings)
+        .arg("-y");
+    for (name, mut command) in [("smoke", smoke), ("setup", setup)] {
+        let output = command
+            .env("HOME", &dir)
+            .env("XDG_CONFIG_HOME", dir.join("config"))
+            .env("XDG_CACHE_HOME", dir.join("cache"))
+            .env("CLAUDEBAR_BURN_FILE", dir.join("burn"))
+            .env("CLAUDEBAR_LIMIT_SYNC_DIR", dir.join("limits"))
+            .env("PATH", &dir) // Prevent a real curl call if the old code launches an update.
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{output:?}");
+        assert!(String::from_utf8_lossy(&output.stdout).contains("Opus 4.8"));
+        for artifact in ["config", "cache", "burn", "limits", ".claude"] {
+            assert!(
+                !dir.join(artifact).exists(),
+                "{name} sample wrote {artifact}"
+            );
+        }
+    }
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn live_render_records_burn_and_both_rate_limit_windows() {
+    let dir = temp_dir("live");
+    let config_dir = dir.join("config/claudebar");
+    fs::create_dir_all(&config_dir).unwrap();
+    fs::write(
+        config_dir.join("config.toml"),
+        "segments = [\"rate-limits\", \"burn\"]\n[thresholds]\nlimit_sync = true\n",
+    )
+    .unwrap();
+    fs::write(
+        config_dir.join("update-check.json"),
+        r#"{"checked_at":9223372036854775807,"latest":null}"#,
+    )
+    .unwrap();
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs();
+    let reset_5h = now + 3600;
+    let reset_7d = now + 86_400;
+    let input = format!(
+        r#"{{"rate_limits":{{
+            "five_hour":{{"used_percentage":48,"resets_at":{reset_5h}}},
+            "seven_day":{{"used_percentage":88,"resets_at":{reset_7d}}}
+        }}}}"#
+    );
+    let mut child = bin()
+        .arg("render")
+        .env("HOME", &dir)
+        .env("XDG_CONFIG_HOME", dir.join("config"))
+        .env("CLAUDEBAR_BURN_FILE", dir.join("burn"))
+        .env("CLAUDEBAR_LIMIT_SYNC_DIR", dir.join("limits"))
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(input.as_bytes())
+        .unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert!(output.status.success(), "{output:?}");
+    let burn = fs::read_to_string(dir.join("burn")).unwrap();
+    assert!(burn.ends_with(&format!("\t48.000\t{reset_5h}\n")));
+    for (window, reset, pct) in [("5h", reset_5h, 48), ("7d", reset_7d, 88)] {
+        assert_eq!(
+            fs::read_to_string(dir.join(format!("limits/limit-{window}"))).unwrap(),
+            format!("{reset}\t{pct}.000\n")
+        );
+    }
     fs::remove_dir_all(dir).unwrap();
 }
 

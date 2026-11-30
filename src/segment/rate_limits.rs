@@ -61,17 +61,23 @@ fn write_reset_value(ctx: &RenderCtx, out: &mut SegmentWriter, rem: &str) {
 
 impl Segment for RateLimits {
     fn render(&self, ctx: &RenderCtx, out: &mut SegmentWriter) -> bool {
+        Self::render_mode(ctx, out, true)
+    }
+}
+
+impl RateLimits {
+    pub(crate) fn render_mode(ctx: &RenderCtx, out: &mut SegmentWriter, live: bool) -> bool {
         let mut emitted = false;
 
         // 5-hour window.
         if let Some(w) = ctx.input.rate_limits.five_hour.as_ref() {
-            let (pct, reset) = effective_5h(ctx, w);
+            let (pct, reset) = effective_5h(ctx, w, live);
             emitted |= render_five_hour(ctx, out, pct, reset);
         }
 
         // Weekly (7-day) window.
         if let Some(w) = ctx.input.rate_limits.seven_day.as_ref() {
-            let (pct, reset) = effective_7d(ctx, w);
+            let (pct, reset) = effective_7d(ctx, w, live);
             if let Some(p) = pct.and_then(pct_in_range)
                 && p >= u32::from(ctx.th.weekly_show_at)
             {
@@ -98,16 +104,16 @@ impl Segment for RateLimits {
 /// With `limit_sync` enabled, the session's own snapshot is recorded first,
 /// then the shared high-water mark is preferred when it still describes a live
 /// window (reset in the future). Otherwise the session's own values are used.
-fn effective_5h(ctx: &RenderCtx, w: &Window) -> (Option<f64>, i64) {
+fn effective_5h(ctx: &RenderCtx, w: &Window, live: bool) -> (Option<f64>, i64) {
     let pct = w.used_percentage.get();
     let reset = w.resets_at.get().unwrap_or(0);
-    if ctx.th.limit_sync {
+    if live && ctx.th.limit_sync {
         if let Some(p) = pct
             && reset > ctx.now
         {
             limit_sync::record_5h(ctx.now, p, reset);
         }
-        if let Some((synced_pct, synced_reset)) = limit_sync::latest_5h()
+        if let Some((synced_pct, synced_reset)) = limit_sync::latest_5h_at(ctx.now)
             && synced_reset > ctx.now
         {
             return (Some(synced_pct), synced_reset);
@@ -122,17 +128,17 @@ fn effective_5h(ctx: &RenderCtx, w: &Window) -> (Option<f64>, i64) {
 /// show threshold contribute to the shared store; the displayed value is the
 /// shared high-water mark when it describes a live window, else the session's
 /// own.
-fn effective_7d(ctx: &RenderCtx, w: &Window) -> (Option<f64>, i64) {
+fn effective_7d(ctx: &RenderCtx, w: &Window, live: bool) -> (Option<f64>, i64) {
     let pct = w.used_percentage.get();
     let reset = w.resets_at.get().unwrap_or(0);
-    if ctx.th.limit_sync {
+    if live && ctx.th.limit_sync {
         if let Some(p) = pct
             && pct_in_range(p).is_some_and(|pr| pr >= u32::from(ctx.th.weekly_show_at))
             && reset > ctx.now
         {
             limit_sync::record_7d(ctx.now, p, reset);
         }
-        if let Some((synced_pct, synced_reset)) = limit_sync::latest_7d()
+        if let Some((synced_pct, synced_reset)) = limit_sync::latest_7d_at(ctx.now)
             && synced_reset > ctx.now
         {
             return (Some(synced_pct), synced_reset);
@@ -184,6 +190,7 @@ fn write_window(ctx: &RenderCtx, out: &mut SegmentWriter, glyph: &str, pct: u32,
 
 #[cfg(test)]
 mod tests {
+    use super::{RateLimits, RenderCtx, Segment, SegmentWriter};
     use crate::model::{Config, InputData, SegmentKind, Thresholds};
     use crate::render::render_with;
     use crate::{styles, themes};
@@ -309,7 +316,7 @@ mod tests {
     }
 
     #[test]
-    fn limit_sync_shows_highest_seen_across_sessions() {
+    fn limit_sync_affects_live_renders_only() {
         // Point the store at a unique temp dir so this test never touches the
         // real cache. It is the sole reader/writer of CLAUDEBAR_LIMIT_SYNC_DIR,
         // so the process-global env mutation is race-free.
@@ -337,20 +344,37 @@ mod tests {
         };
         let theme = themes::get(&cfg.theme);
         let style = styles::get(&cfg.style);
-        let render = |json: &str| {
-            let input = InputData::parse(json);
-            render_with(&input, &cfg, &theme, &style, NOW, None, 0, None)
+        let input = |pct: u8| {
+            InputData::parse(&format!(
+                r#"{{"rate_limits":{{"five_hour":{{"used_percentage":{pct},"resets_at":{reset}}}}}}}"#
+            ))
         };
+        let live = |input: &InputData| {
+            let ctx = RenderCtx {
+                input,
+                theme: &theme,
+                style: &style,
+                th: &cfg.thresholds,
+                now: NOW,
+                home: None,
+                tz_offset_seconds: 0,
+                update: None,
+            };
+            let mut out = SegmentWriter::new(&theme, &style);
+            assert!(RateLimits.render(&ctx, &mut out));
+            out.as_str().to_owned()
+        };
+        let sample =
+            |input: &InputData| render_with(input, &cfg, &theme, &style, NOW, None, 0, None);
+
+        assert!(sample(&input(99)).contains("99%"));
+        assert!(!dir.exists(), "a sample must not seed the shared store");
 
         // Session A at 80% seeds the shared store.
-        let _ = render(&format!(
-            r#"{{"rate_limits":{{"five_hour":{{"used_percentage":80.0,"resets_at":{reset}}}}}}}"#
-        ));
+        let _ = live(&input(80));
         // Session B at 20% must reflect the shared 80% high-water mark rather
         // than its own stale snapshot.
-        let out = render(&format!(
-            r#"{{"rate_limits":{{"five_hour":{{"used_percentage":20.0,"resets_at":{reset}}}}}}}"#
-        ));
+        let out = live(&input(20));
         assert!(
             out.contains("80%"),
             "synced high-water pct missing: {out:?}"
@@ -359,6 +383,7 @@ mod tests {
             !out.contains("20%"),
             "session's own pct should be hidden by the synced value: {out:?}"
         );
+        assert!(sample(&input(20)).contains("20%"));
 
         unsafe { std::env::remove_var("CLAUDEBAR_LIMIT_SYNC_DIR") };
         let _ = std::fs::remove_dir_all(&dir);

@@ -59,6 +59,22 @@ fn partial_context_counts_survive_invalid_counterparts() {
 }
 
 #[test]
+fn unknown_model_fields_do_not_change_rendered_output() {
+    let nested = format!("{}null{}", "[".repeat(150), "]".repeat(150));
+    for (name, value) in [("large number", "1e400"), ("deep array", nested.as_str())] {
+        let json = format!(
+            r#"{{"model":{{"display_name":"Probe","future_metric":{value}}},"context_window":{{"used_percentage":"68"}}}}"#
+        );
+        let output = render_combo(&json, "tokyo-night", "ascii");
+        assert_eq!(
+            claudebar::render::strip_ansi(&output.replace("\\e", "\x1b")),
+            "Probe | ####-- 68%",
+            "{name}"
+        );
+    }
+}
+
+#[test]
 fn golden_lines() {
     insta::glob!(env!("CARGO_MANIFEST_DIR"), "fixtures/*.json", |path| {
         let json = std::fs::read_to_string(path).unwrap();

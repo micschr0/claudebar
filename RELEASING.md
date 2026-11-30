@@ -72,6 +72,20 @@ before pushing it to `micschr0/homebrew-tap`. The workflow explicitly trusts onl
 formula with `brew trust --formula`; it keeps the `brew info` load check fatal.
 Reapply this custom publisher logic after `dist generate`.
 
+### Resume an interrupted npm release
+
+Dispatch `npm-release.yml` from a ref that contains the recovery workflow, and
+pass the exact tag of the original GitHub Release. Once the fix is on `main`:
+
+```bash
+gh workflow run npm-release.yml --ref main -f tag=2026.11.29-beta.1
+```
+
+Use the failed release's tag in place of the example. Rerunning the old GitHub
+Actions run uses its original revision and won't pick up the fix. The recovery
+workflow verifies previously published npm tarballs before skipping them and
+stops on an integrity mismatch.
+
 ### Manual fallback
 
 **[SPEC]** If the workflow is unavailable, do the same steps by hand:
