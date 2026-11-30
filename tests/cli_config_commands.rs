@@ -40,6 +40,7 @@ fn setup_short_write_preserves_settings_and_backup() {
     let settings = dir.join("settings.json");
     let original = b"{\"unrelated\":true}\n";
     fs::write(&settings, original).unwrap();
+    fs::set_permissions(&settings, fs::Permissions::from_mode(0o644)).unwrap();
     let output = Command::new("sh")
         .args(["-c", "trap '' XFSZ; ulimit -f 1; exec \"$@\"", "sh"])
         .arg(env!("CARGO_BIN_EXE_claudebar"))
@@ -63,6 +64,14 @@ fn setup_short_write_preserves_settings_and_backup() {
         .collect();
     assert_eq!(backups.len(), 1);
     assert_eq!(fs::read(&backups[0]).unwrap(), original);
+    assert_eq!(
+        fs::metadata(&backups[0]).unwrap().permissions().mode() & 0o777,
+        0o600
+    );
+    assert_eq!(
+        fs::metadata(&settings).unwrap().permissions().mode() & 0o777,
+        0o644
+    );
     assert_eq!(output.status.code(), Some(1), "{output:?}");
     assert_eq!(fs::read_dir(&dir).unwrap().count(), 2);
     fs::remove_dir_all(dir).unwrap();
@@ -182,7 +191,7 @@ mod acl_tests {
         }
     }
 
-    fn read_acl(path: &Path) -> Vec<u8> {
+    fn access_acl(path: &Path) -> std::io::Result<Vec<u8>> {
         let path = CString::new(path.as_os_str().as_bytes()).unwrap();
         let mut value = vec![0; 44];
         // SAFETY: The buffer is writable and its length is passed to getxattr.
@@ -194,8 +203,52 @@ mod acl_tests {
                 value.len(),
             )
         };
-        assert_eq!(size, 44, "getxattr: {}", std::io::Error::last_os_error());
-        value
+        if size < 0 {
+            return Err(std::io::Error::last_os_error());
+        }
+        value.truncate(size as usize);
+        Ok(value)
+    }
+
+    #[test]
+    fn backup_does_not_grant_target_or_inherited_acl_access() {
+        let dir = temp_dir("backup_acl");
+        let target_dir = dir.join("private");
+        fs::create_dir(&target_dir).unwrap();
+        fs::set_permissions(&target_dir, fs::Permissions::from_mode(0o700)).unwrap();
+        let target = target_dir.join("settings.json");
+        let bytes = b"{\"unrelated\":true}\n";
+        fs::write(&target, bytes).unwrap();
+        let owner = fs::metadata(&target).unwrap().uid();
+        let other_user = owner ^ 1;
+        let target_acl = acl(other_user, 6, 4);
+        if let Err(error) = set_acl(&target, c"system.posix_acl_access", &target_acl) {
+            assert_eq!(error.kind(), std::io::ErrorKind::Unsupported);
+            eprintln!("ACL test skipped: filesystem does not support POSIX ACLs: {error}");
+            fs::remove_dir_all(dir).unwrap();
+            return;
+        }
+        set_acl(&dir, c"system.posix_acl_default", &acl(other_user, 7, 4)).unwrap();
+        let link = dir.join("settings.json");
+        std::os::unix::fs::symlink(&target, &link).unwrap();
+        let output = setup(&link, &["--yes"]);
+        assert!(output.status.success(), "{output:?}");
+        let backup = fs::read_dir(&dir)
+            .unwrap()
+            .map(|entry| entry.unwrap().path())
+            .find(|path| {
+                path.file_name()
+                    .unwrap()
+                    .as_encoded_bytes()
+                    .starts_with(b"settings.json.bak-")
+            })
+            .expect("setup created a backup beside the symlink");
+        assert_eq!(fs::read(&backup).unwrap(), bytes);
+        assert_eq!(fs::metadata(&backup).unwrap().mode() & 0o777, 0o600);
+        assert_eq!(access_acl(&backup).unwrap_err().raw_os_error(), Some(61)); // ENODATA
+        assert_eq!(access_acl(&target).unwrap(), target_acl);
+        assert_eq!(fs::metadata(&target).unwrap().mode() & 0o777, 0o640);
+        fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]
@@ -213,7 +266,7 @@ mod acl_tests {
             }
             panic!("setting access ACL failed: {error}");
         }
-        assert_eq!(read_acl(&existing), existing_acl);
+        assert_eq!(access_acl(&existing).unwrap(), existing_acl);
         let before = fs::metadata(&existing).unwrap();
         let output = setup(&existing, &["-y"]);
         assert!(
@@ -224,7 +277,7 @@ mod acl_tests {
         let after = fs::metadata(&existing).unwrap();
         assert_ne!(after.ino(), before.ino());
         assert_eq!(after.mode(), before.mode());
-        assert_eq!(read_acl(&existing), existing_acl);
+        assert_eq!(access_acl(&existing).unwrap(), existing_acl);
 
         let inherited = dir.join("inherited");
         fs::create_dir(&inherited).unwrap();
@@ -241,9 +294,78 @@ mod acl_tests {
             fs::metadata(&new_file).unwrap().permissions().mode() & 0o777,
             0o600
         );
-        assert_eq!(read_acl(&new_file), acl(uid, 6, 0));
+        assert_eq!(access_acl(&new_file).unwrap(), acl(uid, 6, 0));
         fs::remove_dir_all(dir).unwrap();
     }
+}
+
+#[test]
+#[cfg(target_os = "macos")]
+fn backup_suppresses_macos_acl_inheritance() {
+    let dir = temp_dir("backup_macos_acl");
+    let target_dir = dir.join("private");
+    fs::create_dir(&target_dir).unwrap();
+    fs::set_permissions(&target_dir, fs::Permissions::from_mode(0o700)).unwrap();
+    let target = target_dir.join("settings.json");
+    let bytes = b"{\"unrelated\":true}\n";
+    fs::write(&target, bytes).unwrap();
+    fs::set_permissions(&target, fs::Permissions::from_mode(0o644)).unwrap();
+    for (path, rule) in [
+        (&target, "everyone allow read"),
+        (&dir, "everyone allow read,file_inherit"),
+    ] {
+        let output = Command::new("/bin/chmod")
+            .args(["+a", rule])
+            .arg(path)
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{output:?}");
+    }
+
+    let acl_listing = |path: &Path| {
+        let output = Command::new("/bin/ls")
+            .arg("-le")
+            .arg(path)
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{output:?}");
+        String::from_utf8(output.stdout).unwrap()
+    };
+    let probe = dir.join("probe");
+    fs::write(&probe, "").unwrap();
+    assert!(acl_listing(&probe).contains("inherited allow read"));
+    let original_acl = acl_listing(&target);
+    assert!(original_acl.contains("everyone allow read"));
+    let link = dir.join("settings.json");
+    std::os::unix::fs::symlink(&target, &link).unwrap();
+
+    let output = setup(&link, &["--yes"]);
+    assert!(output.status.success(), "{output:?}");
+    let backup = fs::read_dir(&dir)
+        .unwrap()
+        .map(|entry| entry.unwrap().path())
+        .find(|path| {
+            path.file_name()
+                .unwrap()
+                .as_encoded_bytes()
+                .starts_with(b"settings.json.bak-")
+        })
+        .expect("setup created a backup beside the symlink");
+    assert_eq!(fs::read(&backup).unwrap(), bytes);
+    assert_eq!(
+        fs::metadata(&backup).unwrap().permissions().mode() & 0o777,
+        0o600
+    );
+    assert_eq!(acl_listing(&backup).lines().count(), 1);
+    assert_eq!(
+        acl_listing(&target).lines().nth(1),
+        original_acl.lines().nth(1)
+    );
+    assert_eq!(
+        fs::metadata(&target).unwrap().permissions().mode() & 0o777,
+        0o644
+    );
+    fs::remove_dir_all(dir).unwrap();
 }
 
 #[test]

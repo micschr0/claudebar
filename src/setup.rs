@@ -287,7 +287,7 @@ impl SettingsSnapshot {
         Ok(value)
     }
 
-    /// Back up the confirmed bytes using a fresh name, or return `None` if absent.
+    /// Back up the confirmed bytes in an owner-only file, or return `None` if absent.
     ///
     /// # Errors
     ///
@@ -298,7 +298,7 @@ impl SettingsSnapshot {
             return Ok(None);
         };
         let base = backup_path(&self.path, now);
-        let staged = StagedFile::write(&base, &existing.bytes, Some(existing))?;
+        let staged = StagedFile::write(&base, &existing.bytes, StagingPermissions::Backup)?;
         let mut backup = base.clone();
         let mut suffix = 1_u64;
         loop {
@@ -335,8 +335,11 @@ impl SettingsSnapshot {
             .map_err(|error| SetupError::Parse(error.to_string()))?;
         body.push('\n');
         fs::create_dir_all(parent(&self.path))?;
-        let mut staged =
-            StagedFile::write(&self.destination, body.as_bytes(), self.existing.as_ref())?;
+        let mut staged = StagedFile::write(
+            &self.destination,
+            body.as_bytes(),
+            StagingPermissions::Settings(self.existing.as_ref()),
+        )?;
         // shortcut: revalidate just before publishing; plain rename cannot compare-and-swap
         // against another writer that does not cooperate.
         self.check_current()?;
@@ -420,8 +423,13 @@ fn settings_destination(path: &Path) -> io::Result<PathBuf> {
 
 struct StagedFile(PathBuf);
 
+enum StagingPermissions<'a> {
+    Backup,
+    Settings(Option<&'a ExistingSettings>),
+}
+
 impl StagedFile {
-    fn write(path: &Path, bytes: &[u8], existing: Option<&ExistingSettings>) -> io::Result<Self> {
+    fn write(path: &Path, bytes: &[u8], permissions: StagingPermissions<'_>) -> io::Result<Self> {
         static NEXT: AtomicU64 = AtomicU64::new(0);
         // Keep the staging name distinct from the destination even on case-insensitive filesystems.
         let marker = if path
@@ -438,22 +446,29 @@ impl StagedFile {
                 ".{marker}claudebar-setup-{}-{sequence}.tmp",
                 std::process::id()
             ));
-            match OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .mode(0o600)
-                .open(&temp)
-            {
+            let opened = match permissions {
+                StagingPermissions::Backup => permissions::create_backup(&temp),
+                StagingPermissions::Settings(_) => OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .mode(0o600)
+                    .open(&temp),
+            };
+            match opened {
                 Ok(file) => break (Self(temp), file),
                 Err(error) if error.kind() == ErrorKind::AlreadyExists => {}
                 Err(error) => return Err(error),
             }
         };
-        if let Some(existing) = existing {
-            permissions::copy(&existing.file, &existing.metadata, &file)?;
+        match permissions {
+            StagingPermissions::Backup => permissions::restrict_backup(&file)?,
+            StagingPermissions::Settings(Some(existing)) => {
+                permissions::copy(&existing.file, &existing.metadata, &file)?;
+            }
+            StagingPermissions::Settings(None) => {}
         }
         file.write_all(bytes)?;
-        if let Some(existing) = existing {
+        if let StagingPermissions::Settings(Some(existing)) = permissions {
             file.set_permissions(existing.metadata.permissions())?;
             if file.metadata()?.mode() != existing.metadata.mode() {
                 return Err(io::Error::other("could not preserve settings file mode"));
@@ -777,10 +792,16 @@ mod tests {
     fn backup_settings_copies_file() {
         let path = unique_temp_path();
         std::fs::write(&path, "{}").unwrap();
-        let backup = backup_settings(&path, 42).unwrap();
-        assert_eq!(std::fs::read_to_string(&backup).unwrap(), "{}");
+        use std::os::unix::fs::PermissionsExt;
+        for mode in [0o400, 0o644, 0o666] {
+            fs::set_permissions(&path, fs::Permissions::from_mode(mode)).unwrap();
+            let backup = backup_settings(&path, i64::from(mode)).unwrap();
+            assert_eq!(fs::read_to_string(&backup).unwrap(), "{}");
+            assert_eq!(fs::metadata(&backup).unwrap().mode() & 0o7777, 0o600);
+            assert_eq!(fs::metadata(&path).unwrap().mode() & 0o7777, mode);
+            fs::remove_file(backup).unwrap();
+        }
         let _ = std::fs::remove_file(&path);
-        let _ = std::fs::remove_file(&backup);
     }
 
     #[test]
