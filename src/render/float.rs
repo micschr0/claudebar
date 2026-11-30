@@ -44,7 +44,7 @@ pub fn emit_float(
     let _ = write_atomic(&path, &line);
 }
 
-/// Render the float readout to a plain-text string (no I/O). Each segment named
+/// Render the float readout to a plain-text string. Each segment named
 /// in `float_segments` is rendered with the ASCII style and then stripped of
 /// ANSI color, so the result is independent of the user's configured theme/style.
 fn render_float(

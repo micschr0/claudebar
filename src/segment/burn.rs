@@ -1,6 +1,6 @@
 //! Burn-rate segment — range-to-empty: projected time until a rate-limit
 //! window hits 100% at the recent burn rate.
-//! On each render where `burn` is in the segment list, a sample
+//! On each live render where `burn` is in the segment list, a sample
 //! `(now, pct, resets_at)` is appended to a local TSV cache file.
 //! A linear regression over the recent lookback window and current five-hour
 //! reset (`thresholds.burn_lookback`, default 600s) yields a slope (pct/sec).
@@ -40,6 +40,12 @@ pub struct Burn;
 
 impl Segment for Burn {
     fn render(&self, ctx: &RenderCtx, out: &mut SegmentWriter) -> bool {
+        Self::render_mode(ctx, out, true)
+    }
+}
+
+impl Burn {
+    pub(crate) fn render_mode(ctx: &RenderCtx, out: &mut SegmentWriter, live: bool) -> bool {
         // Resolve the 5h window data.
         let fh = ctx.input.rate_limits.five_hour.as_ref();
         let wd = ctx.input.rate_limits.seven_day.as_ref();
@@ -55,7 +61,7 @@ impl Segment for Burn {
         }
 
         // Sample the 5h window (the one we project from).
-        if let (Some(pct), Some(rst)) = (fh_pct, fh_rst) {
+        if live && let (Some(pct), Some(rst)) = (fh_pct, fh_rst) {
             // Reject implausibly-far-future resets (corrupt/sentinel snapshots).
             let max_future = 6 * 3600; // 5h window resets within ~5h; 6h = +1h margin
             if rst <= ctx.now + max_future {

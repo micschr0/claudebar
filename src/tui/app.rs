@@ -216,21 +216,24 @@ impl App {
     /// Nudge a threshold field by delta, with mutual clamping.
     pub(crate) fn nudge_threshold(&mut self, field: ThresholdField, delta: i16) {
         let t = &mut self.config.thresholds;
+        let delta = i32::from(delta);
+        if matches!(field, ThresholdField::Warn | ThresholdField::Crit) {
+            // TOML may contain values beyond the editor's range.
+            t.crit = t.crit.clamp(2, 99);
+            t.warn = t.warn.clamp(1, t.crit - 1);
+        }
         match field {
             ThresholdField::Warn => {
-                let val = (t.warn as i16 + delta).max(0) as u16;
-                t.warn = val.clamp(1, t.crit.saturating_sub(1).max(1));
+                t.warn = (i32::from(t.warn) + delta).clamp(1, i32::from(t.crit) - 1) as u16;
             }
             ThresholdField::Crit => {
-                let val = (t.crit as i16 + delta).max(0) as u16;
-                t.crit = val.clamp(t.warn.saturating_add(1), 99);
+                t.crit = (i32::from(t.crit) + delta).clamp(i32::from(t.warn) + 1, 99) as u16;
             }
             ThresholdField::WeeklyShowAt => {
-                let val = (t.weekly_show_at as i16 + delta).max(0) as u16;
-                t.weekly_show_at = val.clamp(1, 99);
+                t.weekly_show_at = (i32::from(t.weekly_show_at) + delta).clamp(1, 99) as u16;
             }
             ThresholdField::BarWidth => {
-                let val = (i16::from(t.bar_width) + delta).clamp(2, 20) as u8;
+                let val = (i32::from(t.bar_width) + delta).clamp(2, 20) as u8;
                 t.bar_width = val;
             }
             ThresholdField::ClockMode | ThresholdField::Layout => {
@@ -459,6 +462,22 @@ mod tests {
         let app = App::new(cfg, None);
         assert_eq!(app.config.theme, "nord");
         assert_eq!(app.config.style, "ascii");
+    }
+
+    #[test]
+    fn adjusting_toml_thresholds_enforces_editor_bounds() {
+        for (warn, crit) in [(99, 100), (0, 0), (32_767, 32_767), (65_535, 65_535)] {
+            let config: Config =
+                toml::from_str(&format!("[thresholds]\nwarn = {warn}\ncrit = {crit}")).unwrap();
+            for field in [ThresholdField::Crit, ThresholdField::Warn] {
+                let mut app = App::new(config.clone(), None);
+                app.nudge_threshold(field, 1);
+                let thresholds = &app.config.thresholds;
+                assert!(1 <= thresholds.warn);
+                assert!(thresholds.warn < thresholds.crit);
+                assert!(thresholds.crit <= 99);
+            }
+        }
     }
 
     #[test]

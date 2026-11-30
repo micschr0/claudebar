@@ -26,7 +26,7 @@
 //!   and the wrap point depends on the terminal running the test. Worse: the
 //!   widest line here is 128 columns, so a generous width makes the wrap path
 //!   silently never execute.
-//! - `CLAUDEBAR_BURN_FILE` — seeded read-only (see `seed_burn_file`).
+//! - `CLAUDEBAR_BURN_FILE` — seeded (see `seed_burn_file`).
 //! - `update` — passed explicitly so the badge ignores the machine's cache.
 //! - `CLAUDEBAR_LIMIT_SYNC_DIR` — redirected; the store is off by default but a
 //!   stray real one must not leak in.
@@ -97,14 +97,11 @@ fn render_matrix_is_byte_identical() {
 
     let actual = build_matrix();
 
-    // The seeded burn file must come out exactly as it went in. If it changed,
-    // the read-only guard failed and every burn row is order-dependent noise
-    // rather than a fixed projection — the golden would be unreproducible.
+    // Sample renders must not append to the writable burn history.
     let burn_after = fs::read_to_string(&burn_file).expect("burn file readable");
     assert_eq!(
         burn_after, burn_seed,
-        "burn sample file was written during the run: the read-only guard failed, \
-         so burn output depends on render order and this golden is not reproducible"
+        "sample renders changed the burn history"
     );
 
     let _ = fs::remove_dir_all(&tmp);
@@ -270,13 +267,7 @@ fn escape(line: &str) -> String {
     line.replace('\x1b', "\\e").replace('\n', "\\n")
 }
 
-/// Seed the burn sample file, then drop write permission.
-///
-/// Both halves matter. Without the seed, `read_samples` finds nothing and every
-/// burn row renders the same `warming` placeholder, leaving the projection
-/// arithmetic untested. Without the read-only bit, `Burn::render` appends a
-/// sample on *every* one of the thousands of renders, so each row depends on
-/// how many ran before it.
+/// Seed the burn sample file for renders that can read but must not write it.
 ///
 /// Five samples 100s apart rising 10%→50% use the fixtures' five-hour reset.
 /// Their +0.1 %/s slope puts the segment in its active state with a known ETA.
@@ -292,12 +283,6 @@ fn seed_burn_file(path: &Path) -> String {
         })
         .collect();
     fs::write(path, &seed).expect("seed burn file");
-
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        fs::set_permissions(path, fs::Permissions::from_mode(0o444)).expect("chmod burn file");
-    }
 
     seed
 }
