@@ -42,6 +42,8 @@ fn setup_short_write_preserves_settings_and_backup() {
     fs::write(&settings, original).unwrap();
     fs::set_permissions(&settings, fs::Permissions::from_mode(0o644)).unwrap();
     let output = Command::new("sh")
+        // The size limit also applies to the child's LLVM profile at exit.
+        .env("LLVM_PROFILE_FILE", "/dev/null")
         .args(["-c", "trap '' XFSZ; ulimit -f 1; exec \"$@\"", "sh"])
         .arg(env!("CARGO_BIN_EXE_claudebar"))
         .args(["setup", "--yes", "--settings-path"])
@@ -73,6 +75,10 @@ fn setup_short_write_preserves_settings_and_backup() {
         0o644
     );
     assert_eq!(output.status.code(), Some(1), "{output:?}");
+    assert!(
+        String::from_utf8_lossy(&output.stderr).contains("(os error 27)"),
+        "expected the forced file-size error, got {output:?}"
+    );
     assert_eq!(fs::read_dir(&dir).unwrap().count(), 2);
     fs::remove_dir_all(dir).unwrap();
     assert!(
