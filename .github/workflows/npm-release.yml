@@ -11,7 +11,8 @@ on:
     inputs:
       tag:
         description: "Release tag to publish to npm"
-        required: false
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -19,7 +20,7 @@ permissions:
 concurrency:
   # Different releases update the same npm channel tags.
   group: npm-publish
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   publish:
@@ -39,14 +40,11 @@ jobs:
       - name: Resolve release tag
         id: tag
         env:
-          EVENT_TAG: ${{ github.event.release.tag_name || '' }}
-          INPUT_TAG: ${{ inputs.tag || '' }}
-          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
-          tag="${INPUT_TAG:-${EVENT_TAG}}"
-          [ -n "$tag" ] || tag="$(gh release list --repo micschr0/claudebar --limit 1 --json tagName --jq '.[0].tagName')"
-          [ -n "$tag" ] || { echo "::error::could not resolve release tag"; exit 1; }
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          [[ "$TAG" =~ ^[0-9]{4}\.[1-9][0-9]*\.(0|[1-9][0-9]*)(-beta\.[1-9][0-9]*)?$ ]] \
+            || { echo "::error::Expected an exact release tag in YYYY.M.D[-beta.N] format"; exit 1; }
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Download release assets
         env:
