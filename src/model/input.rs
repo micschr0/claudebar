@@ -3,8 +3,8 @@
 //! Every numeric field is wrapped in [`Coerce`], a forgiving deserializer that
 //! mirrors jq's `tonumber? // <default>`: a wrong-typed or unparseable value
 //! degrades *that one field* to `None` instead of aborting the whole parse.
-//! Combined with `#[serde(default)]` everywhere and a top-level
-//! `unwrap_or_default()`, the render path always produces a line.
+//! Optional strings and blocks likewise treat unexpected types as absent.
+//! Invalid JSON falls back to empty input.
 // `Coerce<T>` performs deliberate, range-checked f64→integer conversions:
 // values outside the target's representable range are rejected in the `if`
 // guard, not by the cast itself. The sign/truncation/precision lints would
@@ -15,32 +15,33 @@
     clippy::cast_precision_loss
 )]
 use serde::Deserialize;
-use serde::de::Deserializer;
+use serde::de::{DeserializeOwned, Deserializer};
+use serde_json::Value;
 
 /// Top-level input object. All fields optional and independently absent.
 #[derive(Debug, Default, Deserialize)]
 pub struct InputData {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_string")]
     pub cwd: Option<String>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "default_block")]
     pub context_window: ContextWindow,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "default_block")]
     pub rate_limits: RateLimits,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "default_block")]
     pub model: Model,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "default_block")]
     pub effort: Effort,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "default_block")]
     pub pr: Pr,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_block")]
     pub worktree: Option<WorktreeInfo>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_block")]
     pub workspace: Option<WorkspaceInfo>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "default_block")]
     pub agent: AgentInfo,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "default_block")]
     pub cost: CostInfo,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "default_block")]
     pub output_style: OutputStyle,
 }
 
@@ -57,9 +58,9 @@ pub struct ContextWindow {
 
 #[derive(Debug, Default, Deserialize)]
 pub struct RateLimits {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_block")]
     pub five_hour: Option<Window>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_block")]
     pub seven_day: Option<Window>,
 }
 
@@ -75,14 +76,14 @@ pub struct Window {
 
 #[derive(Debug, Default, Deserialize)]
 pub struct Model {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_string")]
     pub display_name: Option<String>,
 }
 
 #[derive(Debug, Default, Deserialize)]
 pub struct Effort {
     /// `low|medium|high|xhigh|max` — **absent** for models without an effort param.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_string")]
     pub level: Option<String>,
 }
 
@@ -93,28 +94,28 @@ pub struct Pr {
     #[serde(default)]
     pub number: Coerce<u64>,
     /// Review state: `approved | changes_requested | commented | pending`.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_string")]
     pub review_state: Option<String>,
 }
 
 /// `worktree.name` from the Claude Code hook JSON.
 #[derive(Debug, Default, Deserialize)]
 pub struct WorktreeInfo {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_string")]
     pub name: Option<String>,
 }
 
 /// `workspace.git_worktree` fallback when `worktree` is absent.
 #[derive(Debug, Default, Deserialize)]
 pub struct WorkspaceInfo {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_string")]
     pub git_worktree: Option<String>,
 }
 
 /// `agent.name` — name of the active sub-agent, if any.
 #[derive(Debug, Default, Deserialize)]
 pub struct AgentInfo {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_string")]
     pub name: Option<String>,
 }
 
@@ -138,8 +139,32 @@ pub struct CostInfo {
 /// `output_style` — the active output style name.
 #[derive(Debug, Default, Deserialize)]
 pub struct OutputStyle {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "optional_string")]
     pub name: Option<String>,
+}
+
+fn optional_string<'de, D: Deserializer<'de>>(d: D) -> Result<Option<String>, D::Error> {
+    Ok(match Value::deserialize(d)? {
+        Value::String(s) => Some(s),
+        _ => None,
+    })
+}
+
+fn optional_block<'de, D: Deserializer<'de>, T: DeserializeOwned>(
+    d: D,
+) -> Result<Option<T>, D::Error> {
+    let value = Value::deserialize(d)?;
+    if value.is_object() {
+        Ok(serde_json::from_value(value).ok())
+    } else {
+        Ok(None)
+    }
+}
+
+fn default_block<'de, D: Deserializer<'de>, T: DeserializeOwned + Default>(
+    d: D,
+) -> Result<T, D::Error> {
+    Ok(optional_block(d)?.unwrap_or_default())
 }
 
 impl InputData {
@@ -313,6 +338,39 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn malformed_optional_hook_data_does_not_discard_valid_fields() {
+        let input = InputData::parse(
+            r#"{
+                "cwd": false,
+                "model": {"display_name": "Opus"},
+                "context_window": {"total_input_tokens": "35000", "used_percentage": null},
+                "effort": null,
+                "pr": {"number": 42, "review_state": ["approved"]},
+                "worktree": ["wrong shape"],
+                "workspace": {"git_worktree": "feature"},
+                "agent": 7,
+                "rate_limits": {
+                    "five_hour": {"used_percentage": 48, "resets_at": "1900000000"},
+                    "seven_day": "wrong shape"
+                }
+            }"#,
+        );
+        assert_eq!(input.model.display_name.as_deref(), Some("Opus"));
+        assert_eq!(input.cwd, None);
+        assert_eq!(input.context_window.total_input_tokens.get(), Some(35_000));
+        assert_eq!(input.context_window.used_percentage.get(), None);
+        assert_eq!(input.effort.level, None);
+        assert_eq!(input.pr.number.get(), Some(42));
+        assert_eq!(input.pr.review_state, None);
+        assert!(input.worktree.is_none());
+        assert_eq!(input.worktree_name(), Some("feature"));
+        assert!(input.rate_limits.seven_day.is_none());
+        let window = input.rate_limits.five_hour.unwrap();
+        assert_eq!(window.used_percentage.get(), Some(48.0));
+        assert_eq!(window.resets_at.get(), Some(1_900_000_000));
+    }
 
     fn cw(json: &str) -> ContextWindow {
         serde_json::from_str(json).unwrap()
