@@ -240,27 +240,33 @@ fn run_setup(
         .map(|d| d.as_secs() as i64)
         .unwrap_or(0);
 
-    let existed = path.exists();
-
-    let mut settings = match claudebar::setup::load_settings(&path) {
+    let snapshot = match claudebar::setup::SettingsSnapshot::read(&path) {
+        Ok(snapshot) => snapshot,
+        Err(e) => {
+            eprintln!("claudebar: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let mut settings = match snapshot.parse() {
         Ok(s) => s,
         Err(claudebar::setup::SetupError::Parse(msg)) => {
-            if existed && !print {
-                match claudebar::setup::backup_settings(&path, now) {
-                    Ok(backup_path) => {
+            if !print {
+                match snapshot.backup(now) {
+                    Ok(Some(backup_path)) => {
                         println!(
                             "claudebar: backed up existing settings to {}",
                             backup_path.display()
                         );
                     }
+                    Ok(None) => {}
                     Err(e) => eprintln!("claudebar: {e}"),
                 }
             }
             eprintln!("claudebar: {} is not valid JSON: {msg}", path.display());
             return ExitCode::FAILURE;
         }
-        Err(claudebar::setup::SetupError::Io(msg)) => {
-            eprintln!("claudebar: {msg}");
+        Err(e) => {
+            eprintln!("claudebar: {e}");
             return ExitCode::FAILURE;
         }
     };
@@ -309,23 +315,22 @@ fn run_setup(
                 return ExitCode::FAILURE;
             }
 
-            if existed {
-                match claudebar::setup::backup_settings(&path, now) {
-                    Ok(backup_path) => {
-                        println!(
-                            "claudebar: backed up existing settings to {}",
-                            backup_path.display()
-                        );
-                    }
-                    Err(e) => {
-                        eprintln!("claudebar: {e}");
-                        return ExitCode::FAILURE;
-                    }
+            match snapshot.backup(now) {
+                Ok(Some(backup_path)) => {
+                    println!(
+                        "claudebar: backed up existing settings to {}",
+                        backup_path.display()
+                    );
+                }
+                Ok(None) => {}
+                Err(e) => {
+                    eprintln!("claudebar: {e}");
+                    return ExitCode::FAILURE;
                 }
             }
 
             claudebar::setup::apply(&mut settings, desired);
-            match claudebar::setup::save_settings(&path, &settings) {
+            match snapshot.save(&settings) {
                 Ok(()) => {
                     println!("claudebar: statusLine configured -> {}", path.display());
                     print_setup_preview(cli);

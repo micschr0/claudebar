@@ -33,6 +33,70 @@ fn setup(path: &Path, args: &[&str]) -> Output {
         .unwrap()
 }
 
+#[cfg(target_os = "linux")]
+#[test]
+fn setup_short_write_preserves_settings_and_backup() {
+    let dir = temp_dir("short_write");
+    let settings = dir.join("settings.json");
+    let original = b"{\"unrelated\":true}\n";
+    fs::write(&settings, original).unwrap();
+    let output = Command::new("sh")
+        .args(["-c", "trap '' XFSZ; ulimit -f 1; exec \"$@\"", "sh"])
+        .arg(env!("CARGO_BIN_EXE_claudebar"))
+        .args(["setup", "--yes", "--settings-path"])
+        .arg(&settings)
+        .arg("--config")
+        .arg(dir.join("config.toml"))
+        .args(["--binary-path", &"x".repeat(8192)])
+        .output()
+        .unwrap();
+    let actual = fs::read(&settings).unwrap();
+    let backups: Vec<_> = fs::read_dir(&dir)
+        .unwrap()
+        .map(|entry| entry.unwrap().path())
+        .filter(|path| {
+            path.file_name()
+                .unwrap()
+                .as_encoded_bytes()
+                .starts_with(b"settings.json.bak-")
+        })
+        .collect();
+    assert_eq!(backups.len(), 1);
+    assert_eq!(fs::read(&backups[0]).unwrap(), original);
+    assert_eq!(output.status.code(), Some(1), "{output:?}");
+    assert_eq!(fs::read_dir(&dir).unwrap().count(), 2);
+    fs::remove_dir_all(dir).unwrap();
+    assert!(
+        actual == original,
+        "failed commit changed settings ({} bytes)",
+        actual.len()
+    );
+}
+
+#[test]
+fn setup_can_create_a_destination_named_like_its_staging_file() {
+    let dir = temp_dir("staging_name");
+    let output = Command::new("sh")
+        .args([
+            "-c",
+            "exec \"$1\" setup --yes --config \"$2/config.toml\" --settings-path \"$2/.-claudebar-setup-$$-0.tmp\"",
+            "sh",
+            env!("CARGO_BIN_EXE_claudebar"),
+        ])
+        .arg(&dir)
+        .output()
+        .unwrap();
+    assert!(output.status.success(), "{output:?}");
+    let mut entries = fs::read_dir(&dir).unwrap();
+    let created = entries.next().unwrap().unwrap().path();
+    assert!(entries.next().is_none());
+    assert_eq!(
+        claudebar::setup::load_settings(&created).unwrap()["statusLine"],
+        claudebar::setup::desired_status_line(None)
+    );
+    fs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn setup_creates_settings_with_private_mode_respecting_umask() {
     for (mask, expected) in [("000", 0o600), ("200", 0o400)] {
@@ -158,10 +222,8 @@ mod acl_tests {
             String::from_utf8_lossy(&output.stderr)
         );
         let after = fs::metadata(&existing).unwrap();
-        assert_eq!(
-            (after.dev(), after.ino(), after.mode()),
-            (before.dev(), before.ino(), before.mode())
-        );
+        assert_ne!(after.ino(), before.ino());
+        assert_eq!(after.mode(), before.mode());
         assert_eq!(read_acl(&existing), existing_acl);
 
         let inherited = dir.join("inherited");
