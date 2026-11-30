@@ -1,9 +1,8 @@
 //! Update-notice segment — a badge for a newer release.
 //!
 //! Renders `↑ 2026.8.20` when the cached update check found a stable release
-//! newer than the running binary. Pure formatter: the cache read and the
-//! version comparison happen in `render::render_with`, so this segment does no
-//! I/O and shows nothing when `ctx.update` is `None`.
+//! newer than the running binary. A pure formatter: this segment does no I/O
+//! and shows nothing when `ctx.update` is `None`.
 
 use crate::render::SegmentWriter;
 use crate::segment::{RenderCtx, Segment};
@@ -49,6 +48,7 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
+            live: false,
             update,
         };
         let mut w = SegmentWriter::new(&theme, &style);
@@ -84,6 +84,7 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
+            live: false,
             update: Some(&v),
         };
         let mut w = SegmentWriter::new(&theme, &style);

@@ -37,6 +37,8 @@ pub struct RenderCtx<'a> {
     /// Local timezone offset in seconds east of UTC.
     /// 0 = UTC (fallback when detection fails, or TUI preview).
     pub tz_offset_seconds: i32,
+    /// True for a live hook render; false for synthetic sample input.
+    pub live: bool,
     /// A cached release newer than this binary. Read once per render,
     /// never inside a segment.
     pub update: Option<&'a crate::update::Version>,
@@ -93,6 +95,7 @@ mod tests {
             now: 0,
             home: None,
             tz_offset_seconds: 0,
+            live: false,
             update: None,
         };
         for &kind in &SegmentKind::ALL {

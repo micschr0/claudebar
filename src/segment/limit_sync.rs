@@ -29,8 +29,8 @@
 //!
 //! ## Plausibility
 //!
-//! `record_*` rejects implausibly-far-future resets (corrupt or sentinel values
-//! leaked from the input): the 5-hour window resets at most 6 hours ahead, the
+//! Both reads and writes reject implausibly-far-future resets (corrupt or sentinel
+//! values): the 5-hour window resets at most 6 hours ahead, the
 //! 7-day window at most 8 days ahead. All filesystem errors are swallowed — the
 //! cache is best-effort and never breaks rendering.
 
@@ -74,9 +74,10 @@ fn parse_line(line: &str) -> Option<(i64, f64)> {
     Some((reset, pct))
 }
 
-/// Read `window`'s stored `(reset, pct)`, or `None` when absent or unreadable.
-fn read(cache: &Path, window: &str) -> Option<(i64, f64)> {
-    parse_line(&fs::read_to_string(window_file(cache, window)).ok()?)
+/// Read `window`'s stored `(reset, pct)` if its reset is plausible.
+fn read(cache: &Path, window: &str, now: i64, max_ahead: i64) -> Option<(i64, f64)> {
+    let mark = parse_line(&fs::read_to_string(window_file(cache, window)).ok()?)?;
+    (mark.0 <= now.saturating_add(max_ahead)).then_some(mark)
 }
 
 /// Record a `(pct, resets_at)` snapshot for `window` under `cache`, keeping
@@ -95,7 +96,7 @@ fn record(cache: &Path, window: &str, now: i64, pct: f64, resets_at: i64, max_ah
     }
     // Nothing to do when the stored mark already covers this snapshot; skipping
     // the write also keeps idle sessions from touching the file every render.
-    if let Some(stored) = read(cache, window)
+    if let Some(stored) = read(cache, window, now, max_ahead)
         && stored >= (resets_at, pct)
     {
         return;
@@ -107,8 +108,8 @@ fn record(cache: &Path, window: &str, now: i64, pct: f64, resets_at: i64, max_ah
 }
 
 /// The highest `(pct, resets_at)` recorded for `window` under `cache`.
-fn latest(cache: &Path, window: &str) -> Option<(f64, i64)> {
-    read(cache, window).map(|(reset, pct)| (pct, reset))
+fn latest(cache: &Path, window: &str, now: i64, max_ahead: i64) -> Option<(f64, i64)> {
+    read(cache, window, now, max_ahead).map(|(reset, pct)| (pct, reset))
 }
 
 /// Record this session's 5-hour `(pct, resets_at)` snapshot.
@@ -132,17 +133,17 @@ pub fn record_7d(now: i64, pct: f64, resets_at: i64) {
 }
 
 /// The highest `(pct, resets_at)` any session has seen for the 5-hour window, or
-/// `None` when the store is empty or unreadable.
+/// `None` when the store is empty, unreadable, or has an implausible reset.
 #[must_use]
-pub fn latest_5h() -> Option<(f64, i64)> {
-    cache_dir().and_then(|c| latest(&c, "5h"))
+pub fn latest_5h(now: i64) -> Option<(f64, i64)> {
+    cache_dir().and_then(|c| latest(&c, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS))
 }
 
 /// The highest `(pct, resets_at)` any session has seen for the 7-day window, or
-/// `None` when the store is empty or unreadable.
+/// `None` when the store is empty, unreadable, or has an implausible reset.
 #[must_use]
-pub fn latest_7d() -> Option<(f64, i64)> {
-    cache_dir().and_then(|c| latest(&c, "7d"))
+pub fn latest_7d(now: i64) -> Option<(f64, i64)> {
+    cache_dir().and_then(|c| latest(&c, "7d", now, SEVEN_DAY_MAX_AHEAD_SECS))
 }
 
 #[cfg(test)]
@@ -167,7 +168,10 @@ mod tests {
         let dir = unique_temp_dir();
         let now = 1_700_000_000;
         record(&dir, "5h", now, 48.0, now + 3600, FIVE_HOUR_MAX_AHEAD_SECS);
-        assert_eq!(latest(&dir, "5h"), Some((48.0, now + 3600)));
+        assert_eq!(
+            latest(&dir, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS),
+            Some((48.0, now + 3600))
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -180,14 +184,20 @@ mod tests {
         record(&dir, "5h", now, 48.0, reset, FIVE_HOUR_MAX_AHEAD_SECS);
         record(&dir, "5h", now, 80.0, reset, FIVE_HOUR_MAX_AHEAD_SECS);
         record(&dir, "5h", now, 60.0, reset, FIVE_HOUR_MAX_AHEAD_SECS);
-        assert_eq!(latest(&dir, "5h"), Some((80.0, reset)));
+        assert_eq!(
+            latest(&dir, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS),
+            Some((80.0, reset))
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]
     fn latest_returns_none_for_empty_store() {
         let dir = unique_temp_dir();
-        assert_eq!(latest(&dir, "5h"), None);
+        assert_eq!(
+            latest(&dir, "5h", 1_700_000_000, FIVE_HOUR_MAX_AHEAD_SECS),
+            None
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -204,7 +214,7 @@ mod tests {
             now + 7 * 3600,
             FIVE_HOUR_MAX_AHEAD_SECS,
         );
-        assert_eq!(latest(&dir, "5h"), None);
+        assert_eq!(latest(&dir, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS), None);
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -221,7 +231,31 @@ mod tests {
             now + 9 * 24 * 3600,
             SEVEN_DAY_MAX_AHEAD_SECS,
         );
-        assert_eq!(latest(&dir, "7d"), None);
+        assert_eq!(latest(&dir, "7d", now, SEVEN_DAY_MAX_AHEAD_SECS), None);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn poisoned_reset_is_ignored_and_does_not_block_replacement() {
+        let dir = unique_temp_dir();
+        fs::create_dir_all(&dir).unwrap();
+        let now = 1_700_000_000;
+        for (window, max_ahead) in [
+            ("5h", FIVE_HOUR_MAX_AHEAD_SECS),
+            ("7d", SEVEN_DAY_MAX_AHEAD_SECS),
+        ] {
+            fs::write(
+                window_file(&dir, window),
+                format!("{}\t99.000\n", now + max_ahead + 1),
+            )
+            .unwrap();
+            assert_eq!(latest(&dir, window, now, max_ahead), None);
+            record(&dir, window, now, 48.0, now + max_ahead, max_ahead);
+            assert_eq!(
+                latest(&dir, window, now, max_ahead),
+                Some((48.0, now + max_ahead))
+            );
+        }
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -241,7 +275,10 @@ mod tests {
             now + 2 * 3600,
             FIVE_HOUR_MAX_AHEAD_SECS,
         );
-        assert_eq!(latest(&dir, "5h"), Some((30.0, now + 2 * 3600)));
+        assert_eq!(
+            latest(&dir, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS),
+            Some((30.0, now + 2 * 3600))
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -253,7 +290,10 @@ mod tests {
         let reset = now + 3600;
         record(&dir, "5h", now, 80.0, reset, FIVE_HOUR_MAX_AHEAD_SECS);
         record(&dir, "5h", now, 30.0, reset, FIVE_HOUR_MAX_AHEAD_SECS);
-        assert_eq!(latest(&dir, "5h"), Some((80.0, reset)));
+        assert_eq!(
+            latest(&dir, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS),
+            Some((80.0, reset))
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -292,7 +332,7 @@ mod tests {
         ] {
             fs::write(window_file(&dir, "5h"), junk).unwrap();
             assert_eq!(
-                latest(&dir, "5h"),
+                latest(&dir, "5h", 1_700_000_000, FIVE_HOUR_MAX_AHEAD_SECS),
                 None,
                 "junk {junk:?} should read as absent"
             );
@@ -323,7 +363,7 @@ mod tests {
                         let pct = f64::from((t * 40 + i) % 100);
                         record(&dir, "5h", now, pct, reset, FIVE_HOUR_MAX_AHEAD_SECS);
                         // Every read must land on a complete record.
-                        if let Some(raw) = read(&dir, "5h") {
+                        if let Some(raw) = read(&dir, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS) {
                             assert!(raw.1.is_finite(), "torn read: {raw:?}");
                         }
                     }
@@ -331,7 +371,8 @@ mod tests {
             }
         });
 
-        let (pct, r) = latest(&dir, "5h").expect("a mark must survive the race");
+        let (pct, r) = latest(&dir, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS)
+            .expect("a mark must survive the race");
         assert_eq!(r, reset);
         assert!((0.0..=99.0).contains(&pct), "unexpected pct {pct}");
         let _ = fs::remove_dir_all(&dir);
@@ -358,14 +399,18 @@ mod tests {
             &format!("{reset}\t{:.3}\n", 30.0),
         );
         assert_eq!(
-            latest(&dir, "5h"),
+            latest(&dir, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS),
             Some((30.0, reset)),
             "the update was lost"
         );
 
         // The next render from the busy session restores it.
         record(&dir, "5h", now, 80.0, reset, FIVE_HOUR_MAX_AHEAD_SECS);
-        assert_eq!(latest(&dir, "5h"), Some((80.0, reset)), "and recovered");
+        assert_eq!(
+            latest(&dir, "5h", now, FIVE_HOUR_MAX_AHEAD_SECS),
+            Some((80.0, reset)),
+            "and recovered"
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 }

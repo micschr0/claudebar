@@ -2,6 +2,7 @@ mod cli;
 
 use clap::Parser;
 use claudebar::model::{Config, SegmentKind};
+use claudebar::render::render_sample;
 use claudebar::{InputData, render_line, styles, themes};
 use cli::{Cli, Command};
 use std::io::{IsTerminal, Read, Write};
@@ -346,14 +347,14 @@ fn run_setup(
 /// Exists so `setup` proves the wiring works without the user needing to
 /// restart Claude Code and hope.
 fn print_setup_preview(cli: &Cli) {
-    let fixture = include_str!("../fixtures/typical.json");
-    let input = InputData::parse(fixture);
-    let cfg = resolve_config(cli);
-    let now: i64 = 1_900_000_000;
-    let output = render_line(&input, &cfg, now);
     println!();
     println!("Preview:");
-    println!("{output}");
+    println!("{}", render_typical_sample(&resolve_config(cli)));
+}
+
+fn render_typical_sample(cfg: &Config) -> String {
+    let input = InputData::parse(include_str!("../fixtures/typical.json"));
+    render_sample(&input, cfg, 1_900_000_000)
 }
 
 fn run_list(segments: bool) -> ExitCode {
@@ -466,13 +467,7 @@ fn run_sync(cli: &Cli) -> ExitCode {
 }
 
 fn run_smoke() -> ExitCode {
-    let fixture = include_str!("../fixtures/typical.json");
-    let input = InputData::parse(fixture);
-    let cfg = Config::default();
-    // Use a fixed "now" for deterministic output; HOME is whatever the env provides.
-    let now: i64 = 1_900_000_000;
-    let output = render_line(&input, &cfg, now);
-    println!("{output}");
+    println!("{}", render_typical_sample(&Config::default()));
     println!();
     println!("Looks right? Run `claudebar doctor` to check your environment.");
     ExitCode::SUCCESS

@@ -1,6 +1,6 @@
 //! Composition: turn (input × config) into one ANSI status line.
 //!
-//! `render_with` composes both the hook output and the TUI preview.
+//! The hook and sample renders share the same segment composition.
 
 pub mod bar;
 pub mod float;
@@ -19,34 +19,49 @@ use crate::{styles, themes};
 /// seconds) injected for deterministic reset countdowns.
 #[must_use]
 pub fn render_line(input: &InputData, cfg: &Config, now: i64) -> String {
+    render_configured(input, cfg, now, true)
+}
+
+/// Render sample input using the configured theme and style, without writing
+/// render state or launching an update check.
+#[must_use]
+pub fn render_sample(input: &InputData, cfg: &Config, now: i64) -> String {
+    render_configured(input, cfg, now, false)
+}
+
+fn render_configured(input: &InputData, cfg: &Config, now: i64, live: bool) -> String {
     let theme = themes::get(&cfg.theme);
     let style = styles::get(&cfg.style);
     let home = std::env::var("HOME").ok();
     let tz_offset = clock::detect_tz_offset();
-    // One cache read feeds both jobs it has: deciding whether a background
-    // check is due, and rendering the badge. Keeps the badge current without
-    // the render ever blocking on the network — a detached child does the
-    // check, at most once a day.
-    let cached = crate::update::read_cache();
-    crate::update::refresh_in_background(now, cached.as_ref());
-    let newer = newer_than(cached.and_then(|c| c.latest), env!("CARGO_PKG_VERSION"));
-    let line = render_with(
+    let newer = if live {
+        // One cache read decides whether an update check is due and feeds the badge.
+        let cached = crate::update::read_cache();
+        crate::update::refresh_in_background(now, cached.as_ref());
+        newer_than(cached.and_then(|c| c.latest), env!("CARGO_PKG_VERSION"))
+    } else {
+        None
+    };
+    let ctx = RenderCtx {
+        update: newer.as_ref(),
         input,
-        cfg,
-        &theme,
-        &style,
+        theme: &theme,
+        style: &style,
+        th: &cfg.thresholds,
         now,
-        home.as_deref(),
-        tz_offset,
-        newer.as_ref(),
-    );
-    if cfg.thresholds.float {
+        home: home.as_deref(),
+        tz_offset_seconds: tz_offset,
+        live,
+    };
+    let line = render_resolved(&ctx, cfg);
+    if live && cfg.thresholds.float {
         float::emit_float(input, cfg, now, home.as_deref(), tz_offset);
     }
     line
 }
 
-/// Render with resolved theme, style, home, timezone, and update state.
+/// Render a sample with resolved theme, style, home, timezone, and update state.
+/// Does not record burn samples, sync rate limits, emit a float, or check for updates.
 /// `update` must already be newer than this binary; `None` suppresses the notice
 /// without reading the update cache.
 #[must_use]
@@ -70,12 +85,16 @@ pub fn render_with(
         now,
         home,
         tz_offset_seconds,
+        live: false,
     };
+    render_resolved(&ctx, cfg)
+}
 
+fn render_resolved(ctx: &RenderCtx, cfg: &Config) -> String {
     if cfg.thresholds.layout == "auto" {
-        render_auto(&ctx, cfg, theme, style)
+        render_auto(ctx, cfg, ctx.theme, ctx.style)
     } else {
-        render_fixed(&ctx, cfg, theme, style)
+        render_fixed(ctx, cfg, ctx.theme, ctx.style)
     }
 }
 
