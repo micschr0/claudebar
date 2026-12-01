@@ -196,3 +196,21 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: cargo check --release --locked --target $TARGET
+      - name: Test settings backup ACL inheritance on APFS
+        if: matrix.target == 'aarch64-apple-darwin'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -s):$(uname -m)" = Darwin:arm64
+          TMPDIR="$(mktemp -d "$RUNNER_TEMP/setup-acl.XXXXXX")"
+          export TMPDIR
+          device="$(df -P "$TMPDIR" | awk 'END {print $1}')"
+          filesystem="$(diskutil info -plist "$device" | plutil -extract FilesystemType raw -o - -)"
+          echo "Test directory $TMPDIR is on $device ($filesystem)"
+          test "$filesystem" = apfs
+
+          cargo test --locked --no-default-features --test cli_config_commands --color never \
+            backup_suppresses_macos_acl_inheritance -- --exact --nocapture \
+            | tee "$TMPDIR/test.log"
+          grep -Fx 'test backup_suppresses_macos_acl_inheritance ... ok' "$TMPDIR/test.log"
+          grep -E '^test result: ok\. 1 passed; 0 failed; 0 ignored;' "$TMPDIR/test.log"

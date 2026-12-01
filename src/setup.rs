@@ -7,10 +7,14 @@
 //! malformed input here must surface as a typed error, per CLAUDE.md's Error
 //! Handling conventions, rather than silently degrading to a default.
 
+mod permissions;
+
 use serde_json::Value;
-use std::io::Write;
-use std::os::unix::fs::OpenOptionsExt;
+use std::fs::{self, File, Metadata, OpenOptions};
+use std::io::{self, ErrorKind, Read, Write};
+use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 
 /// The command wired into `statusLine`. A fixed constant, never built by
 /// formatting external/user input into the JSON `command` field.
@@ -85,6 +89,14 @@ pub enum SetupError {
     Io(String),
     #[error("settings parse error: {0}")]
     Parse(String),
+    #[error("settings changed since they were read — rerun setup to review the change")]
+    Changed,
+}
+
+impl From<io::Error> for SetupError {
+    fn from(error: io::Error) -> Self {
+        Self::Io(error.to_string())
+    }
 }
 
 /// Outcome of comparing the current `statusLine` value to the desired one.
@@ -138,23 +150,7 @@ pub fn desired_status_line(binary_path: Option<&str>) -> Value {
 /// cannot be read for any other reason.
 #[must_use = "parse errors must be surfaced, not silently discarded"]
 pub fn load_settings(path: &Path) -> Result<Value, SetupError> {
-    match std::fs::read_to_string(path) {
-        Ok(s) => {
-            let value: Value =
-                serde_json::from_str(&s).map_err(|e| SetupError::Parse(e.to_string()))?;
-            if value.is_object() {
-                Ok(value)
-            } else {
-                Err(SetupError::Parse(
-                    "settings.json root is not a JSON object".to_string(),
-                ))
-            }
-        }
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            Ok(Value::Object(serde_json::Map::new()))
-        }
-        Err(e) => Err(SetupError::Io(e.to_string())),
-    }
+    SettingsSnapshot::read(path)?.parse()
 }
 
 /// Compare the current `statusLine` value in `settings` to `desired`.
@@ -198,44 +194,297 @@ pub fn backup_path(path: &Path, now: i64) -> PathBuf {
     path.with_file_name(name)
 }
 
-/// Copy `path` to its backup location (see [`backup_path`]). Caller must
-/// only invoke this when `path.exists()`.
+/// Back up the current contents of `path` to a new file.
 ///
 /// # Errors
 ///
-/// Returns `SetupError::Io` when the copy fails.
+/// Returns an error when the settings cannot be read or backed up safely.
 #[must_use = "the backup path must be reported to the user, and copy failures must be surfaced"]
 pub fn backup_settings(path: &Path, now: i64) -> Result<PathBuf, SetupError> {
-    let backup = backup_path(path, now);
-    std::fs::copy(path, &backup).map_err(|e| SetupError::Io(e.to_string()))?;
-    Ok(backup)
+    SettingsSnapshot::read(path)?
+        .backup(now)?
+        .ok_or_else(|| io::Error::from(ErrorKind::NotFound).into())
 }
 
-/// Serialize `value` as pretty JSON (plus a trailing newline) and write it to
-/// `path`, creating parent directories as needed.
-/// New files request mode 0600; umask and inherited ACLs affect access.
+/// Write pretty JSON and a trailing newline by replacing the file atomically.
+/// Existing symlinks are followed, and new files request mode 0600.
 ///
 /// # Errors
 ///
-/// Returns `SetupError::Io` when the parent directory cannot be created or
-/// the file cannot be written. Returns `SetupError::Parse` on the
-/// near-impossible serialization failure.
+/// Returns an error if the file cannot be replaced safely, including when
+/// the destination has hard links or is changed by another writer.
 #[must_use = "ignoring the save result means settings.json is silently not persisted"]
 pub fn save_settings(path: &Path, value: &Value) -> Result<(), SetupError> {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).map_err(|e| SetupError::Io(e.to_string()))?;
+    SettingsSnapshot::read(path)?.save(value)
+}
+
+/// The exact settings read for a setup preview and its subsequent commit.
+pub struct SettingsSnapshot {
+    path: PathBuf,
+    destination: PathBuf,
+    existing: Option<ExistingSettings>,
+}
+
+struct ExistingSettings {
+    file: File,
+    metadata: Metadata,
+    bytes: Vec<u8>,
+}
+
+impl SettingsSnapshot {
+    /// Capture the destination, original bytes and file identity.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if an existing destination cannot be read as a regular file.
+    pub fn read(path: &Path) -> Result<Self, SetupError> {
+        let destination = settings_destination(path)?;
+        let existing = match fs::symlink_metadata(&destination) {
+            Ok(metadata) if metadata.is_file() => {
+                let mut file = File::open(&destination)?;
+                let metadata = file.metadata()?;
+                let mut bytes = Vec::new();
+                file.read_to_end(&mut bytes)?;
+                Some(ExistingSettings {
+                    file,
+                    metadata,
+                    bytes,
+                })
+            }
+            Ok(_) => {
+                return Err(SetupError::Io(
+                    "settings destination is not a regular file".into(),
+                ));
+            }
+            Err(error) if error.kind() == ErrorKind::NotFound => None,
+            Err(error) => return Err(error.into()),
+        };
+        Ok(Self {
+            path: path.to_path_buf(),
+            destination,
+            existing,
+        })
     }
-    let mut body =
-        serde_json::to_string_pretty(value).map_err(|e| SetupError::Parse(e.to_string()))?;
-    body.push('\n');
-    std::fs::OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(true)
-        .mode(0o600)
-        .open(path)
-        .and_then(|mut file| file.write_all(body.as_bytes()))
-        .map_err(|e| SetupError::Io(e.to_string()))
+
+    /// Parse the captured bytes, treating an absent file as an empty object.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error for invalid JSON or a non-object root.
+    pub fn parse(&self) -> Result<Value, SetupError> {
+        let Some(existing) = &self.existing else {
+            return Ok(serde_json::json!({}));
+        };
+        let text = std::str::from_utf8(&existing.bytes)
+            .map_err(|error| io::Error::new(ErrorKind::InvalidData, error))?;
+        let value: Value =
+            serde_json::from_str(text).map_err(|error| SetupError::Parse(error.to_string()))?;
+        if !value.is_object() {
+            return Err(SetupError::Parse(
+                "settings.json root is not a JSON object".into(),
+            ));
+        }
+        Ok(value)
+    }
+
+    /// Back up the confirmed bytes in an owner-only file, or return `None` if absent.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if the snapshot changed or the backup cannot be created.
+    pub fn backup(&self, now: i64) -> Result<Option<PathBuf>, SetupError> {
+        self.check_current()?;
+        let Some(existing) = &self.existing else {
+            return Ok(None);
+        };
+        let base = backup_path(&self.path, now);
+        let staged = StagedFile::write(&base, &existing.bytes, StagingPermissions::Backup)?;
+        let mut backup = base.clone();
+        let mut suffix = 1_u64;
+        loop {
+            match fs::hard_link(&staged.0, &backup) {
+                Ok(()) => return Ok(Some(backup)),
+                Err(error) if error.kind() == ErrorKind::AlreadyExists => {
+                    let mut name = base.as_os_str().to_os_string();
+                    name.push(format!("-{suffix}"));
+                    backup = PathBuf::from(name);
+                    suffix += 1;
+                }
+                Err(error) => return Err(error.into()),
+            }
+        }
+    }
+
+    /// Save a replacement only while the confirmed snapshot still matches.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if the settings changed, have hard links, or cannot be written.
+    pub fn save(&self, value: &Value) -> Result<(), SetupError> {
+        self.check_current()?;
+        if let Some(existing) = &self.existing {
+            if existing.metadata.nlink() > 1 {
+                return Err(SetupError::Io(
+                    "settings has hard links; cannot replace it atomically without breaking the aliases".into(),
+                ));
+            }
+            // Renaming in a writable directory must not bypass file write permissions.
+            OpenOptions::new().write(true).open(&self.destination)?;
+        }
+        let mut body = serde_json::to_string_pretty(value)
+            .map_err(|error| SetupError::Parse(error.to_string()))?;
+        body.push('\n');
+        fs::create_dir_all(parent(&self.path))?;
+        let mut staged = StagedFile::write(
+            &self.destination,
+            body.as_bytes(),
+            StagingPermissions::Settings(self.existing.as_ref()),
+        )?;
+        // shortcut: revalidate just before publishing; plain rename cannot compare-and-swap
+        // against another writer that does not cooperate.
+        self.check_current()?;
+        if self.existing.is_some() {
+            fs::rename(&staged.0, &self.destination)?;
+            staged.0.clear();
+        } else if let Err(error) = fs::hard_link(&staged.0, &self.destination) {
+            if error.kind() == ErrorKind::AlreadyExists {
+                return Err(SetupError::Changed);
+            }
+            return Err(error.into());
+        }
+        Ok(())
+    }
+
+    fn check_current(&self) -> Result<(), SetupError> {
+        let current = Self::read(&self.path)?;
+        let unchanged = match (&self.existing, &current.existing) {
+            (None, None) => true,
+            (Some(old), Some(new)) => {
+                let (old_meta, new_meta) = (&old.metadata, &new.metadata);
+                old_meta.dev() == new_meta.dev()
+                    && old_meta.ino() == new_meta.ino()
+                    && old_meta.ctime() == new_meta.ctime()
+                    && old_meta.ctime_nsec() == new_meta.ctime_nsec()
+                    && old_meta.nlink() == new_meta.nlink()
+                    && old.bytes == new.bytes
+            }
+            _ => false,
+        };
+        if unchanged && self.destination == current.destination {
+            Ok(())
+        } else {
+            Err(SetupError::Changed)
+        }
+    }
+}
+
+fn parent(path: &Path) -> &Path {
+    path.parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."))
+}
+
+// Canonicalize through existing directories, even if a suffix is missing.
+fn resolve_parent(path: &Path) -> io::Result<PathBuf> {
+    match fs::canonicalize(path) {
+        Ok(path) => Ok(path),
+        Err(error) if error.kind() == ErrorKind::NotFound => {
+            let name = path.file_name().ok_or(error)?;
+            Ok(resolve_parent(parent(path))?.join(name))
+        }
+        Err(error) => Err(error),
+    }
+}
+
+fn settings_destination(path: &Path) -> io::Result<PathBuf> {
+    let mut path = std::path::absolute(path)?;
+    // Unlike canonicalize, this can follow a chain to a missing final target.
+    for _ in 0..=40 {
+        let bytes = path.as_os_str().as_encoded_bytes();
+        if bytes.ends_with(b"/") || bytes.ends_with(b"/.") {
+            return Err(io::Error::other(
+                "settings destination is not a regular file",
+            ));
+        }
+        if let Some(name) = path.file_name() {
+            path = resolve_parent(parent(&path))?.join(name);
+        }
+        match fs::symlink_metadata(&path) {
+            Ok(metadata) if metadata.is_symlink() => {
+                path = parent(&path).join(fs::read_link(&path)?);
+            }
+            Ok(_) => return Ok(path),
+            Err(error) if error.kind() == ErrorKind::NotFound => return Ok(path),
+            Err(error) => return Err(error),
+        }
+    }
+    Err(io::Error::other("too many symlinks resolving settings"))
+}
+
+struct StagedFile(PathBuf);
+
+enum StagingPermissions<'a> {
+    Backup,
+    Settings(Option<&'a ExistingSettings>),
+}
+
+impl StagedFile {
+    fn write(path: &Path, bytes: &[u8], permissions: StagingPermissions<'_>) -> io::Result<Self> {
+        static NEXT: AtomicU64 = AtomicU64::new(0);
+        // Keep the staging name distinct from the destination even on case-insensitive filesystems.
+        let marker = if path
+            .file_name()
+            .is_some_and(|name| name.as_encoded_bytes().starts_with(b".-"))
+        {
+            '_'
+        } else {
+            '-'
+        };
+        let (staged, mut file) = loop {
+            let sequence = NEXT.fetch_add(1, Ordering::Relaxed);
+            let temp = parent(path).join(format!(
+                ".{marker}claudebar-setup-{}-{sequence}.tmp",
+                std::process::id()
+            ));
+            let opened = match permissions {
+                StagingPermissions::Backup => permissions::create_backup(&temp),
+                StagingPermissions::Settings(_) => OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .mode(0o600)
+                    .open(&temp),
+            };
+            match opened {
+                Ok(file) => break (Self(temp), file),
+                Err(error) if error.kind() == ErrorKind::AlreadyExists => {}
+                Err(error) => return Err(error),
+            }
+        };
+        match permissions {
+            StagingPermissions::Backup => permissions::restrict_backup(&file)?,
+            StagingPermissions::Settings(Some(existing)) => {
+                permissions::copy(&existing.file, &existing.metadata, &file)?;
+            }
+            StagingPermissions::Settings(None) => {}
+        }
+        file.write_all(bytes)?;
+        if let StagingPermissions::Settings(Some(existing)) = permissions {
+            file.set_permissions(existing.metadata.permissions())?;
+            if file.metadata()?.mode() != existing.metadata.mode() {
+                return Err(io::Error::other("could not preserve settings file mode"));
+            }
+        }
+        file.sync_all()?;
+        Ok(staged)
+    }
+}
+
+impl Drop for StagedFile {
+    fn drop(&mut self) {
+        if !self.0.as_os_str().is_empty() {
+            let _ = fs::remove_file(&self.0);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -353,26 +602,24 @@ mod tests {
     }
 
     #[test]
-    fn save_preserves_inode_hardlink_and_backup() {
-        use std::os::unix::fs::MetadataExt;
-
+    fn save_refuses_to_break_hardlink_and_preserves_backup() {
         let path = unique_temp_path();
         let hardlink = path.with_extension("hardlink");
         std::fs::write(&path, "{\"otherKey\":true}").unwrap();
         std::fs::hard_link(&path, &hardlink).unwrap();
         let inode = std::fs::metadata(&path).unwrap().ino();
         let backup = backup_settings(&path, 42).unwrap();
-        save_settings(&path, &serde_json::json!({"otherKey": true, "new": 1})).unwrap();
+        let error =
+            save_settings(&path, &serde_json::json!({"otherKey": true, "new": 1})).unwrap_err();
+        assert!(error.to_string().contains("hard links"), "{error}");
         assert_eq!(std::fs::metadata(&path).unwrap().ino(), inode);
-        assert_eq!(
-            load_settings(&hardlink).unwrap(),
-            serde_json::json!({"otherKey": true, "new": 1})
-        );
-        assert_eq!(
-            std::fs::read_to_string(&backup).unwrap(),
-            "{\"otherKey\":true}"
-        );
-        assert!(std::fs::read_to_string(&path).unwrap().ends_with('\n'));
+        assert_eq!(std::fs::metadata(&hardlink).unwrap().ino(), inode);
+        for file in [&path, &hardlink, &backup] {
+            assert_eq!(
+                std::fs::read_to_string(file).unwrap(),
+                "{\"otherKey\":true}"
+            );
+        }
         std::fs::remove_file(path).unwrap();
         std::fs::remove_file(hardlink).unwrap();
         std::fs::remove_file(backup).unwrap();
@@ -545,10 +792,76 @@ mod tests {
     fn backup_settings_copies_file() {
         let path = unique_temp_path();
         std::fs::write(&path, "{}").unwrap();
-        let backup = backup_settings(&path, 42).unwrap();
-        assert_eq!(std::fs::read_to_string(&backup).unwrap(), "{}");
+        use std::os::unix::fs::PermissionsExt;
+        for mode in [0o400, 0o644, 0o666] {
+            fs::set_permissions(&path, fs::Permissions::from_mode(mode)).unwrap();
+            let backup = backup_settings(&path, i64::from(mode)).unwrap();
+            assert_eq!(fs::read_to_string(&backup).unwrap(), "{}");
+            assert_eq!(fs::metadata(&backup).unwrap().mode() & 0o7777, 0o600);
+            assert_eq!(fs::metadata(&path).unwrap().mode() & 0o7777, mode);
+            fs::remove_file(backup).unwrap();
+        }
         let _ = std::fs::remove_file(&path);
-        let _ = std::fs::remove_file(&backup);
+    }
+
+    #[test]
+    fn backup_does_not_replace_existing_files_or_follow_symlinks() {
+        let dir = unique_temp_path();
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("settings.json");
+        let base = backup_path(&path, 42);
+        fs::write(&path, "{}").unwrap();
+        std::os::unix::fs::symlink(&path, &base).unwrap();
+        let backup = backup_settings(&path, 42).unwrap();
+        let another = backup_settings(&path, 42).unwrap();
+        assert_eq!(backup, dir.join("settings.json.bak-42-1"));
+        assert_eq!(another, dir.join("settings.json.bak-42-2"));
+        assert_eq!(fs::read_link(base).unwrap(), path);
+        assert_eq!(fs::read_to_string(backup).unwrap(), "{}");
+        assert_eq!(fs::read_to_string(another).unwrap(), "{}");
+        assert_eq!(fs::read_to_string(path).unwrap(), "{}");
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn snapshot_rejects_modified_created_or_removed_settings() {
+        let dir = unique_temp_path();
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("settings.json");
+        let missing = SettingsSnapshot::read(&path).unwrap();
+        fs::write(&path, "{}").unwrap();
+        let original = SettingsSnapshot::read(&path).unwrap();
+        // Even a formatting-only edit changes the confirmed bytes.
+        fs::write(&path, "{ }\n").unwrap();
+        let value = serde_json::json!({"new": 1});
+        for snapshot in [&original, &missing] {
+            assert!(matches!(snapshot.backup(42), Err(SetupError::Changed)));
+            assert!(matches!(snapshot.save(&value), Err(SetupError::Changed)));
+        }
+        assert_eq!(fs::read_to_string(&path).unwrap(), "{ }\n");
+        assert_eq!(fs::read_dir(&dir).unwrap().count(), 1);
+        fs::remove_file(&path).unwrap();
+        assert!(matches!(original.save(&value), Err(SetupError::Changed)));
+        assert!(!path.exists());
+        fs::remove_dir(dir).unwrap();
+    }
+
+    #[test]
+    fn snapshot_rejects_a_retargeted_dangling_symlink() {
+        let dir = unique_temp_path();
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("settings.json");
+        std::os::unix::fs::symlink("old.json", &path).unwrap();
+        let snapshot = SettingsSnapshot::read(&path).unwrap();
+        fs::remove_file(&path).unwrap();
+        std::os::unix::fs::symlink("new.json", &path).unwrap();
+        assert!(matches!(
+            snapshot.save(&serde_json::json!({"new": 1})),
+            Err(SetupError::Changed)
+        ));
+        assert_eq!(fs::read_link(&path).unwrap(), Path::new("new.json"));
+        assert_eq!(fs::read_dir(&dir).unwrap().count(), 1);
+        fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

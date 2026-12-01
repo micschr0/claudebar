@@ -191,6 +191,11 @@ More commands and flags: `claudebar --help`.
 It can fail if the existing settings are malformed or contain a conflicting
 `statusLine`.
 
+If the settings change while setup is waiting for confirmation, rerun setup to
+review the new diff. Setup replaces the settings file atomically and refuses
+to update a file with hard links to avoid separating existing aliases.
+Backups are readable and writable only by their owner.
+
 ### Checking for updates
 
 `claudebar update` compares your installed version against the newest GitHub
