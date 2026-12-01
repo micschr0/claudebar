@@ -8,6 +8,13 @@ see `RELEASING.md` for the release ritual.
 
 <!-- next-release -->
 
+## [2026.12.1-beta.1](https://github.com/micschr0/claudebar/compare/2026.11.29-beta.1...2026.12.1-beta.1)
+
+### Fixed
+- Keep previews read-only and preserve hook data (#227)
+- Protect settings during updates (#228)
+- Resume interrupted package releases (#226)
+
 ## [2026.11.29-beta.1](https://github.com/micschr0/claudebar/compare/2026.11.22-beta.2...2026.11.29-beta.1)
 
 ### Fixed
