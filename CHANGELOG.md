@@ -8,6 +8,68 @@ see `RELEASING.md` for the release ritual.
 
 <!-- next-release -->
 
+## [2026.12.4](https://github.com/micschr0/claudebar/compare/2026.8.27...2026.12.4)
+
+### Added
+- Dots bar style + update-notice segment (#119)
+
+### Fixed
+- Align stable update checks with installer (#193)
+- Authenticate github api call in verify-install (#118)
+- Complete stable changelog rollup, dedup guard, install block (#144)
+- Correct pinned action version comments (#196)
+- Create private TOML config files (#200)
+- Create private settings files (#201)
+- Detect fonts in nested directories (#206)
+- Finish audit follow-ups (#182)
+- Handle quoted paths and editor arguments safely (#171)
+- Harden input and preserve terminal context (#175)
+- Hide Homebrew rustup in installer tests (#218)
+- Keep previews read-only and preserve hook data (#227)
+- Pass beta channel to installer shell (#165)
+- Prepare package channels for stable release (#234)
+- Preserve context token counts (#225)
+- Preserve newer betas and verify exact releases (#173)
+- Preserve stable cache on endpoint failure (#202)
+- Prevent configuration data loss (#170)
+- Propagate binary installation failures (#172)
+- Protect settings and show exhausted weekly limits (#191)
+- Protect settings during updates (#228)
+- Publish npm betas under beta dist-tag (#166)
+- Resume interrupted package releases (#226)
+- Stabilize estimates and isolate reset windows (#174)
+- Trust generated Homebrew formula before validation (#184)
+- Update OpenWiki action pin (#192)
+- Update ansi-to-tui to v9 (#216)
+- Use supported macOS ARM runner (#208)
+
+### Changed
+- Coerce numbers via serde_json::Value
+- Generate theme and style registries from one list
+- Measure width with unicode-width
+- Remove dead flat-list model, test key dispatch
+- Share duration, path and ansi-strip helpers
+- Store the mark in one file
+
+### Documentation
+- Add code wiki (#117)
+- Link openwiki from readme footer (#138)
+- Link openwiki from readme footer (#146)
+- Update OpenWiki (#122)
+- Warn about status line replacement (#198)
+
+### Testing
+- Byte-exact render matrix regression net
+- Reject panics and isolate update failures (#176)
+- Tui full-frame goldens, cli setup/edit coverage (#145)
+
+### CI
+- Drop unused coverage HTML, add job timeouts (#143)
+- Lint scripts with ruff (#124)
+- Own the Install section of the release body (#151)
+- Run Rust checks on every pull request (#217)
+- Skip Rust jobs for documentation-only PRs (#219)
+
 ## [2026.12.1-beta.1](https://github.com/micschr0/claudebar/compare/2026.11.29-beta.1...2026.12.1-beta.1)
 
 ### Fixed
