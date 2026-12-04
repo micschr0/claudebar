@@ -1,0 +1,44 @@
+name: npm packaging
+
+on:
+  pull_request:
+    paths:
+      - 'npm/**'
+      - '.github/workflows/npm-*.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'npm/**'
+      - '.github/workflows/npm-*.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: npm and pnpm on Linux/glibc
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+      - name: Install pnpm 12.26.0
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --tlsv1.2 -fsSLo pnpm.tar.gz \
+            https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-linux-x64.tar.gz
+          echo '1b27412c9d86763b5722a6e563c34f894e9ddcfa8f613d8778a476633b4e4402  pnpm.tar.gz' | sha256sum --check
+          mkdir pnpm-bin
+          tar -xzf pnpm.tar.gz -C pnpm-bin
+          echo "$RUNNER_TEMP/pnpm-bin" >> "$GITHUB_PATH"
+      - name: Test release packaging
+        run: node --test npm/platform.test.js npm/publish.test.js

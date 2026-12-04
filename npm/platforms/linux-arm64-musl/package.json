@@ -1,7 +1,7 @@
 {
-  "name": "@micschr0/claudebar-linux-arm64-musl",
+  "name": "@micschr0/claudebar-linux-arm64",
   "version": "0.0.0",
-  "description": "Linux (arm64, musl libc) native binary for claudebar",
+  "description": "Static Linux ARM64 native binary for claudebar (glibc and musl)",
   "files": [
     "claudebar"
   ],

@@ -332,7 +332,7 @@ setup() {
   [ "$(cat deleted)" = $'2026.10.24-beta.2\n2026.10.23-beta.9' ]
 }
 
-@test "prune_prereleases on stable current removes older beta, never newer beta" {
+@test "prune_prereleases preserves beta archives when publishing stable" {
   source "$REPO_ROOT/scripts/prune-prereleases.sh"
   gh() {
     if [[ "$*" == "release list"* ]]; then
@@ -342,7 +342,7 @@ setup() {
     fi
   }
   prune_prereleases 2026.10.24
-  [ "$(cat deleted)" = $'2026.10.24-beta.1\n2026.10.24-beta.999999999999999999999999\n2026.10.23-beta.9' ]
+  [ ! -e deleted ]
 }
 
 @test "prune_prereleases skips unknown current tag" {
