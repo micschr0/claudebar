@@ -64,6 +64,8 @@ is explicitly accepted. Never run setup tests against a real user's settings.
   and render a fixture through the published paths. Repeat a fresh global pnpm
   12 install on Linux/glibc from the public registry and compare the installed
   binary to the checksum- and provenance-verified release archive.
+- [ ] The existing beta tag and archives remain available, and every platform
+  in the Homebrew beta formula still refers to an available archive.
 - [ ] Inspect all release jobs, especially npm publishing. If a package is not
   immediately visible, check for a partial publication and use the documented
   recovery workflow; do not assume a successful first publish.

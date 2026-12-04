@@ -34,6 +34,9 @@ prune_prereleases() {
     echo "unsupported current release tag; skipping prerelease pruning: $current"
     return 0
   fi
+  # Only a new beta can replace the archives used by the Homebrew beta formula.
+  [[ "$current" == *-beta.* ]] || return 0
+
   while IFS= read -r tag; do
     if ! candidate_parts=$(version_parts "$tag") || [[ ! "$tag" =~ -beta\.[0-9]+$ ]]; then
       continue
