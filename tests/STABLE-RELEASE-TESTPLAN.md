@@ -12,9 +12,14 @@ is explicitly accepted. Never run setup tests against a real user's settings.
   pass for that commit. Investigate cancelled jobs rather than treating them as
   passes. Review changes since the previous stable release.
 - [ ] **Artifact identity:** Download the candidate for each supported target:
-  Linux x86_64/ARM64 and macOS Intel/Apple Silicon. Check its SHA256 against the
-  release metadata and verify its provenance against this repository's
-  `release.yml` before executing it.
+  Linux x86_64/ARM64 and macOS Intel/Apple Silicon. For the dry run, check the
+  Actions artifact digest and archive SHA256. After publication, also verify
+  the archive's provenance against this repository's `release.yml` before
+  executing it.
+- [ ] **Embedded dependencies:** Run `rust-audit-info` on the executable in
+  each of the four candidate archives. Require decodable JSON with the
+  candidate's `claudebar` root version and its dependencies. Check the CI
+  artifacts before merging and the published archives after release.
 - [ ] **CLI and render:** On each available native platform, check `--version`,
   `--help`, `list --list-segments`, and `smoke`. Render a known JSON fixture and
   check the expected model and context values, including the default command
