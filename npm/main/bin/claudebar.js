@@ -8,8 +8,8 @@ const { spawnSync } = require('child_process');
 const PLATFORMS = {
   'darwin-x64': '@micschr0/claudebar-darwin-x64',
   'darwin-arm64': '@micschr0/claudebar-darwin-arm64',
-  'linux-x64': '@micschr0/claudebar-linux-x64-musl',
-  'linux-arm64': '@micschr0/claudebar-linux-arm64-musl',
+  'linux-x64': '@micschr0/claudebar-linux-x64',
+  'linux-arm64': '@micschr0/claudebar-linux-arm64',
 };
 
 const key = process.platform + '-' + process.arch;

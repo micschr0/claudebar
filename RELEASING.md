@@ -84,7 +84,14 @@ gh workflow run npm-release.yml --ref main -f tag=2026.11.29-beta.1
 Use the failed release's tag in place of the example. Rerunning the old GitHub
 Actions run uses its original revision and won't pick up the fix. The recovery
 workflow verifies previously published npm tarballs before skipping them and
-stops on an integrity mismatch.
+stops on an integrity mismatch. Package names and templates come from the
+release tag, so retries of older releases keep their original dependencies.
+
+The static Linux binaries work on glibc and musl. Keep libc names out of the
+npm platform package names: pnpm can infer a libc requirement from the name
+when the registry omits that field. Use the
+[Stable release test catalog](tests/STABLE-RELEASE-TESTPLAN.md) to check a fresh
+pnpm installation on Linux/glibc before releasing.
 
 ### Manual fallback
 

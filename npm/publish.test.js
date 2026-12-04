@@ -41,7 +41,19 @@ async function fixture(t) {
     if (req.method === 'GET') {
       const status = faults.read?.(name);
       if (status) return reply(status, { error: 'mock read failure' });
-      return current ? reply(200, current) : reply(404, { error: 'Not found' });
+      if (name.includes('/-/')) {
+        const [packageName, filename] = name.split('/-/');
+        const attachment = registry.get(packageName)?._attachments?.[filename];
+        if (attachment) return res.writeHead(200, { 'Content-Type': 'application/octet-stream' })
+          .end(Buffer.from(attachment.data, 'base64'));
+      }
+      if (!current) return reply(404, { error: 'Not found' });
+      // npm's abbreviated packuments omit libc, even when the tarball has it.
+      const versions = Object.fromEntries(Object.entries(current.versions).map(([version, manifest]) => {
+        const { libc, ...abbreviated } = manifest;
+        return [version, abbreviated];
+      }));
+      return reply(200, { name, versions, 'dist-tags': current['dist-tags'] });
     }
     if (req.method !== 'PUT' || req.headers.authorization !== 'Bearer mock-token') {
       return reply(401, { error: 'unauthorized' });
@@ -58,6 +70,11 @@ async function fixture(t) {
     if (status && status !== 409) return reply(status, { error: 'mock write failure' });
     if (current?.versions[target]) return reply(409, { error: 'duplicate version' });
     const packument = current ?? { name, versions: {}, 'dist-tags': {} };
+    for (const [filename, file] of Object.entries(attachments)) {
+      versions[target].dist.tarball = `${url}/${name}/-/${filename}`;
+      packument._attachments ??= {};
+      packument._attachments[filename] = file;
+    }
     if (faults.raceMismatch === name) versions[target].dist.integrity = wrongIntegrity;
     Object.assign(packument.versions, versions);
     Object.assign(packument['dist-tags'], tags);
@@ -100,7 +117,7 @@ async function fixture(t) {
   const publish = () => run(process.execPath, [join(__dirname, 'publish.js'), packages, 'beta', url]);
   // Match the old workflow's directory-based publish for pre-fix artifacts.
   const legacyPublish = () => run('npm', ['publish', join(packages, platforms[0]), '--access', 'public', '--tag', 'beta']);
-  return { publish, legacyPublish, registry, uploads, faults };
+  return { publish, legacyPublish, registry, uploads, faults, run, packages, url };
 }
 
 test('resumes after a failed platform upload, then skips a complete release', async t => {
@@ -114,7 +131,9 @@ test('resumes after a failed platform upload, then skips a complete release', as
 
   const resumed = await publish();
   assert.equal(resumed.code, 0, resumed.output);
-  assert.deepEqual([...registry.keys()], [...platforms.map(platform => `${wrapper}-${platform}`), wrapper]);
+  assert.deepEqual([...registry.keys()], [
+    `${wrapper}-darwin-x64`, `${wrapper}-darwin-arm64`, `${wrapper}-linux-x64`, `${wrapper}-linux-arm64`, wrapper,
+  ]);
   assert.equal(registry.get(wrapper)['dist-tags'].beta, version);
   assert.equal(uploads.filter(name => name === first).length, 1);
   uploads.length = 0;
@@ -179,4 +198,20 @@ test('backfills an older version without moving a newer channel tag', async t =>
   assert.equal(result.code, 0, result.output);
   assert.ok(registry.get(wrapper).versions[version]);
   assert.equal(registry.get(wrapper)['dist-tags'].beta, newer);
+});
+
+test('pnpm installs and runs the Linux binary using abbreviated registry metadata', {
+  skip: process.platform !== 'linux' || process.arch !== 'x64'
+    || !process.report.getReport().header.glibcVersionRuntime,
+}, async t => {
+  const { publish, run, packages, url } = await fixture(t);
+  writeFileSync(join(packages, 'linux-x64-musl', 'claudebar'),
+    '#!/bin/sh\nprintf "claudebar fixture 42\\n"\n', { mode: 0o755 });
+  const published = await publish();
+  assert.equal(published.code, 0, published.output);
+  const installed = await run('pnpm', ['add', '--registry', url, '--ignore-scripts', '--save-exact', `${wrapper}@${version}`]);
+  assert.equal(installed.code, 0, installed.output);
+  const result = await run(join(packages, '..', 'node_modules/.bin/claudebar'), ['--version']);
+  assert.equal(result.code, 0, result.output);
+  assert.equal(result.output.trim(), 'claudebar fixture 42');
 });
