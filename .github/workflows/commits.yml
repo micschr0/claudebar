@@ -1,0 +1,49 @@
+name: commits
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  subjects:
+    name: Commit subjects
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check conventional commit subjects
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          merge_base=$(git merge-base "$BASE_SHA" "$HEAD_SHA")
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^()]+\))?!?: .+'
+
+          failed=()
+          while IFS= read -r sha; do
+            subject=$(git show -s --format=%s "$sha")
+            if [[ ! "$subject" =~ $pattern ]]; then
+              failed+=("$sha $subject")
+            fi
+          done < <(git rev-list --no-merges "$merge_base..$HEAD_SHA")
+
+          if (( ${#failed[@]} )); then
+            printf 'Non-conventional commit subjects:\n' >&2
+            printf '  %s\n' "${failed[@]}" >&2
+            exit 1
+          fi
+
+          echo 'All commit subjects are conventional.'
