@@ -34,11 +34,16 @@ pub enum TuiError {
 /// RAII guard: the terminal is restored when this drops, including on panic or
 /// any early return from the event loop.
 struct TerminalGuard {
-    terminal: Terminal<CrosstermBackend<Stdout>>,
+    /// `None` until every terminal mutation has succeeded, so `Drop` also
+    /// restores a half-entered terminal.
+    terminal: Option<Terminal<CrosstermBackend<Stdout>>>,
 }
 
 impl TerminalGuard {
     fn enter() -> Result<TerminalGuard, String> {
+        // The guard exists before the first mutation: any later `?` unwinds
+        // through `Drop`, which restores whatever was already entered.
+        let mut guard = TerminalGuard { terminal: None };
         enable_raw_mode().map_err(|e| format!("enable raw mode: {e}"))?;
         let mut out = io::stdout();
         out.execute(EnterAlternateScreen)
@@ -46,8 +51,12 @@ impl TerminalGuard {
         out.execute(EnableMouseCapture)
             .map_err(|e| format!("enable mouse: {e}"))?;
         let backend = CrosstermBackend::new(out);
-        let terminal = Terminal::new(backend).map_err(|e| format!("init terminal: {e}"))?;
-        Ok(TerminalGuard { terminal })
+        guard.terminal = Some(Terminal::new(backend).map_err(|e| format!("init terminal: {e}"))?);
+        Ok(guard)
+    }
+
+    fn terminal(&mut self) -> &mut Terminal<CrosstermBackend<Stdout>> {
+        self.terminal.as_mut().expect("terminal set by enter")
     }
 }
 
@@ -56,7 +65,9 @@ impl Drop for TerminalGuard {
         let _ = disable_raw_mode();
         let _ = io::stdout().execute(DisableMouseCapture);
         let _ = io::stdout().execute(LeaveAlternateScreen);
-        let _ = self.terminal.show_cursor();
+        if let Some(terminal) = &mut self.terminal {
+            let _ = terminal.show_cursor();
+        }
     }
 }
 
@@ -75,7 +86,7 @@ pub fn run(config_path: Option<PathBuf>) -> Result<(), TuiError> {
     let mut app = App::new(config, save_path);
 
     let mut guard = TerminalGuard::enter().map_err(TuiError::Terminal)?;
-    let res = event_loop(&mut guard.terminal, &mut app).map_err(TuiError::Terminal);
+    let res = event_loop(guard.terminal(), &mut app).map_err(TuiError::Terminal);
     drop(guard);
     res
 }

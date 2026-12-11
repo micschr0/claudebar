@@ -154,7 +154,7 @@ fn estimate(
 
         let remaining_pct = (100.0 - pct).max(0.0);
         let eta_secs = remaining_pct / slope;
-        let time_to_reset = (rst - now).max(0) as f64;
+        let time_to_reset = rst.saturating_sub(now).max(0) as f64;
         let eta = crate::sanitize::fmt_span(eta_secs.min(time_to_reset) as i64, true);
         let color = urgency_color(eta_secs, time_to_reset, theme);
 
@@ -236,7 +236,7 @@ fn urgency_color_stateless(pct: f64, resets_at: Option<i64>, now: i64, theme: &T
         return theme.burn; // red
     }
     if let Some(rst) = resets_at
-        && rst - now < 3600
+        && rst.saturating_sub(now) < 3600
     {
         return theme.burn; // red — resetting soon
     }
@@ -456,6 +456,24 @@ mod tests {
         let theme = test_theme();
         let c = urgency_color(230.0, 200.0, &theme);
         assert_eq!(c, theme.bar_warn);
+    }
+
+    #[test]
+    fn absurd_reset_does_not_underflow_eta() {
+        // `i64::MIN` from JSON must read as "reset already past" — red with a
+        // zero ETA — instead of wrapping into a far-future, safe-looking reset.
+        let theme = test_theme();
+        let samples = [(0, 50.0), (10, 60.0)];
+        let est = estimate(10, &samples, Some((50.0, Some(i64::MIN))), None, &theme);
+        assert_eq!(est.color, theme.burn);
+        assert_eq!(est.eta, "0s");
+    }
+
+    #[test]
+    fn absurd_reset_does_not_underflow_stateless_urgency() {
+        let theme = test_theme();
+        let c = urgency_color_stateless(50.0, Some(i64::MIN), 1_800_000_000, &theme);
+        assert_eq!(c, theme.burn);
     }
 
     #[test]

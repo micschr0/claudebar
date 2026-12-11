@@ -45,11 +45,8 @@ fn country_prefers_12h(language: Option<&str>, country: Option<&str>) -> bool {
 fn extract_country(locale: &str) -> Option<&str> {
     let after_underscore = locale.split('_').nth(1)?;
     let before_dot = after_underscore.split('.').next().unwrap_or("");
-    if before_dot.len() >= 2 {
-        Some(&before_dot[..2])
-    } else {
-        None
-    }
+    // `get` rather than slicing: a multibyte country must yield `None`, not panic.
+    before_dot.get(..2)
 }
 
 fn extract_language(locale: &str) -> Option<&str> {
@@ -222,6 +219,10 @@ mod tests {
     #[test]
     fn extract_country_no_underscore() {
         assert_eq!(extract_country("C.UTF-8"), None);
+    }
+    #[test]
+    fn extract_country_multibyte_country_is_none() {
+        assert_eq!(extract_country("en_雪"), None);
     }
     #[test]
     fn extract_language_en() {

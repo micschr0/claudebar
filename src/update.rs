@@ -18,6 +18,7 @@
 
 use serde::Deserialize;
 use std::cmp::Ordering;
+use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use thiserror::Error;
@@ -231,8 +232,12 @@ fn parse_stable(body: &[u8]) -> Result<Version, UpdateError> {
         .ok_or_else(|| UpdateError::Parse("no valid stable release found".to_string()))
 }
 
+/// Hard cap on a response body. The real payloads (30 releases, or the latest
+/// release) are a few hundred KB; anything larger is hostile or broken.
+const MAX_BODY_BYTES: u64 = 1024 * 1024;
+
 fn fetch_url(url: &str) -> Result<Vec<u8>, UpdateError> {
-    let output = Command::new("curl")
+    let mut child = Command::new("curl")
         .args([
             "--fail",
             "--silent",
@@ -242,8 +247,31 @@ fn fetch_url(url: &str) -> Result<Vec<u8>, UpdateError> {
             "15",
             url,
         ])
-        .output()
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
         .map_err(|e| UpdateError::Network(e.to_string()))?;
+
+    // Read one byte past the cap so an oversized body is detectable without
+    // buffering the rest; killing curl then keeps it from blocking on a full
+    // pipe until `--max-time`.
+    let mut body = Vec::new();
+    let stdout = child.stdout.take().expect("stdout is piped");
+    let read = stdout
+        .take(MAX_BODY_BYTES + 1)
+        .read_to_end(&mut body)
+        .map_err(|e| UpdateError::Network(e.to_string()));
+    let oversized = body.len() as u64 > MAX_BODY_BYTES;
+    if read.is_err() || oversized {
+        let _ = child.kill();
+    }
+    let output = child
+        .wait_with_output()
+        .map_err(|e| UpdateError::Network(e.to_string()))?;
+    read?;
+    if oversized {
+        return Err(UpdateError::Network("response too large".to_string()));
+    }
     if !output.status.success() {
         let hint = String::from_utf8_lossy(&output.stderr).trim().to_string();
         return Err(UpdateError::Network(if hint.is_empty() {
@@ -252,7 +280,7 @@ fn fetch_url(url: &str) -> Result<Vec<u8>, UpdateError> {
             hint
         }));
     }
-    Ok(output.stdout)
+    Ok(body)
 }
 
 /// A day between background update checks.
@@ -527,6 +555,35 @@ mod tests {
                 .latest,
             None
         );
+    }
+
+    #[test]
+    fn oversized_response_takes_the_no_update_path() {
+        use std::io::Write as _;
+        // `fetch_url` shells out to curl; skip where it is not installed.
+        if Command::new("curl").arg("--version").output().is_err() {
+            return;
+        }
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = std::thread::spawn(move || {
+            let (mut socket, _) = listener.accept().unwrap();
+            // A valid response that streams far past `MAX_BODY_BYTES`.
+            let _ = socket.write_all(
+                b"HTTP/1.1 200 OK\r\nContent-Length: 8388608\r\nConnection: close\r\n\r\n",
+            );
+            let chunk = [b'x'; 64 * 1024];
+            while socket.write_all(&chunk).is_ok() {}
+        });
+        let err = match fetch_url(&format!("http://{addr}/")) {
+            Err(err) => err,
+            Ok(body) => panic!("expected an error, got {} bytes", body.len()),
+        };
+        assert!(
+            err.to_string().contains("response too large"),
+            "expected the size cap to reject the body, got: {err}"
+        );
+        server.join().unwrap();
     }
 
     #[test]
