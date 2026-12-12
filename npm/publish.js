@@ -56,6 +56,15 @@ function publishTag(current, version) {
   return difference !== -1 && existing[difference] > intended[difference] ? `archive-${version}` : channel;
 }
 
+// npm can answer 404 for a few seconds after a publish it already accepted.
+async function visible(name, version, integrity) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    if (attempt) await new Promise(resolve => setTimeout(resolve, 1000 * 2 ** (attempt - 1)));
+    if (verified(await lookup(name), name, version, integrity)) return true;
+  }
+  return false;
+}
+
 async function publish(directory, destination) {
   const { name, version } = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'));
   const packed = spawnSync('npm', ['pack', directory, '--json', '--ignore-scripts', '--pack-destination', destination], {
@@ -78,7 +87,7 @@ async function publish(directory, destination) {
     stdio: ['ignore', 'inherit', 'inherit'],
   });
   // A failed publish may have reached npm, or another run may have won the race.
-  if (!verified(await lookup(name), name, version, integrity)) {
+  if (!await visible(name, version, integrity)) {
     const outcome = result.status === 0 ? 'not yet visible after publishing' : 'publish failed';
     throw new Error(`${name}@${version}: ${outcome}; exact artifact unavailable`, { cause: result.error });
   }
