@@ -161,6 +161,16 @@ test('version becomes visible only after n attempts', async t => {
   assert.equal(lag.get(first), 0);
 });
 
+test('aborts after five visibility checks and does not publish the wrapper', async t => {
+  const { publish, registry, faults, lag } = await fixture(t);
+  faults.lagAfterWrite = name => name === first ? 99 : 0;
+  const result = await publish();
+  assert.notEqual(result.code, 0, result.output);
+  assert.match(result.output, /not yet visible after publishing/);
+  assert.equal(registry.get(wrapper)?.versions[version], undefined);
+  assert.equal(lag.get(first), 99 - 5);
+});
+
 test('stops at a conflicting exact version and does not publish the wrapper', async t => {
   const { publish, registry, uploads } = await fixture(t);
   registry.set(first, { name: first, versions: { [version]: { dist: { integrity: wrongIntegrity } } }, 'dist-tags': {} });
