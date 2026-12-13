@@ -33,11 +33,18 @@ async function fixture(t) {
   const registry = new Map();
   const uploads = [];
   const faults = {};
+  // Reads a registry answers 404 for after accepting a write, as npm does while
+  // the publish is still being processed.
+  const lag = new Map();
   const server = createServer(async (req, res) => {
     const name = decodeURIComponent(new URL(req.url, 'http://localhost').pathname.slice(1));
     const reply = (status, data) => res.writeHead(status, { 'Content-Type': 'application/json' })
       .end(JSON.stringify(data));
     const current = registry.get(name);
+    if (req.method === 'GET' && lag.get(name)) {
+      lag.set(name, lag.get(name) - 1);
+      return reply(404, { error: 'Not found' });
+    }
     if (req.method === 'GET') {
       const status = faults.read?.(name);
       if (status) return reply(status, { error: 'mock read failure' });
@@ -79,6 +86,8 @@ async function fixture(t) {
     Object.assign(packument.versions, versions);
     Object.assign(packument['dist-tags'], tags);
     registry.set(name, packument);
+    const pending = faults.lagAfterWrite?.(name);
+    if (pending) lag.set(name, pending);
     return reply(status ?? 201, {});
   });
   server.listen(0, '127.0.0.1');
@@ -117,7 +126,7 @@ async function fixture(t) {
   const publish = () => run(process.execPath, [join(__dirname, 'publish.js'), packages, 'beta', url]);
   // Match the old workflow's directory-based publish for pre-fix artifacts.
   const legacyPublish = () => run('npm', ['publish', join(packages, platforms[0]), '--access', 'public', '--tag', 'beta']);
-  return { publish, legacyPublish, registry, uploads, faults, run, packages, url };
+  return { publish, legacyPublish, registry, uploads, faults, lag, run, packages, url };
 }
 
 test('resumes after a failed platform upload, then skips a complete release', async t => {
@@ -140,6 +149,26 @@ test('resumes after a failed platform upload, then skips a complete release', as
   const complete = await publish();
   assert.equal(complete.code, 0, complete.output);
   assert.deepEqual(uploads, []);
+});
+
+test('version becomes visible only after n attempts', async t => {
+  const { publish, registry, faults, lag } = await fixture(t);
+  faults.lagAfterWrite = name => name === first ? 2 : 0;
+  const result = await publish();
+  assert.equal(result.code, 0, result.output);
+  assert.ok(registry.get(wrapper).versions[version]);
+  // Zero left means both lagging reads were served, so the check retried them.
+  assert.equal(lag.get(first), 0);
+});
+
+test('aborts after five visibility checks and does not publish the wrapper', async t => {
+  const { publish, registry, faults, lag } = await fixture(t);
+  faults.lagAfterWrite = name => name === first ? 99 : 0;
+  const result = await publish();
+  assert.notEqual(result.code, 0, result.output);
+  assert.match(result.output, /not yet visible after publishing/);
+  assert.equal(registry.get(wrapper)?.versions[version], undefined);
+  assert.equal(lag.get(first), 99 - 5);
 });
 
 test('stops at a conflicting exact version and does not publish the wrapper', async t => {

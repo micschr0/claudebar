@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices", ":semanticCommits"],
+  "extends": ["config:best-practices", "security:minimumReleaseAgeCrate", ":semanticCommits"],
   "prCreation": "immediate",
   "rebaseWhen": "auto",
   "labels": ["dependencies"],

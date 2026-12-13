@@ -22,8 +22,6 @@ jobs:
     permissions:
       contents: write       # push the openwiki/update branch
       pull-requests: write  # open or reuse the PR against it
-    env:
-      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
     steps:
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
@@ -34,6 +32,8 @@ jobs:
       # goes red on a repo that has no key configured.
       - name: Check for OpenRouter API key
         id: guard
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           if [ -z "${OPENROUTER_API_KEY}" ]; then
             echo "OPENROUTER_API_KEY is not set - skipping the OpenWiki update." >> "${GITHUB_STEP_SUMMARY}"
@@ -67,6 +67,7 @@ jobs:
         if: steps.guard.outputs.enabled == 'true'
         run: openwiki code --update --print
         env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENWIKI_PROVIDER: openrouter
           OPENWIKI_MODEL_ID: "deepseek/deepseek-v4-flash-0731"
 
