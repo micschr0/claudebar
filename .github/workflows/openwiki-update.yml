@@ -61,7 +61,8 @@ jobs:
       - name: Install OpenWiki
         if: steps.guard.outputs.enabled == 'true'
         # mermaid + jsdom are optional; they add high-fidelity validation of Mermaid diagrams. Remove if your wiki has none.
-        run: npm install --global openwiki@0.4.0 mermaid@11.16.0 jsdom@29.1.1
+        # jsdom stays on 30.x: openwiki 0.9.0 declares the optional peer as ^29.1.1 || ^30.0.0, so jsdom 31 would be ignored and a second copy installed.
+        run: npm install --global openwiki@0.9.0 mermaid@12.4.1 jsdom@30.1.3
 
       - name: Run OpenWiki
         if: steps.guard.outputs.enabled == 'true'
