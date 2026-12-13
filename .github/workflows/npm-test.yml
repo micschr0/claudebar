@@ -2,9 +2,6 @@ name: npm packaging
 
 on:
   pull_request:
-    paths:
-      - 'npm/**'
-      - '.github/workflows/npm-*.yml'
   push:
     branches: [main]
     paths:
@@ -26,12 +23,30 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Check for npm packaging changes
+        id: packaging
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed_files=$(git diff --name-only --no-renames "${BASE_SHA}" "${HEAD_SHA}" -- \
+            'npm/' ':(glob).github/workflows/npm-*.yml')
+          if [ -n "${changed_files}" ]; then
+            echo 'relevant=true' >> "${GITHUB_OUTPUT}"
+          else
+            echo 'relevant=false' >> "${GITHUB_OUTPUT}"
+            echo 'Packaging tests skipped: no changes in `npm/` or `.github/workflows/npm-*.yml`.' >> "${GITHUB_STEP_SUMMARY}"
+          fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: github.event_name == 'push' || steps.packaging.outputs.relevant == 'true'
         with:
           node-version: "26"
           package-manager-cache: false
       - name: Install pnpm 12.26.0
+        if: github.event_name == 'push' || steps.packaging.outputs.relevant == 'true'
         run: |
           cd "$RUNNER_TEMP"
           curl --proto '=https' --tlsv1.2 -fsSLo pnpm.tar.gz \
@@ -41,4 +56,5 @@ jobs:
           tar -xzf pnpm.tar.gz -C pnpm-bin
           echo "$RUNNER_TEMP/pnpm-bin" >> "$GITHUB_PATH"
       - name: Test release packaging
+        if: github.event_name == 'push' || steps.packaging.outputs.relevant == 'true'
         run: node --test npm/platform.test.js npm/publish.test.js
