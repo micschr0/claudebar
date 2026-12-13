@@ -1,0 +1,7 @@
+# Pins the toolchain for every build, so release artifacts and the Rust/musl
+# sections of docs/THIRD_PARTY_NOTICES.txt are reproducible and checkable.
+# Bump deliberately, then regenerate the notices.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+targets = ["x86_64-unknown-linux-musl"]

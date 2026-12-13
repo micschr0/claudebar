@@ -99,8 +99,14 @@ jobs:
         with:
           tool: cargo-audit
       - run: cargo audit
+      - name: Install pinned toolchain for the notices check
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --no-self-update
+          rustup target add --toolchain 1.100.1 x86_64-unknown-linux-musl
       - name: Check third-party notices
-        run: python3 scripts/third_party_notices.py --check
+        run: |
+          python3 scripts/third_party_notices.py --check
+          python3 scripts/font_licenses.py --check
 
   gitleaks:
     name: gitleaks

@@ -1,13 +1,11 @@
 Hack Nerd Font Mono — third-party licenses
 
 HackNerdFontMono-Regular.ttf is the unmodified Hack Nerd Font Mono file
-from Nerd Fonts 3.3.0. Nerd Fonts patched Hack with the glyph sets
-identified below. Weather Icons is by Erik Flowers; Codicons is by
-Microsoft Corporation. Devicons is by Theodore Vorillas.
+from Nerd Fonts 3.3.0, which patches Hack with the glyph sets named below.
+Weather Icons is by Erik Flowers, Codicons by Microsoft Corporation,
+Devicons by Theodore Vorillas.
 
-Upstream attribution: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/license-audit.md
-
------ Hack: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/patched-fonts/Hack/Regular/LICENSE.md -----
+----- Hack Nerd Font Mono | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/patched-fonts/Hack/Regular/LICENSE.md | sha256:975f4e3121924d086eec4211913515ab253e0b059fdeccfb616f0933c6d9a5fb -----
 
 The work in the Hack project is Copyright 2018 Source Foundry Authors and licensed under the MIT License
 
@@ -55,7 +53,7 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
 
 Except as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org.
 
------ Nerd-Fonts: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/LICENSE -----
+----- Nerd Fonts | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/LICENSE | sha256:c805d804b2d9806fcabf7ff4e6c8b3f67eba1b56ead8ac339940ca1d69dc6751 -----
 
 # Nerd Fonts Licensing
 
@@ -184,7 +182,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
------ codicons: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/codicons/LICENSE.txt -----
+----- Codicons | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/codicons/LICENSE.txt | sha256:95df2e9564862e51d69683a899b6dcc8218d577057bdf67322880769ff85f29e -----
 
 Attribution 4.0 International
 
@@ -582,7 +580,7 @@ public licenses.
 
 Creative Commons may be contacted at creativecommons.org.
 
------ font-awesome: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/font-awesome/LICENSE.txt -----
+----- Font Awesome | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/font-awesome/LICENSE.txt | sha256:e939f0d8b2c2a601506ff781c197a1211a29a36d7b6eca3cdc94812b00b7da5b -----
 
 Fonticons, Inc. (https://fontawesome.com)
 
@@ -750,7 +748,7 @@ trademarks does not indicate endorsement of the trademark holder by Font
 Awesome, nor vice versa. **Please do not use brand logos for any purpose except
 to represent the company, product, or service to which they refer.**
 
------ materialdesign: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/materialdesign/LICENSE -----
+----- Material Design Icons | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/materialdesign/LICENSE | sha256:851f7d948bdf4051c85885a2856df5339d987fdd1c90b0af2b349de792ab5fe5 -----
 
 Pictogrammers Free License
 --------------------------
@@ -773,7 +771,7 @@ licenses or are distributed under the Apache 2.0 license.
 # Code: MIT (https://opensource.org/licenses/MIT)
 The MIT license applies to all non-font and non-icon files.
 
------ octicons: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/octicons/LICENSE -----
+----- Octicons | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/octicons/LICENSE | sha256:b3117844f72a05a1edfefbb720d6826585efdb758caed7d32c179adf4a91e4d3 -----
 
 MIT License
 
@@ -797,7 +795,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
------ pomicons: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/pomicons/LICENSE -----
+----- Pomicons | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/pomicons/LICENSE | sha256:7d56bdde142b3e867fe75bb808143384ae212e1292493ce967fc4adac61b8c7c -----
 
 Copyright (c) 2021, Gabriele Lana gabriele.lana@gmail.com
 with Reserved Font Name Pomicons.
@@ -894,7 +892,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
------ powerline-extra: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/powerline-extra/LICENSE -----
+----- Powerline Extra Symbols | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/powerline-extra/LICENSE | sha256:584d8e2bc81bb25407a22bcc83f2dfa1f28a4764df2ca3f0ef7392e3af7e3aa3 -----
 
 MIT License
 
@@ -918,7 +916,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
------ powerline-symbols: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/powerline-symbols/LICENSE.txt -----
+----- Powerline Symbols | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/powerline-symbols/LICENSE.txt | sha256:c45b46fb537fe5b85b3ceb2c42870fdeceb4b9fed32e92aa00f08036268f8533 -----
 
 Copyright 2013 Kim Silkebækken and other contributors
 https://github.com/powerline/powerline
@@ -942,7 +940,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
------ weather-icons: https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/weather-icons/OFL.txt -----
+----- Weather Icons | https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v3.3.0/src/glyphs/weather-icons/OFL.txt | sha256:58f762de2822aa42f76cd98b7788ac2ed2a77132945e7c10d10b6f10147a4f72 -----
 
 Copyright (c) <dates>, <Erik Flowers> (<URL|email>),
 with Reserved Font Name <Reserved Font Name>.
@@ -1042,12 +1040,9 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
------ Apache-2.0 (Material Design Icons) -----
+----- Apache-2.0 | https://www.apache.org/licenses/LICENSE-2.0.txt | sha256:283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b -----
 
-Source: https://www.apache.org/licenses/LICENSE-2.0.txt
-
-
-                                 Apache License
+Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
 
@@ -1249,9 +1244,7 @@ Source: https://www.apache.org/licenses/LICENSE-2.0.txt
    See the License for the specific language governing permissions and
    limitations under the License.
 
------ CC BY 4.0 (Font Awesome icons; also applies to Codicons in the Hack font) -----
-
-Source: https://raw.githubusercontent.com/spdx/license-list-data/v3.28.0/text/CC-BY-4.0.txt
+----- CC-BY-4.0 | https://raw.githubusercontent.com/spdx/license-list-data/v3.28.0/text/CC-BY-4.0.txt | sha256:4c3c0cad4496cdf420b45909eeba725243fb7709878fc1f8dff9e39357773b46 -----
 
 Creative Commons Attribution 4.0 International
 
@@ -1410,9 +1403,7 @@ Creative Commons is not a party to its public licenses. Notwithstanding, Creativ
 
 Creative Commons may be contacted at creativecommons.org.
 
------ Devicon -----
-
-Devicon — https://raw.githubusercontent.com/devicons/devicon/04e093260dc29ea3effc89d3948479d6773b5d3a/LICENSE
+----- Devicon | https://raw.githubusercontent.com/devicons/devicon/04e093260dc29ea3effc89d3948479d6773b5d3a/LICENSE | sha256:35a8bb686e0ec4f23368612b1771b0e0b7ec34bb085c4618c5d84b8fef50fc1e -----
 
 The MIT License (MIT)
 
@@ -1435,9 +1426,7 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
------ Devicons -----
-
-Devicons — https://raw.githubusercontent.com/vorillaz/devicons/8947499eeac633315de2a76fde08fc71619dd4ba/LICENSE
+----- Devicons | https://raw.githubusercontent.com/vorillaz/devicons/8947499eeac633315de2a76fde08fc71619dd4ba/LICENSE | sha256:1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f -----
 
 MIT License
 
@@ -1459,9 +1448,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
------ Font-Awesome-Extension -----
-
-Font-Awesome-Extension — https://raw.githubusercontent.com/AndreLZGava/font-awesome-extension/09d80249058ee8018a45da30add4339289dbb466/LICENCE
+----- Font Awesome Extension | https://raw.githubusercontent.com/AndreLZGava/font-awesome-extension/09d80249058ee8018a45da30add4339289dbb466/LICENCE | sha256:8f1e75767e293db8804b10a072877ade6dd5e331e1847e5a9982f34557ec899d -----
 
 MIT License
 
@@ -1485,9 +1472,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
------ Font-Logos -----
-
-Font-Logos — https://raw.githubusercontent.com/lukas-w/font-logos/v1.3.0/LICENSE
+----- Font Logos | https://raw.githubusercontent.com/lukas-w/font-logos/v1.3.0/LICENSE | sha256:79d0fc44716007dddc375601bca8879ad45bc1165bf9342b7a16572b4f41abe8 -----
 
 This is free and unencumbered software released into the public domain.
 
@@ -1514,9 +1499,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <http://unlicense.org>
 
------ IEC-Power-Symbols -----
-
-IEC-Power-Symbols — https://raw.githubusercontent.com/jloughry/Unicode/d50497815991a1e44563a99b8fbd52913bb33d46/LICENSE.txt
+----- IEC Power Symbols | https://raw.githubusercontent.com/jloughry/Unicode/d50497815991a1e44563a99b8fbd52913bb33d46/LICENSE.txt | sha256:8e35fcbd083a5079306d6e8646c3241b38191f971460aeec2d05bbc6946cbbcb -----
 
 The MIT License (MIT)
 
@@ -1539,9 +1522,7 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
------ Seti-UI -----
-
-Seti-UI — https://raw.githubusercontent.com/jesseweed/seti-ui/2d6c5e68b4ded73c92dac291845ee44e1182d511/LICENSE.md
+----- Seti-UI | https://raw.githubusercontent.com/jesseweed/seti-ui/2d6c5e68b4ded73c92dac291845ee44e1182d511/LICENSE.md | sha256:a2def52c9b796e2201cca7c4386cd2db793f4394b549d650af0e2309e5704963 -----
 
 Copyright (c) 2014 Jesse Weed
 
