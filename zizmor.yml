@@ -1,6 +1,9 @@
 # zizmor — single source of truth for workflow suppressions.
 # No inline `# zizmor: ignore[...]` comments in workflow files.
 # All suppressions live here with rationale.
+#
+# Ignores are line-scoped on purpose: a file-wide ignore would also hide new
+# findings of the same rule elsewhere in that file.
 
 rules:
   # ---------- release.yml (cargo-dist generated) ----------
@@ -9,61 +12,45 @@ rules:
   # ${{ }} expressions into `env:` blocks. Two remain unfixable
   # without upstream cargo-dist changes:
   #
-  #   release.yml:139 – matrix.install_dist.run as entire run command
-  #   release.yml:149 – matrix.packages_install in run block
+  #   release.yml:99  – matrix.install_dist.run as entire run command
+  #   release.yml:114 – matrix.packages_install in run block
   #
   # Both inject matrix values built by cargo-dist from the tag name.
   # cargo-dist owns the matrix schema; we cannot safely refactor these.
+  # A `dist generate` shifts these lines, so the finding reappears and the
+  # ignore is reviewed again instead of being inherited silently.
   template-injection:
     ignore:
-      - release.yml
+      - release.yml:99
+      - release.yml:114
 
   # container: ${{ matrix.container && matrix.container.image || null }}
   # The `null` fallback triggers unpinned-images. The actual images are
   # pinned by cargo-dist inside the matrix; `null` just means "no container."
   unpinned-images:
     ignore:
-      - release.yml
+      - release.yml:80
 
-  # release.yml downloads artifacts from previous plan jobs.
-  # The artifact names are cargo-dist-managed; no user-controlled input.
-  artipacked:
-    ignore:
-      - release.yml
+  # ---------- rust.yml ----------
+  #
   # The `# stable` comment on the `uses:` line is for humans only;
   # the action does not actually resolve a branch ref.
   stale-action-refs:
     ignore:
-      - rust.yml
+      - rust.yml:78
+      - rust.yml:195
 
   # dtolnay/rust-toolchain installs rustup components (rustfmt, clippy)
   # that taiki-e/install-action does not provide. The two actions serve
   # different purposes and are not redundant.
   superfluous-actions:
     ignore:
-      - rust.yml
+      - rust.yml:78
+      - rust.yml:195
       # peter-evans/create-pull-request handles branch creation, the
       # add-paths filter and PR reuse across scheduled runs. Rebuilding that
       # with `gh pr create` in a script step would be more code, not less.
-      - openwiki-update.yml
-
-  # ---------- npm-release.yml ----------
-  #
-  # npm publish authenticates with the NPM_TOKEN secret. We deliberately
-  # avoid npm trusted (OIDC) publishing for the platform packages, so the
-  # publish commands keep NODE_AUTH_TOKEN. Documented rather than enforced.
-  use-trusted-publishing:
-    ignore:
-      - npm-release.yml
-
-
-# ---------- homebrew-app-token.yml (reusable workflow_call) ----------
-#
-# Called by release.yml. Adding any `permissions:` block causes the caller
-# to fail with startup_failure. All git operations use a short-lived,
-# single-repo-scoped App token — GITHUB_TOKEN is never used.
-# Inline ignores in homebrew-app-token.yml suppress the remaining
-# zizmor findings. See that file for details.
+      - openwiki-update.yml:87
 
   # ---------- openwiki-update.yml ----------
   #
@@ -72,4 +59,4 @@ rules:
   # versions are pinned exactly and Renovate keeps them current.
   adhoc-packages:
     ignore:
-      - openwiki-update.yml
+      - openwiki-update.yml:75
