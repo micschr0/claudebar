@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e1e2819c9c0bb00f022031be078d567b805e99d739e84169212807b38aeba794",
+  "claims": [
+    {
+      "id": "claim_a0af1b71368f4602b1878605aa80fd68",
+      "statement": "claudebar ships as a single native binary built only by cargo-dist (pinned to 0.32.0) in release.yml, distributed as four target archives (claudebar-<target>.tar.gz named by target only, no version segment) plus a unified sha256.sum, and every distribution path ultimately installs one of those same four binaries.",
+      "evidence": [
+        {
+          "resource": "repo://Cargo.toml#L45-L97",
+          "version": "repo-lines-v1:sha256:288043bc210335ac86acc972c8695872007166d2b8682a243a766be7d18d4a7b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MGIxNTZmZGViMmY3NzY0ZmUyODNmMGQ0NGMyZmY4MzUwYjNhMmMwNjM3NmQ5MDRkNGNkOGFkMTNhYmMzMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5Njc1N2Y0N2Q2MTA4MDdhNGU4OGUxZDI2Njc5MTFkODljMTQ1OThlMjBlM2ZjNTcxNzVkMGFjYzU2NmJkMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkN2JhZWVkNDE5MTZmNGM2YjkxMTU3OWYwNWFiZmYzMjNjZWY3NzVlYmRiMDJlNzA0NzU0YzkyNWFiMWNiMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://RELEASING.md#L120-L140",
+          "version": "repo-lines-v1:sha256:b339578e43b498c20febb0f4cea4eed1aed0f1e9b45f00dd2baf2087fa5028bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NjZjM2MyOTYyZDc0NTVhZjBiMDEzMjY3N2I3MGVlNzI3OTYxNGJkNzY1N2RlMDE3ZGRlMTE3ZGYzZmI5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMjBjOThjZGU4YjdmZWI0NGJiZGVkZjNiMDRmMTA1OGI2YjVhOTRjOTM0OTRmOTZmZGI0MjI0ODNiZTU4NjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMzBjZWU5NGFjMGM3NjE2OTNkNzUxZjI4MjNlNzI3MTI1NzY2MmFkMWU2NWRjMzU0NmJlYTkyOGU1NzQwOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1MDZmZDRkNmNmOWQ3NzYzNWQzMTk4NjVjZDc1ZjE2ZWY0ZjFkMWU1ZmJhNDVhMDg3MTFjOTBhNjg3OTI5ZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95e0cfd955414418aabc9cba307ef922",
+      "statement": "The Cargo.toml dist config lists all four targets explicitly (x86_64/aarch64 x linux-musl and apple-darwin) because musl is not in dist's default suite, sets unix-archive = .tar.gz to preserve the install.sh URL contract, checksum = sha256, cargo-auditable = true, installers = [homebrew], publish-prereleases = true, and pins only the aarch64-apple-darwin build to macos-15.",
+      "evidence": [
+        {
+          "resource": "repo://Cargo.toml#L55-L97",
+          "version": "repo-lines-v1:sha256:b353c368566d160ffb776079576c288f0a4411590a625bb4e4e1da68371df627:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OTZjODRiMjZiMWYzNDdhZGQ5YmI5ZTI4OGY5MzliYWZmYTdiMjM2ZWQwYjA0MDNhZmNkODAxMGQwZDQyNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5Njc1N2Y0N2Q2MTA4MDdhNGU4OGUxZDI2Njc5MTFkODljMTQ1OThlMjBlM2ZjNTcxNzVkMGFjYzU2NmJkMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMmU4NzllNjhmNDY5NmFjNDkyODFmZmYwODk1MWFlNzhlOWViMWVhOTNmYzgxZTE3Y2E4OTJkNjkzMmVlYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd79a706287f454d91a224f46fded785",
+      "statement": "install.sh is the documented curl | bash one-command installer; it installs the binary to $HOME/.claude/claudebar, then links it onto PATH (skipping if claudebar already resolves so it never shadows a Homebrew install), runs automatic setup unless CLAUDEBAR_SKIP_SETUP is set, and finishes with a non-fatal Nerd Font check.",
+      "evidence": [
+        {
+          "resource": "repo://install.sh#L11-L13",
+          "version": "repo-lines-v1:sha256:db250cbc8d15a4f4c311abe8f396753ada9d11159cf11a4b24ad9be018edf401:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE4NTBjZmQzY2YzNGQ1ZjRiMDFjNjcwNjg4MGM1MWM1MDgyZWM3YmQ2NTJjMmNhYzUwYzE0ZjhlZjQ5YjlmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIwY2NhNzE1OTI4NDk5ODkzMjE1NWRlZjVmNTNlMGMyYjRhZDBlYzk4N2EwZmU4ZWFhNzhhZDEyZGM1NDI1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQyZjA4YzI4YjZhMjM5NWYzY2UyMjJkNzNmN2NiMWUzODdlMzdiYTlhYzQ5M2ZlNmNiMGM2MGI5NGJhMjYyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmNiMGEyNWIwY2Q1NWUyYTE2ZjczOThiNDAxYmIwZGY1NGFkMjZkOGM4NzNkNGI2MWY2YTEwNzBjNjkyZTI5MSJ9"
+        },
+        {
+          "resource": "repo://install.sh#L393-L403",
+          "version": "repo-lines-v1:sha256:fdfcc0a6e179ae8741bfe1be865f1c4a0808d71ce100cb1ae8a805025c4ede70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmVjMjcyZTc2ZjI0OGE5M2NkZTcxNzc2ZjM5MzIxMDY4ZWFmYzMyODczNzVmN2E2YTgyNGRlOTg3NzgwZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMjIyZTU4MzZlZmJjOTg5NDM4MmM4YjFmNmE5MzY3NDhiYWVmZmIyNjMxNGJjYmE1YWRmZDE1NmJkY2E1NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMjM4NjFkZWQ3ZmNkZmQ2ODFjOGIwZWYwYjBjMTJlNTBiMzg1MWE2NTk0OGMzODI2ZTIwNjI1ZGEyNThiODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyNmRiMTU5YzA3MGUxY2U4MDE0NTlkZWMwZjIwZmFjMmJhY2FkOGRiMjU5Y2JhZDM0YjQ4NGM5MmY5MGJiMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9db3a25f434249d38726b5b15996377b",
+      "statement": "install.sh selects sources via RELEASE_CHANNEL (stable hits /releases/latest, beta hits the /releases list and takes the newest object) or CLAUDEBAR_VERSION, which must match ^[0-9]{4}.[0-9]+.[0-9]+(-beta.[0-9]+)?$ and disables the cargo-build source fallback for pinned installs; the env var must sit on the bash side of the pipe.",
+      "evidence": [
+        {
+          "resource": "repo://install.sh#L11-L41",
+          "version": "repo-lines-v1:sha256:2b154fe83a17181b8d74e80bcfda46df67b3ff59499996c9cebae7cb3109b1db:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhODUwY2ZkM2NmMzRkNWY0YjAxYzY3MDY4ODBjNTFjNTA4MmVjN2JkNjUyYzJjYWM1MGMxNGY4ZWY0OWI5ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmVjMjcyZTc2ZjI0OGE5M2NkZTcxNzc2ZjM5MzIxMDY4ZWFmYzMyODczNzVmN2E2YTgyNGRlOTg3NzgwZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkMmYwOGMyOGI2YTIzOTVmM2NlMjIyZDczZjdjYjFlMzg3ZTM3YmE5YWM0OTNmZTZjYjBjNjBiOTRiYTI2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NjJmMGVlNjFiNTE1YmI1NjA3MjUxZjFiODY5ZGYxN2ZiYTI4YmNmZTgxMjJkMTljNGM0YjRhOTYzNTNmY2QifQ"
+        },
+        {
+          "resource": "repo://install.sh#L375-L383",
+          "version": "repo-lines-v1:sha256:354d708644b06d39716524697dc38d7b0517dcf76168507d19ac843421441cd7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdlZjIxYjYzYTY5YjkxNDA5Y2IxMzZhYWVmYzMyNjBhOTc5NzNlOTMyMzY0YzVhZDA0ZWNmOWMxY2IyMTI3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdhZTM1MjUxYTNmYWMwODA2ZTYwY2E4MzJjYWJiODViOWRkZDYzNWNjODY0OTk3NGYwNzA3NGIxOTNlYThiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI3OTFhZmJmYzg5MmQxNmQ5YmZhMmU2OTNiZWFmNjNiMDk3ZWI1ZDI2ZWIzN2UxMzBiYTYyYjliM2U2MDc2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVmZWRlOTI2MWI3N2M4M2RlODQ0YzBkNzY2N2Y3MzA3YmYwMDIyNDU2MTVjMTk1OTg1MzI3ZjQwNjgzNTA4YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_36cc12d4328a4bb680b8db0abdf8792e",
+      "statement": "install.sh uses api_get to add Authorization: Bearer $GH_TOKEN when present because GitHub's 60/hour unauthenticated API limit is exhausted by shared CI egress, and routes all downloads through a curl --proto '=https' --tlsv1.2 wrapper so a redirect or MITM cannot downgrade the connection.",
+      "evidence": [
+        {
+          "resource": "repo://install.sh#L52-L62",
+          "version": "repo-lines-v1:sha256:33476bcc0873fe0c8abc7ba36ce216f0b356d324984c359989b3325c12e24c4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMTRkM2I5NzQzMmE0YzFhMmJmNjQwZDk2YTU5MDA5ODY5YTY5MzUyZmYyOTdjNTRhYTE1NWE3NjIyNDcwODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZmM5MGZmOGE0NDE0YzU0NDFkMGY2NzdjNWNiZmRhMzhiNDc0ZTUxYmZkNTU5YTU1NTlkZTBmODc3MDU1MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNjE4ZmZkNTFkNTVjMDJjMzA2MDRkMGZlNDQzZGYwOWNmOTc4MzUxMjE1ZDg1NjkxNjcxZTVlN2JlY2E1NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4ZjMzNGExMzBiOTUxZWI4ZjQyYzc2YzVkZjE1NjQ2MTc1NTRhMWNiMmQ3ZDM3ODI5Yjg0MWNiNTE0YzllMWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5232421ab0b4d68af30464c886be902",
+      "statement": "install.sh resolves asset URLs by regex against the release JSON (^claudebar-${target}.tar.gz$ and ^(SHA256SUMS.txt|sha256.sum)$) instead of hand-building filenames, and require_github_host rejects any download URL not hosted on https://github.com/*.",
+      "evidence": [
+        {
+          "resource": "repo://install.sh#L103-L128",
+          "version": "repo-lines-v1:sha256:0cae4e4f480e926cff69326dc169977692ee83e99cca370bc1fbd2c7b4f44fb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YzExNDBjYTA0MDViNWZjMDY1ZWJiZTA4ZWM4NDliYTE2Yzc0MmFiNGQ0ZGI4NzZmZWZiM2FhNzAxZTQ1NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDlmNDNkNzE3ZDFiOGM3NzYyMTkyODQzYjA1MjEyODc2MzhmZTFjOTM5NGY4NWZjMjEyNzJkODlkOTEzNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkNjQ2NmRhZWY1NDZmNzgwZjFhZjk2YTU1ZWMxMjMxZjk3ZGE1Nzk3NjcyMWY4NDQ2ZjI0ZDRjYjFiMWMzMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3NDZmZWE2ZDEyNTQ1YWNhMDBmZmE3NWQ4ZWI1YTkzZTRmZDFkM2M2YjMyYjYwMDc0MjUyYzViOWZlYWQ4MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3da851757b24ce6b9495b378c754092",
+      "statement": "install.sh treats a SHA256 checksum mismatch as fatal (the mandatory integrity gate) and treats GitHub artifact-attestation provenance verification, scoped by --repo micschr0/claudebar --signer-workflow micschr0/claudebar/.github/workflows/release.yml, as informative defense-in-depth that only runs when gh is installed, supports gh attestation, and is authenticated.",
+      "evidence": [
+        {
+          "resource": "repo://install.sh#L135-L199",
+          "version": "repo-lines-v1:sha256:e00fc13f260f40e72c9f20700df42c6e4d877b8cb8468dff611eaf109bb8df21:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZTZlZjUwZjM5MzFlZTg4OWZjYTBhMmFiN2Q2ZGI3OWNhMzJjNDFhZWMwMDgwZjcyOGIxNmM2MTU1M2M3ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1YzM2ZGQ4ZjI1NWIzYmNkZGIwMjg3NjFjYjZmNzU5NjY3ZDI4YzY5YjMxNjNlZGZhMDllY2ZlZmY0MTMxNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMzE4YmQ1MDUzYmQxZGEzMjNkMDQ1YjJjYzk0NjVmODU2ZmYyNWQ4MzczODFkY2NkZDNjZWM3ZWU2ZTU0NTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60ddd391d3cb4899800eb94251f08503",
+      "statement": "install.sh protects against malicious archives via archive_has_unsafe_paths (rejects .. or absolute paths) before extracting with tar --no-same-owner --strip-components=1.",
+      "evidence": [
+        {
+          "resource": "repo://install.sh#L199-L216",
+          "version": "repo-lines-v1:sha256:f118acb9d9594b6412874b785af1d41362091aaca8471cd96e93a9141d60cdef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NzYzNGQ1ZmZlMzE4Y2U3M2EzOGNiNzc4NWE0MDEzYmZjYTYxNGQyZmQ0M2JhNzcxOTU2ZGQ5MmYyOWQ2ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YzY2YjY4ZTQ5Mzg2NjFlZWM4OTFiM2M1YjRhZTIwYWRjMzUzZTM0ZGJmZDJmMTk3ZGI1ZjJhM2JkOWU4OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNzkxMGQ0OTZkY2QyYjgyZTE4ODM1ZjZmYjYxY2ZlNmJiMmRjZjNiMjBmZWNhNjY2ODkyYTBiOTRlOGIwMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63d99326615a4b75b674a3d5bf3df47a",
+      "statement": "install.sh falls back to a cargo build --release from a detected local checkout when no prebuilt binary exists for the platform and no CLAUDEBAR_VERSION was pinned; a pinned install errors instead of silently building a different checkout's version.",
+      "evidence": [
+        {
+          "resource": "repo://install.sh#L291-L318",
+          "version": "repo-lines-v1:sha256:d2acadde0902731009f58c13223215caadcba346a8e5cbf83c85f48f800ec09a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZWI5NGE5NDlmYTc2YmVkMWQ2MDg1ZmIyYjc2YWJmZGVmYWU1NmE2ZDUyOWFjOWUzMzMzMDExZTc5ZTQyMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMjQ2MGI5ZmE1MDcxOTA4YWE0MjAxNmZiOTg5MDc5MTlmMDhmZmNjZDBmMDZmNjgxMGIwNzhiYTI2OTc3N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwOTg0YzdlNmQ0MGFjN2M4NTc4OTZlNDI4Y2ZmMzA5ZmNjNjc4NjA4NmFkYjMzNGMzZWQ5MjI5ZmQ1MzI5YTAifQ"
+        },
+        {
+          "resource": "repo://install.sh#L375-L383",
+          "version": "repo-lines-v1:sha256:354d708644b06d39716524697dc38d7b0517dcf76168507d19ac843421441cd7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdlZjIxYjYzYTY5YjkxNDA5Y2IxMzZhYWVmYzMyNjBhOTc5NzNlOTMyMzY0YzVhZDA0ZWNmOWMxY2IyMTI3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdhZTM1MjUxYTNmYWMwODA2ZTYwY2E4MzJjYWJiODViOWRkZDYzNWNjODY0OTk3NGYwNzA3NGIxOTNlYThiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI3OTFhZmJmYzg5MmQxNmQ5YmZhMmU2OTNiZWFmNjNiMDk3ZWI1ZDI2ZWIzN2UxMzBiYTYyYjliM2U2MDc2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVmZWRlOTI2MWI3N2M4M2RlODQ0YzBkNzY2N2Y3MzA3YmYwMDIyNDU2MTVjMTk1OTg1MzI3ZjQwNjgzNTA4YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9dc28767eef74546879131ab17fddf6c",
+      "statement": "The post-install setup run by install.sh (unless CLAUDEBAR_SKIP_SETUP is set) invokes `$BIN_DEST setup --yes --force --binary-path $BIN_DEST`, which automatically writes a statusLine into Claude Code's settings, replacing a different existing statusLine and backing up the settings file first.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L28-L33",
+          "version": "repo-lines-v1:sha256:24f77d8f77626a273c21233477cddd4513d1787c180afa6709844d8f2e628b80:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFkZGViNDhkNjNlZDliMjVmNmU4N2FjZjIwZTA2YWQzMDM5MzU2MGM5ZjJjYThmMmJjMDE5ZjFmMDk1NTI4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlMmY1MzI4ZWU2ZTgwNTBlOGFhZmQ4ZGM4NjlhMDY5Y2Q5NTg0ZWRhYWY1NGZlNTg5ZDczYzNiN2RjZDc5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjEwZDQ5MGI0Mjc1NjRiZDgxMGY3NDYwZTMxMjI2MzcwNzU2OTkwODVkMTNiZWM4MzlkYjgwNGQ3MDk2NDA1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2MzYzEyNWYwMDNjZTJiMDY4YTU3MzJmMTNjY2E2NzJhZmEwZjU2NzFkNWZjOTc1NDE1OGVkMjJhMGY3ZWM3OSJ9"
+        },
+        {
+          "resource": "repo://install.sh#L399-L403",
+          "version": "repo-lines-v1:sha256:ab462b83a13a4c47e2d21f752bc00f3f301e715eac21652aa499aafd6404604b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDIyZDQyZWI0ZTBiNmE1ODhjNGMwOTg5ZDQ1MDMzNTVmYjIyZjRiNzdiMzAzMWY0NWMzMzk4Nzg3MzQ2NjkyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODAyMjJlNTgzNmVmYmM5ODk0MzgyYzhiMWY2YTkzNjc0OGJhZWZmYjI2MzE0YmNiYTVhZGZkMTU2YmRjYTU1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRlODJkYTZkMGQzMTczZGEyNjNjODExZDRiNTE2ODg5YWVjNTZjZTI4MzE1ZDE4NzQ1MGM4MDQxNDkxZTgxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjI2ZGIxNTljMDcwZTFjZTgwMTQ1OWRlYzBmMjBmYWMyYmFjYWQ4ZGIyNTljYmFkMzRiNDg0YzkyZjkwYmIyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_56a2defb2eec4da298217da4d37db62f",
+      "statement": "The Homebrew formula (claudebar.rb stable, claudebar-beta.rb prerelease) is the only cargo-dist-built installer and is published to micschr0/homebrew-tap; a brew install/upgrade integrity check is limited to the formula's SHA256 because HOMEBREW_VERIFY_ATTESTATIONS only covers homebrew/core bottles, not third-party taps, so Homebrew does not (and cannot) verify build provenance.",
+      "evidence": [
+        {
+          "resource": "repo://Cargo.toml#L75-L81",
+          "version": "repo-lines-v1:sha256:e3a2dde6ee26d217b5a562d1f42bd37036fbb7540d06a999f73d65fabf1cd97e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VkZGExOGNmYmJlYTVmOWE2YzdjYTJiYWJhZTBmMmMxM2NkZjA2OTBiYTA4NjEyNDkwYTk1OTVlMDJhODNjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlhZTRhMGJlYjhlZTRjZmQ5MDA2ZDZkZjEyNTcwMTMxNTUwYzI2ZjgzZDRhNmU3YWU5MDlmNTBmOTQ5OWM4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJiOTkwY2FiOTE0Nzk4ZDdiNTU2Yzc3ZTllYmM3NWQxN2I2NDgxNGRlZjMxYmM4ZThhNTc1OWM1M2U0MGQ5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQ0MDdiODVjNThhOGI1ODJhZDEzOWM5NTBjNGY5OTQ1ZmUxY2I0MDY0MzhkYzk1Yzg1N2Y4M2FkNWIyODc4NyJ9"
+        },
+        {
+          "resource": "repo://SECURITY.md#L46-L50",
+          "version": "repo-lines-v1:sha256:889171223a04b4df338faa6e6106f26eba1e27591b2302e9ef64c21ea612e114:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ3MjE5NzE0YjE3NjA0MTNlYmJjODFmZTQzYWZjNmFiMTg0YmMxOTUyOGViMmE4OWVmNTJiZDU1ZjdjMzIyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFmN2VlODljMTM1NDA2MTQ1OGEyN2Y4MDZjMTUwY2NlYTFjNGNlZmQxYjA2YzQzOTI1NmQ1ODhjY2NjYmQ0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1475ffb1b0af425080766f9e804a03cd",
+      "statement": "mise (mise use -g github:micschr0/claudebar) verifies both SHA256 and build provenance automatically — it and install.sh-with-authenticated-gh are the only install paths that check provenance.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L36-L42",
+          "version": "repo-lines-v1:sha256:2d9ff6d7eb20eb0db58413b01595093963d3c4246f43ade465fcf5d5f1e1468b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDI1YTVmOTU2YTgwNTM1ODgzZTJjNjAwOTgwZTdjZGE5NjE1ZDJjYjFhYTNmMGQwODAwMWE2MGI2NTAyZGMyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTNiMGNhMmEyY2Y4NWM2YTllYTU5ZjVkZDU3ZTU4NjFlMmQxMDMzOThkYTZhY2YzNjhkZjM3ZjA1ZmI4NmQzNiJ9"
+        },
+        {
+          "resource": "repo://README.md#L75-L82",
+          "version": "repo-lines-v1:sha256:f962a6e059bf933732375376e58ee919d8fb8d49d322c645d3fa603c93644e04:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYzNGIwNDY4YzQ4NzIyY2M5MWE3ZjJhYjg5YTgwYWMxYWEyNjNhYTJlMTY0YzFlM2UxN2E3ODkyMDhkZWZjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTlmMmQ4MDRmNDdlYWZlYzUxNjJlN2NiMDFiYjZjYjNkZDBjM2JmZTU0ZjMzNzU1ZTEzZjEyYzhmNGU5MGExYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFhODdmYmQyODY4OTViMGFlODYxYTNlNjRkZjMyMTZjMTI2YmNhNzg5NTdlNTNlODJlMWMzNDU3YjU0MGE4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODFlODljMjI4M2VkNDZhZDhmNzJiNDgzNjc3NDI1YTBkNDQ3NzgzYzU3MDE1YzAyMmE2NjI0MjBkZjM0MjMxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bb1350c8cfb4580b596e6ac70211988",
+      "statement": "The npm/pnpm installation is a @micschr0/claudebar main wrapper plus four per-platform os/cpu optionalDependency packages (@micschr0/claudebar-{darwin-x64,darwin-arm64,linux-x64-musl,linux-arm64-musl}) that ship the already-attested release binaries, but the packages carry no npm registry provenance because that would attest the repackaging workflow rather than the build; the Linux packages keep libc out of their names so pnpm can infer it from the name.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L75-L85",
+          "version": "repo-lines-v1:sha256:453b56502f19fd06b1e9de4f9b5cf4c7398f85df2fd3305fb73bf13d9b019b19:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMzRiMDQ2OGM0ODcyMmNjOTFhN2YyYWI4OWE4MGFjMWFhMjYzYWEyZTE2NGMxZTNlMTdhNzg5MjA4ZGVmYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhYTg3ZmJkMjg2ODk1YjBhZTg2MWEzZTY0ZGYzMjE2YzEyNmJjYTc4OTU3ZTUzZTgyZTFjMzQ1N2I1NDBhOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNTJhYzc2ODQyMjcyMjYzZDNhYjAwNzg2OWQ1MDY1MmMxNzJmMjY0ZjI4NzA4YWZhZWUwOWMyOTNjY2NiNzgifQ"
+        },
+        {
+          "resource": "repo://npm/main/package.json",
+          "version": "repo-file-v1:sha256:6cf0929da37ce1271082186d7adfb9a85829cdcb9e8513c5bfa72ee1e0d81c22"
+        },
+        {
+          "resource": "repo://npm/platforms/linux-x64-musl/package.json",
+          "version": "repo-file-v1:sha256:d87465ab43b71c412fa8cd86f81c2d1d25a774425ad06a1672c3f8d6f59f329e"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd4dfc55547747e3942c8a2e3d400d0a",
+      "statement": "The npm main wrapper bin/claudebar.js maps process.platform + '-' + process.arch to the matching platform optionalDependency, resolves the platform package via require.resolve, and spawnSyncs its claudebar binary with inherited stdio; unsupported platforms exit with a reinstall hint.",
+      "evidence": [
+        {
+          "resource": "repo://npm/main/bin/claudebar.js",
+          "version": "repo-file-v1:sha256:bf87ecd49649ee6cbac0186ec670de34a4f52ff19413db645bdf69ddfe644a67"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e4bb49b165144ee9703fd72c3e66964",
+      "statement": "npm/publish.js packs each tarball, computes a sha512 integrity, verifies any already-published tarball by registry integrity before skipping it (aborting on mismatch), and falls back to an archive-<version> dist-tag when re-publishing a version that is no longer the channel head; @latest tracks stable and @micschr0/claudebar@beta targets prereleases.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L123-L123",
+          "version": "repo-lines-v1:sha256:8a7d7fc0d42a5e35d2ded3edcb5e6815861f9d5cea6c526fdae4ccdc52bb16c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE3ZDdmYzBkNDJhNWUzNWQyZGVkM2VkY2I1ZTY4MTU4NjFmOWQ1Y2VhNmM1MjZmZGFlNGNjZGM1MmJiMTZjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE3ZDdmYzBkNDJhNWUzNWQyZGVkM2VkY2I1ZTY4MTU4NjFmOWQ1Y2VhNmM1MjZmZGFlNGNjZGM1MmJiMTZjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjkyYTlkZWMxMWQ2ZmZmZWNiMGQ5YTRlYWUzMzU1YTY5ZjZkYTEwYWEwYTM1M2YxNjgxM2JkOWRkZDczM2QxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk4YzE3M2RlMTcwNjQ1ZDhjMTA3Y2U1OTk5YWRkNmZiYzcyZDNkNGYwYzdlYmQ1M2ExNjVkMWY5NGJhMDEyYiJ9"
+        },
+        {
+          "resource": "repo://npm/publish.js#L34-L75",
+          "version": "repo-lines-v1:sha256:823c5be70b8bb3c1d460b63933f79287a19cdd2c34fb35047aa0826c04c730a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMDk4ZDVlYzliMGQzNzVlMzdlMWUwODUzN2ZhMGEzMGNhZmY3M2FmNmU1NWUxYjIwZTdmYmFlNDMyMTQ1NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjN2Y1NTMzNjc4Y2Y0M2E4MTJmMzhkYTU4MzZhZmVlYjk1OTViZjc3NTc1MjBiYzlhMDBjOWQyNDI5Mzc2NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0OTYzMTRkMDQyMmI4ZTlkN2NlMWFlM2Y1NTViOGYzN2YzZTFkMzYyZGVjNjAxNmZkZWJiZjg5YzIzYjIzMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MjE2NmQxOGY0NjJhYjAyNDcyYzk5Y2MzZjkyZjJkMmM0ZjAxNDRlYTVlNjExYjhkYTU3YThlNWY2OGJjMjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f221205d25d84d72988b44c7278a588b",
+      "statement": "Package-manager installs (Homebrew/npm/mise) install only the binary and require the user to run `claudebar setup` separately; setup shows a diff of the statusLine change and asks for confirmation, backs up the existing settings file, refuses to update a file with hard links, requires --force to replace a different statusLine, and writes the settings atomically.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L44-L58",
+          "version": "repo-lines-v1:sha256:fa3b64cab38620c85656168b8867b4b7f40b2dc995b645152d942963121241c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMzlkOGY1YTM5NjM0NDkyMTI4MDNjMTc5NzFkYjBhNDgyNTFhYWQ1OWIzY2Q3OGViOGFiMDc2YWRmY2UyMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNTdiNThkOGQxOWNiOGQ5NmI4M2M0NmQzZGQzNDUwYWRhNzQyNDU5YThmMjNmOTg1ZDhmNzlmNGIzYjRjYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiYTA4ZmIxMzcyOTI1MzNlYzVhMTAxNjIyYTNmOTk1NzRiMGU0ODZhYzA0ZTEzMTZmYTk1ZGE0NzFhYWZmYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0NzVlOTkwMmYwMTViZTllZjJkNjFiN2NiNjBjMzQ0OWY1MDZmNGM1ODY4OWI1N2ZlZmVjYjY4ZmMyZjIzOWEifQ"
+        },
+        {
+          "resource": "repo://src/main.rs#L221-L250",
+          "version": "repo-lines-v1:sha256:ba0f7605f4eb4524be5fdd3f65b04906c90dd86da16d9649c3fd285fd96d26f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMGRkMTE3OGIwYzNkMDQyZmY0Mjk0YmVhNzE3YTdhMjdjN2NmMzhkZWVhMDQ5YzAxN2U3ZjdiNDgwMTRiMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1YjFmOTYwMjAxZmU2MmI1MDMyZTMzMDcxOTdlMzdmMWQ1ZDBhYzI5ZmZjZDE5MWFiM2UxNjA5OTNjZTc5ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4NjI1YzFhNTBmNWNiNDk1ZWY1MmVjODI5MjFiOWY2MGJiN2E1YzdmYTYxZTE4YzNkYjhkNjU2Y2QyN2ZmOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9604dea51c3a4f469dd126b4866b3e87",
+      "statement": "Updates are never automatic: `claudebar update` compares the installed version against GitHub's latest stable release (matching install.sh, --channel beta for prereleases), a detached background check runs at most once every 24h against a local cache, the render path never blocks on the network, and exit codes are 0 up-to-date, 1 check failed, 2 update available.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L201-L225",
+          "version": "repo-lines-v1:sha256:8db58d7a5910d9450efd80506a6efbf6a790ee520fdedfa97ea4aa968cd31c0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MTFiYmI1Yzc4ZDkzMzAyN2VmMzE2YWY4YjY0MjA0Nzc4YWFmMTk3YjI5YTQ0YWFlNTYzN2Y5YjY5NmY2NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzODhlNGQwYzRjN2IyZWQzOTNkNDFmYTY1YmFmZmI0Yjk5MzQxMGM4YjI0NDg2OTJkMmIzZmRhMDY5MTQ2MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZTM3NTE1YmQ2MDM4Yjg2YTg0MmJmZmVhZjdlNTVmN2Y5MmVlYjg2YjBhMGRkOGUzMDJkM2IyNmEzYmI3ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0NDJkOTk0ZWNjNGI2YWU2YzIzMTMxZGQ3ODExNDdkZTdmZjdjNDY3MzkwMzM0Y2Q0MTJjZWU0YThiZmI1ZjQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T13:14:26.108Z"
+  }
+}

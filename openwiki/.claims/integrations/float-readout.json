@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:44f603bdb8d10f8a2aea4f29b9b8c0a2bc1f1a455d0a41091a590c92d4db09ff",
+  "claims": [
+    {
+      "id": "claim_ad7ee4640bf249f4b131a738dd6cb9ac",
+      "statement": "The float readout is a live-only side effect: render_line calls float::emit_float iff cfg.thresholds.float is true, while render_sample, render_with, tests, and the TUI preview never write a float.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/mod.rs#L51-L60",
+          "version": "repo-lines-v1:sha256:71cfd46735aefe03fbb8365798b4627f837e235ab8553efdc1eb175fad0a1c45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYmQ5ZTdlNDdmNDE1OWNiZTlhZjllN2ViYzlmMjQyYzUzZmRmNDdhMDg1N2Q3NjdiOTM4ZDFjYWZmMjllYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZWZkMjI1YWMxZTMyOTBhYzYzYTgxZjcwMDk2NWIzZmM1MWE2ODY0ZDA3YzRkNmY0MzZiNDI3MDlmOTA0ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NzM0ZjIyMzA1ZmY3NTUxY2YyNTI3ZmQyNDUxNjQ2YTgwYWU0ODEwZmEzN2MwMGFkMjJmMmE3ZTdlMWRjYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aaa2eb1d5bd84428b65f413cc0a38b5e",
+      "statement": "render_float renders the segments named in cfg.thresholds.float_segments using the built-in ASCII style (icons off, ASCII glyphs) rather than the user-configured style, then strips ANSI color from each emitted segment's buffer, so the output is stable regardless of the user's theme.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L47-L86",
+          "version": "repo-lines-v1:sha256:ffcb8b0c40f886f348867cfbae48340251af5a49018f234a797d52998bd7001d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZThmODYwMWEzZDVmNzlmNjFjZjhlNDU1ZTZkZDA2Zjg4YzY0ZTIxMTAwMmM4MDViNjYyNWQ5N2JlMzliMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwODBlNWFlNmIxYTQ1M2JjNjRlZjNhODFiN2RlNjdhZjBjNjgyZDI5OGVmZmFkY2M0ODE2NTViYzZkYmQzY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZTc0ZThjMWZiYzc3NTBmMTU1OWFkZjI5NmVjMjJkM2NjZWY5ZDQ3MDAyMjYxMmYyMDU1MWI2Y2JhNWU4ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_138420acad5c4cc983ab98692f4b2f1f",
+      "statement": "The float readout has no second rendering code path: it reuses SegmentKind::as_segment() and the same Segment implementations as the colored status line, with burn and rate-limits rendering through their live:true modes, so the float can never diverge in meaning from the status line.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L75-L86",
+          "version": "repo-lines-v1:sha256:3341ef5dbef54694a6051565ce396b8b140d6fe6941051b13c89cd92c39f0d79:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZjQ4YTI3OTgwNzNmMTRhNTFmZWNlNmNhNzg0ZmQxMjg2ZDM5MzUzNmQ2ODg2N2I3YTU5OGY3NGIxODg1NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkOGQ5MGYwNzM1MDI1MDdiMWMxYWYxOWMyOTZhNzg4ZTI1OGYyN2I1MDQwYzI0ZGY1Zjk5NTRhMTJmNTFmMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZTc0ZThjMWZiYzc3NTBmMTU1OWFkZjI5NmVjMjJkM2NjZWY5ZDQ3MDAyMjYxMmYyMDU1MWI2Y2JhNWU4ZjEifQ"
+        },
+        {
+          "resource": "repo://src/segment/burn.rs#L37-L47",
+          "version": "repo-lines-v1:sha256:ba8936fccbd995c2f0ff8cc1fe78438758451acb6cd8d9e787e6b2e6751356f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZTI0NWI1ZGE1MDRmNWM2ZWQyMDZiZmMzZmMyOTE1OWY2MjNiYTA4MGQyMmQ2MWM5NTFhYmYwOWQxYmM4ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZjZkZWRhMTJjOWI1YzYxNjI1NDYzYzkwMzRjMDRmNWQ1MTBkODU2NTNlZGFjNjM3NzY3ZDY4ZThmYjI2ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhNzgyMTI5MmVmMTdmNTdmNDhlYWViY2ZiNjZiOTQyNTJiNjQxNTAxNjZiYWM4ODdiNjVkMjEzMTg1NjNiY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyYjNmNzM2N2UwMmU1MGM5NDMwZjRlZGY4NGJiZmU2ZDg1MjI0OGZlOGE4ZGZlYzkyNzUzMGNmZjlmN2M4YjcifQ"
+        },
+        {
+          "resource": "repo://src/segment/rate_limits.rs#L63-L69",
+          "version": "repo-lines-v1:sha256:77b02d7cfaf6caaf2c4b5ff2553657e3a0a604dba5e4d0c63d172a715fae8832:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVmOTJiNjk3YTVkZWQzNWJhY2M3MjFlZWQyMjhiMTQ0YzEwNTRjNTMwZDI2MzhhNTAxY2QzNjNjOTZlMzUwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWEwZGIzNWUyYmU1M2IwOTFjMWM3NDZkN2Q2OGMyZTg5ZDdlMzJhMjk1NzhkNDYxZjRlMTM4MzUxMTU2YjgwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWI0YjU3MWRiZGEyNWI2MGM4ZjNmZjZjYWU4MTUzMjE3MGVlODRhZjI0ODJlYjQ0NThjY2Y3YzA3OTIxZTM5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQ0ZTY0OTg2Nzg1N2IzNWJhMWJjOGQyYTA0ZjVjOGUyN2JhZmMzN2ZhNDhiNTUwMDBlZDZlMjVhOWNhYTRhOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_071d7db96bdc4910b13c675606fe079d",
+      "statement": "The float readout builds its RenderCtx with update: None so the UpdateNotice (update badge) segment never renders; the badge belongs on the status line only and the float is a stable mirror of session state.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L58-L69",
+          "version": "repo-lines-v1:sha256:62931b474b8d49465d567b92bbb00228626987d33ff7419190171a852c1da624:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZTA0NDQyMTI0ODY4MGNjNmRjYTY5NDRlMjExNTEzZjA3MzY5NjQ1OWY0YzFiYjJkNGIwYmY4MDQ2MTFmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNDZmYmU4MjViMDBiZmI0YTQ0OGI4Y2VmMmE3N2ViODViODVkZmU4NDlmYjg2NWI2MWVhNmExYjA5Mzc2NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NjU5MWU3ODU4ODA4YWM2YzhiYWUwOWQ0N2QyZWMyN2Y3OGIzMmQxZWNkZWYwNzcwNjk5YjcyMjYwZjJiOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNmZiOWI5ZTdjMGZjNWFkZmQ1YzM0YjY0Y2JjOWQwNjliYTZmODk1YzdjNjhlOWEwYTNkYTM2MTE1NDRkODkifQ"
+        },
+        {
+          "resource": "repo://src/segment/update_notice.rs#L13-L27",
+          "version": "repo-lines-v1:sha256:e0254dd69a8d95323f9730dcc5b423641c3b595ae9341fb25a9d1dbd21d53b4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllZjkyYjY5N2E1ZGVkMzViYWNjNzIxZWVkMjI4YjE0NGMxMDU0YzUzMGQyNjM4YTUwMWNkMzYzYzk2ZTM1MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Y2Y1ZmMyM2YyYTZkMjNjM2VhNTFlNzJmNWU4OTZjNzU1NWZiYWEwNWNkNWIxZWExODJiZjk2MThhOGU4MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5Nzg0YTk1YzNkY2E3MjlmMDAzM2U4NDQ3YzEyYTk5NjU0MmZhNzg2ZTY3NDc0OTM4YWVmOTc4M2JhZWNkY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwOWRhMTM3MzYyYjk5NDI0YWI1ZDc1MWZjNDc5NTA1ZjQ1N2ZhOWFiMzViZjg5NzAyZTliNWU4YTE0YzBlMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56f3a52ac26b4813bb915e21cc0daa07",
+      "statement": "In render_float, segment names are parsed with the same serde rename_all = \"kebab-case\" mapping used by the TOML path, so an unknown name in float_segments is silently dropped rather than erroring.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L86-L96",
+          "version": "repo-lines-v1:sha256:246151fe2a7d8013e033f70f3f362d9af4be775cd72f12ef034aeffdf650fed6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYTcyNWNjMDRjNTg0NzQxYTM4NzEyN2FlZGQ5YjNjMzRhMzlkNzIwOTU0YjdlZDUyMDQwMDQ5ZGFjYzY5ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YmNkOTkyNTVkZjk5ZjVkMTY4OTFlYjMzZmQ1Njk5ZGJiNmM0NzYzNjdlOTlkMmQ1N2Q0OGQ0MDNiYWRlZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fac25545b0b498bbafbc61fd3b4285a",
+      "statement": "The float output contains only non-empty segments joined by float_sep: empty/absent segments return false and are dropped so the parts list holds no empty strings, which produces no separator for a single segment and no dangling separators around omitted neighbors.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L371-L438",
+          "version": "repo-lines-v1:sha256:b06090663b75cab409edb7f9805952f31bc89443a69ec431d40f39953b340ee4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ZDAzY2NkOGVmNjgxYmUyMjMyMmJiZDZhYTlmZmRlOGY4NTJjOGZjMmFmMzlhOTYzYzAyZGQ1Y2QwNzc3YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhYjgzNWUxMmRlOWIwZTQwZTg5YjY0ZTAyZWMwOGQ4YTlhMDg5NWVlODk2NTRmNDE3ZDRhYWZmMGY3OTNmZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNzVmZjRlZGZhZDEzMjY4OThkNTBiMGE0OTZjNzE1NGFmNDJmNWRlOWQ0YmY2OTkwYmE0MjdjNTk2YTY5NDYifQ"
+        },
+        {
+          "resource": "repo://src/render/float.rs#L75-L86",
+          "version": "repo-lines-v1:sha256:3341ef5dbef54694a6051565ce396b8b140d6fe6941051b13c89cd92c39f0d79:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZjQ4YTI3OTgwNzNmMTRhNTFmZWNlNmNhNzg0ZmQxMjg2ZDM5MzUzNmQ2ODg2N2I3YTU5OGY3NGIxODg1NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkOGQ5MGYwNzM1MDI1MDdiMWMxYWYxOWMyOTZhNzg4ZTI1OGYyN2I1MDQwYzI0ZGY1Zjk5NTRhMTJmNTFmMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZTc0ZThjMWZiYzc3NTBmMTU1OWFkZjI5NmVjMjJkM2NjZWY5ZDQ3MDAyMjYxMmYyMDU1MWI2Y2JhNWU4ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a96f48b1da144c7a72781ce8c5a41e7",
+      "statement": "The float write is strictly best-effort: if a leading ~ in float_file cannot be resolved against $HOME the call no-ops, and any I/O error from write_atomic is discarded with let _, so a float failure can never break the status render.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L122-L133",
+          "version": "repo-lines-v1:sha256:805ae5d0e90352ce00439d09b686cd8fb0b05f672c868dacc186899ac61fdb09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MGY0MjRiZjI1MDk2NzAzMGIyMDY0MDU1ODA1NGNhYWMyZjNjMmQxZGE2YzQ5NGYzMzNkODY1MDA4MDQyZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MDkyNTFjODg1Y2ZmYTk3ZjA1ZmJmZGJkMGM0Yjc2MWM4M2RkYzdmNGMxMTM2YWY0OTIyNGU5ZWQwMjU5OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwNTY1MDJhMDU3YjcwZWJkMWZhZTY3MDY2ZGZjNGI0Mjk0M2VlM2VkN2NlN2E4NDI2MGVlMWQ3N2M2YjVhMjEifQ"
+        },
+        {
+          "resource": "repo://src/render/float.rs#L28-L45",
+          "version": "repo-lines-v1:sha256:fd2dcb685ebfe7e4ed1be46ff83253f94cd6290b8256aa2a1961e8c60518662c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0M2I3NTI2ZWU1ZmY3NGE1ZTBmMGEzNTFmMjA5ZWRiMzg4MDhhYjdjNzY2MTI4MGE0N2U1YWFmOGZmOTdiZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ZDJmY2NlNGQ2ZWFmYTg4OWNhNGNlNzI4ZWE4ZDAzYjNjNjVlYTJiODMzNzM4ZDY3YjdmNDAzMThjYTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMWY0OTg5YzdmNjRiMGVjYTY0ZmM2NGMzMzEzN2E1NDMzYjFkYjI1YTY3MjJiNDQyMGZjM2RlMWY3YTZiZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47eb63589a2348748579d40f05d408ab",
+      "statement": "The float file is replaced atomically via write_atomic (shared helper): valid symlink destinations are canonicalized, the parent is created, a uniquely named temp file is created exclusively (counter-incrementing on collision so concurrent writers cannot clobber each other), content is written and sync_all'ed, then renamed over the destination; existing permissions are preserved and the temp file is cleaned up on failure.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L140-L199",
+          "version": "repo-lines-v1:sha256:b8103428339461d82a5c8873b17208a375abd6d7a1279f29b09fe438095736e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNmM0YzdmZGQzYjkzNTQ1N2Q5YzBkNWIyMDFmNDA4MWQ2MzllYThmMWI0NTgzMzhkYjBjNjhlN2ZkZTVlNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3OGE4OGY0YzVkZGVkZjhmN2MyOGRjZjdhNjk1NjVkODI2ZDFjYWRjYmEzYzY1NjFkYWE5OTFmYzRkNTI4MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzMTczOWY2N2QxNzU5YTQ3YjI4YjczNTI2NThmZTU5Yzc5N2JkYTJiMGVjZDZlZGQ4Y2M3M2IxNzVlZjQ4YmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfbbbd5256c04693a2959ba453629fc8",
+      "statement": "Float behavior is configured entirely under the [thresholds] TOML table: float (default false) enables it, float_segments (default \"model context cost\") selects segments, float_sep (default \"  ·  \") joins them, and float_file (default ~/.claude/claudebar-float.txt) is the destination whose leading ~ expands to $HOME.",
+      "evidence": [
+        {
+          "resource": "repo://src/model/config.rs#L101-L137",
+          "version": "repo-lines-v1:sha256:9a5d21926a6837081a9fc478cf637bb0057ce5f94e2a049b3d0c1f5dbf3219cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNDMyOTIxNjI4YzRjZjk2YWVlNDMzNDU1NjMyY2ZkMTI3NTdmZDAzYWEzM2I0NDZmZWJmYTcyMjcwYjgxMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNjFlMGYyNGVkODkzNjQ5MTVjMTEyOGE0MDg0MTFmZWVkYzljMWViN2E5ZGY3YjUyMzE2YTRiNDk0ZjIxZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMjBlNjRkMmU5NjhhZDk1MTQwM2UxMDE3NWE1M2VmNDRjMWUzZGZhNzE3MzQ1NWJhYjFhNTEwMWZlZDU4MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1ZTkwMmY2YTRjZmZjNzNhOTk0ZDRhNTI2YzdlMGFkOThjNmY1MDEyYzIyNmQ0YThjNjUxZjgwMzc5NTAwZWQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T13:14:26.108Z"
+  }
+}

@@ -1,264 +1,192 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:50d0b74691f257bb4439ad19bc8b2b5b61d6d15e9c025e9d340e8f5aabc8ea55",
+  "pageVersion": "sha256:2a99917f2cd369a904cc1fb61e4550f2e4d22d219b9929e99c7c110883805a95",
   "claims": [
     {
-      "id": "claim_fce3354879fe41fdb6fcedbc211e32e9",
-      "statement": "render_line is the single rendering entrypoint shared by the statusline hook/CLI and the TUI preview; there is deliberately no second rendering code path, so the preview can never diverge from hook output.",
+      "id": "claim_0bdea8f9fa854739aa1c1e0c62b0a1fe",
+      "statement": "The render pipeline has three entry points that differ only in whether live side effects run: render_line (the live hook path — renders the line, spawns a background update check when due, and emits the float file if enabled), render_sample (renders with the configured theme/style but records no burn samples, no rate-limit sync, no update check, no float write), and render_with (fully pure and deterministic — theme, style, now, home, timezone offset, and update state are passed in). render_line and render_sample funnel through render_configured, which resolves theme/style, reads $HOME and the timezone offset, and in live mode reads the update cache, kicks off a background refresh, and emits the float; render_with calls render_resolved directly.",
       "evidence": [
         {
-          "resource": "repo://src/lib.rs#L51-L52",
-          "version": "repo-lines-v1:sha256:cc4a08b7f8bafdcc4e3a91fcfd9a56b71d39255d218f727145e5dcc7f659f42c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM2NzQ2ZGRiZjJmNzBjZWY0OGY3YjE3NmRjNzU2MThlZTY5MWE3MDk3ZjE0Mzc3MTQ1MzliOGNjNThlNzVkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIwZWE4MmI4ZjFhY2VjOTZkNDA2MGM1YTBkOWE5NGIyMmY3NzRkMjI0Yzk3YjU3YmYyOGM2MjY0Y2U0ZjQ3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E4ZDllMjJlYmMxOTQzNjJlMDY4YTFhYmE4NzA3ZmQ4NzM2Y2QxYjczYjk4OWJkZDdjYjc1YWY2ZmM5NGI3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
-        },
-        {
-          "resource": "repo://src/render/mod.rs#L1-L4",
-          "version": "repo-lines-v1:sha256:dc566641947085dbcb137419c0cc01de78918f575fe88b90fed485f8b517471b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI4MjFkZGQ0ZTI0NzQxMDBkMmVlMTQ5NzgyNGNmZDY3NWQyODg2OTM0MWZhMTIxZjIyN2Q0ZGQxMWE0Mjc4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzYxOGI0NTNlMDZlNTMyODM1MmJjNzE1OTc5NDQyNzA3NDRjNGFjNDAwMzRhOGFkNTg0M2UzZjE4ZmQ3N2JlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY2ZWNlNTFiMTYxZmUxZTVjNjZlYTUzNDBhNjE1ODk3YzFlMzI5YzYyNzdiNDM2MjUxNmRmZTQ1MTYyZTYyMyJ9"
-        },
-        {
-          "resource": "repo://src/tui/preview.rs#L1-L7",
-          "version": "repo-lines-v1:sha256:ab0a6bcd09bc22716949a45fd06ffb4d8a306af4b30357d2e9c6ef72961ab820:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJhZjhlMWYzZjcwMDI1ZDIwNDkzNmYzMzc0ZGY4NmRhMTMyMWRkMWMxOWMzOTEzZjU4NmFlYThlMjRjZGY3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYzNjAxOGZkZTNkMmNjN2JhZGJiMzYzNzQzYzZhYWM3ODlmMzgyYTk2OTk5MWY3NzNmMjM5NmEyN2U5ZDJmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjNTUxNThmZjJmOTRmNjllN2NlMWM0ZTQxYjJhYWRiZWY0ZTg5OWU5MmVhMTlhYWMxZDI3NGU3MjM5YTQzMiJ9"
+          "resource": "repo://src/render/mod.rs#L17-L67",
+          "version": "repo-lines-v1:sha256:75ac4c0f6192912f92872a753096e79b71fbc6eb5d5c31a7bf3dbb4dbb398932:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNjEzZjZiOTM3YWI0MDc0ZGJkNGY2OTEyMjQ0OGFiNDA1OTU1ZDFmYTg4NjhjMmYxMTMwNzE0MDYzMWU0OGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MTQ4NGZiNDE3ZDU2ZTFlNGI4YmZhODk2MTc4MTgxOTk0ZDZlNDlkOTU4MmNmN2JiM2VkOTQ1ZTAxMTM3ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjYTcwNmZjMzE3MTBlNWE2MjgzNWMxNmZhMWU4ZTlkOWQzNWM4OTBmNTlmMTY4ZjU3ODhlMGUzMjVkYzYwNDMifQ"
         }
       ]
     },
     {
-      "id": "claim_1dcfa749115848259fb856e37ba507a2",
-      "statement": "render_line is the hook/CLI entrypoint: it resolves the theme and style via themes::get and styles::get, reads $HOME, detects the timezone offset via clock::detect_tz_offset, supplies the update cache to the shared render_ctx path, and triggers the optional float readout when cfg.thresholds.float is set.",
+      "id": "claim_2a09f6e543054357965cf1aad718b354",
+      "statement": "RenderCtx injects determinism: now (epoch seconds), home ($HOME for path abbreviation), and tz_offset_seconds are injected, never read from the ambient environment inside a segment, so rendering is deterministic and testable and segments cannot depend on state that differs between the live hook and the TUI preview.",
       "evidence": [
         {
-          "resource": "repo://src/render/mod.rs#L22-L52",
-          "version": "repo-lines-v1:sha256:1f54ef9560a218111a912c5d0c8c04a767b8497627e91171173f11f9555d4077:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMzljZTRlYmFjZWUyYTU1OGI1ZGY1N2NkYTZkMGYzMTk1Yjc0ZDI5Mjc1ZjMyMWFhODY0ZjcwMzQ1ZGZmYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZWIzY2U5YmU2NTBhMDQ4ZTE5NTBjNjBmNjBkNmYyMWIxMmM0N2YwYjc5YzIyZDMwZjI1MTAzZjcyNjA5NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmYmZiYWYwOGZkOWFmZjc1NzM4ZGQzZWY4MWNlMGEyMmEwZDg5YTRjMWEyYjZlZDdhYzEwMGQ4MDQ0MWU1ZDcifQ"
+          "resource": "repo://src/segment/mod.rs#L20-L47",
+          "version": "repo-lines-v1:sha256:5c8d5510ab26edff801b78c58ddca78de6296a0fe264b6e1bcb19fabd23034ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMTZlNjNlMjQ5YzBkZTJkNmViODBkZDcwYWYyOTVmN2U1MTlhZjAyZDYwNGQ2ZTFhNTNmNWU2MDZjOGQ0ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3MjBkYjIyMWJlMmVhNzVmZmEzNmI4ZDVlN2JiYzA5YzY4ZTFiMTE4OWQ0NTY3OTI2Mzg3NWY5MmJkMjhlNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExYjQ1NWZjMmY3ZTk2MGExZDYzYjI2M2VjM2U5MWUxYzBlODZhMjE3ZTU2M2Q1MGI2YjJjOTE1ZTIzNDM1YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZGExZTZjNjY0ZmIyYmU0ZjQzMjJmNmZkN2ZjMDZjYTBmZjFkMmUxZjEyNTdiNTJhZjgyZWU1MTFlZjFlYTAifQ"
         }
       ]
     },
     {
-      "id": "claim_542f700630fd4e91944ed6ec147b1803",
-      "statement": "render_with is the lower-level entry that takes already-resolved theme, style, now, home, and tz_offset_seconds directly; the TUI preview and tests call it with deterministic values. Both render_line and render_with funnel into the shared render_ctx, which builds the RenderCtx and dispatches between render_auto and render_fixed based on cfg.thresholds.layout.",
+      "id": "claim_2e6cb85771e44a61aef311b4bdfc7e12",
+      "statement": "The hook binary entry point run_render reads all of stdin, calls InputData::parse, resolves config (applying --theme/--style/--segments overrides via resolve_config), computes now from the system clock, and prints render_line output. resolve_config warns on stderr when the config file is malformed and falls back to defaults; unknown theme/style names fall back to tokyo-night/powerline with a warning and unknown segment names are dropped with a warning.",
       "evidence": [
         {
-          "resource": "repo://src/render/mod.rs#L57-L109",
-          "version": "repo-lines-v1:sha256:e30b4e80449df4095ba0ab42532d0b24f9362b259c72069fb051e14c6994182e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNzE4Mjk3YTczYWE4ZTZjN2NmODM2YWRiZjI4MTUzNWRiNTQzZDk5NTllOTg0Zjk0M2JkZWRmZjY5ZWJlZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkZjgwMjEwN2NiMDk4YzhmNWJjNDMwYjllNWI1OGZhMzU4N2NmM2RlNDM5ZWUyMDIwYjcyYmZkZDg5YTljMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4ZmQxZGRhNzJjYmY2NTY2ODNhNTA4YzAyNTFjMjVkZDc1YjkwNTVmNTE4MjM0YzllMjAyNzU1MDU2MTM2NzkifQ"
+          "resource": "repo://src/main.rs#L25-L68",
+          "version": "repo-lines-v1:sha256:627a127182deaa07fbab1bc3201533cfd11a1d732c11035d37cff40b51e42389:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljY2IwOGRiMDg0MWQ4ZWRlYWQ3OWJiMTcwNjY3ZDNkYWUwNDRlMjY0MGMwYTA4MmM1YzM5Zjg5ZmMxMWZlN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2OWU5OWEyM2JmYmQ1YWQ4YTFhMmM3ODczNzA4OWRkNjM0YTkwZWFjYjdlMjk0MGU4Mjk2NDRlNGI2OWM4YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmN2U0MTMwZmI4ZGIyNDBmODIxMjgxZDAwNmFmYzdhOTI2MWEwZGI0MjczMWZkMTg4ZmNlNjJmYzY0NmRjZTkifQ"
         },
         {
-          "resource": "repo://src/tui/preview.rs#L19-L32",
-          "version": "repo-lines-v1:sha256:eb6a4417f85ee5a5fea8fccf614f90a7b3ba7e4ecab71a50fd9aaaa451987ebb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYzUwYmVjOTg2OGZjNjgwNTAzMjI2OTU0OWM3Mzg5NzM4ZjZjODM2NGM2NDA0NmEwMGQwMDA0YmVmNTg1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MjljMjEwNTE5YzI2NDY1NDc0YWJjZTY2NDhiNDA5ZGIwNDgwMWI1Y2I3NTU1ZTZkODBhZDBjZGNjNWVmZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkOGU2NTM1MzUxZDFkZTdmNTJjZWE5NGM1MDZjZjgyOWU0NTNmN2JkYjkzZTc0ZmNiNjI4NDczMGNjZWQxYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/main.rs#L93-L110",
+          "version": "repo-lines-v1:sha256:f8279618c5c09c59808b826c966e45971e59cb8c503795ecb742069701fefa09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMWFhOGZhZGYwNjNmNDBjYmY0N2ZhOTdmZmRlZjNiMzFlM2JiNmJmNTcxZGFlZWI5NGZmNzM3NGRjODA2ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlN2Q3MzdjNWZlODIzZmNkYzA1YWZhNjkwYzZjYjQwZDk3YjVkMzM2OTg4MTY2NjM3ODFjMzc5MWE2NTExZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZjgxMDJhYWQ3MmU2OTFkYmNhYWNiYTIxOGEyYmEyNTM0MjJiNzdhM2E4NjQ2MzIzZjVkYjM1OTBiNDFjYTMifQ"
         }
       ]
     },
     {
-      "id": "claim_d42213f35f574f359fad8d51926a2c6d",
-      "statement": "RenderCtx carries injected now, home, and tz_offset_seconds, plus the segment-gated update version, so segments never read the system clock, $HOME, or the network themselves; this injection keeps rendering deterministic and makes golden snapshots and the preview stable.",
+      "id": "claim_5d824bcf916a4048a82e0d3c59bffa0d",
+      "statement": "InputData::parse falls back to InputData::default() on any parse failure so a render still happens on bad input. Every numeric field is wrapped in Coerce, a forgiving deserializer that degrades that one field to None for wrong-typed or unparseable values (mirroring jq's tonumber? // <default>), while a malformed token such as 1e400 is still a hard serde error and aborts the parse to Default.",
       "evidence": [
         {
-          "resource": "repo://src/segment/mod.rs#L28-L44",
-          "version": "repo-lines-v1:sha256:47db31f12d979799feb5ad2d8c375e9f352d530196c5f6d92d28d44837be1fb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZjg3ODRjNWMzM2JiMDQyNDFhZjlhNjc0MTQwMzBkYjkxMzhhNDYzMTVjNzQwMjJiYjM5NGYzNjk5ODNiMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNTVhNzI1ZWNjMWZlOTcwY2M5YmFhYWVmODU3MGUxNWU4MjdkYjA4YTZmODE4YjMxMjA5ZGI1M2MwYWQ4NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4Mzg5ODVhZjA1NjM5NDBmNjI2MDM4NjRhYWZjNjUwMmY4ZjczNjQyNGIzMjkyYjYxOGI0ZTExMzdjMDE0ODgifQ"
+          "resource": "repo://src/model/input.rs#L224-L233",
+          "version": "repo-lines-v1:sha256:6f48744e6f324503fc228331b64ef1b420b5f23be387ee05073f42595ab2d851:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YjgxODFlODRjMDI3MWE2NjRjZjJiOWE1MTkwMjdiMDU0ZWY4NDdiZGEzOGI3ZmEzYzVhMDYwZjZmYzMxYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTdmMGUyNDZmYWIzZmYzODUwYTZlYmY3NDFlZGM3MWMxZWIxMDI1MzQ4MzJhNDZlYjBjZmVkMWQ2Yzk3MTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZWI0OGNmM2FlNzcxODBjNDAzZDc1NzNmNWZiODgwZDZlYmI4NDA2MzExZmQyYjM5NGViZTVjY2Q4OGJiZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1OTUwNzE0ZmRhMjY3ODQ4YTUyOTNjZDc3MjI3NjQwODdiZWZlYzVmN2RhNGIyNWFkYzBiMDA1OTI2MTU0MDYifQ"
         }
       ]
     },
     {
-      "id": "claim_d1d6d5a350a646b8aba5f2c696047cac",
-      "statement": "The render hot path must not touch the network; its only filesystem I/O beyond $HOME and timezone detection is two segment-gated, degrade-silently cache reads: the opt-in rate-limit sync high-water cache and the update-notice cache. The network update check runs in a detached child, and all cache I/O errors are swallowed so they can never break rendering.",
+      "id": "claim_6161a7eee882419398b2a88f6b831c06",
+      "statement": "render_resolved dispatches on cfg.thresholds.layout: fixed renders a single line with segments joined by separators (used whenever layout is not 'auto'), and auto wraps segments greedily across up to max_lines lines so each line stays within terminal_width minus wrap_margin; a terminal width of 0 (unknown terminal) disables wrapping and behaves like the fixed path. Both iterate the configured segments with UpdateNotice appended automatically at the end, filtering out any user-configured UpdateNotice so a legacy entry never duplicates the automatic notice.",
       "evidence": [
         {
-          "resource": "repo://src/render/mod.rs#L31-L37",
-          "version": "repo-lines-v1:sha256:e1d788dab60aaa13e4730189fd4ea6d8b3686dd2d693d3fe4f6f0079ead13a79:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M2ZGI0ZjY5MjY5ZWVlYTM1MTY3MjA2MmNhZTBmYTQ2NjZjZGMxZjgyNTg3NjY3YWFiY2MwZWFhNjdjMGNlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5ZTEyNTQ2NDI1NTc2ZDNkZWFlOGM5YjlkYmYxMjhkNWQ2ZGRhZjVkN2ZlODU3OTM0OTI3ZGVmZmEzYjlkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQwMWYzNjM4YmFhODRiNzJkMmVkOGYxZjk4NTNmNTE3MTA0OGExZmY4Yjc3ZDYxZDBmNWYzYzUwNTViZTkyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNlNjVkNTQ5YzI5NzU0MTIwYjZmNDIyODhlMTg1MTUwMjQ2NTMwMzFmMzBmZjIwMWExZDdhNTE2YTcyNWQzZSJ9"
-        },
-        {
-          "resource": "repo://src/segment/limit_sync.rs#L1-L44",
-          "version": "repo-lines-v1:sha256:f0b3b5cf3b9ea938662fe5c4714b0b36bd3d6d741581c001e57e8c1aa89dcb4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxM2NhODlkNTUyYzUwNWI0OWEyMmJhODg3YTUwOGI3N2UyOTA1MTEzNDM2N2NkZjExZGUwMDA5Y2UwNmEzZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMjkzY2NlMDA3MzE5YTBmOTI5OWI0YTc4ODNiOWQ3NmVhYjJlNzFhZjlhNDBiN2Q3Y2M1ZjViNWFhODMxYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyYWM0OTYyOWUyMzBjNTc5NTI4ODRiMzhjNjA4YWM2OWQ1NDE4N2U1NjFkOTkzYzg2OTY0YzY2YjMxYWM3NzkifQ"
-        },
-        {
-          "resource": "repo://src/segment/rate_limits.rs#L98-L140",
-          "version": "repo-lines-v1:sha256:6493246b89707ca54e6161a3efca4840319d584aec7452553b901eb04039f84e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1YWNhMzEyMzc0MjY4ODZhZTEwMmRiYTY3NGZlZWQ3OGEyYWMzYmQzYTYxMWQxYzM0NTlhM2Y5NzZlNGE0MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNzllYjBkNTJjN2M5ZWJkZDUxYmM2NjViMDE1MjY2YzdjMWFiNTJlNWRjODI3OTkxYzBlYTAxMTdiNjA1MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5ODJhNWM3YmU5YWU0M2NhNTdhZjg3OTYxNjQwYjU5ZGNmZmVlNjE0NDk4MzYzZTMzOGE5ZTdjNGNiNGExODgifQ"
-        },
-        {
-          "resource": "repo://src/update.rs#L296-L331",
-          "version": "repo-lines-v1:sha256:70b13e8418820e3534bbbc8dd7d02b607a90cb80dddfe22c8b18493e3447ed03:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNGQ1NDY1ZTQ2MDIyMDBiOTQ5OTcxZmMxYTE5ZTkzOGFlOWViMWMwMWZmYmVjN2UwNzkwOWE4MjEyNDU4ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YWFhNjcwNjRlMmYyNDEwN2JjZjRiY2UyOTFmMmQwYzgwYzUwMjZmMDc5NTdkY2NlNGVkODJjOTJkNDNhZTkifQ"
+          "resource": "repo://src/render/mod.rs#L115-L211",
+          "version": "repo-lines-v1:sha256:f4a3181103a82ebbae72a4471d9dc17282e633cbc632e879fbcbdfffaaa07f8d:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmY2JmOGZhMzI5Y2FiMzdjNzcxMmE3OWI3MWU3NzUzMGQ0NzYwYjliYTZmNmNlMWM3MzgyMDhiNWRlZjI5MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwZDVmMmE4NWYwMTY0MzA4ZTEzZDgwODljYWUwN2NiMjAyZGNlZTM0MzNkOTZiNmIwYjMyOTcwODUzZDliNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYTM2MmMwOTc4YjQ1ZjI4OWY5ZjUxOTg2ODA3NGI2MmRiZjhiNGY3YWIxNWEzNWE0Mzg0NjRhZTUzODk2OTUifQ"
         }
       ]
     },
     {
-      "id": "claim_25bcf260aa4349a4b23d307a3b3409c4",
-      "statement": "themes::get resolves a named Theme (unknown names fall back to Tokyo Night) and styles::get resolves a named Style (unknown names fall back to Powerline); Color writes SGR escapes via the no-alloc Color::write_fg and the RESET constant.",
+      "id": "claim_6ec80946f61e49e2a97a30252f52014a",
+      "statement": "A separator is inserted only between two adjacent segments that both emitted something — an empty/absent segment returns false and takes its separator with it. The separator is ' ' + glyph painted in the theme's separator color + ' ' for non-empty styles, or a single space for the lean style's empty glyph. In the auto layout, separator width is counted only when a segment is not first on a line, so a wrapped line never leads with a stray separator.",
       "evidence": [
         {
-          "resource": "repo://src/model/palette.rs#L12-L34",
-          "version": "repo-lines-v1:sha256:3d95be78783e12e978ff691a4ab74ea9b76c44323b8985bd5ba9fe4834d24447:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4M2ZjYzUyMDVjMmM3YWQzMjM4NDRjZjkzNjJjZGFhM2JjM2I2NjE2MmExZGQ3ODJiNWM0ODI3MTJjMzY2MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYzM1MDM5ZWY4YjMxOTFmODg1NDgyNzZlMmUxMDlhZWJjNTBmOGYyNjdkZWVkMjZlMmJiMDFiZjc1ODhlODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjOGI4YmNmYWExNjMxZmRhNjJlOWM3MDU3MTJiYmU0NmM1NjQzOTAxZDMxZDQ4OGJkYTIyOGViZGYzZjgxMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmU1ZDEwYjM2NjU5YmNlNGI5YzYyNTY2Nzk0M2JlZDQ2Njc5ODdlNzEwYTFiNzEyNjMwYmUwZGI1OWEwNTAifQ"
-        },
-        {
-          "resource": "repo://src/styles/mod.rs#L208-L221",
-          "version": "repo-lines-v1:sha256:988aa84ef656b0cf894b5e524efe8a842719acf3ca0ef89ca7afe96ac041baf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOThjMmQxMzkxN2YzODAwNTQwNDM5NjFkYzE1NjQ0ZmZlMTJjNDhmMzExM2EyMWFiZmViNzMwZjAyOTY0YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZmNkNzNmMzIwODcyNGE1OWFkZDIwMTlmNTY0MGY1MDZkMzkxNDliZTNhMmI0M2Y0OTExMzI2N2I4YWZhZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
-        },
-        {
-          "resource": "repo://src/themes/mod.rs#L442-L463",
-          "version": "repo-lines-v1:sha256:a73a4e684ab88f06437ded5628dd23ee164c19dc9446e8a36b18af952237f8b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1Njk1Y2YwMDEyY2JkNzNiNDg2NDdjZDAzNWZkYjQ5MWViYTE5ZGRiMmQ4NzRlNzJkZmRjZDY2MmEzMjYwOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmI1ZjNkOGE4NjNlYmZhYjQwMDkzODAxNDAyMzEyMDZjMDNhYWVhNDg0MmMwZmNkZDllMzg5Y2RhYzE1ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/render/mod.rs#L277-L294",
+          "version": "repo-lines-v1:sha256:1942f41c51e36677c79b236a27e56052e85bc8b31b6a852a9901563d5b3ea6b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjVlZGY1OTQ5Y2ZlYTY3ODIyY2Y2OTExMzIzNjNkNjhkNmYxZTE2OWY1ZTBkNGY3YzE0ZTVmYTFlNmQ0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YjQ3ZTIxNTdhMWUxNDdlN2ZkODNlODI0NzZiNDI2OTk1ODUzN2JmMzZmMmJlMTEyOTRjYmRjZmFiOTllNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ODlkZDIxNDM0ZTA4ZGU0YTUwNDkyNTZkZWMyY2ZlMzE2OGYxYTk4OGY4MTRmOGVlMzM3MTA4ZjZjMTI1MGIifQ"
         }
       ]
     },
     {
-      "id": "claim_660d476ba3ea4a20911455b3f5332978",
-      "statement": "render_fixed iterates cfg.segments in order, renders each through its own SegmentWriter, and joins adjacent non-empty segments with the composer's separator to produce exactly one line; it is used whenever layout is not auto.",
-      "evidence": [
-        {
-          "resource": "repo://src/render/mod.rs#L135-L150",
-          "version": "repo-lines-v1:sha256:03bf7349e3f5cbfbf56f844a96f8913e73a7978a4f4a2991cb07e940fdbbce68:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNGYzYzkxOTJhZWMzZWJlYjhjN2E0NzA4NjMzZmU1Y2RhYzMzZTU5YTg0MjY0NTU0NzViZDg5Mjc5YTkzOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMzM3MTZjYjRiY2U3YzAwNTkwNWE4M2E1MTI3NDI4YmY1NDUyZWIwNjhlYWIwODdjM2ZiNDRhZGI3ODViNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZjkxNmRlOWIxNTBjMmQ5ZWQwMTlhZjRkNGYzZmU1MGY5ZGFkN2FjNzVkYmRiNmM3ZmE2MjA1ZWIxM2Q3NjcifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_2c90c7ca4fcf46beaa9cfc0f6493c144",
-      "statement": "render_auto renders each segment to its own owned string then greedily packs segments across up to max_lines lines so each line fits the terminal width minus wrap_margin; a terminal width of 0 disables wrapping and falls back to a single line, and terminal_width reads $COLUMNS first, then stty size, else 0.",
-      "evidence": [
-        {
-          "resource": "repo://src/render/mod.rs#L157-L220",
-          "version": "repo-lines-v1:sha256:ce39ef62ba4c94f918ca0e5d3bca80cbb35e780d04fd87f6be433a2c41707fcf:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxZWU3ZjQ3ZDI4NjcyYmRhNzdhZmFmYjI0OWU5MjFhN2I4Nzk0YjVmOGMyMjM2Njg5ZDQyN2MwY2ZhODRmZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwZjIyYjZhNmY1MWJhN2U2ODVkMGM3NTYwNGI3ZTljYWFmZDc3MzRkNTY2Y2UzNDkzZTliNjdiNzVkNGJlOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5MWFlMTQ1MDU5YzFkZTViN2YwOGYyZmM2NTg0MzBjOGNkZTg3YmU3NzljNjQ1ZjQ2MmEwYzM0NDEzMWY3Y2UifQ"
-        },
-        {
-          "resource": "repo://src/render/mod.rs#L223-L245",
-          "version": "repo-lines-v1:sha256:bf37a93570902b90b1a56bcd99fb9570c74373e8b214c4310d206356c7bb4aae:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2OGUyODIwNTg0ZGU5YzY5MTZmNmUyMDE3MGZlOTZhMDJlYmJmZWQ4YmIxN2NmMDVmM2NmNTNiYjA4ZmYxYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxY2VkZTQ0ZjE5MjYyYTBiYTg2YTk4NWIyNGM0Zjk1OGZiN2IyYzQ0ZWQ5ZTY5NGQzYThlYWFiMmQ1NTVmZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4NGYyMzdkOTBkZmY0OGMxZDQyNTZiMzI4NzZkYTgyOGFlYmY0M2Q0ZDc4MTdmZWU2Njc3Y2NjZGFhYzE1NjAifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_9d8a57bc29ea47eb9ace772df2ceb066",
-      "statement": "The composer owns separators: a separator (space + glyph in the theme's separator color + space, or a lone space for the lean empty separator) is placed only between adjacent non-empty segments, and empty segments are dropped with their separators so no dangling separator appears.",
-      "evidence": [
-        {
-          "resource": "repo://src/render/mod.rs#L258-L272",
-          "version": "repo-lines-v1:sha256:85cf396a2c473bad2852445cff3752b0eafbd5671684f48a66faea5f890daeb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMmU1YTNkNDQzZmM5OWNlNzc0ZTg1MWEwMDg4ZmJkNzljNzdlMmQ5YjMzNDY1YTk3YjBhODMyYzU1MjQzYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
-        },
-        {
-          "resource": "repo://src/segment/mod.rs#L1-L6",
-          "version": "repo-lines-v1:sha256:80d80935c4a99d3a5e38dc9ea82bfc66c9e6e89f882031a94b26bec550983a8f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc4NDg4OTA5NDdhODdmNjliYmJiOTJkNzBhNzc0YmMxOGY1MDY2OTAwZjI2ODM0NGQ5M2Q0MGE4NjU3MDk5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTEzMDBhY2JkNDgyZTI5MTRiNjYxYzM3Y2I2Y2QzOTA2ZjU4NDAwMTU1Yjc1NTlmZjViOWM0MDg2OWY3YWYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdiYTM5M2YxZjM4YjE2MWJhMWQ5MDFjZDgyNjMxZmNmOWY5ODBjOGU4ZmNjYjgxMjM4MDg2M2FmODU2ZDE4OCJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_1203b9689c504a058b48451e629bcabc",
-      "statement": "SegmentWriter is the single place segments emit colored, glyph-decorated text; segments never embed raw ANSI, never hardcode theme colors, and never decide whether icons render. On the hot path colored/colored_fmt/raw_fmt write directly into the buffer via write_fg and format_args to avoid throwaway String allocations.",
+      "id": "claim_0359d50214fe49bf8a672243fc753d16",
+      "statement": "SegmentWriter is the single emission point for segments: they never embed a raw ANSI code, never hardcode a theme color, and never decide whether icons render. Emission methods are colored, colored_with, colored_fmt (which track the innermost open span in 'active' so nested resets restore the enclosing color), dim, icon (a dim glyph plus a space, a no-op when icons are off so ASCII/minimal styles drop glyphs without per-segment branching), raw/raw_fmt, bar/bar_pct, and window_gap (a dim-colored intra-segment separator lighter than the composer's inter-segment separator).",
       "evidence": [
         {
           "resource": "repo://src/render/writer.rs#L1-L8",
           "version": "repo-lines-v1:sha256:eaa1b2c179641a75dd7148f9ef50a5bd05d833f0686b8d333dcc9415ff322587:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkzM2ExNjg4NWM0Mzg3OGFhMzQzZDU3ZTM2ODkxYjgwMjQ0YzYwOWI3NDY1NGJlNzM5YmMzYWFhOTE2NmY4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI4Y2JjNzIyY2VhMWZmYzdhNmI5OTc3N2M4NGU1YzFhNWZlYTVlN2QxMjllMDM4Y2I3Y2Y3OGY0OWRmYWQ5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQ0ZTQzM2RhYmJkNmEwZmU4ZGU1NWY2NDg1NjAwNWMxODgwZjEyOGNjMjU3N2ZiZDU5OGU4YTc4M2FmZGM1NyJ9"
-        },
-        {
-          "resource": "repo://src/render/writer.rs#L116-L118",
-          "version": "repo-lines-v1:sha256:e3944d4e98b04f7890a864d5f1885bdeb612cff65575cf37769609c25ddc2224:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYzZmY3MGViYTlmNmM2Nzc4Nzk1Y2Y1YzFhOWEyZjkxZjZjMGZhNWZhNDljNmJhYjE5ZmVlMzQ4ZGZkNzUyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNjMzQ4OGQ3ZjI5MzE3ZTlkYjRiZjY0YTVkMzQzZDM4ZWVlZDIyOGUwZTEwNjdmNjJmYjE4NzYxY2E4ZDM4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQ5MWI5YTkwZjdkYzUzMDQzYjFmMjEyZmM1ODE1ZjE5NGY3MjBhZWI5MTk0YjBjNjEzZWE3Njc1OGE2MDVlOCJ9"
-        },
-        {
-          "resource": "repo://src/render/writer.rs#L46-L82",
-          "version": "repo-lines-v1:sha256:2544f2ed3b80e2cb89012ca7e0f06b637ad3cc8807e4f6d0945ccab490872535:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWFhZTcwNWI2MzMwYjU2OWQ2NzdkYjcxYjRmNDE2MWQ3MzA2ZWU0YmRmMTRkOGRkMjgzNjcyMjdiMWJjYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjZTdiZjIxNmU1OWQ4ZWI5YzQxNGM0YjY2YmI0Mjc3YmJiNWQ0YThjOWJhNTZjZjg1Yjg0OGFmYzk4MDAwYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjOWMwMDE5NmExYTgzMjk5YWM5YzAxMTE4NWM2YmM1ZTUzNzUxYzlhMjJiZTI3ZTJmNmU5MmFiYjc4NDg0ZTgifQ"
         }
       ]
     },
     {
-      "id": "claim_d27bb0a4fbc045c9a09f62eb48bde76b",
-      "statement": "SegmentWriter::colored_with maintains an active-color stack so a nested span that ends with a reset restores the enclosing span's color instead of leaving trailing text at the terminal default.",
+      "id": "claim_a9e2d538a57b42cb934df16af9120287",
+      "statement": "Progress bars: write_bar builds a self-colored bar of width cells for pct percent (filled run in fill, empty track in track, reset), clamping pct above 100 and always showing at least one filled cell for a non-zero pct. write_bar_dots is the quarter-resolution variant (levels[0] empty, levels[4] full) with integer-only round-half-up arithmetic and the same clamping and non-zero-visibility contract. bar_pct owns the bar-to-percent gap convention.",
       "evidence": [
         {
-          "resource": "repo://src/render/writer.rs#L180-L208",
-          "version": "repo-lines-v1:sha256:2b9ed06f1fc7008019cf33dcb67ada8f1f81eb186fa27bb5b87070e3937d21d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMjlhNDA1OTA4MDA3ZGIwOWM1MzMwOGNmZjgzNGZjZGQ3MmIyYTM1Y2YxMjRhNmZjNmFjOGI3YTcyMjk5OTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2MjI2ZWEyZDExODkzNmYxYTdmYTMyOTk0MjcyMTY0MDYzN2Q5OTExNjU5YTVhMTMyMDYxMWIwMmUxMGJkYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
-        },
-        {
-          "resource": "repo://src/render/writer.rs#L56-L68",
-          "version": "repo-lines-v1:sha256:e2a2eee6f6f2e26e5beb4c05860ce542a4d4195af9f808edccc580b5c23a83a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1OWFlNDBmMTNkNWYyNGQ0OTZkMmExNTc3YzVlZDM5M2U2MmI4MDkyN2ZjODg3NWRiYmVhODkyN2U0NmExODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmOTAzMDMxZWNlZDQ3ZmZmMjZjMjI4ZGQ0NGY2YmFiNDUzNWU3ZjY5NGVjMjgyNGNmNjU3YWNiODAzNDU0NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjYmJhZGZjYmVhMGI2OTcyMzcwMDRhN2QwMGUzZmM4OGNkODJjMmE5ODdjNjgyMDk5M2RjZDIyMGUwMmZhODcifQ"
+          "resource": "repo://src/render/bar.rs#L1-L119",
+          "version": "repo-lines-v1:sha256:67901728688daf24500f6b4e31accf68237fb855e727116c4332ac5336db45f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2OGJlMTgxNTI1YjgwNGY1NmJhYzQ3NjE2OTYwYjcwOTA3ZjRjY2E0MDcwYTBjZWRlNzljYjlhYzIyN2ZhMzU4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzMTZiYWM0OTE2NzZmYzk2NGI2ZGM2NjY4ZjFiZjNjNDlhNGU5NzEwN2JiNGVjMzk3YTYxYjc3NWNkYjhiNTI2In0"
         }
       ]
     },
     {
-      "id": "claim_97b8a98cf5ad4aaabfe59c08d324d69b",
-      "statement": "write_bar builds a progress bar directly into the buffer (mirroring bash make_bar) with no allocation beyond the result, clamping the filled run to width, providing at least one filled cell whenever pct > 0, and painting fill and track with write_fg.",
+      "id": "claim_1d4e5c6cee464be1ac04dfe371f0e37a",
+      "statement": "Visible width is computed by visible_width, which strips ANSI via the same strip_ansi the float readout uses (so the two cannot disagree about what is visible) and counts columns with the unicode-width crate generated from the UCD. The legacy hand-maintained range table is kept verbatim and a differential test sweeps the assigned codepoint space, pinning that every shipped glyph measures the same under both, with exactly one intentional fix: ⚡ (U+26A1) is Emoji_Presentation and takes two columns, which the old table under-measured.",
       "evidence": [
         {
-          "resource": "repo://src/render/bar.rs#L12-L42",
-          "version": "repo-lines-v1:sha256:e893746847da8f9acf9288103dec68f6c916f99de8e6aab441e735557aae6cc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMTg4MDVjYjg3NzNmMGE1MDI1N2E0MjliMTE0ZTAwNTc3ZjEwYzkyODRjOTUxZmFlYzZlNjM2NmU3MGMzY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYTlhZjlkMmNmNmZmZWM4YzUzN2U2MzYxODRkNzQ5ZmZhNDQ1YzU3NDU3NjFkY2MyMjJlMjJmMWRiZWM1MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyYTcwOTQyNmUyZDg0MTcwZTA5MmMzMDY3YWM1ODYwYmIzMzFjMjlmZWNlNDMyYTg3ZDA0NmQ1MWMzZGIzYTkifQ"
+          "resource": "repo://src/render/width.rs#L74-L284",
+          "version": "repo-lines-v1:sha256:145e48106817c0ad02775414f53ef5ee74679a1b23782ea60abfb4b28ea16e4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkODdmZDg3YjNjZWRhOTlkNDgyNGM2YzRhMzUzYTg3Njc2ZjM5NGExYzE4YzRjYWI2ZDMyMjhlZjY2ZGZmYTU2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjYmE0OGU1NTI2YjJiM2Y0N2QxODY1Y2QwNTRkZTBiNDdhMDRlNzFmZDViZWU2MDUxMWIxNTlmMmExZjY1MDg2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
     {
-      "id": "claim_cb75a17c9885476fa344307187ea341b",
-      "statement": "Host-provided strings (cwd, git branch, model display name) are sanitized with sanitize::strip_control before emission, stripping ESC, BEL, CR, and LF so host data cannot inject ANSI or OSC escape sequences into the status line.",
+      "id": "claim_7c9337c2bc4d4c6d98dec394794f5700",
+      "statement": "Terminal width for the auto layout comes from $COLUMNS first, then 'stty size', else 0 (unknown, disabling wrapping).",
       "evidence": [
         {
-          "resource": "repo://src/sanitize.rs#L4-L12",
-          "version": "repo-lines-v1:sha256:5c355e67f2fcbe7f55e33afd6a40012bf43d59eef35a963a203ee25ce3c5d11e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI4NTg5YWE4MTkyZTdhN2I5ZWRlYjYyYjM3NjE2MTBkZDY3ZGFlYmFlNzAwMjg4YjVlZjExM2UwZjU3YzBiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg1MDkyMThlNGRkODVlOTM2MDBhOTBkZjhhZDJmNWM2ZmIyOTkwMzI3YmUxNzNkMWEzZGQ0Y2Y5MmI4ZmJjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg3OWUxZjE5NjkwNDRjZjQyMTVjY2RmNzZiNjk3MDQ1YjYzZTM1MDE0YTM5MGUzNjY5YmQ4OWE5OGMwMGU4NCJ9"
+          "resource": "repo://src/render/mod.rs#L247-L271",
+          "version": "repo-lines-v1:sha256:98bd40b17d1727f5efd1b367bc489e0d625a4429c186438f27bd1029a98e7a34:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYTdlM2I0MWRjYmI2MjIxZDFlMTQ0ODQ4NWFmMWRlOTllNTVmYTM5NDFjOTBjYTViODNjNWIwYjZhODhhY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYWJlNmIzNzgyYmY2MjQ2ZWY4ZmMxOTE0Yzk1NzBhY2U4ZTY4MmQ1NzU3ZDJkN2I3Y2VkYTRjMWU5ZGQxYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNmQxNGQwNTM0NDI3OTMyYTJmYmYwNjhiYmU1ODVkNjllNTc0MzlmNWNjOWNmNjViOTEzMGFlZDdkZDI3ZGQifQ"
         }
       ]
     },
     {
-      "id": "claim_2d327ca630224693918e9d6fa30dba4c",
-      "statement": "The float readout reuses the exact same Segment implementations as the colored path (rendered with the ASCII style icons-off then stripped of ANSI), joined by float_sep and written atomically and best-effort to float_file with ~ expanded via home; any failure is silently swallowed so it never breaks rendering.",
+      "id": "claim_b517e07999724348b5f8185f632021ae",
+      "statement": "Live side effects run only in the live path: render_configured reads the update cache once and, in live mode, calls update::refresh_in_background which spawns a detached 'claudebar update --check' when the cache is missing or older than the refresh interval; the caller never waits and never sees the child's output, and the same cache read feeds the UpdateNotice badge so the file is not read twice per render.",
       "evidence": [
         {
-          "resource": "repo://src/render/float.rs#L1-L8",
-          "version": "repo-lines-v1:sha256:531f126f726e63ad50d494f50bf38d93681e5e3a6c187566f6ad522be9d8604f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyZjRmOTFkOWQxODgyOGY3YWYxYzJiMzJlZmFkYzA4MGFmMWQ3OGFmYjVlMzViMDk3MDZhMWIwZDk5MjI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFkYTU1MDViM2QyZTIyM2U1Y2RiYmYxZTVkMmE4ZmY3YjQyZmQ2Y2NlNjAyYjkzNWM0ZjBkNmI0MTY4NmU2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdhN2MyY2I2MmY5NzQwOWQ4MmRlNThiYzdhOTBjNTM1ZDI4MjI3MmFlNTRkMTJjZWM2YjUzN2M4MjMzMGU5MiJ9"
+          "resource": "repo://src/render/mod.rs#L28-L40",
+          "version": "repo-lines-v1:sha256:7476953ef7a09ed23ac8a2c8e3a6cfc0648d3e0308e76b031ec37b1214ea4c65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiM2I5NmFmMjdhMmQ4YjU5Yjk5NTYxNDAzNjIzN2VmYmYwNTQ4ODliNmE4ZmFiYTFmNDRjMDQ4OTVmYTFjYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyN2M2ZGM1Y2I2NTAwM2U5YjE4NmMyMTQ2MzM5OGFhMzhiODNiOGEzMTljMWY2OGQyYTc0MDU4OTY3ZjQ3OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmNDhkMTI3MDJkM2RiOWFkMTZkMTg4NjJjYmE0YTEyYWI5YjM3MTM3OGRlNTZiODYwYTk3YWU1MjQ5NjVmMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNzI0NTExNjI2ZjU4MzBkOGM2NWIxM2RhYzI1NjNmNTk4ODRkZWY3MmFkMTFlZTcyMzA2ZWM1NTUxMDVmN2IifQ"
         },
         {
-          "resource": "repo://src/render/float.rs#L133-L152",
-          "version": "repo-lines-v1:sha256:a40c980805f14f7c8f635af063d7cf1e3706726b635dab55e21d5651d1ad1018:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NDJhMmM1NTE5ZDAwNGQ0M2I5ZWIxNWE0OGQwODkxMWE5YTlmZDNlZTk4MDkzZWI3MTI5NjA1NjJjM2JhNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhOTMzODg1ZjliZGVkNDg3OWM2YWU3ZjE1OTFlNTQyM2QxZDk3ZGQxZDE3NWFkZjE4YzhhZWMyYmExZjkxNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
-        },
-        {
-          "resource": "repo://src/render/float.rs#L41-L71",
-          "version": "repo-lines-v1:sha256:b28ba52a32a8f400460c4a969dbc0d44cb23a1807a8304b0bb3b081beb184a31:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4N2EwZDVjMjljZmU3M2YzMWM5MzY0M2MwNjZhZDE3YTNiNzU1YTBhM2UwOTAzMmJmYWNiMzFkNTIzZGE0ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1MmEwMDU3MzAyNDRmYzVhNjAwM2M2MTlhM2U2NDlkNTA2MTZhMmYwMWU1ZDk5YzhlMDcwOTYzMmM0YzRkZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZTc0ZThjMWZiYzc3NTBmMTU1OWFkZjI5NmVjMjJkM2NjZWY5ZDQ3MDAyMjYxMmYyMDU1MWI2Y2JhNWU4ZjEifQ"
+          "resource": "repo://src/update.rs#L374-L413",
+          "version": "repo-lines-v1:sha256:23e819047f3bb96305c6920caba4a935a02f0ad3ef16c6d64e38d5ac6b2cb50b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmODI1M2E2OGQ1MmYxYjE5MTRmNDNhYjc1MTM2YjFiYWMyNDU0NDgzNzYwNTVkNGJiYzcxYTJjZGEyYTQ5YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxODEzYmUzZWRlZTJiNGFjNDEyYWYxYzllMjlmZTkzZGQ5NGQwNjBmY2JkM2JkM2VjNjE1MGZmN2Q3NGZmMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxZGI5NmYwNzljMWExY2M0MWNkN2JkODVjMWEwZmRkZTBlNzFlZTY4Nzk0YzgyZWY5MzdkMjQzNjM3ZmNiYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlYWIxOGJjYjEwZDAyY2QzYWUxM2RmNTk2MTc5ODVjMGU4MzJhYWI2Y2NhMzBlNGYyOTI0YzRkZjE3ZDNkMTQifQ"
         }
       ]
     },
     {
-      "id": "claim_6aa0e33d959c4a7e8fa8b1dcdff3837c",
-      "statement": "width::visible_width computes visible terminal width of an ANSI string in pure Rust by stripping SGR escapes and counting codepoints as 1 column (2 for wide CJK/kana/Hangul/emoji, 0 for combining marks); it is used by the auto-layout path to measure segments and separators.",
+      "id": "claim_61f68c8677f64d289745a0266534a5a6",
+      "statement": "Burn sampling is a live-only side effect: on each live render with burn in the segment list, a (now, pct, resets_at) sample is appended to a TSV cache file at $XDG_CACHE_HOME/claudebar/burn-5h.tsv (fallback ~/.cache/claudebar, trimmed to ~1500 rows), excluding samples from previous five-hour windows. In non-live mode (render_mode(ctx, out, false)) the segment still computes the projection from existing samples but does not record a new one.",
       "evidence": [
         {
-          "resource": "repo://src/render/width.rs#L16-L34",
-          "version": "repo-lines-v1:sha256:c8cff0fa57bf30761824a34241251bfc0f3b99e3d4636bd9cc5f48bc452ddf74:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZTUwZDVmODgxMTc0MGFjOGZlYmM2ODYxMWQ3OTgwOGNjNWFjNTAyNzFiYWQxZjVkZDdlODI0Y2FmMTE2NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmMTkyM2NmYzA4YWIxMTUzOWYwMDI5YmRlYzk5NDQzYmZkYzE2OTdkODZmMDc1ZDY3OTE0NDIzMDA0ZGNhMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjYTU5NDU2ZjExZTBmZjI0MzRlMmNiMDUxY2E3YjYyZjE1ZjI2NmRhYWU2Y2YzOTBkM2NmYzY2YTYzMDNkZjQifQ"
+          "resource": "repo://src/segment/burn.rs#L38-L59",
+          "version": "repo-lines-v1:sha256:cf0de3bca100d154ff4e464748c4fb5ca027ae0ca92758928a636df814ae2b35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOTYzN2NkZWYxZmE3YzMzYzNjNzc2ZWJmMGE3N2Y5NjljZTM5MDI3Nzg1ZDE5OWYzMmFmYjg3NGViN2RhMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlNGIwNmY5ZTllM2U2NjNjNzhlNDY2YTdhYThkNjk2YzU0NTQzNDBiOGEyOTIzODhiY2Y0ZjJiOTQ2YTA3NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhY2M1ZDg0M2ExMzc3YjIwYzc1NWI0MDQwN2QzMmQ4NmJmYjg0ZjYyZjlkOWU1MTRhN2E0Mzc0NmE0MTMzODQifQ"
         }
       ]
     },
     {
-      "id": "claim_cfa7211182fa42f29ad44c0b598f1ead",
-      "statement": "The timezone offset consumers are explicit and consistent: the clock segment converts the injected tz_offset_seconds to a time::UtcOffset via UtcOffset::from_whole_seconds and applies it to ctx.now when formatting the wall-clock time; render_line injects the offset from clock::detect_tz_offset, which reads the system local offset once cached in a LazyLock and falls back to 0 (UTC); and the TUI preview / fixed-clock tests inject 0 (UTC) for determinism. The offset is never read from the ambient environment inside render_line's callers.",
+      "id": "claim_ff2fe3e770d84aa3aba3c1bce8351dd3",
+      "statement": "Cross-session rate-limit sync is a live-only side effect: with thresholds.limit_sync on, the live RateLimits render records its session's (reset, pct) high-water mark for each window into a single-line cache file (limit-5h, limit-7d) via the atomic writer and displays the highest value any session has seen for the current window, rejecting implausibly-far-future resets; in non-live mode recording is skipped and only existing synced values are read.",
       "evidence": [
         {
-          "resource": "repo://src/render/mod.rs#L23-L26",
-          "version": "repo-lines-v1:sha256:57aef1eefe67473d88b973cbdb54a49da3595792f0d1bb8f42089a117c8167b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjAzNDVkYzdhYzY1YjA1NzY5M2YzOWM1MzM2YTc2Y2IxNzRkNWM4YzA1NTUzNWMyOGJlZDM2ZDc4NGYxZDVhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVhMzkyMzdlNGZjYjVkZTVkODZmOTNjNjk4OGM3MWI4MGJjYWFkODdlYzRhNDEzMjA1YzQ5NDQxZmI2ZGI0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I3ZjkxNjY3MmVhNzNmYzM1NWZjNDA5NzhmMDQxMGRhMjI1M2YwZDIzYzdjNjhhMWNkN2E4YTBiY2NlYmY1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc0YzE4ZjVkZDI5YTQ5YmVmOWUxZWNiNjFmNWYxNTQ4MjI4ZjhlYzRiNmJkNzU5MDhlNGY5ZTQyMTNjNTUxZiJ9"
+          "resource": "repo://src/segment/limit_sync.rs#L1-L38",
+          "version": "repo-lines-v1:sha256:3196184787f47bb88243c45e113fcc41168d4e57e3eef6a34b16668ae2de131e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxM2NhODlkNTUyYzUwNWI0OWEyMmJhODg3YTUwOGI3N2UyOTA1MTEzNDM2N2NkZjExZGUwMDA5Y2UwNmEzZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZmI2MWRlOWNiOWQ2ZDE1OGUyOWYyNjZjMjliOWFkNTYzYTMxOTY4NDg1ZTNjMGUxMWViZTk4MTJjZGVkM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkNjFlYzgwYWI0ZTdhOWI0MTNiMzlhYjFkYmM1NzUxZWI0Y2YwZjQ2MzI1MzMzYmExYjIzZDZiMTM4NzEyNjMifQ"
         },
         {
-          "resource": "repo://src/segment/clock.rs#L100-L109",
-          "version": "repo-lines-v1:sha256:b85b645c6e08ec6baec54156f849ac118653ff60073f0d3ace7c7ef286d705cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMjYzYTVhMWQ4MjRlMzJmMWE2MGEwNTBiMGRjOGI1ZWQxYzNjOGZkM2FkMjRkMTAyODIzOTkxZTg1OTRiMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5NDE1MGU4MDE1MzBjNWRiZjZkZWMyMmE5NzE2ZWUwZThlNTc3MDc2YTllZDVlNzM4YTVjMTIzNWRhZjc3NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZWU1ZTkyZWExODNjNjc1MDA3NDA3ZTZmOTE4OWJiZjIxNTk3NWI2M2Q5MjgyMWZlYzkzYmMzZWI5MWRkYTMifQ"
-        },
-        {
-          "resource": "repo://src/segment/clock.rs#L124-L154",
-          "version": "repo-lines-v1:sha256:3a9974d679172ef7c47d0a5f58851154b2611dabdea09dbba99d94d7606c9bcf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ODQ3Nzc2MTk5NDU5OWI2ZDliYmM3NDI0NDE0ZmQ3ZjNiMGI3YjhmZTUzN2Y2MTJiM2EwZWI2Y2VmZWRiNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MzgzZWUxNDQ2MTE4MDI4MjZmNDhkOWZiM2ZmY2UxMGZjYTk5MDEzNTkyMGMyMGEyZWE0MzU0M2Y4YWQ3NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
-        },
-        {
-          "resource": "repo://src/tui/preview.rs#L19-L32",
-          "version": "repo-lines-v1:sha256:eb6a4417f85ee5a5fea8fccf614f90a7b3ba7e4ecab71a50fd9aaaa451987ebb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYzUwYmVjOTg2OGZjNjgwNTAzMjI2OTU0OWM3Mzg5NzM4ZjZjODM2NGM2NDA0NmEwMGQwMDA0YmVmNTg1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MjljMjEwNTE5YzI2NDY1NDc0YWJjZTY2NDhiNDA5ZGIwNDgwMWI1Y2I3NTU1ZTZkODBhZDBjZGNjNWVmZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkOGU2NTM1MzUxZDFkZTdmNTJjZWE5NGM1MDZjZjgyOWU0NTNmN2JkYjkzZTc0ZmNiNjI4NDczMGNjZWQxYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/segment/rate_limits.rs#L106-L148",
+          "version": "repo-lines-v1:sha256:148b7863b995eb4c040337e801a0d0743676a7729f1b6dd5cc1f025226586d85:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NGI1ZTliN2RlMWU4YmQzYzE2YzBlYTBhMTliZWY2Nzc5YjgwNGVhMmVmYTljMzA0NzgyYzdjYTg3MDk1ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMGY5YmE2NmFiM2QwYWU5YTEyY2M3ODc1YWUzN2Q0MDQ0NWVlN2M4NDdkNzEzMjE0ODk5ODQxMGE3NDBiNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmYTI2ODFkOWUyODY4NmFiNzJhYjhjMjVjZmE4OTAyYmJkOWFlNWNiYjgwZGQxMjU3ZjdkZjgwMGM3ZGViMDMifQ"
         }
       ]
     },
     {
-      "id": "claim_feb56c385525463e985cb61f6d84b4e2",
-      "statement": "render_line, when the update-notice segment is enabled, reads the update cache once and calls update::refresh_in_background, which spawns a detached `claudebar update --check` child at most once a day without blocking the render; the cached latest version (kept only when strictly newer than the installed CARGO_PKG_VERSION) is passed into RenderCtx as ctx.update. The update-notice segment is a pure formatter that renders an up-arrow badge only when ctx.update is Some, so segments never touch the network.",
+      "id": "claim_19b37f8b00c44e22979c9592a7d716fe",
+      "statement": "The float readout is a plain-text, ANSI-free one-line summary written to a file, reusing the exact same Segment implementations as the colored path (no second render code path): it renders the segments named in float_segments with the ASCII style (icons off, ASCII-only glyphs) and then strips ANSI color, so the result is stable regardless of the configured theme/style. Unknown segment names are silently dropped via SegmentKind's kebab-case rename mapping, empty segments are dropped so no dangling separator remains, and parts are joined by float_sep.",
       "evidence": [
         {
-          "resource": "repo://src/render/mod.rs#L114-L131",
-          "version": "repo-lines-v1:sha256:a427b0f7085853400d468211cc448b540028a626283c323f6aafe74372086f80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YmI3NTdmMzU2Y2JiNTVlNDc4MzRjMmU0MTBkYmE4ZjRmZDk0YThjYTE4OGQ3YmYzMGJlMzEzOGNlZjIxNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwMTBkYmVmY2E1NmMwY2UyYjZlNDJkN2I4NGZhOTI3OWE3ZTM4YmRhY2M1OTY3NzEzYzczNWNmMjgxNjQxMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMzM3MTZjYjRiY2U3YzAwNTkwNWE4M2E1MTI3NDI4YmY1NDUyZWIwNjhlYWIwODdjM2ZiNDRhZGI3ODViNjkifQ"
-        },
+          "resource": "repo://src/render/float.rs#L29-L83",
+          "version": "repo-lines-v1:sha256:d4e1f2908de970c94de82f9972fce52e4ac377ce9b5315ce555d0a4f7798a6f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NjNhNjZkZjFkNjgwYmE3NzY2ZDYzYjc0ZjczNzM1MjQ0NWY2YjA2NTQyODdlNTVhZWRhNWY0ZGNiMTJjZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNWM5ODNkOWQ5OTE1ZjEwMGMxMGEyZmZlYWNmN2Y2ZGU3NmNmYjkwYWRkZTFmMjM0ODVjYzI5MjgzNjJiNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMDY4Y2Y5ODQ5ODdmM2ExNWJlYWU5OGNlNzdmMjZkNjdkMDYyOWQ2MjYzYTZhNmU4ZGExOGJlM2M0N2IxNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_326dd8b87e02417a95a76d64cfba5253",
+      "statement": "emit_float resolves the float_file path (expanding a leading ~ via $HOME; a ~ with no $HOME skips the write) and writes atomically: a staging file in the same directory created with create_new (pid+counter loop keeps concurrent writers from clobbering each other), sync_all, then rename, following valid symlinks and preserving permissions. It is best-effort — any I/O error is silently swallowed so a float failure can never break the status render.",
+      "evidence": [
         {
-          "resource": "repo://src/render/mod.rs#L31-L37",
-          "version": "repo-lines-v1:sha256:e1d788dab60aaa13e4730189fd4ea6d8b3686dd2d693d3fe4f6f0079ead13a79:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M2ZGI0ZjY5MjY5ZWVlYTM1MTY3MjA2MmNhZTBmYTQ2NjZjZGMxZjgyNTg3NjY3YWFiY2MwZWFhNjdjMGNlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5ZTEyNTQ2NDI1NTc2ZDNkZWFlOGM5YjlkYmYxMjhkNWQ2ZGRhZjVkN2ZlODU3OTM0OTI3ZGVmZmEzYjlkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQwMWYzNjM4YmFhODRiNzJkMmVkOGYxZjk4NTNmNTE3MTA0OGExZmY4Yjc3ZDYxZDBmNWYzYzUwNTViZTkyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNlNjVkNTQ5YzI5NzU0MTIwYjZmNDIyODhlMTg1MTUwMjQ2NTMwMzFmMzBmZjIwMWExZDdhNTE2YTcyNWQzZSJ9"
-        },
+          "resource": "repo://src/render/float.rs#L112-L200",
+          "version": "repo-lines-v1:sha256:2fa42b9c6640a0282611d0383f6f5c7aa02d8a5013932a72a3485d25dd1b5262:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTVmZmEzZTA5NWRmMDViNmIzMzMzODcxYWJhMWMxYjNlMjVhYjNkYmYxZDQ5MmYxNTRjMmNjMmIxMjJmNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiOTAyM2E1MmRkOWZlNzFjNTQ2NDEwOTA3ZGUzMmQ1MWRlMjEyZDQ0ZDY0YTMyMTIzMmYxMGQxYjUzZjQ1MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYTEwMzdmMDcxOTYxZmIzYjEzYTdkYWZmNjlhY2MyYmFiODEwZmU4YmRhMTZhMmIyMjcxNTU0MzcxNGNjNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a2b13c21da74d919d993c2ad45177df",
+      "statement": "strip_ansi removes any CSI escape sequence (ESC '[' then parameter bytes 0x30-0x3F, intermediate bytes 0x20-0x2F, up to and including the final byte 0x40-0x7E), so it does not terminate only at 'm'; a lone ESC not followed by '[' drops only itself and its single follower.",
+      "evidence": [
         {
-          "resource": "repo://src/segment/update_notice.rs#L13-L25",
-          "version": "repo-lines-v1:sha256:92c869fb9c5ce327c3ac5793fbcc816adf14e14c9b65b7091575ab2add54ad32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjOWVjOTEwMWJkODc2MzFmZTZjZjAzYzMxMzIwYjBlOTJlNzU5Zjc1YWYzZGNmNjdmZGIwYjJkMDQwZjk4MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmMGMzNzdjNTM4MDFkMWVhMjEwNzZmNWRmMTJlOTQ2OTM4ZDI0MjFjMjkzZThlOWNkMjI3MWM2ZGJlZTRjZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MjE2MDRiMzVmYzQwYWYwMGNiYTRlZWEyZmQ1ZTJjM2FmMTg2M2IzOTExODVkN2JmNGJiMDllNzJkMGM4YjMifQ"
-        },
+          "resource": "repo://src/render/float.rs#L90-L110",
+          "version": "repo-lines-v1:sha256:17ba943f9966836384d5540d18e8be3fdec43f572926165efa742e08bb8edc46:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNWFiMjM1MTMwZWFkZmE0ZTMzOWRhMmEyZDI2YjU5ZmNjN2NiNzcyZDc3OTJiMmQ3ZWY4Yzk3YTFkMzdmYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMDNjZmJkMTg5NTJiNGJlZjYxMzI2ZjQ2OGQwOGZkNTkyZTc5MTIxZDFhZWJkNGMzOGUzMjU2MmVkYzI4ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZTc0ZThjMWZiYzc3NTBmMTU1OWFkZjI5NmVjMjJkM2NjZWY5ZDQ3MDAyMjYxMmYyMDU1MWI2Y2JhNWU4ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjYWZkMjA4NzA4OTQwNmQ1NGFjMjMzMTYxZTAzZTQ0NjAwNTI0NGY5Mjc5ODc5MmEzOTA2OTlhYzViY2VlNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a175c366a0de467da832f08eab702109",
+      "statement": "render_segment has a special live branch: Burn and RateLimits render via their render_mode(ctx, out, live) methods so that sample/render_with calls skip recording side effects while still rendering, while every other segment kind goes through kind.as_segment().render(...).",
+      "evidence": [
         {
-          "resource": "repo://src/update.rs#L296-L331",
-          "version": "repo-lines-v1:sha256:70b13e8418820e3534bbbc8dd7d02b607a90cb80dddfe22c8b18493e3447ed03:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNGQ1NDY1ZTQ2MDIyMDBiOTQ5OTcxZmMxYTE5ZTkzOGFlOWViMWMwMWZmYmVjN2UwNzkwOWE4MjEyNDU4ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YWFhNjcwNjRlMmYyNDEwN2JjZjRiY2UyOTFmMmQwYzgwYzUwMjZmMDc5NTdkY2NlNGVkODJjOTJkNDNhZTkifQ"
+          "resource": "repo://src/render/mod.rs#L108-L114",
+          "version": "repo-lines-v1:sha256:dd50fdfd8a56a74bf2b0c667c540029f3cc8ae71d56e059dfc3c39ec2fc902ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJkZmMxNWMxNWZmMDM2ZmNmZjNjNWNiZTc1MzI5Njc0YTA2YzljNjUwNDRkOTc2MDAxODMyZjEwMDE4MTRmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ2MTIwZTBjNWE0NTVkOTQ4YTU2N2RjMWQ1ZDlhOTFlMTRjMWI2ZWQ2YThlY2E4MWJkOTcyMzBjZGI1Y2UxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTk2ZjhjYjA4M2ZhODAwYTRkY2QyOTY5NzIyZDdiOTI2ODZhZGQ5ZWJlMzY1NTQ5MmZhNjcyYjFhN2NlZDI0MiJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-29T00:17:43.706Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T13:14:26.108Z"
   }
 }

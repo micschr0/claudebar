@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d112dd2f1de9412126ba646dc396cb4bf150e9a064b382045b54ef898df68cc7",
+  "claims": [
+    {
+      "id": "claim_1bf98767fc324a6cb90146749632a4a1",
+      "statement": "The byte-exact render matrix (tests/render_matrix.rs) is the regression net for behavior-preserving refactors: it renders fixtures under every theme × style × layout variant with all twelve segments enabled and byte-compares the whole table against the committed tests/golden/render_matrix.txt, regenerated with UPDATE_MATRIX=1 cargo test --test render_matrix. It deliberately covers the gaps render_golden.rs leaves (burn, clock, dev-context, update-notice, the auto wrap path, and five of the eight styles).",
+      "evidence": [
+        {
+          "resource": "repo://tests/render_matrix.rs#L1-L39",
+          "version": "repo-lines-v1:sha256:bd6cde7315bbcc4afc612a3ca9d9813bb5187f71bf7b73c367b421c6a3a37000:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MTVlOTY4ZDQwMjk5N2MxMTEyZWM3ZGQxODFkMTY4ZDYyMGMwMWM5ZjE4ODE0YmMwZjllM2U0ZTIwYWZkNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNTNlZjJiNmZjNWJlNGNmNjFhM2E5ZjQzMDFiODVkYzkwM2JhOTE1NzUzZWJhODYxNGI3OWJhYWNkMTVhYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTY2Yzc1ZTkwY2Q4ZTg2MGQ0ZTY1NjJhYjVkMTI2MDA0NWJkZDM4ODFkMTI4Zjg4ZDU4MmU4ODE0ZTIwYWUifQ"
+        },
+        {
+          "resource": "repo://tests/render_matrix.rs#L111-L133",
+          "version": "repo-lines-v1:sha256:df0910846645e224198b492cbe99551aaed3a493b6f600b0895de0b667df28b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNWU1OWQ2NzMyNmE3N2FlNDg2YzI4MGExZTI2ZjFmZjU0M2ViMWMyOTA1ODZlMWJjOGYzZjQzMzRlNDYwZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ZTU5YmFkMTUxZTU1YWFmOWRlNjVmZmE5ZWQ2NGMwNjhjMTU2YmY0ZTA5OTI1OWMwNGZjOGJjMmVlM2E2NTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4M2ExYzg5ZDBmMTE2Yjg0NjgzYWYzOThlNmE4Mjk0MjFkMjk3ZjY0MzM5YWJiY2E1YmU2MGViNGRiY2M5NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5OTA4MTQ0OTlmZDI0ZjZlMzgxNGJmOWE5NGE5MGI2M2MzY2FhZjkzYTUwYzhhNjY1N2I5NDNhZTBiMTc4YTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3deb04041d4480ea9d021f786a86340",
+      "statement": "The matrix splits the naive 7168-row full cross product into two sweeps — a structure sweep (every fixture × style × variant on one theme, 14×8×4 rows) and a palette sweep (every theme on the segment-richest fixtures typical/dev_context/over_limit_5h in powerline and ascii styles, 3×16×2 rows) — dropping the table to 544 rows so a diff stays reviewable while retaining defect detection. load_fixtures asserts every PALETTE_FIXTURES name exists so a typo cannot silently shrink the golden.",
+      "evidence": [
+        {
+          "resource": "repo://tests/render_matrix.rs#L108-L192",
+          "version": "repo-lines-v1:sha256:7cbcefd43192f0d6271b9a0e6155ed8c9600e3296f8821961cc6f0e744b75d5e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYTUwMzhkNGY1YWUxZDExZDk3MmU2YzQ3MDg3NTcxNzNiYmFhYTUyN2JkZDc3ZTNmMTg2MjI4ODc0MTQ4N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmOTdkNDVkYTg4NGNjNzk5NjExODBmZTAyOWEwNjJmYzlkMTc0MzVjZDc2NmE1Y2ZjN2I1YTgwZGFiOGMzYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjMTc3OWI2ZDZlZjI5OTBlZGU1YWY0NzI5MjcyNDI3MzA3YjJlNmE2OTMwODk0Y2YzOGEyNjcwOWZmMjNlNDMifQ"
+        },
+        {
+          "resource": "repo://tests/render_matrix.rs#L205-L225",
+          "version": "repo-lines-v1:sha256:7fa3318e4616b92b2fd966ebb31732895ab219e48af7c768a0872d3dbc87d632:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NWQ5YzQ0YjVhZDU2ZjhjZTBkMzFkN2IwZjQxOGFjNGM1YzJiZmQwY2NhMWNmMDJhNTE5YTdjMWZmZjgxNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZjAwNzE1ZDQyYmFlYmJjM2VjN2I3MzljNmRmMGY4NGE3NjQwZjhkMGZhMTA5NmFjOTBjMmJlZDU1NTY2MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNjViYmJjMjUwZTFiNzIyYTZhNTA3MDI5ZDEwMDZhZjc2MDY4YmQ0NWQ1OWEyMzJhNGQ2YzUyZGE5MDczMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzZjkwZThjNWYwODEzYzRiZjRkYzU1MjUxZjU3YTI0OTkwZjc1MjNiMmYxNWRiMGU1MGMwNzQ4ZmM3ODFmM2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04138c854900485785d4a46148deebd1",
+      "statement": "The byte-exact tests pin nine ambient inputs that otherwise vary per machine or run: FIXED_NOW=1_899_990_000 (just before the fixtures' far-future resets_at so countdowns are positive), FIXED_HOME=/home/me, FIXED_TZ=3600 (non-zero so offset-dropping bugs show), clock_mode pinned per variant (auto would read the machine's LC_TIME/LC_ALL/LANG), COLUMNS pinned per variant (auto widths 60/100 below the 128-column widest line force the wrap path to execute; unset it shells out to stty), CLAUDEBAR_BURN_FILE seeded with a five-sample rising series, update passed explicitly as version 2999.1.1 so the badge ignores the machine's cache, CLAUDEBAR_LIMIT_SYNC_DIR redirected so a stray real store cannot leak in, and LC_ALL=C as belt-and-braces.",
+      "evidence": [
+        {
+          "resource": "repo://tests/render_matrix.rs#L18-L39",
+          "version": "repo-lines-v1:sha256:975576a737c02c52003f7fb7f17e529eadf0299abd8a8451c89aaa385385f3d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNjU3MzdlMDcxZjlmYmNkZjU0YjhhZDM4ZTY2ZTRiNmYxZjlmYTFjMDFlZDZhZjlkOTY2NGQyMjJhOTY0MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNTNlZjJiNmZjNWJlNGNmNjFhM2E5ZjQzMDFiODVkYzkwM2JhOTE1NzUzZWJhODYxNGI3OWJhYWNkMTVhYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExYWM4MWUyMzQxYjE0Y2M3YjUwNWUyM2Q1NjI1YWRjYmQ3MjhiNzRlZjE4OWYyZWQ5MDM4MjhhMjQ4NDYyN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTY2Yzc1ZTkwY2Q4ZTg2MGQ0ZTY1NjJhYjVkMTI2MDA0NWJkZDM4ODFkMTI4Zjg4ZDU4MmU4ODE0ZTIwYWUifQ"
+        },
+        {
+          "resource": "repo://tests/render_matrix.rs#L226-L255",
+          "version": "repo-lines-v1:sha256:4abc3becd097a83c2004de4c5158cd94ed3b7c90d1c853814343f8d188399fe2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MjhmOWFmMWZmYjliZThmOGFlNzY3ZDI3NmNjMzY4NzcwNDkxYzUzMmRjM2Y0NzY4MWFkY2JhYjFlNTFiZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZTk1NWY0NGYzMGJhN2I5MTEyOGU5MjNmMTM1YmVkMjc3MWYxNTRiYmExOTdlYjMyNmQ3NTQyODA4ZTNjMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmMDI4OWI4YjIyZDA0NmIyZjA4MmVlZGU2ODhkY2MwYmQ3ZDVkNjRkZWQzZGE0YjI1MDMzMmE0Y2VjMGNlNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmMjNkMGNiMmZmMjYwNTk0OGIxYTViOThhYzlhNWI2NjYyZmEzMDM0NjA4MzRkYmYzMDMxNDZjMmE2MWFiM2UifQ"
+        },
+        {
+          "resource": "repo://tests/render_matrix.rs#L40-L77",
+          "version": "repo-lines-v1:sha256:54d0b72aaadf2ff92103d23849956614d5b887867d3efde8c3c0564cf2f97f1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZmI2MWRlOWNiOWQ2ZDE1OGUyOWYyNjZjMjliOWFkNTYzYTMxOTY4NDg1ZTNjMGUxMWViZTk4MTJjZGVkM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNGYxZjRhNzU3NjNmZDM2YmExZGZhNTI3OTMxMzg4ZWNmMDU1ZWM4NjI3ODU1NDUzNTcwNDA1NmZkZTNhYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3OWUwZDI1NjhiZWMwNjk3NzdlNjhhYjhiYzkyNTViOWVjZDBhZDFmNmQxZDE4M2Q2MDFmYmExY2YxZGE5MWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a326a0a6789f44f48c5f846efbbed330",
+      "statement": "Two matrix preconditions can only be asserted, not pinned, by check_preconditions: /tmp must not be inside a git repository (fixtures/no_git.json points cwd at /tmp, so the git segment really shells out and the golden was recorded with an empty segment), and the seeded update version 2999.1.1 must stay newer than the running binary (otherwise the update badge vanishes and every row changes for a reason unrelated to rendering). Both are silent-wrong-answer failures otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://tests/render_matrix.rs#L297-L335",
+          "version": "repo-lines-v1:sha256:33b0f94c0fd789783764b33b6f4e473ec1b22f7fca36d5bed4a19d151f274a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZjlmMzkxYTRlMjRjNzYxZmRjYmJkNTQ1OWRiZTQ4YWY5NDhjNzZmYmViMGMzZGQxNGRhOGI1MTdiNjBhYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOTAwMTVjY2RjNzI1NTYzZTgxYTJjNDBkMTIyNTIzZGY0NDQwMTM3MDMwMzhhMDlhMmFiZWM3YzdlMzlmYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NjQ5NTIzOGM4OGJjYzBiZmNkMTNiMzI3Y2FmODQ4MmFkYmU2OWI1NTQ0OWYxZTMxZTBhN2JhOTk5ZDgyOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YzhlZTQzZmZkNTVmOTQ4OGJjYmJkYjhiYTE4NzY5MjY4YTIzMmIyNDBiZjVmYzc2NDdhYzM5MzgxNGNmNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e536d96bdbdf42a49021c74eec828a9c",
+      "statement": "render_golden.rs produces full-line insta snapshots of every fixtures/*.json under the default config (Tokyo Night + Powerline) with a fixed clock and $HOME, rendering ESC as `e so diffs are readable and any raw ESC from host strings is provably absent; golden_matrix snapshots all 16 themes × {ascii, powerline} against typical.json under distinct suffixes, and golden_dots_style covers the dots style both other suites miss. Snapshots regenerate with cargo insta review or INSTA_UPDATE=always.",
+      "evidence": [
+        {
+          "resource": "repo://tests/render_golden.rs#L1-L45",
+          "version": "repo-lines-v1:sha256:2731aef4b0ea67056c983d101753b15665cfe70fa93831c266b7d318bbeb0224:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MGU0ZjM0YjQ0NGQxNDI1Zjk5N2Q2NmNmNzgyMzgzOTllYmJkY2E3ODhmMmMwNGJjZDlkODQyOTY4ZGUzMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNTNmZjRkYTI1ZmIyNDIyZmFhZTQ1MWU4MTIwZWUyZTdhNGE4Mjc0YTBlYTdjMGZhNmEzMGUwYmE1ZTRhMzkifQ"
+        },
+        {
+          "resource": "repo://tests/render_golden.rs#L79-L107",
+          "version": "repo-lines-v1:sha256:b20821b5a8a3d6d325dd9e291d31ffa336b700e051677fc6b1140c55b73437c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMzQ1NGViZWExODllYzM0ZWU5NWU2NWI4YzA2NmEzMzczYWE2OTAzZGQwY2E2ZGRhOWZmMDdkZDgyZTYyMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4Y2Y4NDQyZGFkMzZlZDIxNzJiODM5ODg2Y2QxMDgwNzM3MTNiM2ZjNWRlNTg4ODcyNzI4YjljZjU3MTVlZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhYmYxMmM2YzM1OGUzMTk1NTM0MWNhMmFiNDA2ZjU3YzQ5OGIyYzlkNmExY2MyNzUxNDkxZDQ0ZDhjNzk5ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_44e959577d144a35969ff9d05d2e5ebe",
+      "statement": "injection_no_control_byte_leak renders fixtures/injection.json (whose cwd and model.display_name carry ESC/BEL/CR/LF), strips only the renderer's own SGR runs, and asserts the residue contains no ESC/BEL/CR/LF — the end-to-end anchor of the sanitize::strip_control contract.",
+      "evidence": [
+        {
+          "resource": "repo://fixtures/injection.json",
+          "version": "repo-file-v1:sha256:4167177475ab04598d052b1de9279bcb91f18f55bcdc8bcc535aa9d325d13610"
+        },
+        {
+          "resource": "repo://tests/render_golden.rs#L109-L157",
+          "version": "repo-lines-v1:sha256:86cc30fa2a9cec732d76ce19e31e0008b77b966d510cc30445dc9224945a87fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNGI2ZDRlODI1Nzc3NzVhOWI0MGQ3ODdlMGY1NDNjZWFlNzhkZmU5ZjQ2ODMyMmY2OTU0MGUyYzFhMmViNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MzA1MTQ2ZTZjZjkzN2U0MmUwZTNmMzM4MjhiOWUxZjViMTkxODdjYWIyZTE1OWZkNzBkM2VjNjE5ZGVkYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMjFmYWYxZDhlMzA5OGI0NTEzZTg3NmJiY2IwMjA2MGVkOTE0OWU2YmU2MzBkNzBiNzM4NDcyODE3MTI1MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzZjA3Nzk4YzdhNDkxZjRkZmMxNTVhZDgzMWU5ZGI4MmQzNmM2YmZlMzI4YzRkMzdmMGFkNGRhZGVmYzE5MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b89a3609bd51462fac98929720dc959c",
+      "statement": "The fixtures/ directory is shared by the goldens and the live TUI preview: src/tui/sample.rs parses six committed fixtures (typical, over_limit_5h, no_git, no_effort, dev_context, weekly_at_50) into the preview strip so the preview is byte-identical to what the hook would emit for that input. Fixtures whose cwd is a non-existent path produce no git segment, keeping snapshots independent of the checkout's own git state.",
+      "evidence": [
+        {
+          "resource": "repo://src/tui/sample.rs#L1-L57",
+          "version": "repo-lines-v1:sha256:64a6a3ce252a6059ac4e1dc7e48e76036a8896ece99fb55bab77092044fa20fe:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MmZlZjBjMmIzYTFlMTM3ZjMzMzhhYmZkMmIzNDYzNjVlNTg2ZGU2MDM2NDNlZjZlZjg3ZDhhNDVjOThkNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/render_golden.rs#L10-L14",
+          "version": "repo-lines-v1:sha256:76c0cf92c93a3e752db7b2695e22f9f8314ad03fc63564c728588604870908dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZiYzdhZjUwOWVjY2MzOGE4NTkzMWVkZGVlYTRiNTAyYzA3NWIwYmRiODMxZWY2OTNlN2IzOGUyNWJiYTVlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTRmMzcyZjY0MDAxYTM3ZDg4ODI1MmZlMzE4MmY5MjAxOTE0ODRiMjBkMDgzMmNkNzUzYzI5MThmNDk3Yzc3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d827032cbd90458a9ef7fb1c3d0dcfcb",
+      "statement": "The registry! macro in src/lib.rs generates each theme/style registry's NAMES slice and get() from one list, and its generated registry_tests assert every name resolves to a distinct value (guarding against the historical `rounded` bug where a missing match arm silently resolved to the Powerline fallback) and unknown names fall back; themes additionally assert bar_ok/bar_warn/bar_crit are pairwise distinct in every theme.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib.rs#L40-L78",
+          "version": "repo-lines-v1:sha256:1039ae2a43d1f34637d74dd30dd07a670bf363b7fb3aa2bbae20ad5499918a91:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMWU4YjYyZTMzYmM0ODQxYzg2YTUyYmJmZDQyNGFlNDFlMGJiZWE4MjQyMmQxMGUwZDIwYjlmMzA1ZmI0MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNGZmMzQ0OGZhOTkzZWIyYWU3YzkxMjVkMTMwZDdjZjM1YzM1MWFjZTZiOWY5OGEyZDAzZTIzNDY4ZjczNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYzg0NzM0YzY3Njg3ZWMzYWUyZTFiYzliMmJlYWQzYjg3NmU2MzAxMTljNTIyMDIwMTc3MjUyNmExYzU4ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NzJmY2Y0M2M5MTI3ZWI5ZjdlMWQ5YmIzZTc0OGM1M2I3YTU3MjRlZWZjZDBjZmU0ZjU5NTU4MTJkOWUxODcifQ"
+        },
+        {
+          "resource": "repo://src/themes/mod.rs#L440-L453",
+          "version": "repo-lines-v1:sha256:050e54e920e2ae75cfa06331a99381e2d7012cfacb50f8bc71fc4fe0f04734a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNDc3MmJkYzhkNDkyMjMzZTY1OThkODRjN2EzYzFhMTU4MjRlZTQ4NWU2NzlhZWJlYzkxMzRhOTkzOWE2MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9b68fe7b3c4497a9f5bbbfbf6ad5068",
+      "statement": "cli_main_dispatch.rs and cli_smoke.rs spawn the actual binary via env! (CARGO_BIN_EXE_claudebar) and assert exit codes plus expected stdout/stderr across the whole command surface: render with and without stdin, init --print/--force, list and list --list-segments, sync round-trip and write-failure preservation, doctor, completions, help/version, edit, setup, and update --check including offline cache recording and many-betas/missing-stable channel handling. Unknown theme, style, and segment names warn on stderr and fall back instead of failing.",
+      "evidence": [
+        {
+          "resource": "repo://src/main.rs#L66-L95",
+          "version": "repo-lines-v1:sha256:403f97666d8e5d83f17f87782de06d0ec6b8dac6b8587ea2f46d367a9daffb3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZmVkMjc0YWE2NjQ2MjAzNGZkYWQyYzQ5OWFhNzE5MzNiMDEzNjM4YzNhN2I3MWIwOTk3OTA0YjA4OWJkOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNjJlYjdlNjAwNzBiZmE4YjM1MzY3NDc1ODRkMjE0ZTA1YjkyOWUyNTZmYWMzYTRmNzIzYTc2MjEwYjhmMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwYzM2MTBkMmUwZWVlOTliNWM1MDY0ODIzYzQ2ZWU2YjIyMmI0ZTA4ZjQ4NzAwNDk2ZDJmYjFmNzc1ZDliZWEifQ"
+        },
+        {
+          "resource": "repo://tests/cli_main_dispatch.rs#L1-L26",
+          "version": "repo-lines-v1:sha256:38bfe28ef194b9ae9f3c041b077a90048aa5c76fb1db063555858ef8b524b8b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZWVjNTc1YWM1NzE4MmU2NDQ2OTAyYzU5ZjMwOGJjNjczYTA0NTRkYzExMGZlNTM4ODRlM2RhMDU0NzIwOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4N2QxODUzOWY2YmJjOGYyYjEwYjZlMzQ0NDE3ZTkzNGMwMDRhYjY5MjY3MGNjOTlkMzExN2JmZWE0NWViOGUifQ"
+        },
+        {
+          "resource": "repo://tests/cli_main_dispatch.rs#L556-L686",
+          "version": "repo-lines-v1:sha256:cad21677d48d7b1256cea99dc74d2e8b88f4e26bf12154e2c5e723682f3bdfc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhZTg4YWI0ZTY1Y2U0YzY0ZThkY2JlY2NlYTlmNWI3YjkyNzc5YmNiNjFiOTA0M2FhYTkwMDU5YmY5NTdjNjUxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2YzYzYzM0MzliYzQyMzA3ZTc5MGI0MTVmZmI5ZDExM2M2NWI4ZTMxY2Y5Yzc1NjZkZjRkZWI2MWQ2YWZhMjlkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlY2ExZTNlYWZiYTVjNDhjZGJjODhkYWFjOTcxZDU2YjMxMjU3NDNjMmIzMTAyODRiY2Y3ZWM1OTkwMDBjMTM3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5YjU0NzdmZThhYWRjOWRiMjlkYmJmMTgxMTZmMDdmZjU4ZmYwYjBjNTU3MWIzZTBkNmJiNWI2YTdmMDM0MWQzIn0"
+        },
+        {
+          "resource": "repo://tests/cli_smoke.rs#L1-L62",
+          "version": "repo-lines-v1:sha256:76fe08e62815863a2cdc07137f5d05a229bf8382f73fec9b8c87a39a088d4d26:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NDNkZDBlN2QxNGVhNmY1NDc0OTQ3ZjAzZjE1YmIxMzJlZmRlNzE3NDljMTNjNjU1NzIzZjI5OTA4NTM4OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c4bafb0e0e647f8a322f5f89b7a8ccb",
+      "statement": "cli_config_commands.rs stress-tests setup/edit shell handling and file safety: the file-size limit triggers a failed commit that preserves the original settings byte-for-byte with exactly one 0o600 backup; settings and config files get private umask-dependent modes; the Linux acl_tests module and macOS backup_suppresses_macos_acl_inheritance pin that backups never inherit a target's or parent's ACL; binary paths and config paths with spaces, apostrophes, $, ;, and --flag are passed literally; smoke/setup write no render state while a live render records burn samples and both rate-limit windows.",
+      "evidence": [
+        {
+          "resource": "repo://tests/cli_config_commands.rs#L121-L217",
+          "version": "repo-lines-v1:sha256:1b4bedb1b037c600d604fc6a79d25a4b82553366efc374beefbcf8c457db7928:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMGU1OTc3ZDdhYTYxZDkzZGQ0MTczZjllMjc4YzY5Nzk5NzhiZTRjMzkxZDBjNTRiZjc0YTEzMjQ1NTRmYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMzAzMjhhNGZiZjhmNjY4NmRhOGM4ZjFmYzA0ODE4NjFkZTZjMTgzNDZlNGI3NTdjYjZkNzc0YmUxZDBhODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNzJlZTgwYjMyYjgyMzRjYzEyMTNhNjdjM2ZhNDM5OWFmZDYyNmU1OTQ4ODE2MTU5M2YwZGYzNDliNDM4ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ZWU2NDVhMDM1NGVhYzNmNjFiZGU1MjNlOTBmYzQ1NTM3ZjNlNDY2NDg2YzQxM2I1ZmU2ZDVjZWZmNmFlMmYifQ"
+        },
+        {
+          "resource": "repo://tests/cli_config_commands.rs#L251-L380",
+          "version": "repo-lines-v1:sha256:342ccdaae0b89c65e1677b2ad69c361b507c899224a8a4afbda0a5fe26cbe35c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZGI5OWY2YjZiNWQwOWUxODhlN2ExYjRlNjU2NWZkNTczMjdiMGRmYWE3ODc1OGUzNDVhOThmYTQ3ZDZlZjY4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjNDhiYzJkMWQ4ZmYxM2Y5NTNkZmU4M2MxYmY5YjU3MzIzZTVmMTgwYTZjMmFiNWNiYWY4Y2E2MzMxZmJlOWNiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlMDFjZDMwOWY0ZTEyZmUwNzRjYzM5NGQ2NGEwMDMyMDQ1YjE1ZTczZGM4MTAwYjI0ODU1MTVmNWE0MzkxYzVjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzMDBjZDg2YjE4OTk0MWI5MzZhMDFiM2I2ZTkyYjlmYmFjYzAwN2I2M2ViMDkzYjIwYjM4YjA0M2MzZjMzM2I4In0"
+        },
+        {
+          "resource": "repo://tests/cli_config_commands.rs#L42-L88",
+          "version": "repo-lines-v1:sha256:b2b77946d2984c629344978db4b748afb2edca3051480c746e351d7bc87a9ba2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmM2MyNDBhYjRmMDBjNGJlZDgxOTUxNzQ4OWM4NDU3ZGMxZTNmNmEyNmMwMmMxZWQyMGUxN2U0NGRiOWQzYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNTU1Zjg1MjJjMzk2ZDEyMzAwNzhkMzI5ODc4ODZjNTdkNDA3ODFjOTJlZjkxMTRmOWJjMTk0NTc1YzljOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NmJkNmRkZDEzNDI3ODdiOTMyMzYyZmY4Y2Y1ZjgxYWQ1MDYzNzY3YWQ0YTg1NTM0YjAxY2VhZDllZjE4YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OTM3Njc5MWU2OTQ3NmY3YTA3MTg5NmRjMjViOTEzN2VmODQyM2UzZTk2MzQwY2NmYWMzMzIzZDQyY2E1MWUifQ"
+        },
+        {
+          "resource": "repo://tests/cli_config_commands.rs#L540-L651",
+          "version": "repo-lines-v1:sha256:6e5c6c592afc69305c4a29578c61a74ad6464af09e4aad2336120c787d546270:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4NGU0MjA4Y2Q2ZmZiOGM0YTM1NDdiMmY1NGFkYTE5OTc4YzNmMzY1ZTc4Zjk1MDJlZjUxNDVjZGQyYWE4NTQzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MjkzYmE5YzJkMmYyOTJmNThlNDJiNjg0ZDQyNTg2ODNhMzJiZjkwYmViNzhjNjkyMzkyNzlkZTZkZmY4OTI4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e86827375fd45298932996d54eb1c88",
+      "statement": "The bats suites cover shell-level behavior: install.bats sources install.sh directly (whose main is guarded so sourcing does not install) and tests detect_target mapping, release JSON parsing, require_github_host host trust, checksum verification, and pinned-install fail-fast; demo_repos.bats asserts the deterministic per-repo git-state contract (branch, ahead/behind, modified/untracked) that README screenshots depend on, including idempotent re-runs; scripts.bats syntax-checks scripts/ and pins gen-gallery.sh's fail-fast guards. CI runs bats tests/*.bats and the networked install happy path lives in .github/workflows/verify-install.yml.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security.yml#L64-L75",
+          "version": "repo-lines-v1:sha256:41a53dd74a867c6482068ab93aa9fb433ddbf56b79e86cd1880755358e1176bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NGY0NjM3MzZiNDBiN2YwNzZiMDJmOTY0MWQ3NmRlMTIwNDJkMDA5OGVjMGE4YTAwNzQxNWEwNzdhNDZmYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZjQ2NzkzMzkyY2Q3ODBiNDAyNjY3N2I3ZWYzMDdkYWJkMmZkYzI4YzI4ZjRlNjM2ZjU1NTAxZTkxZTM4NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YmI2ZGZmMTg3NzEwNDQxZjYxZmNjYjA1MjIxYzljMGJjMjE1NTAzNjYwNDFlOTRmYTQ1N2ZiZmZhODZiZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMzVhYzlmMDk4YmFjZDhkODlhYWYwN2NkYzYwNGRiZmVhYWE4NDRmYjRkMjJiYzIzNDJmZmViY2Q5YmY2OTEifQ"
+        },
+        {
+          "resource": "repo://tests/demo_repos.bats#L1-L71",
+          "version": "repo-lines-v1:sha256:41f71274123093d43a16a31af1ab0bfdaf7e6760efd294ed2fe9497ee769a17e:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDIzY2JjOTExY2Y3NzQxMWI3OWIzOTQ0NDM4ZjJlMTExNDViMjY2MWI5NDcyNDgxZDliN2FhOGJkZGRkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/install.bats#L1-L30",
+          "version": "repo-lines-v1:sha256:7b88283682336b5eeb94320061a214a6f02dea829277ad7fec53037d54eabcc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDIzY2JjOTExY2Y3NzQxMWI3OWIzOTQ0NDM4ZjJlMTExNDViMjY2MWI5NDcyNDgxZDliN2FhOGJkZGRkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NWYzYjdmMzNmYjc2M2Q2YmE1NGY2OTc3OTE1NzcxZjU0YmVhNzRlZGQ1NDYwOThlYmQwODFkYTMyMmJiZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ZDRlOWI2ZWNhYjIxZGQyNzk3Mjc0MWVkYmUyMzA0MjkwZjE4YjlkMzk3OWViOWM2N2I1MDc3MGMzN2Y1OTMifQ"
+        },
+        {
+          "resource": "repo://tests/scripts.bats#L1-L36",
+          "version": "repo-lines-v1:sha256:c002fe4f15c11d88c2fa297885287f911f2b7221345048a365cb1e7e06da3951:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDIzY2JjOTExY2Y3NzQxMWI3OWIzOTQ0NDM4ZjJlMTExNDViMjY2MWI5NDcyNDgxZDliN2FhOGJkZGRkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd81de4a45164958a36bba22e14828c2",
+      "statement": "tests/STABLE-RELEASE-TESTPLAN.md is the manual release gate: it must be run against the exact release candidate (recording version, commit, artifact digest, platform, date, result), a failed required check blocks release until fixed or explicitly risk-accepted, setup tests must never run against a real user's settings, and the checklist spans artifact identity, embedded-dependency audit, native CLI/render checks, config and setup safety, interactive TUI use, upgrade, channels, and every install path including the pnpm Linux/glibc packaging regression.",
+      "evidence": [
+        {
+          "resource": "repo://tests/STABLE-RELEASE-TESTPLAN.md#L1-L28",
+          "version": "repo-lines-v1:sha256:c42c227ad4ca4d0f7178cd01f083c16dc28380059899cc070b9312d517232863:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZWNmMDIyNGRlNjY1ODYyNmNkZGVhZTZlNmYyOWQ4OGJmMGI1NGE3ODc3MmNiZDk4NDlkYTE5NDk5YmFhMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNDA1ZDMyOTY0ZGQ4ZGFiYTE3N2NkMDgzNjAyZjM4NzIzMDJjZjIxOTg1N2M4ZjU5NDllZGNmYWM0OTE2YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzYWYyN2E1NTA1ODEwYWU2NjMyYzYzMWI4YjY2NzA0MWYyMjJhNjdhMzc1MzIwNTYwZDRhNzc4YjhkZDk4YzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e63db7a1fee4607b51e3c102842d0e7",
+      "statement": "In CI the Rust suites run with INSTA_UPDATE=no, so an un-regenerated snapshot or matrix golden fails the build rather than silently updating; the macOS backup ACL test is additionally run on an APFS runner where the filesystem type is verified first.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/rust.yml#L104-L110",
+          "version": "repo-lines-v1:sha256:b6dde1ca25197439bbcac16c12af395af7ab938580a86bfa2e29902b9f754e41:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU4NzMwZTI5MDliNzE0Mzg5ZjU0MDQxOTkzZmY0MzNhMWE0YjcxOTE0ZmIzMDBhZjRiMzcwZWQ0ZGI5ZmFiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGMzNThlNjM5MDRiZWZjNGZmN2Y0YzhjZTkwZDJiZmFlODY3NDVlMzcwY2Q1OThkZjM1ODFiNzlkYzQ0YWFlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTVlZDkyNTVmNzg5ZTdjZjFlZTUwYTQ4MTkwYjk3NTI3YTZjY2I1ZWEyNWFiNTVhYjJmNmMwNjhmZTNmOTBiMiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/rust.yml#L198-L216",
+          "version": "repo-lines-v1:sha256:770bcd9f42072878062c36fcaf7d8eb353ba3f1c827a156b079e0802a4f3cbda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmODYzNjFiNGE0NmFiMjNmYjI1ZTBlNmE4YTBkZDViZmE2ZGY3N2VjMzA3MWI4ZTlhMjEwMzU3ODk5NWRiNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZDlhYmRiYWI5OWRkZTA0NmY0ZDdhMzNiZWZjOWMzMTMwYTAxY2I3NmU0M2RlZTFiNjdiNWE0YmNkYjUwNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NDI0MGQyMDE4ZWQzODFlMzc5Y2QxMWYzYmUzYjg4NWJkMTM1ZjQxMGQzODI3NmI5ZDhjMTY3MDk4ZmExNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T13:14:26.108Z"
+  }
+}

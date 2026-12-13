@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:71c3d7f6a5f9764d54e189d700a3e7915355f73af4fbe78dcb92b0cc32f6132e",
+  "claims": [
+    {
+      "id": "claim_fb5fabc4add04214bb944be1a89f1af9",
+      "statement": "src/sanitize.rs is the crate's module of pure string helpers shared by segments: injection hardening and number/time formatting. It contains no I/O, no environment reads, and no color — only string transforms — so the same helpers produce identical bytes in the live hook render, the CLI smoke render, the TUI preview, and the plain-text float readout, all of which reuse the same Segment implementations.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L1-L18",
+          "version": "repo-lines-v1:sha256:dc3a1d19bb5b4c62e68c74a52471ddf13221efe1f1b6977dbb3aa53455321330:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMmY0ZjkxZDlkMTg4MjhmN2FmMWMyYjMyZWZhZGMwODBhZjFkNzhhZmI1ZTM1YjA5NzA2YTFiMGQ5OTIyOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYzFkOTVhYzllMGRkNjZiYTA1MjZmZTg3ZjNhMTY2OWUzYjQyZjVlNjBlNjQyNTRmNDhmNWZlMzVmYmE3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjOTM5ZTMwMWYzZmUwMDhiNzNkYzJjYmVjOTdkZTA1YjZiYTVjMzIxYzEyOGZiZDliOGU3NWFmMTEyMjlkODIifQ"
+        },
+        {
+          "resource": "repo://src/sanitize.rs#L1-L9",
+          "version": "repo-lines-v1:sha256:c62595c5612a2da59e038cf8bc104eb6eba60d9df46b91675ac663bb3c57e6e0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEyOGZiNDdkMTQ5ZDk0ZTQzM2YwMTcxYTQzOGE0YjQ5ODIyMWI0NDk2MDkxY2ViYWUyNDRmZWM5MzJkZDA5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ2OGRlMTc1MDU0MjkxNzFjZGUyZjRmYTE4NDY0Mzk4MDZiOTJhMDdmZWI0YzM3ZTFhODdkNmUwODhiY2E5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTU5YTRmYWNiOGNmMDY1YmQxMDM0NzMwNDkxMWQzYWI3ZDUzOGMyODk2ZWQ5YTFhZWZiNjk5NGIxZmRmMTBiNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd86efcada744bf9b795524a6427cd03",
+      "statement": "strip_control removes every terminal control character (C0/C1) from host-provided strings while preserving printable Unicode, blocking terminal injection through fields such as cwd, git branch names, model display name, effort level, worktree names, and PR review states.",
+      "evidence": [
+        {
+          "resource": "repo://src/sanitize.rs#L170-L184",
+          "version": "repo-lines-v1:sha256:bc9fccecc2ebfb1caf4861f2ad07628f2cae5910c2a31a40e78058b50deb0075:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Y2Y1ZmMyM2YyYTZkMjNjM2VhNTFlNzJmNWU4OTZjNzU1NWZiYWEwNWNkNWIxZWExODJiZjk2MThhOGU4MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxYjhmNDJlODBjNTUzY2Y2YjMzNmU5YmIzY2Y4MDI4ZjYwNjkxNjcyMjBmMmU2OTkwYzIyNzdjMTUzZWJjYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZWNhNzg2ZTkxM2M1MzU5NDYzY2FjY2M0YzBjYWQ4ZmNkYWU4NzFkNzNkOTY3ODAxYTczZDg3MjgzZWQ0ZDQifQ"
+        },
+        {
+          "resource": "repo://src/sanitize.rs#L5-L12",
+          "version": "repo-lines-v1:sha256:36789860b380c6c500a017d90aece055e7f218a19f489ad6f8cd29d11065b985:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQwODhiMTBlNDk0MmQ1Yzk4OTFlYzEyYWE1MDJlZjMwMDUzZTM4MDA2NzA1N2U4YWZhN2M3N2RhNDA5NzNkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU4MWJjODc1MjU3OWE0ZDU2MmM5ZTQ2ODU0NDEzYWE4ZjlmM2ExOTYxZWE1NTlhYzUwZDRmMWE3YWNhMDU4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGU0ZjE4NTMwMTU0NTk0ZmU2MzdmZDcyMTA0YWJjZGZhNjM2OGJjNGViNjEwZjJlOWQ1NmFhMTQ4ZmUwOWI5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc4ZGU1ODkyNDZhNWIwMjNkN2ZhYzMzOTYyNjI2MjljMDI5NjY3ZjQxNDhlOTllZjAwOTFkYjk4NThmOWM2NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_64ea5964bbf0406b91a4eb8a66932876",
+      "statement": "SegmentWriter::colored emits text verbatim, and its documented contract requires callers to pre-sanitize host-provided strings with strip_control; sanitization happens once at each segment's read boundary rather than at the writer.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/writer.rs#L38-L46",
+          "version": "repo-lines-v1:sha256:7c7c3e3f620e5376b990ff583a152bba36ac499199e147f01be250e6d29ebaa3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQyNGI4MDk0MmI4ZjkxZGFhMmZlOGQzMDNmZmE0NDQ2YTEyNGI5ZDUyYmZjMDEyMzUyNzM4ODg3NzQyODIzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFhYWFlNzA1YjYzMzBiNTY5ZDY3N2RiNzFiNGY0MTYxZDczMDZlZTRiZGYxNGQ4ZGQyODM2NzIyN2IxYmNiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTYzYjIyYTk5ZTYwOTA2NzI4N2JjODg3YzZjZTI1MDIyZGExMjBlYzQxZThhZGY5YzcyMzZhZDZhNjY2Y2FmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk3MmNmMTE4YWY4ZTM1MjM0ZjVkZmQ1ZDFmNzgyMGUxMDhmY2U3YjE1Nzg3MGU2NjhjNDg5NDhiZjZkYTQwMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_77a8035a43ed45e08c45fb4a2525c26c",
+      "statement": "The Directory segment is the sole consumer of abbreviate_path; it renders the abbreviated cwd in theme.dir with a leading space inside the colored run (matching the bash printf layout) and renders nothing when cwd is absent or empty.",
+      "evidence": [
+        {
+          "resource": "repo://src/segment/directory.rs#L9-L28",
+          "version": "repo-lines-v1:sha256:efeae6208ea6cd9751e94b9b46b885877bce47b39bd3bcaaff18aa383230e62b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMTZiMTNiYjUwNDQ4M2M4NTZmNjFlZWY3MzdjMTI5YjExNmQxMDhiMTNkOWVkZjA1Yzc1ZmRhYmUyOGFjZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYmQzYTNlOGQ4MTQ0YTgzOTVjMzE0ZmUzNGM3ZTk5MTNlYWE1NmE3MzQwZWU4ZDA3NDNmZWJhNjBjYjQ5M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_92ab38bace2d4ef2b6fd123dcbbcaa62",
+      "statement": "abbreviate_path uses fish-style abbreviation: $HOME collapses to ~ only at a path-component boundary; every component except the last shortens to its first character (a dotfile component keeps the dot plus first char); leading root slashes are preserved; and the result passes strip_control so an ESC cannot leak from a hostile path.",
+      "evidence": [
+        {
+          "resource": "repo://src/sanitize.rs#L15-L64",
+          "version": "repo-lines-v1:sha256:ecbfa13d154399c5d988beecb76e90697534303a83e630e73f2e0f13c7103833:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMWU4YjYyZTMzYmM0ODQxYzg2YTUyYmJmZDQyNGFlNDFlMGJiZWE4MjQyMmQxMGUwZDIwYjlmMzA1ZmI0MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiNDM0ZjliMjkwNmZjMDFiM2IxMDM0YzYzZmFkNzdmZTk0MDEyNDJjZDRhNTc5NjBhYjNhNDgwOTlkMzQ5NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyZDc0YTEyNzliMTA3NjhkMWIyNzE4ZmZkODY5MmYxZTg2YjI0MjRhNmM1M2ZjYjI2MTAyNjAwYzEyNGRlZTUifQ"
+        },
+        {
+          "resource": "repo://src/sanitize.rs#L186-L213",
+          "version": "repo-lines-v1:sha256:43c33df5a5279b2a024b881e981d40f1c62f462b89a189f29ee56927563dd8d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjN2Y5NDViZGUwZDQ5ZmQ4MzM3MDZmYTMyOGQ4ZDI4NTcxMDM4MDlkNjRhNTM5MTk1NTU3ODgwOTExY2UyZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYzFiNDM5Y2FhMWM1NGFmZmI2YTAwOWExNTFhMTZkN2QxY2YwM2JiMGIzNWYyZDVjZGJjN2IwMTg1NWM0YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMGRiMDQwZjI5MDliZjk3OGZmMGE5NTZhNTVlODNjNjUzNDE4ZGU2YmI2OGY4MDQxZGE5NzZmOGQzZDIyNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMGRiMDQwZjI5MDliZjk3OGZmMGE5NTZhNTVlODNjNjUzNDE4ZGU2YmI2OGY4MDQxZGE5NzZmOGQzZDIyNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_86ef8a9d02bf44ebb111dc8bbc7d2665",
+      "statement": "fmt_tokens formats token totals with one-decimal k/M scaling: < 1000 verbatim, >= 1000 as N.Nk, >= 1_000_000 as N.NM. The integer-only rounding is round-half-up, an in-unit carry stays in the unit (9960 -> 10.0k), a carry crossing the k ceiling promotes to M (999_950 -> 1.0M), and M is the top unit with no further promotion (999_950_000 -> 1000.0M).",
+      "evidence": [
+        {
+          "resource": "repo://src/sanitize.rs#L227-L234",
+          "version": "repo-lines-v1:sha256:38c438a522275b90f2139561600acd573e3bae638a1efaa90c7be3d47a852dd1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiNWVkZjU5NDljZmVhNjc4MjJjZjY5MTEzMjM2M2Q2OGQ2ZjFlMTY5ZjVlMGQ0ZjdjMTRlNWZhMWU2ZDRlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDk4NjA5NDllMjkyNTgwMjI5YmRhY2Y0Y2NlZWU4ODFkYjg0Mzc1NGM5OGYzYTA4ZjczZDQzNjNkYzdhYjgwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQyZGZlYzQ5ZWMxZGUxYjY5YWFiOWUyMDU4YWQwMWExNjZlNmJiZWY3Y2I1ZWU3NmU3NGJiNWYxZjU4MzdhYyJ9"
+        },
+        {
+          "resource": "repo://src/sanitize.rs#L66-L95",
+          "version": "repo-lines-v1:sha256:759667df97c05795e8072fa675a1882256981ee1707170fd8cccc759836e9b85:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YTE4NzMyMDdlNTU2NTExYWIwYmY5MzQzYjY4ZTRjMGUxYmZjMDNlZmU4NzczODAyNGE1OTY4MDA5YWE5ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZTcxMmYyOTU1YjFmNzA3YmQ3NjQ1ZjkzYzNhNWI1NmNlNWVkNzk3MmZjZTNkOGI4YmU5ZmE0NDNmOTI1NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwYzZmMWRlMTJjZmNiYjU4YmIyZDFjNjRmNDcyMTJhNjRjOGNiNWU5MjRjZWEwODQ5ZjQzMzgyMGE5MDdkZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNGIwMWZkODRlNmVlMzQzN2NkODg3ZGU4ODUwNjg3NmJkYTRiN2ZlZTQ1MGM0NWU0MzZkMmYwYTI1YzUzMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae9eeac604c24871b8e4752b2be3e60f",
+      "statement": "fmt_reset formats a future reset countdown relative to an injected now, both in epoch seconds, as Nd Nh / Nh Nm / Nm Ns / Ns; it returns None when the target is missing (<= 0) or already in the past, so a countdown never renders a negative or zero remainder (diff 0 -> None, diff 1 -> \"1s\").",
+      "evidence": [
+        {
+          "resource": "repo://src/sanitize.rs#L329-L336",
+          "version": "repo-lines-v1:sha256:7e1cedcc0cdebc903eff2b3062574f9da4008cdb0b16459da1c28fc74c409130:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWZmYzZiNGM5OTk0ZDI0MGViNmJjYTYxOTI5Zjc0NTNiNmRkZjJmZTQ3ODkxZWUwMGUyYzc1YTY3NDE3NDQ5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://src/sanitize.rs#L98-L135",
+          "version": "repo-lines-v1:sha256:0473ddb632ab57e3eef25ed24c06670e22023ddfd2c055c0478ff4d9da98471f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNGM2OGNlZDVmN2IwMGNhOGRjZGI2ODJkYTE5ZjI0MWVkZjg2YzgwMjk0MTBhOWFiOWRmNmIxOTBjYWU3NTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNGYxYzYwNDBlODIzOTViMGM5NjI5YmM2NDU0MWY0YTJlY2NmZjliYmRhMjk2NDE5MGQyZjkyNGEzOWVhY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNDY2YzA5OWNjNmUzZTBjMjhhODliODA5M2JmZjNiYjNlODE0MDUzMmQ0ZGMyOTkxNzFlYTJiZTNkZTU3MGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3caf848568e4daab5760c8e8df2c639",
+      "statement": "fmt_span renders a compact duration from seconds with a with_days flag: true folds spans of 24h+ into Nd Nh, false never folds hours into days (a 25-hour session renders 25h00m); zero or negative input clamps to 0s. The burn segment passes true for its range-to-empty ETA; the duration segment passes false for session wall-clock.",
+      "evidence": [
+        {
+          "resource": "repo://src/sanitize.rs#L137-L171",
+          "version": "repo-lines-v1:sha256:9a54acfa774e5aa3cf95686e18fa2289345dafb4ca08c2829b38fa5f6347d9f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZDc0OTk4MTU2M2RhOTZmZTUxY2MxZjA0NDc3NWFkNDViNTFmZjlkYjZhYTIyNDMyNTNjODg1YzYzNmZjNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMGFmM2ZkNGE0YzNhMWQ0N2M3ZjQ3MGVkMGQ4NmQ5MGQ5ZGUyMTBhNWViMTQ1NWZiZDk0NDgyYTQ3NjViNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxNTc2Mzc0ZWVkZTVjOTgyNTkyNDQ1NDM2ZjhkMzgxMTJiMDc3NWNmNzFlYzNjYTlmN2MxYjViODAzMGY5MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZTk5NjVjZTRhMzJmOTdmOWYzM2M1NTM4Y2VmOWQxNDY3OGIxNDRkODg4NWQ2NjI5OGE2ZGUyYzg4NzU2ZTEifQ"
+        },
+        {
+          "resource": "repo://src/segment/burn.rs#L156-L158",
+          "version": "repo-lines-v1:sha256:277d2eb584bd3c89f03b56838a2566d9d0bc60dac4d79d245b4b3d890448faf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMwM2E3ZjcyYzg3YjE2M2Y0ZDI4NDQwYWFlMjEyNWI2MTYwZmE5MzVlOGFkOTM0Mzg4ZjZhZWEzNTJmYzIwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg1MjZkMjU5NDViZjNlNDYwMTcyYTAwOTFlNzhlZGFhYzIzZTNhM2E2MTg5YWM3YmUyMThiNWQ5MTk3Y2Q3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDY3NjM3OGRlOTczNDUxYWNmNTRkZTMwZTE0ZjRkY2NhZjUyYzBhNWVmYjIzMWNhNTNmNTFjNWVmMmE4NGViYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA0YTcwZTQ2ODBjMTI0NDA2ZmY3NWUyNzA2NmZiYzU1YTY0ZTAxOTFmYTNkMjU1MGNiMDk3ZDIxZmM2MzZjMyJ9"
+        },
+        {
+          "resource": "repo://src/segment/duration.rs#L15-L25",
+          "version": "repo-lines-v1:sha256:f18c6b7681d47f3b423b4eca9d72dc30c73c17fcf316dbfbf5de7396e569741d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYjM3MmUwM2NlODg0Mjc1Y2FmNDRjMTM1MzY1YzU3NmU0ZWJkYmExNDEzM2EzNDRmNjMzODgzMDU0YzliYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MDljMDZlMGI2ZTM2YjRmYTI2NTIzYjY5M2NhZmFjNWMzN2YyYWQ3NGMyNGQ2ZTExOWNhYzc3NTBjNjNjMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMjc0NzM3ZTAyZGViZWY0OWQxNDA3YTk0M2IyMzBjMmYwYWNmNDFkM2RiZDc2NGMxMmYwMTExMGU5NzdiZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8ff3e6a4b6b4b71ae1f4e75ddbbf38d",
+      "statement": "fmt_span replaced the former segment::burn::fmt_eta and segment::duration::fmt_duration formatters; their verbatim implementations are kept as reference fixtures and differential property tests require byte-identical output across every second from 0 to 10_000_000 plus the day/hour boundary values, so a refactor that is merely visually close fails the suite.",
+      "evidence": [
+        {
+          "resource": "repo://src/sanitize.rs#L246-L322",
+          "version": "repo-lines-v1:sha256:8d63a2bfd2c59327fba4333cfd86b18590086f729e74730715e31924ee6773b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZDcwZjZjYzhiMmEyYWMyNWY3NTkxMTc1ZGNjMGJiNWU2NWIwMzE2NWU2NGViZjJhMDJlN2I2MjcyMjJkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0NzBiYTc1YjJmMzA0MjcwZjNjY2I3NDkwMjIzZWNjMjU3NTRmMTQ1ZjIwMTk4YzAyMDBhZGIzN2U0NzM1M2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf9b477d34b6402faf870b56a78a8aa2",
+      "statement": "strip_ansi is defined once in src/render/float.rs and shared by the float readout and visible_width: it removes any CSI sequence (ESC [ plus parameter/intermediate bytes up to the first final byte 0x40-0x7E, not specifically m) and drops a lone ESC with its single follower, so colored and float paths agree on what counts as visible.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L90-L117",
+          "version": "repo-lines-v1:sha256:00adfd5335a6206f67c5b3324d10b931d6161a4090a269d74b33a852adc856f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNWFiMjM1MTMwZWFkZmE0ZTMzOWRhMmEyZDI2YjU5ZmNjN2NiNzcyZDc3OTJiMmQ3ZWY4Yzk3YTFkMzdmYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2OWQxYmNiZGUyZjE3MWI3OGUxNjM4NjA0ZmNkM2U1YjA1MTVlYTEzNjJlNDg1OTBiMjc0NGY1YWUxMWM2MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZTc0ZThjMWZiYzc3NTBmMTU1OWFkZjI5NmVjMjJkM2NjZWY5ZDQ3MDAyMjYxMmYyMDU1MWI2Y2JhNWU4ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MjUwMjIzMDNiYjEzZmFmZjdlODUyM2ZlZTY5NTI5YWRlOWM2MWE1OTFlMDEzMmNlYWU1ODNkOWU0N2NhMzIifQ"
+        },
+        {
+          "resource": "repo://src/render/width.rs#L1-L23",
+          "version": "repo-lines-v1:sha256:9f14ab3aada92d22d8f78ddf20aa90b75b72e3781224a5411e9558f6647819e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNDk3MjRlMjM3NzM1N2Y2Njg0OGY2YmQxYjdhY2FhNzI0ZjI0MGU3ODQxZTgwMzk4OGVlNzQ0MGJiNzA5MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5a1fa128d8640589fd6f118dd44c554",
+      "statement": "The Clock segment renders 12h or 24h time with mode from thresholds.clock_mode (auto/12h/24h/off). Under auto, a process-lifetime LazyLock resolves the preference from LC_TIME -> LC_ALL -> LANG, parsing language and country from the locale string and consulting a static TWELVE_H_COUNTRIES table (with an explicit fr+CA 24h override); C/POSIX and unknown locales resolve to 24h, and an unknown clock_mode string defaults to 12h.",
+      "evidence": [
+        {
+          "resource": "repo://src/segment/clock.rs#L26-L96",
+          "version": "repo-lines-v1:sha256:6cea6871596ed22ed8e394061e19d3d067ee5f45e2e53196a5af4f9c1850a6fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhMThlZWE3OWEyNzFlNWMzOGFiZWY5OTlmNWMxNjIxZjUzYTlmNjRkMTFlZjYwZDU2YWM4NWU3MTE3MDViYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNGNmMDM5YTkxZjI5MmMxMGFmN2E5MTI0MTg2YTkwZjhhM2E4ZDI5Y2RmZWQ2ZmYyZDYwYzUzNmU2YWU1M2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9194616fad5747ea96ed7bd24e5eb90c",
+      "statement": "Clock rendering is pure time-crate arithmetic with no syscalls: the timezone offset is injected via RenderCtx.tz_offset_seconds (the live entry path obtains it once via UtcOffset::current_local_offset with 0-UTC fallback), and the segment emits nothing when the mode is off, now is negative, or the injected values cannot form a valid local time.",
+      "evidence": [
+        {
+          "resource": "repo://src/segment/clock.rs#L121-L143",
+          "version": "repo-lines-v1:sha256:116abc04811b6d416299f24827f235491ca997e41bc568ba6518d29bd4ab9774:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ODQ3Nzc2MTk5NDU5OWI2ZDliYmM3NDI0NDE0ZmQ3ZjNiMGI3YjhmZTUzN2Y2MTJiM2EwZWI2Y2VmZWRiNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MzgzZWUxNDQ2MTE4MDI4MjZmNDhkOWZiM2ZmY2UxMGZjYTk5MDEzNTkyMGMyMGEyZWE0MzU0M2Y4YWQ3NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxNzViZDkxOTZlZDc5NGJkNDQzMTU2ZjkzMGM3NDYxYjBiZTEzZDA0NTk0NTg4MTcyNTY0MzRhZmI4ZmY1YjcifQ"
+        },
+        {
+          "resource": "repo://src/segment/clock.rs#L96-L108",
+          "version": "repo-lines-v1:sha256:ef29912948487ac8a540dadcd4c8b404e398053be975151f32e4271b4204f052:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMjg4ZDVjZjMxNjdhMjU2ZDM3Y2RmZjkzMWZiYjQ1ZDQ1ZTU1ZTRkNDdlNWRjMjIwOGNjOTk5YThkYjMxNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyMjc0MzkzOTQ0NjAwZGNkNThhY2NhMjA4NzEwZWY3MDA2MGRhNjFiYjg2NzU1MmFhNWEyNzgyZDdlNmExZDYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T13:14:26.108Z"
+  }
+}

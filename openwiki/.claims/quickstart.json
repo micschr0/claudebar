@@ -1,252 +1,90 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4e2153a33e7d93326f6381a61f4f412a82331bec28d255de86a3c394f2e19378",
+  "pageVersion": "sha256:403e804a8d14ad07f3b97bf7e6c6fe50e1372a7ec033fb865b34cd42fb7bc9f4",
   "claims": [
     {
-      "id": "claim_0e85c2042ed948e48afb23ed198e6b31",
-      "statement": "claudebar is a single native Rust binary whose render hot path is `render_line` in src/render/mod.rs, shared by the Claude Code hook and the TUI preview, so the live preview can never diverge from what the hook emits; there is deliberately no second ANSI composition path.",
+      "id": "claim_ab11f96b7ef2fd3ca240ec6ad65195f4",
+      "statement": "With no subcommand the binary dispatches to Command::Render with default overrides, so a bare `claudebar` on piped stdin renders exactly like `claudebar render`.",
       "evidence": [
         {
-          "resource": "repo://src/lib.rs#L1-L52",
-          "version": "repo-lines-v1:sha256:114af78009a0468bb0ada519d61e97316d21bdc290c4fbcc254afe402c1d7cd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZTMzZWZlOGMwYTQ0NTQ2MDYwNjQ0ZmI3NmYyOWI3MWE3Y2Y0ZGYwNmM2ZjAwZTA0MzRmMTI4NzU4ZjA0ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMGVhODJiOGYxYWNlYzk2ZDQwNjBjNWEwZDlhOTRiMjJmNzc0ZDIyNGM5N2I1N2JmMjhjNjI2NGNlNGY0NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/main.rs#L13-L30",
+          "version": "repo-lines-v1:sha256:1bfb5d593d1ca63d312e452dc457353b8f95f53b2e39d0b932374cdee2a7cd87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYzkzNmQ2OGQ0YTNlMzIyMzBkNGZiYWI1ODVmZTI0MTA5ODAwNzQzM2Y0YTI5NjliNmEyNWE0YTlhMjdkMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwOGU3NzRiZjZkOTY5YzE1NDUxZTQwYjA0YzJmMGExNjUyNjVhMzlhNWE2NmI5NGFlNWNmZjk1NTZlY2EwZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMDYxNWNlYTBlMjZjYmQ5NGY0MTU2YWMwNzRhMWVkMGUzNjgwMDczNzMxODEyYmE4ZmRlZGMwMWRlMDk4N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5Y2I1ZWYyN2MxN2ZiMzE5MTc2YTE2YWEyZDljMmY4NzFmY2JlZWZkZjhkZjZiNjExOThiYTdmZmI3OWIzZGQifQ"
         },
         {
-          "resource": "repo://src/main.rs#L12-L45",
-          "version": "repo-lines-v1:sha256:6e0a17f6c087eb0e43a813699d59738405e8f7dbe807d2b289c51ced9abf539e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYzkzNmQ2OGQ0YTNlMzIyMzBkNGZiYWI1ODVmZTI0MTA5ODAwNzQzM2Y0YTI5NjliNmEyNWE0YTlhMjdkMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMDYxNWNlYTBlMjZjYmQ5NGY0MTU2YWMwNzRhMWVkMGUzNjgwMDczNzMxODEyYmE4ZmRlZGMwMWRlMDk4N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhMDNhNTI3MzNlODM1ZjVlNTI1MTkxZGRlNGQwYzNkYzJmOGRhNjlkNzVjNTcwNjMxMDBjZTIyOWQ2ZjdhNTIifQ"
-        },
-        {
-          "resource": "repo://src/render/mod.rs#L1-L32",
-          "version": "repo-lines-v1:sha256:55f6cf6d9237d840e326daf4ec773919ea4aa2d86b48f874d59e6457c647825a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiODIxZGRkNGUyNDc0MTAwZDJlZTE0OTc4MjRjZmQ2NzVkMjg4NjkzNDFmYTEyMWYyMjdkNGRkMTFhNDI3ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmYmZiYWYwOGZkOWFmZjc1NzM4ZGQzZWY4MWNlMGEyMmEwZDg5YTRjMWEyYjZlZDdhYzEwMGQ4MDQ0MWU1ZDcifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_d5d70e14348e4cbc8d33487af1271708",
-      "statement": "claudebar is a plain CLI/hook project (a single native Rust binary), not an OpenWiki repository itself, despite its wiki documentation being generated under an openwiki/ folder.",
-      "evidence": [
-        {
-          "resource": "repo://AGENTS.md#L1-L11",
-          "version": "repo-lines-v1:sha256:2066111756019639fd4ad6a1c6bd7323a3db5fdcf9d2b66a57aa9fac5e0ba943:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTgwZjljMTI2OTAzYmNjMzMxYWE5NTQ1NmU0OTQ0NGE3ZDRkMDExZThhMmE4M2Y1ZGM4NzAyMzkxODEyZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NzFjZjc2MDM4NmQzZWU4YjAyOWU1ZGQ4MDdmYTE5ZTdhY2QzZTQzNTI3OGI4ZDc3OWE1NGE3MmM3NWY0OTcifQ"
-        },
-        {
-          "resource": "repo://src/lib.rs#L1-L6",
-          "version": "repo-lines-v1:sha256:6d31b3e0b473130e188f3f5bb1ef491102ebddd5c17b8da99909dd258b1c91c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRlMzNlZmU4YzBhNDQ1NDYwNjA2NDRmYjc2ZjI5YjcxYTdjZjRkZjA2YzZmMDBlMDQzNGYxMjg3NThmMDRmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAzOGQ2YWYyZTBjYTEzNTAwOWQ4OTBmNDQxZWJjZjNjYTAwZmU4MGU4OTc0ZWJmMmNlZGUwZTVlMGNhY2ZiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWEwMWM4ZmNhMGVjZjIyNTBmOTYxNzNkMjEyNmE5OTEwNTM0ZmMwZWZjYzNhZDBhODVkZGRiODAwOGZhMDRjNiJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_92d2690d537a4e50930099e78328affd",
-      "statement": "Configuration-less operation renders the default 8-segment layout (directory, git, model, context, lines, rate-limits, cost, duration) using the Tokyo Night palette and Powerline style via Config::default().",
-      "evidence": [
-        {
-          "resource": "repo://src/model/config.rs#L163-L172",
-          "version": "repo-lines-v1:sha256:cca0197f548abf39041710d265497af289c5f899f9e1593d5ea0612235d10c70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMWViMWY3NWU3NjZiYzA3OWNjMDk3Yzk5MTM1ZGZhYzdmNjhhNzBjMWJlYTQyNzY5NzA5NmFmMjQyYWNhMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmMjA2ZTBmOTYzNDM1NGI5MWYyNTBkODljYjBhMjM0OWQ0MzY3ZjI4ZDRmOTgzMWIyMzFkNjU1NWFiMDdhMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4NGYyY2ZlYTAzMjRkNGIyNmQwODRiNDM5YThkZmFmYTMyNTE4YTlmZGQzNjE2YzVjM2JkYjQ1YTRhMjNkMmQifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_bdef6978ff1a400d9b2729c9f88d40cb",
-      "statement": "Segments never read environment or time directly: `now`, `home`, and `tz_offset_seconds` are injected through the RenderCtx struct, while ambient state is resolved once at the top of the render path, keeping rendering deterministic and testable.",
-      "evidence": [
-        {
-          "resource": "repo://src/render/mod.rs#L22-L52",
-          "version": "repo-lines-v1:sha256:1f54ef9560a218111a912c5d0c8c04a767b8497627e91171173f11f9555d4077:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMzljZTRlYmFjZWUyYTU1OGI1ZGY1N2NkYTZkMGYzMTk1Yjc0ZDI5Mjc1ZjMyMWFhODY0ZjcwMzQ1ZGZmYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZWIzY2U5YmU2NTBhMDQ4ZTE5NTBjNjBmNjBkNmYyMWIxMmM0N2YwYjc5YzIyZDMwZjI1MTAzZjcyNjA5NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmYmZiYWYwOGZkOWFmZjc1NzM4ZGQzZWY4MWNlMGEyMmEwZDg5YTRjMWEyYjZlZDdhYzEwMGQ4MDQ0MWU1ZDcifQ"
-        },
-        {
-          "resource": "repo://src/segment/mod.rs#L24-L44",
-          "version": "repo-lines-v1:sha256:ad4f6a331dfae79c30038b2d205a5ebf9f78cc5eea92e0a0aa9de9c048a69913:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2M2FmZGE2ZGVlZmFmZDBmOWVlODcxYzQwZDdkMzkxYzUyMzlkMjY0Njg1Njc0MTM1ZGRlMjdhZWUxNzMyMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4Mzg5ODVhZjA1NjM5NDBmNjI2MDM4NjRhYWZjNjUwMmY4ZjczNjQyNGIzMjkyYjYxOGI0ZTExMzdjMDE0ODgifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_6fa4bb5fde194e0799ec138b297c6c93",
-      "statement": "InputData::parse is infallible: every session JSON field is deserialized through a forgiving Coerce<T> deserializer so a wrong-typed or absent field degrades to None (even invalid JSON yields InputData::default()) instead of aborting the render.",
-      "evidence": [
-        {
-          "resource": "repo://src/main.rs#L94-L108",
+          "resource": "repo://src/main.rs#L95-L109",
           "version": "repo-lines-v1:sha256:b38c3105b564657487b2989afc40aef34ba1268197bad6d34d221333de830527:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZmVkMjc0YWE2NjQ2MjAzNGZkYWQyYzQ5OWFhNzE5MzNiMDEzNjM4YzNhN2I3MWIwOTk3OTA0YjA4OWJkOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMGIwY2Y1ZjJkYzZlZjllMDQ3MTMyZjUxZTY0ZWVlMDg1ZjZkMzUyMTExOGQ4ODg3ZWJkNjJiZThkZGNmNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwY2Q2MDQwMGViODYwMmUyNjc4ZDQ1Njk1MDgwMzI0YzNjNjY3NDdlOTZhZTU4NTQwMjAwZjUwNGFmMjAyNjcifQ"
-        },
-        {
-          "resource": "repo://src/model/input.rs#L147-L153",
-          "version": "repo-lines-v1:sha256:42531db528c65bd535237aeaf632a6767ba78c12f1d0c6c610ef03114205fdba:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFlYWI2YTQ4MjQyYzZjMTE0MzI3YWY2Y2FhYjliZjU1ZGQ5N2IxNTg4MDg5MWZiNWE3MDQ5Yzc4YzE4ZTk3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRmMThlYmQ0YTBmNDJjZTExMTUxZWMzMjJmN2YxODMyNjk3MzA3NWIxMjQyZDgzZGU2MDgyZWU4ZDc1NDhhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFhMWNjMmRjMGVmNDNkMTU5ZmMzYjZmYWExY2ZkYzFkMGVkN2ZkNjI1YjE0MmMwNTkwYWIyNDA0YjVjYTQyMSJ9"
         }
       ]
     },
     {
-      "id": "claim_70c026bba3b94cc78d0f011fb1d39762",
-      "statement": "Every host-provided string (cwd, git branch, model name, dev-context) is stripped of terminal-control bytes (ESC, BEL, CR, LF) by sanitize::strip_control before it reaches the rendered status line.",
+      "id": "claim_c9df5a767483096465b08776d733203b",
+      "statement": "The render path makes no synchronous network call: it reads the update cache and at most spawns a detached `claudebar update --check` child when a refresh is due, so a network check never blocks the status line.",
       "evidence": [
         {
-          "resource": "repo://src/sanitize.rs#L1-L12",
-          "version": "repo-lines-v1:sha256:80b505a1e494836b884181217b041cd6d020ba18d785b8d182931c937d9d2706:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMjhmYjQ3ZDE0OWQ5NGU0MzNmMDE3MWE0MzhhNGI0OTgyMjFiNDQ5NjA5MWNlYmFlMjQ0ZmVjOTMyZGQwOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NzllMWYxOTY5MDQ0Y2Y0MjE1Y2NkZjc2YjY5NzA0NWI2M2UzNTAxNGEzOTBlMzY2OWJkODlhOThjMDBlODQifQ"
+          "resource": "repo://src/render/mod.rs#L30-L42",
+          "version": "repo-lines-v1:sha256:30f44f467f6f1e575e94c75fe1cae6ee86438e866c3d382a3a1ce9f112e7d044:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YjQwOWMxYTE2YWY3ZDU0NWQzMzdmYzJkMmQ3ZmFmZThlZWY0MWIzMzIwNWVlNTVkOGVlODY5NGI4ZjY5ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3OTkzOWJjY2MzYmFiNjg4NjI5NDE2MDcyZmJhMWE3NTc3MWYwMjU3YTk0MmQ3MGVjZTg3ZmIwN2E4OTllZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzNTlmYmU0NTZmYmFiMjQzNTEyZmFlMTUxNWE4YTM3ODQ3OTk3MDc5MjM0NzQwZGRiZGUzMzQzNjM1OTQyYzUifQ"
+        },
+        {
+          "resource": "repo://src/update.rs#L374-L398",
+          "version": "repo-lines-v1:sha256:8c1dfbaacb80ccb9353d9de8ea6b3a7c176f883d54c4ba6a7eebda043b3a936f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmODI1M2E2OGQ1MmYxYjE5MTRmNDNhYjc1MTM2YjFiYWMyNDU0NDgzNzYwNTVkNGJiYzcxYTJjZGEyYTQ5YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNWE2NWYwMTZlYzkyNmU5ZGMyNzRlODQzOGM0MGI2OTM5M2JkMzI3MDkxMDQzMmVkNmU0NGRjZWE5ZWIwMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxZGI5NmYwNzljMWExY2M0MWNkN2JkODVjMWEwZmRkZTBlNzFlZTY4Nzk0YzgyZWY5MzdkMjQzNjM3ZmNiYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlOGZmODBhZjYzYjg3ZGRkYmJhOGVlMTI5ZDVhMzM2MWJlMWVlZWE3YTc2ZmVjMmU1ZWE5M2M1MDQ3ZTY0OTQifQ"
         }
       ]
     },
     {
-      "id": "claim_7326a2e003e34d61b94b6624a4d11772",
-      "statement": "The render hot path never touches the network; only the manual `claudebar update` command performs network I/O, using curl against the GitHub releases API, and it has its own documented exit codes (0 up-to-date, 1 could not check, 2 update available).",
+      "id": "claim_1de94a94c0a95bb9b6d2e0fda7eddff4",
+      "statement": "Rendering is one line in the default fixed layout (layout = \"fixed\", max_lines = 3, wrap_margin = 4); with layout = \"auto\" the renderer wraps after as many segments as fit in the terminal width minus wrap_margin, across at most max_lines lines (raised to at least one), so the available width is a wrapping target rather than a guarantee — a single over-wide segment or the final line can exceed it, and an unknown width falls back to one line.",
       "evidence": [
         {
-          "resource": "repo://src/update.rs#L1-L18",
-          "version": "repo-lines-v1:sha256:967317701cb3d9310cfb3eb487a3099bb32b11bdd6e2c4fc871576c9e8639634:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzA5OTViYTgxZDI0OGU4MzdiOTBmMTM3NDI1ZGNiODAzOThmYjc4YWI2YjQ2NjdjYTUyODkwYTI1Y2NiZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5YzUzMmE3NWVlMGVhN2UyYWY5MTM0NWIwM2FiY2VjZjYyZTM3YzNiMmNiMTcwNGE2M2FkMWI4YTlhNTk5ODQifQ"
+          "resource": "repo://src/model/config.rs#L139-L141",
+          "version": "repo-lines-v1:sha256:d7e22c030a27818a4b722cd832c1c5c0f4de4da5e673e2e4ae44351356fb8e3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEzYjIyZTY0NDE4YzZmNzI4NGVlYjVjOGMyNWQ0YmI4ZjgwMDNlN2M1ZTU3ZjI2NjEzZTdjZjRlNWQ3OTc2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRjOTZiZGY4YjE1NGUwYzE1MTNmMzAwNjlkMjAwOGVkOTJmOWYwZmU2YWM1M2VjYTVjM2Y0NDBmYTE5ZDlhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUwMmY3ZDdmNjA4MmVlOWMwNzc5MmNhMDNjOTBmMTNkMDQ1Mzk5NGVjNTMwMDljZGI5ZGQ4N2UxOWRmODVjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmJjODViYWM3ZDA3MjFhMTNjZjNkZjNkOGQ0MTI5NjVlMGUxMzdhNTkzYzA2MWNjYWEzODhlZTA3MzkzYTBkOCJ9"
         },
         {
-          "resource": "repo://src/update.rs#L154-L178",
-          "version": "repo-lines-v1:sha256:53f4ab9c41b53b4861215498636b18cacafdf48103b96e53683182847433939f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZGY4NDJjOTExYzI4YjRiODc0ZjgzYmE5YmEyZjE4MTQ4YTJlNGI4OGU0MDkxNjE4OWRhODZkYzFhOTJkNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YTYyZGJlMjQzMDBhNDU3MjM5M2M5YjI1NzYwOGE1MWI3NzFiOWMxMDlkMWNlNWQ5ZGFlNmE4ODk5OTkxYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1MmZjMTliZjY1ZjI2OThhOTI2OGRlNGQzMzZkNmNhMWE0NWVhZGQwOGJlMDcxOThkZDQwNzhiOTRhZTljNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlYjEzZWUyZTAwNzQ0MzBjYjE2ZTkxMDI0YmY0ZmJhZWExYzI4MmYwNDU3OWMyOTk3ZDNmN2JkZjZkNDllMGEifQ"
+          "resource": "repo://src/render/mod.rs#L91-L96",
+          "version": "repo-lines-v1:sha256:106e7b7dae01b274ee508afa771cbf50d006c4844bb4a18b9547c034e7e8ea27:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3MDFiN2JlMDlhMjY4MTRkM2FhMmEyYTIzNjg3MDllY2E5ODY4YzFjNDZjMWRhNzQ0OWVjYzdlMWI4YTI5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZiMDU4ZjgyZWJjMjBhOTc1OGVjMDMyNTc0YzkwYmI1NTI0YzZkOTJiMDFkNzNjMmQwOTk5N2RjZDExNzg3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjMwYzQ1ZGNlNmZhNWRhZjllYTczMWE1ZTU1MGYxZGZlY2JiNmQwNGZhOWFjYzIwMGE4NmFhYjVkNzZhMWY4NCJ9"
+        },
+        {
+          "resource": "repo://src/render/mod.rs#L157-L212",
+          "version": "repo-lines-v1:sha256:1c666dffcfc5cb380aa291f42ac7c9ca6f85ad0397f89fe6e07ce1341b1069df:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMzBmZjY3YTg4NDM2MTliYjg0ZmRiOWQ0NDJjMWFlMjFlNjFhYTk3YTIxZGRmYzYyNTNjYjFlNzEyZGE2YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwZjIyYjZhNmY1MWJhN2U2ODVkMGM3NTYwNGI3ZTljYWFmZDc3MzRkNTY2Y2UzNDkzZTliNjdiNzVkNGJlOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiYTFmMmNhMjU4Mjk4N2JiZGU2MWIyZmJiMTIwOTQwNjBmODQ2YzBjMzBlNjRiYmY3MTdjYTQ2MzNkMzYyMTkifQ"
         }
       ]
     },
     {
-      "id": "claim_5b2e444c7775418597055459f8d36915",
-      "statement": "The default Config layout deliberately mirrors the Bash statusline's segment order (lines placed between context and rate-limits) and therefore differs from the canonical all-segment order; this parity is guarded by a test.",
+      "id": "claim_97654ad3ab8f196aa76c3ffca42c8837",
+      "statement": "The render-path commands share one Overrides group (--config, --theme, --style, --segments); the subcommand's overrides win over the top-level flags field by field via effective_overrides, and `update`, `list`, `smoke`, `completions` carry none.",
       "evidence": [
         {
-          "resource": "repo://src/model/config.rs#L244-L252",
-          "version": "repo-lines-v1:sha256:4f83aa8f3e8d053e703067c4568374f3f77e02ee4fc70ea7e9171d70f1f317cd:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiNWVkZjU5NDljZmVhNjc4MjJjZjY5MTEzMjM2M2Q2OGQ2ZjFlMTY5ZjVlMGQ0ZjdjMTRlNWZhMWU2ZDRlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDllYzNiM2ZjOWNlZGYwODIwNGJjYzRhZTBhNWYxMzBjOGQ4MTNiODE1NDRlZDQ0ZWFhYmNhMDg4MTM5ODYzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmM0MDUyZTNkOGVkMzM0OWI4YmU2YmIzOTk3Nzk0ODVjZjk0NDgzYWUyZjM5Zjg1MjNlYzcyYTA0MTU0YjUwMSJ9"
+          "resource": "repo://src/cli.rs#L10-L28",
+          "version": "repo-lines-v1:sha256:0b6ead602535c69b9ff662abb43a683fe1cca5f419d4f32e130724732f2126dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNzgxOGMyYzU2NjY0NDcyNzQ4YTQxODVkMmRlOGE0ZWNkN2Q1M2Y2YjhhMDIzMDMyMzI2MDMwMDJhYWJkYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMzI0NzY3M2FiYmIzZjdmZmE1MzkwMjA4ODNmNDJjNjBjZmVmMjUwZTY2YWM1ODcwOWJiZjg2YzM3NmQwNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmMjVhYzc5MjAwZjA2NmVhMGZjYjJkMzQwZjNmMWE1ZmM4NWJjMTk5YTg5NjVjZjMzYWY4OWIxNDI2ZGEzMDgifQ"
         },
         {
-          "resource": "repo://src/model/config.rs#L50-L59",
-          "version": "repo-lines-v1:sha256:14d5f5cc36853f152b8f835c84d833167e5385ad5b4a365a95b343fb93460377:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjZjNmI1OWZiMTk0MzI5ZTJiNDQ5YzI3ZjY3Zjg2ZjVlOGIxYTViMzI4YzlhNzdjYmIzZmZmMGI4YTYxYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTkyODBmNjE1NmMxZjY1MWI1MjJiMWIxODYxNjNiNjZkYjQ1YWRiZmE5YmM2NzFiZWQwNzM1MjllZWMxZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkYmM1YTU5ZmM1OGVhYWY5MTBjYTIxMGUzOTU1OThiNWIxNWIwZmU5ZTg0NzkyYzBkMzQwOGJhY2JjODY2MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YTZiMDE5MDY2Mzg0M2VmMzBiMzYzMzRmMjZmZjE5M2IzODZlZmYwNTE5ZWE2YjkwNjE0ZjJmMTYwZDE0MTYifQ"
+          "resource": "repo://src/cli.rs#L45-L76",
+          "version": "repo-lines-v1:sha256:7ca9ceddc93f5cf67aba53764cd1351ab1ebaf07b1fda297eb75bec690bfb76f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNmJlODUwZThlMTNhYjI1YzJkOTU4NGNhNmZkZmU5N2E4N2M3NjhlZWI3MGU1NWMwZTRmN2I0YjdmMGQ2OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzODNkYTI2MTkyYWIxZjVkNmFiOTZmYmI0YzI5OTgyMzYwZWM5MmRmODRiNTY3YzhmNzE0YzNlYjJmODVkMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjZWIyNDdlMjU2MzI2YjQ0ZmQ3OTQwZjQ4NjEzZmVmNDVhOGRkMDhjMzIzMDRjNGIzMGYwN2YzODVhYWJhMTMifQ"
         }
       ]
     },
     {
-      "id": "claim_058c9b9949964c20a64c87379f17d795",
-      "statement": "The core render path builds without the tui feature (--no-default-features); the tui feature is the only optional dependency group, gating ratatui/crossterm/ansi-to-tui which are never linked on the render hot path.",
+      "id": "claim_e8943bb2c91e92ed1f591bb69beaf198",
+      "statement": "`claudebar list` shows themes and styles, while `claudebar list --list-segments` lists segment names, labels and default status; the two modes are one flag on the same subcommand.",
       "evidence": [
         {
-          "resource": "repo://Cargo.toml#L18-L36",
-          "version": "repo-lines-v1:sha256:c01526f82fe44dba5d0eb38b0d8d68c9ed4adcdb70307b0a8dfde295837be28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZjZjMWM3M2U0Njg1YjZmNTU3OTJhZTUzOTI1NTNmZjc5ZDNjYzA2N2IwYjc0ZTA2ODY5OGY2YjJjNzZiODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMzRiMTMyY2VlMmI3OTAxMmRmNGRlMDE0MTY5MDYwOGE2ODE3NzNlMzkyNmVmYjM0MGIyNGZlMTBkNDM1NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4ZTFlZmViODAzMjJjZjQwNjE2ODQ3ZmJjZTAyYmRjOTA4OTRhMzYwY2JjMDI1ZGMzMTZhZGZlMDg1OTcwZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjNWQ2YWQzNTA4YmUzMWEzOGU2YmYxMjllZjA2OGI5OWZhMGRiOGFkMjM4NWUwOGNiNWQyZDMxNTRkMzllYTAifQ"
+          "resource": "repo://src/cli.rs#L97-L102",
+          "version": "repo-lines-v1:sha256:10dba178a475762241feef14c06dfa9d49ecf6a18a3bcacc003dbe0c58ef271f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhkYTZkN2FmZjA0NTk4MjgzNGM5ZmZlODM3NzZlYzQ3ZTNlMDRjMjFlMGRkNDQwNjk5ZWVmMTJiYTZhNDAxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q3ZGFjNDRhMTUyYWY5ODc4ZmRjODE3NTUyZGQ5YmI0NDU2NTY2NjNkMzY4NWUxZmNiYWI0ZGU3OWRkZjI4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTUwZmU5OTdkZjE3MGI5NGUxYjM5NmFlZDM4ZGQ0OTY1ZmVjYzYxYmIzMGU3ZjhmYzUyYzNlYTM3MDlhMjBmMSJ9"
         }
       ]
     },
     {
-      "id": "claim_20e283973d364cbda0b05dcb3efce883",
-      "statement": "The float readout is a best-effort plain-text, ANSI-free summary of the selected segments written atomically to a file on each render; it reuses the exact same Segment implementations as the colored path (no second code path) by rendering with the ascii style and stripping ANSI, and any I/O failure is silently swallowed so it can never break the status render.",
+      "id": "claim_ee1168b3e311c44fb5189e383a6df402",
+      "statement": "The public module surface is model, paths, render, sanitize, segment, setup, styles, themes, update plus the feature-gated tui module, which is the map the wiki pages follow.",
       "evidence": [
         {
-          "resource": "repo://src/render/float.rs#L1-L71",
-          "version": "repo-lines-v1:sha256:9b00c9e5cc3eef06d2409a24b8c39d655eed033878b58a514d45b81690e8c1fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMmY0ZjkxZDlkMTg4MjhmN2FmMWMyYjMyZWZhZGMwODBhZjFkNzhhZmI1ZTM1YjA5NzA2YTFiMGQ5OTIyOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZTc0ZThjMWZiYzc3NTBmMTU1OWFkZjI5NmVjMjJkM2NjZWY5ZDQ3MDAyMjYxMmYyMDU1MWI2Y2JhNWU4ZjEifQ"
-        },
-        {
-          "resource": "repo://src/render/float.rs#L125-L152",
-          "version": "repo-lines-v1:sha256:19ab0ac497ea94895fd5d693cc09b0f558ccb1aec85ccd533c0f9fe968fb1374:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzM2Q2MTJmMDljMTliMDRhZGMxYTJiM2M4NDUwZDljMDlkYmUyZTg4Y2M3MTA5ZjY3YWM5OTA1MTUyYzVhMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_14efba50b6a84174a430fdfd3b32ff49",
-      "statement": "The float readout is configured through Thresholds fields (off by default): float_segments is a space-separated list of kebab-case segment names (default \"model context cost\"), float_sep is the joiner, and float_file is the destination (default ~/.claude/claudebar-float.txt, with a leading ~ expanded via $HOME).",
-      "evidence": [
-        {
-          "resource": "repo://src/model/config.rs#L111-L120",
-          "version": "repo-lines-v1:sha256:47d44d1525785e65d840dab5731b16a91f44e9052e6aa01366e28ca008547f10:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmY2NhNWJlMzRkOTZlYTM2ZDMwNzRlNjM1ZDZkNjc0OWY4ZDM3YTNjYTZkNzQxNWZhZjY5YzA4MjAxNDZkZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYmVkNWQwMmJlY2RiZWQ0M2FlNGU2ODA5YzNhMDAyODNiYmUxZTE1OWVlMTFiMmNkZmJjMmViNmQzMWFjMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZDE4ZjVjZGFhMjA3ZDg0ZDliM2MyZjcyMzYyNDJkOTgwNjI5N2U1YzY4ZDExMTM3MjdmMGNhOGZmOTAwNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiYWYwMjhkMjYyZTQwZjliNDc2ZjcyM2QwYTFjNzUwNWFmNThhNDEzYTFmNjdmY2IyNDZiN2YxNWI0OGE5ODIifQ"
-        },
-        {
-          "resource": "repo://src/model/config.rs#L130-L151",
-          "version": "repo-lines-v1:sha256:7b23a782cb1ab2b3cbb63f9c1997eb213953d718b8df02b24b84479c4f03e532:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlN2Q3YjM3ZjI5NDdhYTU3M2ViZDEzMjQxOGNjODYzMjU3MmY2OTRlYjFjNDA5Y2ViYzc0NzI1N2JiZWVkMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiZDAyMzgxYWVjNzNhNWFhOWVlNTE4YmMzNGVjMjI5YjM3YWU2ZGMzNzQxY2MwODc3NzAwYjViNDQ1ZjhkNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZWEyYzljODVkOTMyNTUwMWY3ZDMyNjZkYjM0ZDBiMGNjMTc5MjEwMGE1MjdhZjE4OTc0NTk5M2Y4NzNjYmYifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_e860fb633b4845c8be5a86818f308221",
-      "statement": "The render pipeline supports two layout modes via the Thresholds layout field: the fixed single-line path (default) and the 'auto' responsive path that greedily wraps segments across up to max_lines lines so each line fits the terminal width minus wrap_margin, falling back to a single line when the terminal width is unknown.",
-      "evidence": [
-        {
-          "resource": "repo://src/render/mod.rs#L104-L109",
-          "version": "repo-lines-v1:sha256:b98f573d251ff05dbe9de8589e10f502f6d3524a14a4f262a0de820d01cd05e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA4MjVlYTU1NjIxMzJmNTVhYzVhYmNlOGM1MWExYjNlYTViNzU4YzlhMjc5YTM2YzIzNDk0YjM0MWE4YmI5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhiYjA5YWU4M2E1YmU1ZDk1MWRkOWJjNmNjYWQyN2JlOTNmOTIxZWJjZGJlY2NjZDhhZDM3Yjg1ZGM2MTliOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhmZDFkZGE3MmNiZjY1NjY4M2E1MDhjMDI1MWMyNWRkNzViOTA1NWY1MTgyMzRjOWUyMDI3NTUwNTYxMzY3OSJ9"
-        },
-        {
-          "resource": "repo://src/render/mod.rs#L133-L220",
-          "version": "repo-lines-v1:sha256:6b2e80625a552e40d35c728f2daf7abbe6a395d907f2c7fb984d3aed22b5645a:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNTZmNTQyYmI4Mjg0NThlOWQ1NzFlMjdlMmQ4OTI0YTQ2Yjc1ZmE1YWE1ZDMyMDVkOWM3YzdmZTc5NjFjZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3NzA3MzVhM2Y3M2YxNjM3NDRkM2ZmYjYyNjQ4YTYwMjMzYzFjMmJjODE1YjBmNzQ1YTY4YjlmZWVlOWRlN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5MWFlMTQ1MDU5YzFkZTViN2YwOGYyZmM2NTg0MzBjOGNkZTg3YmU3NzljNjQ1ZjQ2MmEwYzM0NDEzMWY3Y2UifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_a64277fe1d374bc5b8bac51d939a5293",
-      "statement": "The auto responsive layout is configured through Thresholds fields layout (default \"fixed\"), max_lines (default 3), and wrap_margin (default 4), and its terminal width is derived from $COLUMNS first, then `stty size`, else 0 (unknown terminal).",
-      "evidence": [
-        {
-          "resource": "repo://src/model/config.rs#L121-L128",
-          "version": "repo-lines-v1:sha256:64d6c02963d9f2734af1c5943f5991697353901067eb1ff605295bcdf0fb90b2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE0NWZhYjk5MTNlYTA5YzJlMDU0ZTk3MDZlZmExMmJhNDNiMjlmYWRmYTk5YmUzNTJlOThhZTAwMDhmY2Y3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg1Y2M3OThhNzdmNTBlMjEwNGNmYjRhMGNlMWJiYWNjOTJiNDM3OWJmNTFlYWZjYjk3MTNlYjJkYTQ3MTY2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc2YTM1MzE0YmE0Y2QxYmQwZDI5Y2EyMTI2MmY5YjAyOTA1ZDFkYzY4NWNkZWRjZjU3YjE3OGQ2ZjMyN2JkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZmYmQyMTEzNDMzNTdmOTE1Zjg3M2RiODI3ZmI3YWEyMzc1NTlmYzZiYWYzNmMyMGIzZmRjYzM5Y2I2MTA2YyJ9"
-        },
-        {
-          "resource": "repo://src/model/config.rs#L146-L150",
-          "version": "repo-lines-v1:sha256:ec026fab29cd878efe377529a3957b8784527521291598b95be69aef8060bfcd:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEzYjIyZTY0NDE4YzZmNzI4NGVlYjVjOGMyNWQ0YmI4ZjgwMDNlN2M1ZTU3ZjI2NjEzZTdjZjRlNWQ3OTc2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUwMmY3ZDdmNjA4MmVlOWMwNzc5MmNhMDNjOTBmMTNkMDQ1Mzk5NGVjNTMwMDljZGI5ZGQ4N2UxOWRmODVjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSJ9"
-        },
-        {
-          "resource": "repo://src/render/mod.rs#L222-L245",
-          "version": "repo-lines-v1:sha256:7057ef3b66e5ca6329bdf60dfbe4626b337e2e1170cbfcbdda68de6974413d44:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MGExY2I1MTk2MjBkZTk4YjQzNzk5Y2E1NDMyNDcxMzlkNzkxOWZiNjI4MWE1ZGUxMDhlZTE1YWRlNmQ4NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmOGIyYTAyMGQ5OTY3MTJhNDA5MDRiMDM3MTk1ODkxNWE1NTk5NzEyMjRiYzk0M2MwMzdkNTMzYzI4YWU4M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4NGYyMzdkOTBkZmY0OGMxZDQyNTZiMzI4NzZkYTgyOGFlYmY0M2Q0ZDc4MTdmZWU2Njc3Y2NjZGFhYzE1NjAifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_d2a35b297bb64bc7ba94cfe07c19b192",
-      "statement": "claudebar now has 12 rendered segments: SegmentKind::ALL includes burn and update-notice (update-notice off by default and skipped by `claudebar sync`), each resolved to its Segment implementation via SegmentKind::as_segment.",
-      "evidence": [
-        {
-          "resource": "repo://src/model/config.rs#L33-L48",
-          "version": "repo-lines-v1:sha256:44bc2e26877545d9234e9f03892ea1fd6fed8843225d5edfdc0d1128e98275f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNWEzNjJhZTgzMGU4YTU2ZGMwNGJhMWE5YWYwZjE1MjY3ZGRkNjQzNTBmZjFkYThiM2MyYWRiYjlmYmY4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTkyODBmNjE1NmMxZjY1MWI1MjJiMWIxODYxNjNiNjZkYjQ1YWRiZmE5YmM2NzFiZWQwNzM1MjllZWMxZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1MzdkYWQwMDA5NzdhMDkxNTRhNzIwNWFlOTZlYTEzYzZlYzE1MDVjODVjODhjMGEwZTA2MDE5NzUxZGQ4MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1MmI5OTUxNmE1YThjMWVjMTI4ZjdiZTJmOGE0M2RhMzFjMDk2NjY2ZDMyNGI5MWVhZGFhNzIyNmRlZmY1MzYifQ"
-        },
-        {
-          "resource": "repo://src/segment/mod.rs#L54-L73",
-          "version": "repo-lines-v1:sha256:fe35250bfc129bc1c6f36fdb1cf86cc9b13f96f2d361b9cfee1d50309bbb6b87:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNWEzNjJhZTgzMGU4YTU2ZGMwNGJhMWE5YWYwZjE1MjY3ZGRkNjQzNTBmZjFkYThiM2MyYWRiYjlmYmY4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlY2M1NzQ3YWVkYmM0ZWQ2NzUwZWFlMDQ2YThhZjg2NWRlZTNiMWEwZjZlNjUwOTk1NzkyZmFhZjM3MTNiMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_e48b484a3a08469eae0b45b765bc1206",
-      "statement": "claudebar ships 16 built-in themes (Tokyo Night remains the default) and 8 built-in styles, now including 'dots', whose bars use a quarter-step dot meter (bar_dots), resolved by name in styles::get with an unknown name falling back to Powerline.",
-      "evidence": [
-        {
-          "resource": "repo://src/styles/mod.rs#L197-L221",
-          "version": "repo-lines-v1:sha256:d8e4b0a7360dc7181335ed763c8d4a2a392cd3fe48dd0cbb589eba12499e39c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMDY3MWE4ZTQ4OWNmZmMxZGJiMTY4MWUyZDJiMDUwNWQwMTY1OWViMGFjZDk3YTNkNDQwODU4MjZjYWM0YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMjQzZTQ0MWQwODFhNGI1YmQwZTAzMTZhMzdmYzQ3NWYxNmRhN2JiOTkyZTI5MjQ2MDIyZDMwYjMwMjdlOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
-        },
-        {
-          "resource": "repo://src/styles/mod.rs#L6-L16",
-          "version": "repo-lines-v1:sha256:619feeca2ff48ae51dd752cd0e941792ac7ff489ea74ecf91aa9f6e30a938211:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxN2EyNTM3YzYyY2NlNmFkMGUyNDgyZjhlNGU1ZmRjYTZlNDUxYzY2NTI5NzI4YmFiZWU0YzI1ODJlNjk4MGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhODYyYTc2YTQ4Y2UxNjY5ZjVkMzc1NzYyNjQ2MmVhNDE3NTkwNzMzMjRhYmQ3NDRhNmE3MjllMGNiYzU3YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxODQxODM3ZTI0NDJmY2I2NzJmMGRjYTFjODU0NzcyODlhMjZhZThlNmNmOWQzZWU4NDEwMjkwOTc2NmQ1YTAifQ"
-        },
-        {
-          "resource": "repo://src/themes/mod.rs#L7-L24",
-          "version": "repo-lines-v1:sha256:fc636c246fb899b47ecfc02d8c2bd27800530338581ebb16341ff7d97ce92364:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjODk4YjYyMzQwNGFkODQ0MDEzMzdmMWIxOTg1NzA0NWYwNzUyNTY0MDMyMDk3NmIzMjQ5MTkyMzFjMWU5NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmYmQ3Zjc5MzIxMDkzM2E1YTJhZmYwNjQ2YWZmYTIxYzFiMzJjMzE3NTYwYzJjM2FhMTczYjY4OTYxNWRjMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwYzFkMzlkMzI1N2Q1ZjAxN2VlNmFjOGNjNDJkYjRkNDUwZjMyYTliOTU3YTg3ZmMxNWNlMDE1ZjY1Y2Y3ODAifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_d88c85a4cd2046b593514a4b90d71df5",
-      "statement": "Enabling the update-notice segment opts into a detached background check: render_line reads the update cache and spawns `claudebar update --check` at most once per REFRESH_INTERVAL (24h) via a detached child that re-stamps the cache before spawning, while the render itself only reads the cache and never waits on the network.",
-      "evidence": [
-        {
-          "resource": "repo://src/render/mod.rs#L27-L37",
-          "version": "repo-lines-v1:sha256:36450ae78f96854430b5d41208b8e6e38924c88dbe5eb78f13e9d8decd09103a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZWIxMTYzZDk1N2JiNGUwOGRlNTUzMGViOWNlNzg4YjM2N2ZjZDA5M2IyMzRhOWY5OTFlNjRkYWZkMjA4YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYjVjNjQzYTg0NWMzNGYxMzFmYzI0Y2M1NmY5NjQ2YmZmMzIzZWUxZGJjZDExZWYyNmJhODFlYjAxMTAxZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjZTY1ZDU0OWMyOTc1NDEyMGI2ZjQyMjg4ZTE4NTE1MDI0NjUzMDMxZjMwZmYyMDFhMWQ3YTUxNmE3MjVkM2UifQ"
-        },
-        {
-          "resource": "repo://src/update.rs#L296-L331",
-          "version": "repo-lines-v1:sha256:70b13e8418820e3534bbbc8dd7d02b607a90cb80dddfe22c8b18493e3447ed03:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNGQ1NDY1ZTQ2MDIyMDBiOTQ5OTcxZmMxYTE5ZTkzOGFlOWViMWMwMWZmYmVjN2UwNzkwOWE4MjEyNDU4ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YWFhNjcwNjRlMmYyNDEwN2JjZjRiY2UyOTFmMmQwYzgwYzUwMjZmMDc5NTdkY2NlNGVkODJjOTJkNDNhZTkifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_7efa6d0919de455699b577fd59b7738e",
-      "statement": "The TUI configurator is the only feature-gated component, behind the tui feature (default on): src/tui/ is cfg(feature = \"tui\"), and claudebar config dispatches to tui::run while a --no-default-features build omits it entirely.",
-      "evidence": [
-        {
-          "resource": "repo://Cargo.toml#L18-L22",
-          "version": "repo-lines-v1:sha256:a5070158f35a5139346ba39ba164d3fb4ef0907698f0161b4d457a254c7eafa5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZmNmMxYzczZTQ2ODViNmY1NTc5MmFlNTM5MjU1M2ZmNzlkM2NjMDY3YjBiNzRlMDY4Njk4ZjZiMmM3NmI4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODk0ZDdiMTk2MjVmNWUwNGM3NmYzZGFmOThjOTVjNTc4ZjdiZWRjMTFhNzdiN2QzZmIzNGZjYzhkOTJhNzhjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThlMWVmZWI4MDMyMmNmNDA2MTY4NDdmYmNlMDJiZGM5MDg5NGEzNjBjYmMwMjVkYzMxNmFkZmUwODU5NzBkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY3MmNlYWE0NDA5NWEyNzczNmFkOGQ5N2FiMDlkNTdmMDE1OTNlMGI2NGU0Mjc4NzU3YTg2ZTVjZTkyODdmNiJ9"
-        },
-        {
-          "resource": "repo://src/lib.rs#L48-L49",
-          "version": "repo-lines-v1:sha256:e7799876f6ba4c732a704ac825a94ac80509b97e8678e637c75c5dffed550f35:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjllN2MyNTRkNGU1YzVjYjYxZjVjNmExZTM2NGM5OTczMzQwMjJiNDZjYmIxYTI4ZTEyMzU4ODIzNzVlMDJjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5ODU4NWU3ZjBiZTBkNzcyMjZhYTc5NzgyNWIyMGY2MzQxMThhZTYwODdiZmEzMWUwMzI4NWYzMGY4YmI1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTllYTg0NmQxZTg0OTViYWRjZTJmZDM2OWZjODRjMzE3NDQxYmY1ODdlZTQyOGJkMzlkZjI1ZDk3NGRiNDNjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUwMjYwMTgxYzQ2ODkzMjZmYWM3Mzg4YWQ4ZTg4M2Y0M2E1YjM5MDgxMmRmNmUwZWE2N2M4NmNmNmIxYmEzMyJ9"
-        },
-        {
-          "resource": "repo://src/main.rs#L110-L120",
-          "version": "repo-lines-v1:sha256:a6c5aa3506d7cb6f67e5a5d19cb107d44c1e4dbbdac885b8ba6a504b7a11383b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYzBhOTlkN2E4YzJkMDZmMWU4MjM1ZWQ1NzExYzFmMjgzNDViZWM2MzI3ZDU0YzEzMTA3NGE2ODY1M2IwMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOTFiY2ZkODE3YzJiNWE3NTc0NmVlNjZkMjA1NjUzMzM1ZmRhNzU3MWVmZmNhMTFjNDU3MDk2Y2M3NmViZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZmZkZTExMjM2YWVhY2I1NzhjNmJmNjkxM2Y4ZTAzNmYzYTBmZmQzYmI2OTdjMTA5ZGJlOWU5MGE4YmY3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4NzY1ZDRkYWYwMzNmMmFkNDQ4OTExNTZiMzNhMzM3MGI2ZWE1NzkyZTQwOTYxNzNmYjFmY2U0NWIzZDk1OTMifQ"
+          "resource": "repo://src/lib.rs#L92-L103",
+          "version": "repo-lines-v1:sha256:77178794a434d79a76c6c9ca169a453bcd7d183fd013a8198cc8c86ed8da66e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZjViNzZjYWFiMGE1N2QyNTVlOGYxZjAwMjZlZjUxYTFmNjYxODM0NGY4NWVmMzcyOGRiODA1OGMxMDc5ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkOTg1ODVlN2YwYmUwZDc3MjI2YWE3OTc4MjViMjBmNjM0MTE4YWU2MDg3YmZhMzFlMDMyODVmMzBmOGJiNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkZWQzNDEzN2EyODM3OGE1MzFjOWJjMzk4ZjViMzg5MWM4OGNiMWFjYzJhNzM5MGU0YjEyNDk2OGQ0ODllNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMDI2MDE4MWM0Njg5MzI2ZmFjNzM4OGFkOGU4ODNmNDNhNWIzOTA4MTJkZjZlMGVhNjdjODZjZjZiMWJhMzMifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-29T00:17:43.706Z"
+    "by": "hand-written",
+    "at": "2026-12-13T15:10:00.000Z"
   }
 }

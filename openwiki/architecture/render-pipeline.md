@@ -1,13 +1,16 @@
 ---
-type: Architecture
-title: "Render pipeline: session JSON to ANSI status line"
-description: "The single render hot path shared by the statusline hook and the TUI preview — parse stdin JSON into InputData, resolve Config, resolve theme/style, then compose segments into one ANSI status line via render_line."
-tags: [render, ansi, segments, layout, statusline, composition]
+type: architecture-guide
+title: Render pipeline (hot path)
+description: The end-to-end flow that turns Claude Code hook JSON on stdin into an ANSI status line and an optional plain-text float file — render_line vs render_sample vs render_with, fixed vs auto layout, SegmentWriter emission, width computation, and where live side effects happen.
+tags: [architecture, rendering, hot-path, claudebar]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-13T13:14:26.108Z
 sources:
-  - id: openwiki-source-ed8bf05e307c6278442542c2
-    resource: repo://src/lib.rs
-  - id: openwiki-source-6676bf05b7330b243f0ed91f
-    resource: repo://src/model/palette.rs
+  - id: openwiki-source-b55a21a31ede1b56cd31a6a6
+    resource: repo://src/main.rs
+  - id: openwiki-source-5d4fb36fe9d34b6bc366e220
+    resource: repo://src/model/input.rs
   - id: openwiki-source-f8dfbb6a10fc50e65133b3f7
     resource: repo://src/render/bar.rs
   - id: openwiki-source-763738302a84ffdcefbc9913
@@ -18,270 +21,285 @@ sources:
     resource: repo://src/render/width.rs
   - id: openwiki-source-d977bd28254dbfcf5d7fe3bb
     resource: repo://src/render/writer.rs
-  - id: openwiki-source-3a6ff89030cacfe8ee730edf
-    resource: repo://src/sanitize.rs
-  - id: openwiki-source-f2f421f1f8e75ffcc5953da6
-    resource: repo://src/segment/clock.rs
+  - id: openwiki-source-451074c03cdeb781fd3dbe8e
+    resource: repo://src/segment/burn.rs
   - id: openwiki-source-5bbd145b1c6fe30cc93223a1
     resource: repo://src/segment/limit_sync.rs
   - id: openwiki-source-f4acb0adeb73aa0d54303a27
     resource: repo://src/segment/mod.rs
   - id: openwiki-source-d4594996ae77710bcd28b71f
     resource: repo://src/segment/rate_limits.rs
-  - id: openwiki-source-5d948000f74b098b1187bdc9
-    resource: repo://src/segment/update_notice.rs
-  - id: openwiki-source-c5d0aaf913f55a00eb2e5796
-    resource: repo://src/styles/mod.rs
-  - id: openwiki-source-079dcbc1bf8b946f21372942
-    resource: repo://src/themes/mod.rs
-  - id: openwiki-source-f1010f412e64365e722e378c
-    resource: repo://src/tui/preview.rs
   - id: openwiki-source-0ecba5538b5fd9860f10332f
     resource: repo://src/update.rs
-generated: {by: "openwiki/0.4.0", at: "2026-08-29T00:17:43.706Z"}
-verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-29T00:17:43.706Z
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T13:14:26.108Z" }
 ---
 
-# Render pipeline: session JSON to ANSI status line
+# Render pipeline (hot path)
 
-The composition layer turns `(input × config)` into one ANSI status line. Its
-core invariant is that **`render_line` is the single entrypoint** shared by the
-statusline hook and the TUI preview — code deliberately has no second rendering
-path, so the live preview can never diverge from what the hook emits
-(`src/render/mod.rs`, `src/lib.rs`, `src/tui/preview.rs`).
+The render pipeline is the core hot path: it consumes the JSON Claude Code
+writes to the hook's stdin and emits a single Powerline-style status line, plus
+an optional plain-text "float" file for piping into tmux or a menu-bar app. It
+is central to any behavior-preserving change because **it is where live side
+effects happen** — burn sampling, cross-session rate-limit sync, update checks,
+and the float write — and where the composition rules (separators, layout,
+wrapping, width) live.
 
-## The hot path at a glance
+## The shared composition
+
+`src/render` and `src/segment` together build one status line. Segments never
+know their neighbors, never emit a separator, and never embed a raw color; the
+composer owns ordering, separators, layout, and width. The TUI configurator
+builds on the same composition (`render_sample`/`render_with`), so a live
+preview cannot diverge from what the hook emits ([`src/render/mod.rs`](repo://src/render/mod.rs#L1-L14)).
+
+### render_line vs render_sample vs render_with
+
+These three entry points differ only in **whether live side effects run**:
+
+- `render_line` — the live hook path. Renders the full status line, spawns a
+  background update check when one is due, and emits the float file if enabled.
+- `render_sample` — renders sample input with the configured theme/style but
+  **without** recording burn samples, syncing rate limits, launching an update
+  check, or writing the float. Used for the CLI `smoke`/preview path.
+- `render_with` — fully pure and deterministic: theme, style, `now`, `home`,
+  timezone offset, and update state are all passed in. Used by the TUI live
+  preview and by tests, where any hidden environment read or side effect would
+  be a bug.
+
+Both `render_line` and `render_sample` funnel through `render_configured`,
+which resolves the theme/style, reads `$HOME` and the timezone offset, and — in
+live mode only — reads the update cache, kicks off a background refresh, and
+emits the float ([`src/render/mod.rs`](repo://src/render/mod.rs#L17-L67)).
+`render_with` skips all of that and calls `render_resolved` directly.
+
+### RenderCtx: injecting determinism
+
+Everything a segment needs travels in a `RenderCtx`: the parsed input, the
+resolved theme and style, thresholds, `now` (epoch seconds, injected), `$HOME`
+(for path abbreviation), the local timezone offset, and the cached update
+version. **`now`, `home`, and `tz_offset` are injected, never read from the
+environment inside a segment**, so rendering is deterministic and testable —
+segments can't depend on ambient clock/`$HOME` state that would change between
+the live hook and the TUI preview ([`src/segment/mod.rs`](repo://src/segment/mod.rs#L20-L47)).
+
+## Entry: from stdin to one line
+
+The hook binary reads all of stdin, parses it, resolves config, and prints one
+line. `run_render` reads stdin to a string, calls `InputData::parse`, resolves
+config (applying `--theme`/`--style`/`--segments` overrides), computes `now`
+from the system clock, and prints `render_line` output ([`src/main.rs`](repo://src/main.rs#L93-L110)).
+
+`resolve_config` loads the user TOML (or defaults), warns on stderr when the
+config file exists but is malformed, and applies theme/style/segment overrides;
+unknown theme/style names fall back to `tokyo-night`/`powerline` with a warning,
+and unknown segment names are dropped with a warning ([`src/main.rs`](repo://src/main.rs#L25-L68)).
+
+### Infallible input parsing
+
+`InputData::parse` deserializes the hook JSON and falls back to
+`InputData::default()` on any failure, so a render still happens on bad input.
+Every numeric field is wrapped in `Coerce`, a forgiving deserializer that
+degrades *that one field* to `None` when the JSON value is wrong-typed or
+unparseable, mirroring jq's `tonumber? // <default>`. A malformed *token* (e.g.
+`1e400`) is still a hard serde error and falls back to empty input; only
+well-formed-but-wrong-typed values degrade per-field ([`src/model/input.rs`](repo://src/model/input.rs#L1-L18), [`src/model/input.rs`](repo://src/model/input.rs#L224-L233)).
 
 ```mermaid
-flowchart TD
-  A["stdin: session JSON"] --> B["InputData::parse"]
-  B --> C["Config resolved from CLI + TOML"]
-  C --> D["themes::get + styles::get"]
-  D --> E["build RenderCtx (inject now, home, tz_offset)"]
-  E --> F{"cfg.thresholds.layout"}
-  F -- "auto" --> G["render_auto: responsive wrap"]
-  F -- "else / fixed" --> H["render_fixed: single line"]
-  G --> I["one ANSI string"]
-  H --> I
-  I --> J["hook prints line / preview shows Text"]
-  E -. "cfg.thresholds.float" .-> K["float::emit_float (best-effort side file)"]
-  E -. "update-notice enabled" .-> L["read cache → refresh_in_background (detached check)"]
+sequenceDiagram
+    participant Hook as Claude Code hook
+    participant Bin as claudebar binary (run_render)
+    participant Parse as InputData::parse
+    participant Cfg as resolve_config
+    participant Render as render_line → render_configured
+    participant Seg as segments (SegmentWriter)
+    participant Side as side effects
+
+    Hook->>Bin: session JSON on stdin
+    Bin->>Parse: InputData::parse(&buf)
+    Bin->>Cfg: resolve_config(cli) — theme/style/segment overrides
+    Bin->>Render: render_line(input, cfg, now)
+    Render->>Side: read update cache, refresh_in_background
+    Render->>Seg: render_resolved → render_fixed / render_auto
+    Seg-->>Render: ANSI status line
+    Render->>Side: emit_float (best-effort) when thresholds.float
+    Render-->>Bin: line
+    Bin-->>Hook: println!("{}", line)
 ```
 
-Caption: The end-to-end render hot path from session JSON stdin to the single
-ANSI status line, shared by the hook and the TUI preview.
+## Composition: render_resolved dispatch
 
-## Entrypoints
+`render_resolved` dispatches on `cfg.thresholds.layout`:
 
-```rust
-pub fn render_line(input: &InputData, cfg: &Config, now: i64) -> String
-pub fn render_with(input, cfg, theme: &Theme, style: &Style,
-                   now: i64, home: Option<&str>, tz_offset_seconds: i32) -> String
-```
+- **fixed** — the original behavior: a single line, segments joined by
+  separators, used whenever `layout` is not `"auto"`.
+- **auto** — a responsive layout that wraps segments across up to `max_lines`
+  lines so each line stays within `terminal_width − wrap_margin`. Greedy: each
+  line takes as many segments as fit, and remaining segments pack onto the last
+  line. A width of 0 (unknown terminal) disables wrapping and behaves like the
+  fixed path.
 
-- **`render_line`** (`src/render/mod.rs`) is the hook/CLI-facing entrypoint. It
-  resolves the theme and style through `themes::get(&cfg.theme)` and
-  `styles::get(&cfg.style)`, reads `$HOME`, detects the local timezone offset via
-  `clock::detect_tz_offset()`, and delegates to the shared `render_ctx` path. It
-  also triggers the optional float readout when `cfg.thresholds.float` is set.
-- **`render_with`** is the lower-level seam the TUI preview and tests call with
-  already-resolved theme/style and deterministic `now`/`home`, so those callers
-  never re-derive ambient state. Both entrypoints funnel into the shared
-  `render_ctx`, which builds the `RenderCtx` and dispatches to `render_auto` or
-  `render_fixed` based on `cfg.thresholds.layout`.
+Both iterate the configured segment list with `UpdateNotice` appended
+automatically at the end (and filtered out if the user configured it, so a
+legacy entry never duplicates the automatic notice). Each segment renders into
+its own `SegmentWriter`; a segment that emits nothing is dropped and never costs
+a line or a separator ([`src/render/mod.rs`](repo://src/render/mod.rs#L115-L211)).
 
-`main.rs` drives `render_line` in three places: the primary `render` path
-(reads stdin, parses `InputData`, resolves config, prints the line), the
-`print_setup_preview` helper after `setup`, and `run_smoke`. The TUI preview
-calls `render_with` directly, passing a fixed `FIXED_NOW` epoch and a fixed
-`/home/me` home prefix so preview output is deterministic.
+`render_segment` has a special `live` branch: `Burn` and `RateLimits` render in
+"mode" mode so that a sample/`render_with` call skips their recording side
+effects while still rendering, while every other kind goes through
+`kind.as_segment().render(...)` ([`src/render/mod.rs`](repo://src/render/mod.rs#L108-L114)).
 
-## Determinism and the no-I/O rule
+### The separator rule
 
-The render hot path must **not** touch the network, and its only filesystem or
-environment access beyond `$HOME` and timezone detection is two segment-gated,
-degrade-silently cache reads — the opt-in rate-limit sync cache and the
-`update-notice` cache. That rule is enforced structurally:
+A separator is inserted **only between two adjacent segments that both emitted
+something** — an empty/absent segment takes its separator with it. The separator
+is `" " + glyph (painted in theme.separator) + " "` for non-empty styles, and a
+single space for the lean style's empty glyph ([`src/render/mod.rs`](repo://src/render/mod.rs#L277-L294)). In the auto
+layout the width math accounts for a separator only when a segment is *not*
+first on a line, so a wrapped line never leads with a stray separator.
 
-- `now` (epoch seconds for reset countdowns), `home` (for `~` path
-  abbreviation), and `tz_offset_seconds` are **injected** into `RenderCtx`;
-  segments never read the system clock or `$HOME` themselves
-  (`src/segment/mod.rs`). Tests and the preview therefore inject fixed values,
-  and golden snapshots stay stable.
-- `detect_tz_offset` reads the system local offset once, cached in a
-  `LazyLock`, and falls back to `0` (UTC) when unavailable.
+## SegmentWriter: the single emission point
 
-The timezone consumers are explicit and consistent: the **clock segment**
-(`src/segment/clock.rs`) converts the injected `tz_offset_seconds` to a
-`time::UtcOffset` via `UtcOffset::from_whole_seconds` and applies it to
-`ctx.now` when formatting the wall-clock time; **`render_line`**
-(`src/render/mod.rs`) injects the offset that `clock::detect_tz_offset()`
-detected; and the **TUI preview / fixed-clock tests** inject `0` (UTC) so their
-output is deterministic. The offset is never read from the ambient environment
-inside `render_line`'s callers.
+`SegmentWriter` is the only place segments emit colored, glyph-decorated text.
+Centralizing emission means **a segment never embeds a raw ANSI code, never
+hardcodes a theme color, and never decides whether icons render** — it calls
+these methods and the active theme × style does the rest
+([`src/render/writer.rs`](repo://src/render/writer.rs#L1-L8)).
 
-The one deliberate exception is **rate-limit sync** (`segment/limit_sync.rs`):
-when `cfg.thresholds.limit_sync` is enabled, the RateLimits segment records each
-render's `(reset, pct)` snapshot into an atomic per-window directory under the
-cache dir and reads back the highest-seen value across sessions. This is the
-**only** filesystem access on the render path; it is explicitly opt-in, and all
-its I/O errors are swallowed so a cache failure can never break rendering
-(`src/segment/rate_limits.rs`).
+Emission methods:
 
-## Update-notice path
-
-When the `update-notice` segment is present in `cfg.segments`, `render_line`
-performs one cache read that feeds two jobs: deciding whether a background check
-is due, and rendering the badge. It calls `update::refresh_in_background(now,
-cached)`, which spawns a detached `claudebar update --check` child **at most once
-a day** (or when no cache exists); the render never blocks on the network — the
-child writes the cache asynchronously. `render_line` then compares the cached
-`latest` release against `CARGO_PKG_VERSION` via `newer_than` (kept only when
-strictly newer) and passes the resulting `update: Option<&Version>` into
-`RenderCtx` (`src/render/mod.rs`).
-
-`render_with` funnels through the shared `render_ctx` path, which calls
-`cached_update(cfg)` — a read confined to the `update-notice` segment, so the
-cache read stays off every other render path. Inside `RenderCtx`/segments the
-network is never touched: the `update-notice` segment (`src/segment/update_notice.rs`)
-is a pure formatter that renders `↑ <version>` only when `ctx.update` is `Some`,
-emitting nothing otherwise.
-
-## Resolving theme and style
-
-- `themes::get(name)` (`src/themes/mod.rs`) returns a fixed `Theme` struct of
-  named `Color` slots by name; unknown names fall back to Tokyo Night.
-- `styles::get(name)` (`src/styles/mod.rs`) returns a fixed `Style` (glyphs,
-  icons flag, bar characters, separator) by name; unknown names fall back to
-  Powerline.
-- `Color(u8)` is an xterm-256 index rendered as SGR `\x1b[38;5;Nm`. On the hot
-  path segments never allocate a throwaway color `String` — `Color::write_fg`
-  appends the escape sequence directly into the output buffer, and `RESET`
-  (`\x1b[0m`) ends every colored run (`src/model/palette.rs`).
-
-## Composition: fixed vs auto layout
-
-`render_with` selects the layout from `cfg.thresholds.layout`:
-
-- **`render_fixed`** (any layout other than `"auto"`, the default) iterates
-  `cfg.segments` in order, renders each through its own `SegmentWriter`, and
-  joins adjacent non-empty segments with `separator` — producing exactly one
-  line.
-- **`render_auto`** (`layout: "auto"`) renders every segment to its own owned
-  string, then greedily packs segments across up to `max_lines` lines so each
-  line fits within the terminal width minus `wrap_margin`. A width of 0
-  (unknown terminal) disables wrapping and falls back to the fixed single-line
-  behavior. `terminal_width()` reads `$COLUMNS` first, then `stty size`, else
-  returns 0.
-
-The composer (not any segment) owns separators. `separator` appends a space,
-the style's separator glyph painted in the theme's separator color, then a
-space; the lean style's empty separator emits just a single space with no color
-codes. `separator_width` mirrors that (two spaces plus the glyph's visible
-width, or 1 for lean) so the auto path can account for separator cost when
-measuring fit.
-
-An empty/absent segment returns `false` from its `render`, is skipped entirely,
-and takes its adjoining separator with it — so no dangling separator ever
-appears between a missing segment and its neighbor.
-
-## `SegmentWriter`: the single emission point
-
-`SegmentWriter` (`src/render/writer.rs`) is the one place segments emit
-colored, glyph-decorated text. Centralizing emission here means a segment never
-embeds a raw ANSI code, never hardcodes a theme color, and never decides
-whether icons render — the active theme × style does the rest.
-
-- Methods `colored`, `colored_with`, `colored_fmt`, `dim`, `icon`, `bar`,
-  `bar_pct`, `window_gap`, `raw`, `raw_fmt` buffer into a single internal
-  `String`.
-- `colored`/`colored_with`/`colored_fmt`/`raw_fmt` are the
-  **allocation-avoidance** hot path: they write directly into the buffer via
-  `write_fg` and `std::fmt::Arguments`/`format_args!` instead of allocating a
-  throwaway `String` per emission.
-- `colored_with` maintains an **active-color stack**: an inner span ending with
-  a reset restores the enclosing span's color rather than leaving trailing text
+- `colored(color, text)` — text in `color`, terminated by a reset. Text is
+  emitted verbatim; callers pre-sanitize host-provided strings.
+- `colored_with(color, f)` / `colored_fmt(color, args)` — composed/format
+  variants that avoid throwaway `String` allocations. `colored_with` tracks the
+  innermost open span in `active` so a nested `icon()` or further-nested
+  `colored_with` restores the enclosing color instead of leaving trailing text
   at the terminal default.
-- `bar` delegates to `write_bar` in `src/render/bar.rs`, which builds the
-  filled/empty progress bar into the buffer directly, mirroring the bash
-  `make_bar` (no allocation beyond the result, fills clamped to width, at least
-  one filled cell whenever `pct > 0`).
-- `icon` is a no-op when the active style disables icons, so minimal/ASCII
-  styles drop glyphs without per-segment branching.
+- `dim(text)` — a run in the theme's dim color (secondary symbols).
+- `icon(glyph)` — a leading dim glyph followed by a space, but only when the
+  style enables icons. With icons off it is a no-op, so minimal/ASCII styles
+  drop glyphs without per-segment branching.
+- `raw(text)` / `raw_fmt(args)` — raw already-formed text (e.g. a separating
+  space).
+- `bar(...)` / `bar_pct(...)` — a progress bar. `bar` picks `write_bar_dots` or
+  `write_bar` depending on whether the style defines quarter-resolution bar dots
+  (see below); `bar_pct` owns the bar-to-percent gap convention in one place.
+- `window_gap()` — a dim-colored intra-segment separator (e.g. between the
+  rate-limits' 5h/weekly gauges), deliberately lighter than the composer's
+  inter-segment separator so the pair reads as one grouped unit.
 
-Segments buffer their output and know neither their neighbors nor whether a
-separator precedes or follows them — the composer decides separators during
-composition (`src/segment/mod.rs`).
+### Progress bars
 
-## The `Segment` seam and `RenderCtx`
+`write_bar` builds a self-colored bar of `width` cells for `pct` percent: a
+filled run in `fill`, an empty track in `track`, and a reset. `pct` may exceed
+100 (over-limit) and the filled run clamps to `width`; a non-zero `pct` always
+shows at least one filled cell so it stays visually distinct from an empty bar
+([`src/render/bar.rs`](repo://src/render/bar.rs#L1-L56)). `write_bar_dots` is the
+quarter-resolution variant (`levels[0]` = empty cell, `levels[4]` = full cell),
+rounding half up with integer-only arithmetic and the same non-zero-visibility
+and clamping contract ([`src/render/bar.rs`](repo://src/render/bar.rs#L58-L119)).
 
-Each configured segment is a zero-sized struct implementing `Segment`, resolved
-from its `SegmentKind` via `as_segment()`. Every segment receives a `RenderCtx`
-carrying `input`, resolved `theme`/`style`, `thresholds`, and the injected
-`now`/`home`/`tz_offset_seconds` — never ambient state (`src/segment/mod.rs`).
+## Visible-width computation
 
-Host-provided strings (cwd, git branch, model display name) are sanitized with
-`sanitize::strip_control` before being written, stripping ESC/BEL/CR/LF so
-host data cannot inject ANSI or OSC escape sequences into the line.
+`visible_width` strips ANSI escapes (via the same `strip_ansi` the float
+readout uses, so the two cannot disagree about what counts as visible) and then
+counts terminal columns with the `unicode-width` crate, which is generated from
+the UCD and covers CJK Extension C/D/E, the East-Asian Ambiguous class, and ZWJ
+emoji sequences ([`src/render/width.rs`](repo://src/render/width.rs#L1-L19)).
 
-## Float readout (optional side effect)
+The width used to come from a hand-maintained range table that drifted out of
+date. The legacy table is kept verbatim and a differential test sweeps the whole
+assigned codepoint space against `unicode-width`, pinning that every glyph
+claudebar actually emits measures the same under both — with exactly one
+intentional fix: `⚡` (U+26A1) is `Emoji_Presentation=Yes` and takes two columns,
+which the old table under-measured. Tests also pin CJK/kana/hangul/emoji at two
+columns, combining marks and variation selectors at zero, and that ASCII is one
+column ([`src/render/width.rs`](repo://src/render/width.rs#L74-L284)).
 
-When `cfg.thresholds.float` is set, `render_line` also emits a best-effort
-plain-text readout file (`src/render/float.rs`): the segments named in
-`float_segments` are rendered through the **same** `Segment` implementations
-with the ASCII style (icons off) and then stripped of ANSI, joined by
-`float_sep`, and written atomically to `float_file` (`~` expanded via `home`).
-This reuses the real render path — no second code path — and any I/O error is
-silently swallowed so a float failure never breaks the status render. Its
-`strip_ansi` helper is a CSI state machine that removes escape sequences.
-This is the seam for piping the status line to tmux, a terminal status bar, or a
-menu-bar app.
+Terminal width for the auto layout comes from `$COLUMNS` first, then `stty
+size`, else 0 (unknown, disabling wrapping) ([`src/render/mod.rs`](repo://src/render/mod.rs#L247-L271)).
 
-## Visible-width measurement
+## Where live side effects happen
 
-`width::visible_width` (`src/render/width.rs`) computes the visible terminal
-width of an ANSI string in columns: it strips SGR escapes, counts each
-codepoint as 1 column, wide CJK/kana/Hangul/emoji as 2, and combining marks as
-0. It is pure Rust with no external tables and is used by the auto-layout path
-to measure segments and separator widths before deciding where to wrap.
+Only the live path (`render_line` → `render_configured(live=true)`) and live
+segment renders trigger side effects:
 
-## Invariants
+- **Update check** — `render_configured` reads the update cache once, and in
+  live mode calls `update::refresh_in_background`, which spawns a detached
+  `claudebar update --check` when the cache is missing or older than the
+  refresh interval. The caller never waits and never sees the child's output;
+  the same cache read also feeds the `UpdateNotice` badge, so the file is never
+  read twice per render ([`src/render/mod.rs`](repo://src/render/mod.rs#L28-L40), [`src/update.rs`](repo://src/update.rs#L374-L413)).
+- **Burn sampling** — on each live render with `burn` in the segment list, a
+  `(now, pct, resets_at)` sample is appended to a TSV cache file
+  (`$XDG_CACHE_HOME/claudebar/burn-5h.tsv`, fallback `~/.cache/claudebar`,
+  trimmed to ~1500 rows). Samples from previous five-hour windows are excluded.
+  In non-live mode (`render_mode(ctx, out, false)`) the segment still computes
+  the projection from existing samples but does **not** record a new one
+  ([`src/segment/burn.rs`](repo://src/segment/burn.rs#L1-L20), [`src/segment/burn.rs`](repo://src/segment/burn.rs#L38-L59)).
+- **Cross-session rate-limit sync** — with `thresholds.limit_sync` on, the live
+  `RateLimits` render records its session's `(reset, pct)` high-water mark for
+  each window into a single-line cache file (`limit-5h`, `limit-7d`) and
+  displays the highest value any session has seen for the *current* window.
+  Writes go through the atomic writer (temp file + rename) and reject
+  implausibly-far-future resets. In non-live mode recording is skipped and only
+  existing synced values are read ([`src/segment/rate_limits.rs`](repo://src/segment/rate_limits.rs#L106-L148), [`src/segment/limit_sync.rs`](repo://src/segment/limit_sync.rs#L1-L38)).
+- **Float readout** — after building the status line, live mode calls
+  `float::emit_float` when `cfg.thresholds.float` is enabled
+  ([`src/render/mod.rs`](repo://src/render/mod.rs#L59-L65)).
 
-- **One rendering code path.** `render_line` (hook/CLI) and `render_with`
-  (preview/tests) share the same composition via `render_ctx`; there is no
-  second path.
-- **No direct I/O in segments.** Rendering is deterministic because `now`,
-  `home`, and `tz_offset_seconds` are injected; the only filesystem touch is
-  the opt-in rate-limit sync cache, and the network is never touched (the
-  update check is a detached child).
-- **Composer owns separators.** Segments never emit separators and never know
-  their neighbors; empty segments are dropped with their separators.
-- **No raw host escapes.** Host strings pass through `strip_control` before
-  emission.
+## The float readout
 
-## Focused tests that matter here
+The float is a plain-text, ANSI-free one-line summary written to a file — the
+seam for piping the status to tmux, a terminal status bar, or a menu-bar app. It
+renders the segments named in `float_segments` (space-separated kebab-case
+names) using the **ASCII style** (`icons: false`, ASCII-only glyphs) and then
+strips ANSI color, so the result is stable regardless of the user's configured
+theme/style, and it **reuses the exact same `Segment` implementations** as the
+colored path — there is no second render code path
+([`src/render/float.rs`](repo://src/render/float.rs#L1-L18)).
 
-- `src/render/mod.rs` unit tests cover `separator_width` (powerline 3, lean 1,
-  plain 3), `terminal_width` from `$COLUMNS` (serialized through a global
-  `ENV_MOCK` mutex because they mutate the process environment), auto-layout
-  wrapping under a constrained column count, and that `render_with` does not
-  panic with no `$HOME`.
-- `src/render/writer.rs` verifies the active-color stack restoration through
-  nested `colored_with` spans.
-- `src/render/bar.rs` pins progress-bar cell counts (zero, one-cell minimum,
-  half, full, over-limit clamp, zero width).
-- `src/render/width.rs` covers ASCII/CJK/kana/emoji/combining/SGR-stripping
-  widths deterministically.
-- `src/render/float.rs` covers `strip_ansi`, kebab segment-name parsing via
-  serde, `~` path expansion, and that the float output is ANSI-free and
-  respects segment selection.
-- `tests/render_golden.rs` renders every fixture under the default config with
-  a fixed clock and `$HOME` to pin exact ANSI output (instant golden
-  snapshots), asserting no stray ESC leaks from host strings.
-- `src/render/mod.rs` also pins `newer_than` (kept only when strictly newer,
-  `None` for same/older/unparseable) and `cached_update` (`None` when the
-  `update-notice` segment is disabled), guarding the update-badge path.
-- `src/segment/rate_limits.rs` verifies the sync cache shows the highest-seen
-  percentage across sessions when `limit_sync` is enabled.
+Unknown segment names in `float_segments` are silently dropped (parsed by
+deserializing a JSON string through `SegmentKind`'s kebab-case rename mapping,
+reusing the config name table). Segments that emit nothing are dropped so no
+dangling separator remains, and the remaining parts are joined by `float_sep`
+([`src/render/float.rs`](repo://src/render/float.rs#L29-L83)).
+
+`emit_float` resolves the `float_file` path (expanding a leading `~` via
+`$HOME`; a `~` with no `$HOME` skips the write) and writes **atomically**:
+staging file in the same directory with `create_new` (a pid+counter loop keeps
+concurrent writers from clobbering each other), `sync_all`, then `rename`,
+following valid symlinks and preserving permissions. It is best-effort — **any
+I/O error is silently swallowed** so a float failure can never break the status
+render ([`src/render/float.rs`](repo://src/render/float.rs#L112-L200)).
+
+`strip_ansi` removes any CSI sequence (ESC `[` then parameter bytes 0x30–0x3F,
+intermediate bytes 0x20–0x2F, up to and including the final byte 0x40–0x7E), so
+it does not terminate only at `m`. A lone ESC not followed by `[` drops only
+itself and its single follower ([`src/render/float.rs`](repo://src/render/float.rs#L90-L110)).
+
+## Failure handling summary
+
+- **Input parse** — invalid JSON ⇒ `InputData::default()`; wrong-typed numeric
+  field ⇒ that field degrades to `None` (`Coerce`); wrong-typed block/string ⇒
+  absent. Rendering always succeeds.
+- **Config** — missing file ⇒ defaults; malformed file ⇒ warn on stderr and use
+  defaults; unknown theme/style/segment overrides ⇒ warn and fall back/drop.
+- **Segment data** — absent data ⇒ segment returns `false` and is skipped with
+  its separator.
+- **Side-effect I/O** — burn samples, rate-limit sync, float writes, and update
+  cache writes are all best-effort; filesystem errors are swallowed and never
+  break rendering.
+
+## Extension points
+
+- A new segment is a zero-sized struct implementing `Segment::render`, wired in
+  `SegmentKind::as_segment`, listed in `SegmentKind::ALL`, and given a kebab-case
+  name; it emits exclusively through `SegmentWriter` (see
+  [the segment system](segment-system.md)).
+- A segment that must behave differently on the live hook vs the pure
+  preview path (e.g. `Burn`, `RateLimits`) implements a `render_mode(ctx, out,
+  live)` method and is matched specially in `render_segment`.
+- A new theme or style is registered in the theme/style registries and selected
+  by name; `SegmentWriter` reads colors/glyphs from them, so no segment needs to
+  change.

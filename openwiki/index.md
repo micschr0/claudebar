@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [Quickstart: navigating the claudebar wiki](quickstart.md) - Entry point for the claudebar wiki — what this single native Rust binary does (stdin session JSON → ANSI status line), the feature-gated TUI configurator, the bash fallback, and a task-routing map to the render pipeline, segments, config/CLI, the Claude Code hook, float readout, distribution, updating, and testing pages.
+- [Quickstart: navigating the claudebar wiki](quickstart.md) - Entry point for the claudebar wiki — what the single native Rust binary does (session JSON on stdin, a powerline-style status line on stdout, one line by default and wrapped under layout = auto), how to route a task to the right page, and how the evidence links in these pages are meant to be read.
 
 # Directories
 
@@ -12,5 +12,5 @@ okf_version: "0.2"
 - [concepts](concepts/)
 - [integrations](integrations/)
 - [operations](operations/)
-- [systems](systems/)
 - [testing](testing/)
+- [workflows](workflows/)

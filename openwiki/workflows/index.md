@@ -1,0 +1,6 @@
+# Files
+
+- [CLI command surface](cli-command-surface.md) - The full clap command surface of the claudebar binary — render (default), config, init, list, sync, smoke, doctor, edit, update, completions, setup — how override flags resolve at the top level vs per subcommand, and the exit-code contract of every command.
+- [Setup — wiring statusLine into Claude Code](setup-statusline.md) - How claudebar setup patches the statusLine key of Claude Code's user-owned settings.json — SettingsSnapshot read/parse, the three-way classify, the typed SetupError stance, atomic save with symlink/hard-link guards, owner-only backups with ACL stripping, and the confirmation/preview flow in main.rs.
+- [TUI configurator (feature-gated)](tui-configurator.md) - How `claudebar config` runs the ratatui/crossterm configurator — the two-panel edit model over segments, themes, styles and thresholds, the real-render-path live preview, the guarded reset/quit/reorder states, and the atomic TOML save back to the config path.
+- [Version check and release channels](update-and-release-channel.md) - How claudebar checks for and offers updates — the manual, offline-friendly `update` command that never runs on the render hot path, the channel-aware CalVer comparison behind the stable/beta split, and how the cached update badge feeds rendering.

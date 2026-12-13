@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c36cf42b1c6c8d85f95fbba2eba7c421f46088bb52abb81f87110b203edbf65a",
+  "claims": [
+    {
+      "id": "claim_9cd1e71b23f940abb1bc2730cad4ceac",
+      "statement": "XDG path resolution is centralised in src/paths.rs so the config file, burn-rate samples, and rate-limit sync store share one resolution path: an explicit non-empty $XDG_CONFIG_HOME/$XDG_CACHE_HOME wins, otherwise $HOME/.config or $HOME/.cache, with claudebar appended; an empty XDG var counts as unset; None when neither variable is set so callers no-op.",
+      "evidence": [
+        {
+          "resource": "repo://src/paths.rs#L1-L57",
+          "version": "repo-lines-v1:sha256:27af945e679580abb27ffc00ac0a73bf071500c6c7dbf81fe075b09843b8a666:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZWFjOGJlYWYzZDBhN2IxMmE5MTk5NDJjOGVkNTRlZTRhZjg1MTUyYTE3NTAwZDUyYWE1NTYzZmNiYmUxY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNWNjNzg2NjdhMzhhNmFhNDgxMGM4ZjQ4MjQ1YzBlOTAyNWJiNDA5MDZiMjdhMmYzZmZjOThiYTZkYzU0YjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_46219b1fef374497bcd1b92f5569482d",
+      "statement": "The environment read is split from the pure path arithmetic (resolve) so path resolution is unit-testable without a process-wide set_var that would race other tests in the binary.",
+      "evidence": [
+        {
+          "resource": "repo://src/paths.rs#L15-L45",
+          "version": "repo-lines-v1:sha256:bb35c809cf9285453e2dd307f5461e08847a98ece68f510f69c1683f5fb38c8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNjdmYmMxMWFjN2IzOGY3YzdlYjk3YTliN2ZkZDI0NDY4MmQ5M2ZiMDZhMmM0YmQ2NGU4MWFhZTJlNmRjMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmN2MwMGYzMzhkOTk5YzI0YTAwYzhkZGY4NTM5ZDIyZmFjNTJmYzkwNDEyZjUwY2YyM2NkNTgzYTA1ZmJjOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMDFlYTI3Zjc5NDA5OTIwNzEyYmUyMjUxNGI3NmJhNzU4ZmFmZmQ1OTdhMzM0MjBjOTEyZTM5ZTg1ODAyOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NmFjNTJjOTkwYjI4MTZkOWUyZDNlZjIxZjE5ODk2YjEwZmU3MmE5ZjRiMzUzMzA2YzRiNzZkYmY1NmQ0ODEifQ"
+        },
+        {
+          "resource": "repo://src/paths.rs#L58-L105",
+          "version": "repo-lines-v1:sha256:cb5fc4af3e6dd8f411e87c30835a74380ff2d2a684b57827cc4bcb2699fe57b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZGZmYWMxMTE2NzgyMTI3Mjk4OGIzNmEwZTYxYzk4MDQyNzNhNmE3Y2M4NmVlMzg2ODc4NjljOTk4MzNlMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e61bd0aae07a47d49168a3304196aa66",
+      "statement": "Config::load treats a missing config.toml as Config::default (config-less operation is first-class), while a present-but-malformed or unreadable file is surfaced as ConfigError::Parse/Io; Config::default_path joins config_dir() with config.toml.",
+      "evidence": [
+        {
+          "resource": "repo://src/model/config.rs#L183-L225",
+          "version": "repo-lines-v1:sha256:d0dec311f7acdc43efb244f384cb3fc11b81d10b17ad12013365b674ab4bd18a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNDY0MTRhMTFjZjA4MTliMDI3MjIwYWI0YWU1YjkyZjZmNzI2MzgxMTFlNWFkODFmODFlNGZhOWJiNmYyMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkOGNjMTE2Zjk5MjU0YjEzZjBlYzM3ODY0MDU5NWViZGZkZjg0ZmJjNWNmYmY4ZDQ3ZjBkOWM2NGMwOTBjM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZjkxNjc5ZTM1YTFmMzdmZGZkZTIwMzliOWVhYzdiNGRjMzljMjg2OTI5NTQxZjMwNjE2NzZiZmVhOGE0ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4Njc3NGE3ZjRmNmQwNWQ0ZTRmOTVkYjE0MDk5OThmODNkNTRmMmZjNmY1ZDE1NmMwYTgxOTMwMTA2MTY0YjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe76e7ec140b4aaf9e06acb97c20e44b",
+      "statement": "Config::save follows up to 40 symlink hops on the final component and writes pretty TOML atomically, using mode 0600 when it creates the file (subject to the umask) and preserving an existing file's permissions.",
+      "evidence": [
+        {
+          "resource": "repo://src/model/config.rs#L227-L267",
+          "version": "repo-lines-v1:sha256:85ebd965a9c996d3995662f506b4346e25dc42b1f567e23fab7eea0b47a91959:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZTdmODNmZmUyYTk1NDU5NWJiNjgyNmZmYTdkOTljMWNjMjczNzBmNTRmNjc3OGYyOTNhOTA3YmFiMjZmN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZTJkMjEyOTk0ZjBhMDYxNjBiNGEyMzczYzE2MmYxOGJkYzE3NDg5OGI1MTVjYzlhMzdlOGNkNWExNzlmNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZmQ4YzZjMjQ3YzZlMDNiNDk5OTM2YjRhNzE3ZWVmYWNjOWUxYmI3NGQ2NGE4YjA5MzJmMjAyNDQ4OGFlMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYmE3YTBmMzdkMDFhZDM5NzY2MjM0MzlhY2NhZjI0YjgwMWQ3MDI4NTc0Y2UxM2M2OGMzNjcwNTg3ODBjNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_16643bdb29ec4e7bacc10098a05a5345",
+      "statement": "The burn segment appends one tab-separated (now, pct, resets_at) sample per live render to burn-5h.tsv (overridable via CLAUDEBAR_BURN_FILE) and trims the file to ~1500 rows; reads filter to the current five-hour window (reset == resets_at), drop non-finite percentages and malformed rows, and exclude samples from previous windows even inside the lookback.",
+      "evidence": [
+        {
+          "resource": "repo://src/segment/burn.rs#L336-L392",
+          "version": "repo-lines-v1:sha256:35fdbb95166b32e699b5a2abfc0282b4c18f3da1cbb37c6401629c4b7e8bdcfe:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYmZjZmU1ZjViZDRhMTljMWU1YzkwNmJkOTJmYTlmMjQzMmFkMTc3YjVjNDEwNDZhOWNjMTRjOTM5ZTVlZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjVlZGY1OTQ5Y2ZlYTY3ODIyY2Y2OTExMzIzNjNkNjhkNmYxZTE2OWY1ZTBkNGY3YzE0ZTVmYTFlNmQ0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MzVmNWY3ZmI3NWVlMjkyM2NjOWI5ODk5OTVmNWYyMGU3MmRhMmQxZWRlYmY5MTA0Yzc3YjBjMTQyZDFiYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2YTNlNWQ3M2E5ZmU0OGVlZDU5MzllN2FlMzBlMTY1MGJkZDcyNGM1ZjNmMDA4MmJhOWQwYjg5YjBjNWEzYjMifQ"
+        },
+        {
+          "resource": "repo://src/segment/burn.rs#L39-L45",
+          "version": "repo-lines-v1:sha256:7dd2b982e278ec00c19a0b6cafe375c4b80351711e13e3518ac7f43126a16193:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMwMmNlZjdiODI0MDM3NThlNWMxZTI3YjY3YTNlYzM5ZGE1OWI3MTE3ZGRkZjg0NjliMDMzZDliMDIyMWNhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE5N2VhNDgyZTUyODgxMDZmNjkyOWM3N2IwMjBiNGQ3MjIzZWM4MzUzZjEwYzE2ZDg1ZWYwMzc5N2RlYzYwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNiMGYxZGZlNTE5YzUyNzkyODFmOGEwZjY1OTM0MzljMzk1MDUyZjZhZjJmMzgxMmY5MGZlZDMzODE1ZjUzYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c58e11f8d2d8403aad2dc3bec7fc6ce1",
+      "statement": "The burn segment rejects an implausibly-far-future 5h reset (more than 6 hours ahead of now) before sampling, treating it as a corrupt or sentinel snapshot; the ETA engine treats an absurd (e.g. i64::MIN) reset as already-past (red, zero ETA) rather than a far-future safe-looking reset.",
+      "evidence": [
+        {
+          "resource": "repo://src/segment/burn.rs#L352-L369",
+          "version": "repo-lines-v1:sha256:70a93cb16219b8b041c288e5ecd69d22b715bbf31c7792448ebd01eac4f9369f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ZTQ3YjkzNTYwZDc3YmQ4NjdjOTViNmZmYzY3YWEwMTVmODAxYjFjZGFhOTVlZWM2ODA3ZmY1MTg0YjAyMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMTc1ZWNmYWQ0ZmJlZTJjM2Q1MjJkNDU4ZGYwZjljNzZiNmIyNDJkOGNiODdlZjVjZjliMjFlZWE2ZmM2MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYTJkNjU1NzAxODNlZGY0YzYwZmI4MTkyNTM3ODQzOWE2NTU5MGEwM2VjMDlhODMyNGE5NjBjMWUzMzI4YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4MTEwYjExNjIxM2Q2NzM3OGFlYWZiYzc3NDIxZGIwOGVjOTZjYTVjMDYxN2ZjOTMxN2MzZTlkMmQ2MTE4MWYifQ"
+        },
+        {
+          "resource": "repo://src/segment/burn.rs#L60-L70",
+          "version": "repo-lines-v1:sha256:4e8755292ffb93719665d747dcb3d2519c14819e9bab6f73e470e62cc49eb5e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzMzk5MjViMmYyYTliNDg5MDA1MmNmZmFjZWE0N2RhODVmNTA1N2I0ZGM0YjIzZjM3MGJjYjI4YjRjMTI3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyZTlmYWYzYzAwNjY4MjU3OGM0NWFhZGUwNzZhNmQyMGI3ZjE3OTJhNDkxNjY2NjljNjY4ZTM1ZDc5OGI5MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhZWNmODhiNmM3MDMzNWJlNTQ3OThiZTM4Njk2OThmN2U5MDUwMzE5MWM2ZGJjMzkxZTI4NTg1NWMzOWZiNTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_70d3f241c85741e5872406d5a565cd94",
+      "statement": "The rate-limit sync store keeps one file per window (limit-5h, limit-7d) under CLAUDEBAR_LIMIT_SYNC_DIR, else the cache dir, each a single line <reset>\\t<pct>; recording is read-modify-write keeping the higher (reset, pct) and skips writes when the stored mark already covers the snapshot so idle sessions do not touch the file every render.",
+      "evidence": [
+        {
+          "resource": "repo://src/segment/limit_sync.rs#L130-L152",
+          "version": "repo-lines-v1:sha256:38987d5f878e05c39147e6c584cf00770c1ff1d0a1e379112f49466a3096554c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDM2OGQ0NTc2OGFiZGIzNDEwYWUwODI4MWE2ZDdjYTI4Y2M2NDYyMWM4OWRiZTRjMGIxNWNlYjU0MTcxMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNmM0ZDQ5NWFlN2EyNTZlMDQ4MWI0Y2ZlMTg2OWQ4MTRmOWJmMWUzMThkZjUzNDU5MWM4MjZjNjgyZDEzM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNTVmNTY3OGZjZDhhZTRmMjgwZjkyNGJiNzZjNjRmNTQxZDJlNDkyMGZlNTY4NDc5ZjczNjg3ZDczZjE0Y2IifQ"
+        },
+        {
+          "resource": "repo://src/segment/limit_sync.rs#L62-L118",
+          "version": "repo-lines-v1:sha256:2010ca6d6baa5a9b811a5de1afc83ef136012c35c69ea8f110178c8a3a7faaa7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YmIwNDM5NWMyNmU0YTcwNWUyZDZmYmE2YmNlOTU1OWFkZDQwYjIzNjgwNzU5NTA4MmIyYzIwN2ZlNWUyNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhNjUzMzRlMjIxZWYyN2JkNDJmNGUzY2UyNjU2YTY3OWUxZDQ3NDNmN2FjNDkwNGQ5NzEzZTgyY2E3MjE2N2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNmVkNzQyMDU2MjhjMGFlYjQxY2NkNjdlMTAyYWY5YmE0Y2Q3MjczNGQ0NGUyYjY3YTM4NTY3MWFjMmE3NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3ZWJmYWIxNWU4MGYyOGQ5ZTRjNDYyYzQ0N2FkNmJiYTYxOThiNGQxMTFjZWZiNDdmNjdkYWE1MGQ1NWM5ZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57bf7f6452f34c6e8496ab3ee0cdc12f",
+      "statement": "limit_sync rejects implausible values on read and write: non-finite or out-of-range pct is dropped, a reset more than 6 hours ahead ('5h') or 8 days ahead ('7d') is rejected, and all filesystem errors are swallowed so the cache never breaks rendering; a newer reset supersedes a previous window's high-water mark even at a lower percentage.",
+      "evidence": [
+        {
+          "resource": "repo://src/segment/limit_sync.rs#L42-L60",
+          "version": "repo-lines-v1:sha256:f43bb846b35f2bd835781177bc920c95d75ade1ab599721e0600e272f561250d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMWUxMzgzNGZhMDQzM2ZkNDYxYTM2OTZkYzhkMjBjMzI2MmM2ZjU4YjA2Mjk2NDk2NDFiYmUyOWZiNGVjMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNTkxOWU0MjkyYTNiNjZlODAxN2RjZTY1YzQ0OWE1YWRkYmNkMTFjZDhlMmRmNzI0MTZiYThlNjY1MjVlZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNjFlYzgwYWI0ZTdhOWI0MTNiMzlhYjFkYmM1NzUxZWI0Y2YwZjQ2MzI1MzMzYmExYjIzZDZiMTM4NzEyNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhMmRkZmY2OTU4Y2E3ZGM4ZWI3MGYwN2EwNDQ2MTI5YjZlNDE2MWZhZmI5ZTIzNThkOGNmYmY5MGVjNjQ2MmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db9249702614443c909533ef2b6dd810",
+      "statement": "The limit_sync read-modify-write record has an accepted benign lost-update race: two simultaneous writers can both read the old mark and let the lower land last, but it self-corrects because the session holding the higher number re-records on its next render; the previous directory-based store avoided this via mkdir atomicity at the cost of a listing, lexical-sort encoding, and GC sweep on every read.",
+      "evidence": [
+        {
+          "resource": "repo://src/segment/limit_sync.rs#L18-L40",
+          "version": "repo-lines-v1:sha256:e246bd723e72fee9422a05c585a53adf5dc1a9cc083785c49c69f683ed31d6f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyOGVlZjEyNTdmZmEzYzdlMzkxOWQ1YmIzM2MxNTEyODhiNWYyNjkwZWI1MTNjN2MzZDM5OGFmN2NlYTRkN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ODU3ZTYzMzMxOTJhZTUzYWJlNTA5MzExN2RkY2Q4NGY2ZmNiMzFkN2IyZGM5ZWEyOGJjMmI2Y2NlODQ4ODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0NTQ5MjRiZmQwYmE5MTY0OWRlZmUwMWExMTIzNGVhYTc2NDkxYzEyMzI1ZDhhYWU4NWQ2MTIyNmNlYzBkMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3YjNhMTExYmNjNjllMGZiNmU0YzNkNWI2OGRjZDZiNDVjNTU5ZDcyOTg2ZjcwYjNlMWFmMjViNmNiODhhM2YifQ"
+        },
+        {
+          "resource": "repo://src/segment/limit_sync.rs#L400-L424",
+          "version": "repo-lines-v1:sha256:78d97dd57a70e830bb86f4a1d0a3a3ec1306d0d8bc96d2a1c8a63acf065726f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYjc4OTU0ZDVjN2QyZDJiNGJiNTdjYjlhNmYyM2MyMTg5N2ZmOTU4MDE1MDQyY2VkOWNlODJhMmRiNDIxZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ODk4MmRlMzQwZDllNDg5ZGE1OWIxZDI4NmQxMDliMjk5NmE3OTY2OThlMmM1MjA0ZDM5NmQwMTJlYTFhM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6745d3c36084a0eb8fb29e0a12afe5f",
+      "statement": "The float readout renders float_segments with the ASCII style, strips ANSI colour, joins with float_sep, expands a leading ~ via $HOME, and writes the result atomically; it is a best-effort side effect whose failures are silently swallowed and never break the status render.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L17-L40",
+          "version": "repo-lines-v1:sha256:a42f5aa270ad6bdbec8ea086c212b6638ba37f76f288fba0789ced68cead3939:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZmZlZDRmYWQ4OGRkNzU1ODMzYTg0ZmNiNDAwMDNiYTgyNjBhYTgzYTI4ZjM3MmQwNGQyMWQ5ZDdhNGY1OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NjYwMGVjNTM1ZTg3YzlkMjE3OTA5YzlmMDkwMWFlOWZjNTA2YTFkZWQxNmFhZGRhOGFiOTVjYWEwZjhkYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOWQ5OTkxMzVlZTkzNjAyMTFiNGY1ZDI2ZDE4OWI5OTQ2ZjhiYzM4MzI4M2ZjYzViYjhhZWMwNmFhMzNiMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZmU4OTZlNTVjMDA1Y2I3MDNjZDNhZDU3NjIyNDg4ZmEyODQwNzJmN2NlMTU5MzRkMWE5NDFhM2ExYzVhYWQifQ"
+        },
+        {
+          "resource": "repo://src/render/float.rs#L97-L139",
+          "version": "repo-lines-v1:sha256:daeb7a5632de03757a65ffedc03c576fb8e9b3c83bd4a514b0f17be38de570da:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMjgxMmJiOTBkN2E1MTdjY2RmM2M0MDk0ZmY4NzkxYTNhMzNmNGM3MzJiNjQ1NTdkZjRlNTk2ZGFiZmE4MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NmNjOWY0N2I1Mjg1NDE1ZmU5YmE0NzM2NmFhZTM4ODIzMzU3NDUzMDliYmIyMmUyNDkzOTZlYzY0NTEzYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1Mjg0MWE0OGUyNTFhYzhmMzNhMTRiMjNmOTUzMzI0ZDUxZGYxMmUxNTExNmZhMDYxNGYzNDI2NmIyZGVlNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47c4575d46d4441d82a9ff05e9b30f06",
+      "statement": "write_atomic canonicalises known symlink destinations, creates the parent, stages a uniquely named temp file (.{name}.{pid}.{counter}.tmp) via exclusive create_new (incrementing on collision so concurrent writers cannot clobber each other), preserves existing permissions or applies a default mode, syncs, and renames the temp file over the destination so readers never see a torn line; on failure the temp file is removed.",
+      "evidence": [
+        {
+          "resource": "repo://src/render/float.rs#L142-L190",
+          "version": "repo-lines-v1:sha256:42817da668e20bea1f76a69f4c50fba96d0dc3cdf07272d62efe3e414f56c29b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMWU4YjYyZTMzYmM0ODQxYzg2YTUyYmJmZDQyNGFlNDFlMGJiZWE4MjQyMmQxMGUwZDIwYjlmMzA1ZmI0MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NWRjNGEzZjE1NGQ3YmVhYjJhZmMyYWIwNDNjNDUzNWUzYmFlYTdkOWQ4ZDU5YWNiOTBhYjhkZGQ3NmU3YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiOGViODA1YmQ5YjU0N2I1M2IzMDM4ZGJlYzUyMmE4MGVmYzY1M2ZiZDkzODNmMjM0OTg0ZmNlZWYyMzYxMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiYzJiOGI5OTI0ZGJmMTM5ZDJhMTA2YWJhNDBmNDlhODFjOWViNTFiNDk0MWRmM2FhOTZkNTBjYjYxODFhNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb5ec232fab84a7e9cc531e4078ed74e",
+      "statement": "claudebar writes ~/.claude/settings.json (overridable via $SETTINGS) only via the setup command, which resolves the path, refuses to overwrite a differing statusLine unless --force, backs up the existing file to settings.json.bak-{now}, and applies the desired statusLine; this is a foreign file owned by Claude Code rather than claudebar runtime state.",
+      "evidence": [
+        {
+          "resource": "repo://src/setup.rs#L115-L137",
+          "version": "repo-lines-v1:sha256:293f0592beaff48533f8e433163a742bb09a1d35954bd7806e8ea0716de0b65f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYzM3MmU0ZDk4YWJlODc4MDI4MGQ5ZjZjY2RlZjMxY2EyZGZiMTdmZjc3OWE5NWYwNDU3ZTcyN2UxM2EwZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwOTA3N2I1MjQ3ZTk0YmJmNmE2YjljOWMxZDU1ZmJkMTkxMzc0MjA2MDY1ODA2NjYwYjM5MmY5ODVlZDE3NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNDY0MGUyMzFiZjgyNTk4ZjQ5ZTAxNDZmNjdlYmNmMzBjNWRlYmI3MTQyNGQ1MTRlMDljZjA2NDEyYWQ2M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNjNjNGQxYWY4Y2Q4OWJiMGJkZDc2NTdmZmNiZjY4MDZhNjEwZDc5ZDZjOGQ0YzMwN2MyNDFkZjM5MDA1MjIifQ"
+        },
+        {
+          "resource": "repo://src/setup.rs#L170-L196",
+          "version": "repo-lines-v1:sha256:a882695fcaf2a10b0e9e596468dc1818d11943d8e3a16cfe0f264e9763416517:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMmM5ODRiYWQ2NzM3OWJiMjI4NmE1YTg4NDI4MmQ2MGEyOGNhYjdkZWY4NzUwNmVmZTkyMmQ1YjA0ZjdjYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMzQxODI3NmNlYmRmNDJjZTdlM2Y3NjllMjcwYmU1MmI1ZDY2MTViMGQzNThlYjQ5MjUyYTc5ODI1YTVjODcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T13:14:26.108Z"
+  }
+}
