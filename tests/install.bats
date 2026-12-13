@@ -319,6 +319,70 @@ setup() {
   [[ "$output" != *"installed"* ]]
 }
 
+@test "install_binary keeps notices from the archive and clears them for legacy archives" {
+  mkdir workdir
+  BIN_DEST="$PWD/claudebar"
+  printf 'new binary' > workdir/claudebar
+  printf 'release notices' > workdir/THIRD_PARTY_NOTICES.txt
+  run install_binary "$PWD/workdir"
+  [ "$status" -eq 0 ]
+  cmp workdir/THIRD_PARTY_NOTICES.txt "${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+
+  rm workdir/THIRD_PARTY_NOTICES.txt
+  printf 'older binary' > workdir/claudebar
+  run install_binary "$PWD/workdir"
+  [ "$status" -eq 0 ]
+  [ ! -e "${BIN_DEST}-THIRD_PARTY_NOTICES.txt" ]
+}
+
+# The notices must never trail the binary: any failure before the binary is
+# replaced leaves the previous installation, notices included, untouched.
+@test "install_binary aborts before replacing the binary when the notices fail" {
+  mkdir workdir
+  BIN_DEST="$PWD/claudebar"
+  printf 'old binary' > "$BIN_DEST"
+  printf 'old notices' > "${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+  printf 'new binary' > workdir/claudebar
+  printf 'new notices' > workdir/THIRD_PARTY_NOTICES.txt
+  install() { return 1; }
+  run install_binary "$PWD/workdir"
+  [ "$status" -ne 0 ]
+  [ "$(cat "$BIN_DEST")" = "old binary" ]
+  [ "$(cat "${BIN_DEST}-THIRD_PARTY_NOTICES.txt")" = "old notices" ]
+  [[ "$output" == *"left unchanged"* ]]
+}
+
+@test "install_binary restores the previous notices when the binary cannot be replaced" {
+  mkdir workdir
+  BIN_DEST="$PWD/claudebar"
+  printf 'old binary' > "$BIN_DEST"
+  printf 'old notices' > "${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+  printf 'new binary' > workdir/claudebar
+  printf 'new notices' > workdir/THIRD_PARTY_NOTICES.txt
+  mv() { [ "$2" = "$BIN_DEST" ] && return 1; command mv "$@"; }
+  run install_binary "$PWD/workdir"
+  [ "$status" -ne 0 ]
+  [ "$(cat "$BIN_DEST")" = "old binary" ]
+  [ "$(cat "${BIN_DEST}-THIRD_PARTY_NOTICES.txt")" = "old notices" ]
+}
+
+@test "install_binary refuses a notices path that is a directory" {
+  mkdir workdir
+  BIN_DEST="$PWD/claudebar"
+  printf 'old binary' > "$BIN_DEST"
+  mkdir "${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+  printf 'marker' > "${BIN_DEST}-THIRD_PARTY_NOTICES.txt/keep"
+  printf 'new binary' > workdir/claudebar
+  printf 'new notices' > workdir/THIRD_PARTY_NOTICES.txt
+  run install_binary "$PWD/workdir"
+  [ "$status" -ne 0 ]
+  [ "$(cat "$BIN_DEST")" = "old binary" ]
+  [ -d "${BIN_DEST}-THIRD_PARTY_NOTICES.txt" ]
+  [ "$(cat "${BIN_DEST}-THIRD_PARTY_NOTICES.txt/keep")" = "marker" ]
+  [ ! -e "${BIN_DEST}-THIRD_PARTY_NOTICES.txt/THIRD_PARTY_NOTICES.txt" ]
+  [[ "$output" == *"not a regular file"* ]]
+}
+
 @test "prune_prereleases orders beta numbers and preserves newer and unknown tags" {
   source "$REPO_ROOT/scripts/prune-prereleases.sh"
   gh() {
@@ -354,9 +418,10 @@ setup() {
 }
 
 @test "install_from_source succeeds when destination is installable" {
-  mkdir -p checkout/target/release bin destination
+  mkdir -p checkout/target/release checkout/docs bin destination
   touch checkout/Cargo.toml
   printf '#!/usr/bin/env bash\nexit 0\n' > checkout/target/release/claudebar
+  printf 'source notices' > checkout/docs/THIRD_PARTY_NOTICES.txt
   printf '#!/usr/bin/env bash\nexit 0\n' > bin/cargo
   chmod +x checkout/target/release/claudebar bin/cargo
   run env PATH="$PWD/bin:$PATH" bash -c '
@@ -366,4 +431,25 @@ setup() {
   ' _ "$INSTALL" "$PWD/destination/claudebar" "$PWD/checkout"
   [ "$status" -eq 0 ]
   [ -x destination/claudebar ]
+  cmp checkout/docs/THIRD_PARTY_NOTICES.txt destination/claudebar-THIRD_PARTY_NOTICES.txt
+}
+
+@test "install_from_source leaves the binary untouched when the notices fail" {
+  mkdir -p checkout/target/release checkout/docs bin destination
+  touch checkout/Cargo.toml
+  printf 'new binary' > checkout/target/release/claudebar
+  printf 'new notices' > checkout/docs/THIRD_PARTY_NOTICES.txt
+  printf '#!/usr/bin/env bash\nexit 0\n' > bin/cargo
+  chmod +x checkout/target/release/claudebar bin/cargo
+  printf 'old binary' > destination/claudebar
+  printf 'old notices' > destination/claudebar-THIRD_PARTY_NOTICES.txt
+  run env PATH="$PWD/bin:$PATH" bash -c '
+    source "$1"
+    BIN_DEST="$2"
+    install() { return 1; }
+    if install_from_source "$3"; then exit 0; else exit 1; fi
+  ' _ "$INSTALL" "$PWD/destination/claudebar" "$PWD/checkout"
+  [ "$status" -ne 0 ]
+  [ "$(cat destination/claudebar)" = "old binary" ]
+  [ "$(cat destination/claudebar-THIRD_PARTY_NOTICES.txt)" = "old notices" ]
 }

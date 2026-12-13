@@ -72,6 +72,20 @@ before pushing it to `micschr0/homebrew-tap`. The workflow explicitly trusts onl
 formula with `brew trust --formula`; it keeps the `brew info` load check fatal.
 Reapply this custom publisher logic after `dist generate`.
 
+### Update third-party notices
+
+`rust-toolchain.toml` pins the release toolchain; keep it in step with the
+notices. After any `Cargo.lock` or toolchain change, regenerate and commit:
+
+```sh
+python3 scripts/third_party_notices.py   # Cargo graph, Rust std, musl libc
+python3 scripts/font_licenses.py --write # bundled Nerd Fonts and their glyph sets
+```
+
+The Security workflow runs both scripts with `--check`; a stale file fails CI.
+Release archives and npm packages include `THIRD_PARTY_NOTICES.txt`, the
+website and the video assets serve the font license files.
+
 ### Resume an interrupted npm release
 
 Dispatch `npm-release.yml` from a ref that contains the recovery workflow, and

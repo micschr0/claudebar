@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "description": "Static Linux ARM64 native binary for claudebar (glibc and musl)",
   "files": [
-    "claudebar"
+    "claudebar",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "os": [
     "linux"

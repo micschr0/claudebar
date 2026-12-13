@@ -211,6 +211,48 @@ extract_archive() {
   tar --no-same-owner --strip-components=1 -xf "$archive" -C "$dest"
 }
 
+# The notices are installed before the binary and every failure aborts the
+# install, so an installed binary never ends up without the texts for its own
+# dependencies. Older pinned releases carry no notices; their stale texts are
+# removed instead of being paired with a different binary.
+NOTICES_BACKUP=""
+
+begin_notices_install() {
+  local source="$1" dest="${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+  NOTICES_BACKUP=""
+  # install(1) would write inside a directory or through a symlink and still
+  # succeed, leaving the texts somewhere else; refuse any occupied non-file.
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    if [ -L "$dest" ] || [ ! -f "$dest" ]; then
+      red "Refusing to install the third-party notices: ${dest} is not a regular file."
+      return 1
+    fi
+    NOTICES_BACKUP="${dest}.previous"
+    mv "$dest" "$NOTICES_BACKUP" || return 1
+  fi
+  if [ -f "$source" ]; then
+    install -m 0644 "$source" "$dest" || return 1
+  else
+    bold "This build ships no third-party notices; removed the previous copy."
+  fi
+}
+
+commit_notices() {
+  if [ -n "$NOTICES_BACKUP" ]; then
+    rm -f "$NOTICES_BACKUP" 2>/dev/null || :
+  fi
+  NOTICES_BACKUP=""
+}
+
+restore_notices() {
+  local dest="${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+  rm -f "$dest" 2>/dev/null || :
+  if [ -n "$NOTICES_BACKUP" ]; then
+    mv "$NOTICES_BACKUP" "$dest" 2>/dev/null || :
+  fi
+  NOTICES_BACKUP=""
+}
+
 install_binary() {
   local workdir="$1" src
   src=$(find "$workdir" -maxdepth 2 -type f -name claudebar | head -n1)
@@ -218,7 +260,17 @@ install_binary() {
     red "Extracted archive did not contain a claudebar binary"
     return 1
   fi
-  mv "$src" "$BIN_DEST" || return 1
+  if ! begin_notices_install "${src%/*}/THIRD_PARTY_NOTICES.txt"; then
+    red "Failed to install third-party notices; ${BIN_DEST} was left unchanged."
+    restore_notices
+    return 1
+  fi
+  if ! mv "$src" "$BIN_DEST"; then
+    red "Failed to replace ${BIN_DEST}; restored the previous third-party notices."
+    restore_notices
+    return 1
+  fi
+  commit_notices
   chmod +x "$BIN_DEST" || return 1
 }
 
@@ -278,14 +330,21 @@ install_from_source() {
     return 1
   fi
   bold "Building from source with cargo..."
-  if ! cargo build --release --manifest-path "${src_dir}/Cargo.toml"; then
+  if ! cargo build --locked --release --manifest-path "${src_dir}/Cargo.toml"; then
     red "cargo build failed."
     return 1
   fi
-  if ! install -m 0755 "${src_dir}/target/release/claudebar" "$BIN_DEST"; then
-    red "Failed to install claudebar to ${BIN_DEST}."
+  if ! begin_notices_install "${src_dir}/docs/THIRD_PARTY_NOTICES.txt"; then
+    red "Failed to install third-party notices; ${BIN_DEST} was left unchanged."
+    restore_notices
     return 1
   fi
+  if ! install -m 0755 "${src_dir}/target/release/claudebar" "$BIN_DEST"; then
+    red "Failed to install claudebar to ${BIN_DEST}; restored the previous third-party notices."
+    restore_notices
+    return 1
+  fi
+  commit_notices
   green "claudebar built and installed to ${BIN_DEST}"
 }
 

@@ -12,7 +12,8 @@
     "@micschr0/claudebar-linux-arm64": "0.0.0"
   },
   "files": [
-    "bin"
+    "bin",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "repository": {
     "type": "git",

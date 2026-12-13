@@ -77,7 +77,8 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: stable
+          # Mirrors rust-toolchain.toml; the notices check needs this exact std.
+          toolchain: "1.100.1"
           components: rustfmt, clippy
 
       - name: Install mold linker
@@ -187,7 +188,8 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
-          toolchain: stable
+          # Mirrors rust-toolchain.toml; the notices check needs this exact std.
+          toolchain: "1.100.1"
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:

@@ -86,10 +86,19 @@ jobs:
           done
           sed -i "s/0\.0\.0/$TAG/g" npm-publish/*/package.json
           ext="$RUNNER_TEMP/extracted"
-          cp "$ext/x86_64-apple-darwin/claudebar"     npm-publish/darwin-x64/claudebar
-          cp "$ext/aarch64-apple-darwin/claudebar"    npm-publish/darwin-arm64/claudebar
-          cp "$ext/x86_64-unknown-linux-musl/claudebar" npm-publish/linux-x64-musl/claudebar
-          cp "$ext/aarch64-unknown-linux-musl/claudebar" npm-publish/linux-arm64-musl/claudebar
+          for pair in darwin-x64:x86_64-apple-darwin darwin-arm64:aarch64-apple-darwin \
+            linux-x64-musl:x86_64-unknown-linux-musl linux-arm64-musl:aarch64-unknown-linux-musl; do
+            package="npm-publish/${pair%%:*}"
+            archive="$ext/${pair#*:}"
+            cp "$archive/claudebar" "$package/"
+            # Tagged templates keep retries of older releases byte-identical.
+            if jq -e '.files | index("THIRD_PARTY_NOTICES.txt") != null' "$package/package.json" >/dev/null; then
+              cp "$archive/LICENSE" "$archive/THIRD_PARTY_NOTICES.txt" "$package/"
+            fi
+          done
+          if jq -e '.files | index("THIRD_PARTY_NOTICES.txt") != null' npm-publish/main/package.json >/dev/null; then
+            cp "$ext/x86_64-unknown-linux-musl/"{LICENSE,THIRD_PARTY_NOTICES.txt} npm-publish/main/
+          fi
           chmod +x npm-publish/*/claudebar
 
       - name: Smoke-test wrapper (host platform)

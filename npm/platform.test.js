@@ -5,6 +5,15 @@ const { test } = require('node:test');
 
 const wrapper = require('./main/package.json');
 
+test('all npm packages include the third-party notices', () => {
+  const platforms = ['darwin-arm64', 'darwin-x64', 'linux-arm64-musl', 'linux-x64-musl'];
+  assert.ok(wrapper.files.includes('THIRD_PARTY_NOTICES.txt'));
+  for (const platform of platforms) {
+    const manifest = require(`./platforms/${platform}/package.json`);
+    assert.ok(manifest.files.includes('THIRD_PARTY_NOTICES.txt'), manifest.name);
+  }
+});
+
 for (const arch of ['x64', 'arm64']) {
   test(`Linux ${arch} package supports both glibc and musl`, () => {
     const manifest = JSON.parse(readFileSync(join(__dirname, `platforms/linux-${arch}-musl/package.json`)));
