@@ -366,6 +366,23 @@ setup() {
   [ "$(cat "${BIN_DEST}-THIRD_PARTY_NOTICES.txt")" = "old notices" ]
 }
 
+@test "install_binary refuses a notices path that is a directory" {
+  mkdir workdir
+  BIN_DEST="$PWD/claudebar"
+  printf 'old binary' > "$BIN_DEST"
+  mkdir "${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+  printf 'marker' > "${BIN_DEST}-THIRD_PARTY_NOTICES.txt/keep"
+  printf 'new binary' > workdir/claudebar
+  printf 'new notices' > workdir/THIRD_PARTY_NOTICES.txt
+  run install_binary "$PWD/workdir"
+  [ "$status" -ne 0 ]
+  [ "$(cat "$BIN_DEST")" = "old binary" ]
+  [ -d "${BIN_DEST}-THIRD_PARTY_NOTICES.txt" ]
+  [ "$(cat "${BIN_DEST}-THIRD_PARTY_NOTICES.txt/keep")" = "marker" ]
+  [ ! -e "${BIN_DEST}-THIRD_PARTY_NOTICES.txt/THIRD_PARTY_NOTICES.txt" ]
+  [[ "$output" == *"not a regular file"* ]]
+}
+
 @test "prune_prereleases orders beta numbers and preserves newer and unknown tags" {
   source "$REPO_ROOT/scripts/prune-prereleases.sh"
   gh() {

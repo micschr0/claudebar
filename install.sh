@@ -220,7 +220,13 @@ NOTICES_BACKUP=""
 begin_notices_install() {
   local source="$1" dest="${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
   NOTICES_BACKUP=""
-  if [ -f "$dest" ]; then
+  # install(1) would write inside a directory or through a symlink and still
+  # succeed, leaving the texts somewhere else; refuse any occupied non-file.
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    if [ -L "$dest" ] || [ ! -f "$dest" ]; then
+      red "Refusing to install the third-party notices: ${dest} is not a regular file."
+      return 1
+    fi
     NOTICES_BACKUP="${dest}.previous"
     mv "$dest" "$NOTICES_BACKUP" || return 1
   fi
