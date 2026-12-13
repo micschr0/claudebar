@@ -203,8 +203,8 @@ def render():
         f"  Copyright notice: {remember('Rust standard library', rust_notice)}",
         "",
         f"musl libc {musl_version}",
-        f"  Source: rust-std {MUSL_TARGET} self-contained/libc.a (sha256 {libc_digest}); "
-        "statically linked into the Linux musl archives",
+        f"  Source: the musl libc compiled into each Linux musl archive; sha256 {libc_digest} is "
+        f"exemplary for {MUSL_TARGET} (aarch64-unknown-linux-musl links the same musl source)",
         "  License: MIT, with the third-party portions named in its COPYRIGHT",
         f"  COPYRIGHT ({musl_url}): {remember('musl libc COPYRIGHT', musl_notice)}",
         "",

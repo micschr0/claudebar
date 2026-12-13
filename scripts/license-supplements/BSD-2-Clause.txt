@@ -1,4 +1,7 @@
-Copyright (c) <year> <owner>
+Copyright (c) 2005 David Schultz <das@FreeBSD.ORG>
+All rights reserved.
+
+FreeBSD msun origin; see libm-0.2.16/src/math for the individual headers.
 
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 
