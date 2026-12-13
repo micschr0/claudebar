@@ -70,8 +70,9 @@ publish-prereleases = true
 # Homebrew is the only cargo-dist-built installer; install.sh (repo root) is
 # the documented curl | sh path and is not built here.
 installers = ["homebrew"]
-# Bundle the binary plus auto-detected README + LICENSE (both at repo root).
+# Bundle the binary, auto-detected project docs, and dependency notices.
 auto-includes = true
+include = ["docs/THIRD_PARTY_NOTICES.txt"]
 # SHA256, sha256sum-compatible output.
 checksum = "sha256"
 # Embed dependency info for cargo audit bin scanning

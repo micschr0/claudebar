@@ -211,6 +211,16 @@ extract_archive() {
   tar --no-same-owner --strip-components=1 -xf "$archive" -C "$dest"
 }
 
+install_notices() {
+  local source="$1" dest="${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+  if [ -f "$source" ]; then
+    install -m 0644 "$source" "$dest"
+  else
+    # Older pinned releases predate the notices.
+    rm -f "$dest"
+  fi
+}
+
 install_binary() {
   local workdir="$1" src
   src=$(find "$workdir" -maxdepth 2 -type f -name claudebar | head -n1)
@@ -220,6 +230,7 @@ install_binary() {
   fi
   mv "$src" "$BIN_DEST" || return 1
   chmod +x "$BIN_DEST" || return 1
+  install_notices "${src%/*}/THIRD_PARTY_NOTICES.txt"
 }
 
 # Returns 0 on success, 1 on a recoverable failure. main decides whether to
@@ -278,7 +289,7 @@ install_from_source() {
     return 1
   fi
   bold "Building from source with cargo..."
-  if ! cargo build --release --manifest-path "${src_dir}/Cargo.toml"; then
+  if ! cargo build --locked --release --manifest-path "${src_dir}/Cargo.toml"; then
     red "cargo build failed."
     return 1
   fi
@@ -286,6 +297,7 @@ install_from_source() {
     red "Failed to install claudebar to ${BIN_DEST}."
     return 1
   fi
+  install_notices "${src_dir}/docs/THIRD_PARTY_NOTICES.txt" || return 1
   green "claudebar built and installed to ${BIN_DEST}"
 }
 

@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "description": "macOS (Intel x64) native binary for claudebar",
   "files": [
-    "claudebar"
+    "claudebar",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "os": [
     "darwin"

@@ -99,6 +99,8 @@ jobs:
         with:
           tool: cargo-audit
       - run: cargo audit
+      - name: Check third-party notices
+        run: python3 scripts/third_party_notices.py --check
 
   gitleaks:
     name: gitleaks

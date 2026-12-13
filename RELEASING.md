@@ -72,6 +72,13 @@ before pushing it to `micschr0/homebrew-tap`. The workflow explicitly trusts onl
 formula with `brew trust --formula`; it keeps the `brew info` load check fatal.
 Reapply this custom publisher logic after `dist generate`.
 
+### Update third-party notices
+
+When Cargo dependencies change, run `python3 scripts/third_party_notices.py`
+and commit the updated `docs/THIRD_PARTY_NOTICES.txt`. The Security workflow
+checks the generated file. Release archives and npm packages include the
+notices; the website serves the same file.
+
 ### Resume an interrupted npm release
 
 Dispatch `npm-release.yml` from a ref that contains the recovery workflow, and

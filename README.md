@@ -232,7 +232,7 @@ add `--check`: it still prints the result but exits `0` on success.
 
 ```bash
 brew uninstall claudebar
-# or: rm ~/.claude/claudebar   # script install
+# or: rm -f ~/.claude/claudebar ~/.claude/claudebar-THIRD_PARTY_NOTICES.txt   # script install
 # or: pnpm remove -g @micschr0/claudebar   # npm / pnpm install
 ```
 
@@ -244,4 +244,5 @@ Then remove the `statusLine` entry from `~/.claude/settings.json`, and `~/.confi
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) · [Third-party notices](docs/THIRD_PARTY_NOTICES.txt) ·
+[Web font licenses](docs/assets/fonts/LICENSE.txt) · [Video font licenses](video/public/fonts/LICENSE.txt)

@@ -319,6 +319,22 @@ setup() {
   [[ "$output" != *"installed"* ]]
 }
 
+@test "install_binary keeps notices from the archive and clears them for legacy archives" {
+  mkdir workdir
+  BIN_DEST="$PWD/claudebar"
+  printf 'new binary' > workdir/claudebar
+  printf 'release notices' > workdir/THIRD_PARTY_NOTICES.txt
+  run install_binary "$PWD/workdir"
+  [ "$status" -eq 0 ]
+  cmp workdir/THIRD_PARTY_NOTICES.txt "${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+
+  rm workdir/THIRD_PARTY_NOTICES.txt
+  printf 'older binary' > workdir/claudebar
+  run install_binary "$PWD/workdir"
+  [ "$status" -eq 0 ]
+  [ ! -e "${BIN_DEST}-THIRD_PARTY_NOTICES.txt" ]
+}
+
 @test "prune_prereleases orders beta numbers and preserves newer and unknown tags" {
   source "$REPO_ROOT/scripts/prune-prereleases.sh"
   gh() {
@@ -354,9 +370,10 @@ setup() {
 }
 
 @test "install_from_source succeeds when destination is installable" {
-  mkdir -p checkout/target/release bin destination
+  mkdir -p checkout/target/release checkout/docs bin destination
   touch checkout/Cargo.toml
   printf '#!/usr/bin/env bash\nexit 0\n' > checkout/target/release/claudebar
+  printf 'source notices' > checkout/docs/THIRD_PARTY_NOTICES.txt
   printf '#!/usr/bin/env bash\nexit 0\n' > bin/cargo
   chmod +x checkout/target/release/claudebar bin/cargo
   run env PATH="$PWD/bin:$PATH" bash -c '
@@ -366,4 +383,5 @@ setup() {
   ' _ "$INSTALL" "$PWD/destination/claudebar" "$PWD/checkout"
   [ "$status" -eq 0 ]
   [ -x destination/claudebar ]
+  cmp checkout/docs/THIRD_PARTY_NOTICES.txt destination/claudebar-THIRD_PARTY_NOTICES.txt
 }
