@@ -1,68 +1,56 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3fba4cbe48989593852d89482d794c6d9012cca82437c8f0655f25041611da66",
+  "pageVersion": "sha256:f3af9302b7ada00b9b449dc2240fbcc192f5cf6985d3976e820d0563c1d63083",
   "claims": [
     {
       "id": "claim_97d75d2ab718456cb48458f4b9a5aecb",
       "statement": "`claudebar update` documents and returns three exit codes: 0 for up to date (or, with --check, the check succeeded), 1 when the check could not run (network/parse error), and 2 when an update is available (only without --check).",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L617-L623",
-          "version": "repo-lines-v1:sha256:d4cdfef9fb385b29b89252c36aa04766581a7fc7ba66284b5c40cf4c85adcdb1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFiYzFlZGY3MWJmOWNkNGFmMTE3YTEzNWU0OWJjMWJjOWI0NmJlMzkyYjQ3ZTRlZDI2NGY2YzQwNjViZmNmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc5NWMwMGM5ZTZhODU2ODRmZWQ0YjlhNmQ2MzgzY2I3YjFkMjUwYzhhYjFmZjlhOTA3MGFlY2U4NjI2ODc4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTMzNGUwNWUzZGRlMzBiMGRhZGZlYWI2NTdjMmQ3Zjc3MjIzNjBlMjU5OGIwOGJhZjkzYTg0OWY0MDYzZDY1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQwOTZiNzdiYTJhNTBiZWI1Mzg1YmVkMTZmMWM3ZGU0NmVmYTg0YjQ3ZGNlYmZjN2JlZTI1ZDY1MjZmMGIyNiJ9"
-        },
-        {
-          "resource": "repo://src/main.rs#L637-L695",
-          "version": "repo-lines-v1:sha256:2e2c6e9f59ea3e6a247c977b576d70c661be99b1c9ea781c4fab6712cc409ffe:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MjM5MTRlODkyMTk4MjdkYzA5OWU4MTA1N2I2ODY5YzkxZTBkOWUwNDA0NTVmNTVkODNkNjNkMzBlZjZiYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNjc1MmQ4MjFkNDA1YzQwNzFiMmMyMmEwZWEzMjVhMGYwN2VmZDMzZTQ2ZjE1ZGFhNGJkYjIyNDU2OTk0M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NGQzZDVmMmUyMWRkYWViNTY4YWM0NDQzOGExZWE0MGRkYzE2YzQzYWUyNjljYjRlZWNmY2VhM2IxOTU3ZjIifQ"
-        },
-        {
-          "resource": "repo://src/update.rs#L14-L17",
-          "version": "repo-lines-v1:sha256:e696b4a4fdca8874a659959eed7f8c1530090f4f5942cea7f7d15c29e8c6d8a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE4ZTU4NTAyZTgxNTcwNzk4NjllMGQ0OTA3OTgwNjEwNGVmNTA5MTQ3MmQ0NjNlZTIwNWViMmY2Y2NlYTJlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE3MGMxYWNmZDY3MDIyN2M2MDJhYmQ1MDk2ZTI4MDlmMGRmYmZkMTVmMWFjZWMzMzI5ZWVhODAwZjEzZTQwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjY5MjZlNTJjOTQyNDU2NTU1Yzk3OWFjNmJmZGEzYzEwZTdjMGM1NjNjZmFmMDhkNTNhMGRkNDc0MDdiMTVjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE0ZTFmOWJiZGI1ZDJiNGQwZjkzNDFlZjY3MTE3NWZiNmU4OWI1ZGJiZTdmMWZkMDJjNGQzNDQzMzMwOGQ0ZSJ9"
+          "resource": "repo://src/main.rs#L615-L705",
+          "version": "repo-lines-v1:sha256:c41f7842f607b6fc34b5d408cbe64e15da99ed44cf2b48fc55aa55b57f37ac17:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3OTVjMDBjOWU2YTg1Njg0ZmVkNGI5YTZkNjM4M2NiN2IxZDI1MGM4YWIxZmY5YTkwNzBhZWNlODYyNjg3ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3OWM5MWVmYmE4ZmE2NGVlOGU3Mzk2ZjM0OTg1MTI2NWE5M2IxNzQ0NzY0MWI5NGExYzdlNjZmZjBiNTM2ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZDE0MGU2ZWM4ZjhhNTA4NDllMGRmMGE3OTQ5MjhjZGIyMGU1ZTVmNjRiN2EyZTllMzdlNTM5ODk5N2Y1ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjYzc5YTBkZjBjZWZmYzA5NmJjNWFmOTk0NWNkMjUwNzM2NTYzNTU1Y2JmOGJjOGIzODY5MmQ0NmU5MTQyMGUifQ"
         }
       ]
     },
     {
       "id": "claim_af02455cf9844dc6b285731d87a9f771",
-      "statement": "The render hot path never touches the network; updating is an explicit `claudebar update` command, a deliberate design choice so the statusline hook stays offline and fast.",
+      "statement": "The foreground hook performs no release network requests. It can launch a separate update --check child that updates the cache.",
       "evidence": [
         {
-          "resource": "repo://src/cli.rs#L143-L148",
-          "version": "repo-lines-v1:sha256:0abca04697032cac025eeed964c55c280c6dd61fb7c8c8cf689eadbc3af5bcdc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg0Y2JlMzMwNGYzMjAzZWNmMzY5MWYxNjUzYjZlYzFmY2VmNDFmYjUyYzlmNzcyNDhkMGI0ZWFkMGYwNGNhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJmY2VjMTUzM2JiOTdlMDQ0MThlZGUzMmM0Mzc2NTIyNDAxNjE0OTg1N2Y4OTg1MzkwOTQwNzE3MzkzMzViMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q3ZGFjNDRhMTUyYWY5ODc4ZmRjODE3NTUyZGQ5YmI0NDU2NTY2NjNkMzY4NWUxZmNiYWI0ZGU3OWRkZjI4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTcxNWI5NGM5ZDRiZTBiYmRhMzQ3NjFiMTlmNWFiNGRiZTY0NTc5MGUzOTIxZjc2NzY5OTk0NmEwMTYxNjdlOSJ9"
+          "resource": "repo://src/render/mod.rs#L32-L61",
+          "version": "repo-lines-v1:sha256:93d1ebf2f1541d92e7f4c5fd5039bd849fd6380e7740bb2afacb4c388233b064:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZTEwMTU1ZTNiYjJhYzEwOTEzM2FiNGI4OGVhYjNkOWJlMTdmYzFlMTIyYjQ0ZTZjNTVmNWMyNThmYjBlMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5M2IzOWYzMDMyMjczMzYzODAzOWEzYzM5OGMzZjI1MWE3M2VkNzRmZTAyZjYzNmFhNzliOTFkM2RkZTY5OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNTliNjdhMjcxNzJkMjVkZWM1MWNmOTljNTFlNmJjNjRhMmM1NjAyOTFmMTZlMDhlNzk3NDIwNmNlNjI5MDAifQ"
         },
         {
-          "resource": "repo://src/update.rs#L1-L5",
-          "version": "repo-lines-v1:sha256:a2585f8ec9daa274fb0db4d1f35ed28a270649971a27e4a501f5206a57eb7b56:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NjMDk5NWJhODFkMjQ4ZTgzN2I5MGYxMzc0MjVkY2I4MDM5OGZiNzhhYjZiNDY2N2NhNTI4OTBhMjVjY2JlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY1MGYwYzZlMWJkZjU5Y2ViMDY1NDI1Zjk3OWYxNTg0YjE3MTdmYWNlNmE0ODAwOTliNjY5OGMwOTAyYTIyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA4ZGE2MWUxYmFlODc1NGVlNzlhYjY4OTU3ZWZiZTFkMDBjYTQ4MWVjODNhOTE1MmEwZTRiYzVkYzg5ZjJkNyJ9"
+          "resource": "repo://src/update.rs#L366-L399",
+          "version": "repo-lines-v1:sha256:1e4d960cecf54f175a138464b1eaa6cdc46431f7904788918383b4480df29b6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMWU4YjYyZTMzYmM0ODQxYzg2YTUyYmJmZDQyNGFlNDFlMGJiZWE4MjQyMmQxMGUwZDIwYjlmMzA1ZmI0MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNzRjNjJjZWUzZWMxMDU4YzNlODBjOTZiZjM1YmNlNjMyNTBlMjk3M2ExZTkxYjcyNzBkYmY2MDc5NWI3YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YWFhNjcwNjRlMmYyNDEwN2JjZjRiY2UyOTFmMmQwYzgwYzUwMjZmMDc5NTdkY2NlNGVkODJjOTJkNDNhZTkifQ"
         }
       ]
     },
     {
       "id": "claim_073c03632c7d49d1bdd311e38845df3c",
-      "statement": "The version source for update checks is the GitHub releases API at releases?per_page=30, the same channel install.sh and the Homebrew tap publish to.",
+      "statement": "Stable queries GitHub's latest-release endpoint; beta fetches that endpoint and the recent release list concurrently.",
       "evidence": [
         {
-          "resource": "repo://src/update.rs#L155-L155",
-          "version": "repo-lines-v1:sha256:50df842c911c28b4b874f83ba9ba2f18148a2e4b88e40916189da86dc1a92d46:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBkZjg0MmM5MTFjMjhiNGI4NzRmODNiYTliYTJmMTgxNDhhMmU0Yjg4ZTQwOTE2MTg5ZGE4NmRjMWE5MmQ0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBkZjg0MmM5MTFjMjhiNGI4NzRmODNiYTliYTJmMTgxNDhhMmU0Yjg4ZTQwOTE2MTg5ZGE4NmRjMWE5MmQ0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjUyZmMxOWJmNjVmMjY5OGE5MjY4ZGU0ZDMzNmQ2Y2ExYTQ1ZWFkZDA4YmUwNzE5OGRkNDA3OGI5NGFlOWM0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGEzMGM1ZThjZjkzMmVlYzJkYTJjODVhOWU5NDBjODFjNGQ0N2RmZDU2ZjU1ODU1ZTdjNDdiMDlhMmFkZWMzYSJ9"
+          "resource": "repo://src/update.rs#L179-L225",
+          "version": "repo-lines-v1:sha256:c8f468cfae541cc5add67bc7e11bfe3229f57190128aa4934025b5b9d72fb4a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YWZjNWU5ZDU2MmU4OGVlZDI0MDdiYzc3MDc2MmJkZjBkYjIwYjk0NTZhNDIzNWY4NWI4MjY3YTE2NGFkM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjYmVkNDA3OWE4OWVkOGZjODdhMjgwNGViMmMwNzQ1OGRkNmJiMDUwYTExMGFhNWY5YjY1NzljMjFkMjFjODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NmExMTkxY2JmY2Y0YjNlZWVhMjQ2ZTNkZjAyMmQyYjhmOGNiOGI5YzViZDFiMDA4Yjk4NDQwZDMxNTg3ZjAifQ"
         },
         {
-          "resource": "repo://src/update.rs#L7-L12",
-          "version": "repo-lines-v1:sha256:f695bb5bf5b1b286c3f66033413ad1e202415b46a98956f098e9d0c9bb136fc9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI0MGI0ZDM4YzNhZTI2OGEwZmFiN2YwNmVlZWMwNzljZjUxOGYyOTU1MzA0Yjc4MTVhMWY2ZWFkNDZiNzgyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWUzYWY3NmViMzFjNzI3NTU4ZGE3NGYzMDQ4ZTg4YTdhNDU5YmVlMjNmOWQzZmQ4OWJlYzIyZWJjMjUxNzI1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGRjMzQwNjE5MDM2Y2I4Y2I1MDVjZjUyZTljYjUxNjBjZmQyNjJiNjRjMjhlNjIxNzIyYjYzMGZmYWFhODgxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZkNGMwYmUxZTNmNjFmM2RhYmM4NmU2OWE4YWY2MTNlZWFjMDU4NzljOTQ1ZGY4YmNiMzA1MTg0MDRkN2YyNyJ9"
+          "resource": "repo://tests/cli_main_dispatch.rs#L717-L780",
+          "version": "repo-lines-v1:sha256:3a51761c672b71940cd29250fe9f938dfa8d512ff9286d0c13c70af93d29e0b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMjNlMGU2NDdkMzIyNDZkMWRjNGMwMTNjOTZjM2YxNmM0MWU3YWM2ZWI5NmZhYWM3ZjUzOWU1N2ZiOWNiYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZDMzZWU4YjVmZTY5NzllZWQwN2Q1YzBmMmRkN2YwODc1Mzg5YTA4OTdmM2JlOTc0ZjAxNmFmMGQ1MTM2ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NzQwODdkODRhZTI2MmY1YzBiNTAxMjM2Njk5ODlkYzllYjk3YTY4YTRmNzM3ZDRkNjc1ODYyZjBhZjViY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwYWZkOWQwMDQxYmRiMDZlYzU5N2NiNTk3MDQ5MDdmYzYwZDNlNTBmOGE2YmU3YzlmN2MxZTc0NjE2NDA2ZWYifQ"
         }
       ]
     },
     {
       "id": "claim_2fd1d501a0c44ec2bcdb90bcf48d76b2",
-      "statement": "The update comparison is channel-aware via the `--channel` flag (default `stable`): stable compares against the newest stable release and only falls back to a prerelease when no stable release exists, while beta compares against the newest release across all channels; prereleases are only offered with --channel beta.",
+      "statement": "The stable channel offers only a stable version. Beta compares the newest parseable version across the release list and stable endpoint.",
       "evidence": [
         {
-          "resource": "repo://src/cli.rs#L155-L157",
-          "version": "repo-lines-v1:sha256:848183fadad7e6e68dfcff99b5cdc6247f87bf7295c0b50e88aa31fdcda49cb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTUwMTk0ZThmZTM5MzZkZDNlYTQ4Y2E3MTBjZmNjYTk4ZTVlYjU1ZTE0YzkyNGI4YWJhZDVkZjMyZDBlN2Y5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY1MDI4OThkZDQzZWI3N2FmNzMwYzQ2NWUwZWZmZjI1ZWY3NzNlNjIwZmNkZDMyMjQ2MTQ3MDA1OGM3Yzk1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRmOTFiZTY5ZjNjYmY3NGQzYzc5Y2RiZDk0YzE3YTE1YmJhYjVmMzBhZDlhMTg4ZjA3ZDU5OGY2Nzc1OGM4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc2YTU0NGNjMDIzZWQ0MDVlM2I5OGI4YTM1NDA5MGZhZDE2ZTllMThkNWVlOWY3YmE2YzNlNzAwNTMwMDlkMSJ9"
+          "resource": "repo://src/update.rs#L179-L222",
+          "version": "repo-lines-v1:sha256:6441efa6885c70b61b199a915b521d1e22c72a43fb562e41879accc0de4a4b3c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YWZjNWU5ZDU2MmU4OGVlZDI0MDdiYzc3MDc2MmJkZjBkYjIwYjk0NTZhNDIzNWY4NWI4MjY3YTE2NGFkM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjYmVkNDA3OWE4OWVkOGZjODdhMjgwNGViMmMwNzQ1OGRkNmJiMDUwYTExMGFhNWY5YjY1NzljMjFkMjFjODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwM2FiOTgyN2ZjOTY1ODdhNGE2NThhNDNhM2FjNjExY2M0NDA1MWZhOGM4Yzc5MzEwYjk2MzM3NTU1ODUwYWIifQ"
         },
         {
-          "resource": "repo://src/update.rs#L25-L31",
-          "version": "repo-lines-v1:sha256:8f9d435d1096588490babcb31e405f92983d470465f5595c85a759d7a77e5584:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VjMmQ3YzFkMmE4YzJmZDA3MGY0MTBkN2Q3YjAxOGY3YzdjNGJkMmRiNTI2MmJjODBiYTllYzFkMjNiM2RjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ZkMzQ4MzJlM2QzN2E4ZDRjM2E5NDcyNTBjZDRmYjNmNmY4ODhiNDBlMjMyZTg0ZTMxYWUxNGVmOWM5ZDg3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2VkMjliZGQxNGZjMTAzMjNiMjczY2RmM2Q3ZGY3N2ZiYzljODk5NzkxYmQzYzkxNGQ5N2Y5YmZiOTM3NWU3OSJ9"
-        },
-        {
-          "resource": "repo://src/update.rs#L348-L368",
-          "version": "repo-lines-v1:sha256:f754ed2ac9bd1577a16cfb9c5500b698c55b5682d08d06f60eace9c2e252433c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNGMyNWFkYTM2Y2FkMjMxOTExNGE5ODA3MGY5MmQ0M2E0OGM3Y2ZhNDIxN2Q0MTA5ZjVjYzNlNzY0NzY3MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NmE1NDRjYzAyM2VkNDA1ZTNiOThiOGEzNTQwOTBmYWQxNmU5ZTE4ZDVlZTlmN2JhNmMzZTcwMDUzMDA5ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/update.rs#L424-L452",
+          "version": "repo-lines-v1:sha256:6788baf33b23dac8c940d34b384a3dcc3f9c0f88ab7eee56b7cf0612344272f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZjUzNDBmZDEyYmFlMmJiODQzM2EzMmY4ZWU0OTUxMmJlZDg1MDY2NzVjNGY3YzlhZjU3YmRmNzNiODgzMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYzAwMjNmZjIzNzAzNTNjNDVmZDVhNmQ4YmMwNjkzODdhMzgwMGFkNjM1Zjk1OTlkZDU2MjMwMzUxZTE4ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhYzJhOTcxNWMzZWFjYmIxMmIwY2YzMWI5YzMxOTI2ZWNiN2RiMmJkZjM2MzNhZWQ0ZTVkN2JkNzNkOTZhZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5OGI1MGY0NjU1ZDczMDliOGI5MWVkZmU3ZDAwZDdhZThhYmQ5OTdlZDA4NGZlNzA5ZTM3ZjQ4MjQ5NzBiOWYifQ"
         }
       ]
     },
@@ -71,12 +59,8 @@
       "statement": "Versions are CalVer with an optional -beta.N prerelease suffix; Version::parse accepts exactly N.N.N with an optional prerelease and returns None for malformed tags, and ordering follows semver semantics where a release beats any prerelease within the same major.minor.patch and prereleases compare numerically by beta level.",
       "evidence": [
         {
-          "resource": "repo://src/update.rs#L55-L83",
-          "version": "repo-lines-v1:sha256:b496baa5747cea7f286191dc045441cd37d54fe147db98097cb37ceb31d5e0e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZDFhMjQwM2Y3ZGFmMWMwODUxMmJhNjcwOTM1NDk0OTM2MzRhNTJhNDczMmIxODJmY2Q3NjBjYjYxOTM4ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3MDkyMjc4NDZhYmY0MGFmNzNhNDNmZGRhZjc1ZTY0Y2IxZGQyNjM4ZTRjZWIxZTJiY2U1N2Y0MjcyOGU2NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNGVjMjViOWFlZDg5ZGQ0YWI3ODA4ZDQxYzg4ZWIyMmE5ZGI4OGJmNGZmMWUxY2ZjNjI5NzMzNWZmYjY1ZjkifQ"
-        },
-        {
-          "resource": "repo://src/update.rs#L95-L125",
-          "version": "repo-lines-v1:sha256:a175e24a8f5f592e6ce6d8189d93fc4cbd2cf8e16870a5bac45df02c8fa28bd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNjVjZjI4N2EzMzFhNWNlOGRhOWVhOTg5MGZhOWI1NTFkY2I5MDUyZWNmZDdlNWMxNDJjNGI2YmVkNTRmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmOTIyNzE5Njk2YWYwODhmMDk1MTE4ZWFkN2M5OTAwMTdlM2ExM2ZjODM5NzA1ZmQyOWUwNTI1ZjczZDhhMWIifQ"
+          "resource": "repo://src/update.rs#L34-L154",
+          "version": "repo-lines-v1:sha256:5953a33c9dba4a46fa226b96fd24517dc6fb2aee4ff29b7fad2e99c807252c38:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlMTY1N2ZlZjlkMDg4ODc0ZThlMGYwMGVmYmJjMWMwZmRiNjIxOTczZjliZjFiYTRkOTkzNGUwYmQ4MTIzOTRkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiYjJhOTI2ZGMyZjMyNGQ0NzBmOTBmODc3MTExZTJiOGZiMGY2YzE0YWZmNDhkZmU0MjRlZDNhNWUxN2YzMjIzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5NmQ1ZjJkYzJmNDQ3YTY1OTBlNjJkODBlY2JiYjllOWNlNjE0M2NhMjA3YmY0MzVlOGU5OGZlMjk0YmE3YjRjIn0"
         }
       ]
     },
@@ -85,22 +69,22 @@
       "statement": "fetch_latest shells out to curl (with --fail --silent --show-error --location --max-time 15) rather than an HTTP dependency, since the render hot path never calls this code.",
       "evidence": [
         {
-          "resource": "repo://src/update.rs#L168-L189",
-          "version": "repo-lines-v1:sha256:f260fa757c0e2432d1de2c8430fbc552ab715363f16477a5c534a430e268aa78:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzN2Q3YTc2YzZjNzAxMGQyMmEwNjhlMzhkMTljYzU5ZmE2NzZjNzIwMTFlYWEzZTBkMDZiMmExMDVkMmY2NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3YjMzOTkxMzg5YWZkNmU0YWU5OGVmMDI4ZDA1NjNjNWFlYzZkNDc2NjJlNDZhOWYyZTgxMWQ2NDQxNjcyMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmYWJmYjg4YWU5ZDQwNzZiODI0NDliMjg0YmE4MDBlMDdhY2RjZDEzOGVjM2M3NDVlMmNjZGY1ZGJjYjMyZWMifQ"
+          "resource": "repo://src/update.rs#L234-L255",
+          "version": "repo-lines-v1:sha256:29393eec94800dab5734a47905947b81a8d5adea12a2cf2f436fafb7953d3dae:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMDgwMTU3ZjVkZTExNjFlMTJjMzVmNTFlZTI3YjJjZWViZjM3NTdiMDJiNTM5OGJlZWIyMDQ5NTA1ODg4ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZDQ1NWEyNzUxZGIxMDA0Yjc2YzY3MTdhNzcyNzYyMzlkMDc4YTc4NzExZWZjNzBkYjczZDZlYTBiZmEzMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0YjNhOTdlM2FmMTI5ZWJiNTI3ZmE3NjdlMWE5Nzg3NDk2MGMxZGZhZTBjZWRkYzFlMTEwN2FjMzY5ZWM2OGYifQ"
         }
       ]
     },
     {
       "id": "claim_98821c91dafe48bab5d785b6d3f3ab74",
-      "statement": "fetch_latest returns UpdateError::Network when curl is unavailable, exits non-zero, or times out, and UpdateError::Parse when the response is not a JSON list of releases or contains no parseable CalVer tag.",
+      "statement": "curl failures and oversized responses fail as network errors; malformed JSON or no usable version fail as parse errors.",
       "evidence": [
         {
-          "resource": "repo://src/update.rs#L144-L153",
-          "version": "repo-lines-v1:sha256:155d6913b25027c8e13b9fb1d697f2c108e73ebd5169b425962046e3f73640a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZWQ3OWJjY2QzZDRmNGNkZTY1MmU2YmFmZGYzODhmOWJmZGNhZWMxZWQ4MDAyZjU0YTM0OTcyOWUzZDFkZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmZjBkYmI3YTBhMzEzY2NkNzgzN2YzNjYxZDc2Y2FlNDFlNGFlMWNhODRhN2NiZWJhMmE0ODIxOGNlMGM2YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNjAzOThkYmEzNzY1MmFiNWU3N2JlZDVkMzJjOTVlZDJjMmVlM2I1MzNiMmY0NjczYjk4NTlmZjNlM2Y4YzkifQ"
+          "resource": "repo://src/update.rs#L179-L231",
+          "version": "repo-lines-v1:sha256:7d0e2ba88ec571098b27a817b30b66f73b574cf475316a7771122004ac88645c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YWZjNWU5ZDU2MmU4OGVlZDI0MDdiYzc3MDc2MmJkZjBkYjIwYjk0NTZhNDIzNWY4NWI4MjY3YTE2NGFkM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MjVhZjA0ZThhYjkwYzY1NTM5YmRmMDE1MWMyNGQwODZhMjVlMTU1NGJhOGQ5NDQ2OTRhMTI4NjhlYTUyODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjYmVkNDA3OWE4OWVkOGZjODdhMjgwNGViMmMwNzQ1OGRkNmJiMDUwYTExMGFhNWY5YjY1NzljMjFkMjFjODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NzZiOTk3ODg2YzZjMGVjODE0N2QzYzQ0ZWZjODdlYTFiZWQxZTg0M2YwYTEyZDc0Mzk5MmU4NjYwMDY2NGIifQ"
         },
         {
-          "resource": "repo://src/update.rs#L191-L215",
-          "version": "repo-lines-v1:sha256:01fa4f4154391b6bae61b384e1954761a23784cbc115a0e250aff62aad7c897a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNzBlYmY2MWViN2IwNzljY2Y2YTA5OWNjYzc2MDAxZjllMmE3M2ZjYWE3MGVhMmE0NDM2NjRlZDY4NTFlMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NzVlOTRhOTA0YWM0OWIzMTU0ZDQ2NzJhNjZlODYyOWI4NmRhYzc0ZTNlMjkzN2JlNjkyN2FlM2RhMTFjNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYjg3MDdlN2QxMTA1ZmI2Y2ZiZGI3MzcwMzkyYzJiOGUyMjMwMzc5NzZjNjZiZWI3NTQ3NjU5MThmZDVkYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5ZDg3OWFmMzg4ZjlkNWQzZmQ2YmMzYjAxNTU0NGZlN2RkZDdiYzIzMzM2MTFmMmNhMWQ3Yjc4MzU5NGQ2MTcifQ"
+          "resource": "repo://src/update.rs#L234-L284",
+          "version": "repo-lines-v1:sha256:a0a9803f78aab65e093a13a2e0d40f48782d49cee27a737b42e73cde8008a9e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZDQ1NWEyNzUxZGIxMDA0Yjc2YzY3MTdhNzcyNzYyMzlkMDc4YTc4NzExZWZjNzBkYjczZDZlYTBiZmEzMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2YWZjYjc4MTYyNGRhYzQzMWRmZGZhMmJmMTg3MzM4MzY0MGRjYTRlMjBhNTc0MTVlNGEwYTI5MmQwMzkwN2IifQ"
         }
       ]
     },
@@ -109,12 +93,8 @@
       "statement": "The --check flag never exits 2 for update available and always exits 0 on success, making it safe inside set -e shells and && chains while still printing the result on stdout.",
       "evidence": [
         {
-          "resource": "repo://src/cli.rs#L149-L154",
-          "version": "repo-lines-v1:sha256:b5292ce7416896aca9af87b55dbafdb88a533b047c927f74cf247df1b87303d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMxNTAxMDE5ZjNlMzc1NmU5ZmNhNWUxOTNjZjQzNjQ5NDUwZTA3NjQzMTY2NzI4YmVkZjg1NzIxYWU5ODE2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE4Yjk1MjJmYzhmZmQ0NzEwMGFhYTUxZmZlOGQyM2U1NWFhNjkxMzg2MjZmZjNlMDczZjg4MWVmODQyNTY4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTI2MzhjZWFhNGVlZGI0OTQ3YmU3ODQ2OGM3OTFiNWNlN2YyZDlhNjRlNWViMjViMTY4MzViOGE5MzU4Mzk5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ4MTgzZmFkYWQ3ZTZlNjhkZmNmZjk5YjVjZGM2MjQ3Zjg3YmY3Mjk1YzBiNTBlODhhYTMxZmRjZGE0OWNiMyJ9"
-        },
-        {
-          "resource": "repo://src/main.rs#L689-L694",
-          "version": "repo-lines-v1:sha256:744deb0c4e88ec1547fab6d5261e7576ff74942dcbe550439a70b22e4b6cd795:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjljMmFhYjVmZDgwNDNlZGNkODg2ZWFkNmRhMjRiNTY5NTExMzlmNDM1N2UyYzg3NTJjNWQ3MzdjZTQzMWU2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2IxMzU0OWZhNzdjY2EwOTg4Yzc0ZTAzYWQwYTliZDIwM2FiMjUxNzM1NTVmMzhlMTNlMmU5ZmVhMmFkOWFlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSJ9"
+          "resource": "repo://src/main.rs#L671-L705",
+          "version": "repo-lines-v1:sha256:5ba3e096bb683102b66eb4a22bc849ab657882a6e13575de43e6d44e2caeaf22:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMGY4ZjA2YTk1NzMxMWMxZTVjOWFkMjBjMjhhNzZhNGE4NTlhZDZjZWYzMDMwN2QwYTE3MTA2NDE3YzhiOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3OWM5MWVmYmE4ZmE2NGVlOGU3Mzk2ZjM0OTg1MTI2NWE5M2IxNzQ0NzY0MWI5NGExYzdlNjZmZjBiNTM2ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhYTEwOTI1ZWVmNWI5YjAxY2U5NDk3YmQzM2FiMWQ2Nzc4N2QxOTNkMzZlMjJjZmIwOTQ2M2UxM2M1M2ZlOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjYzc5YTBkZjBjZWZmYzA5NmJjNWFmOTk0NWNkMjUwNzM2NTYzNTU1Y2JmOGJjOGIzODY5MmQ0NmU5MTQyMGUifQ"
         }
       ]
     },
@@ -123,18 +103,26 @@
       "statement": "run_update parses the installed version from env!(CARGO_PKG_VERSION), prints the installed version and channel, and on an available update prints the version as stable or prerelease plus the latest stable release as context and an installation link, exiting 2 unless --check is set.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L623-L696",
-          "version": "repo-lines-v1:sha256:6d977d69815f484d4db8ba58c06d7562e9b802823d5d900de96f51aa15ebedbc:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3OTVjMDBjOWU2YTg1Njg0ZmVkNGI5YTZkNjM4M2NiN2IxZDI1MGM4YWIxZmY5YTkwNzBhZWNlODYyNjg3ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZDE0MGU2ZWM4ZjhhNTA4NDllMGRmMGE3OTQ5MjhjZGIyMGU1ZTVmNjRiN2EyZTllMzdlNTM5ODk5N2Y1ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1ZDI4NTQ5YTJlZThlMjU3ZmJlOTQyZmJiMGFiNmY5NDkwMTRjM2U0OTUyMDQwMmMzMTUxNDFjOWYzZjNjZTcifQ"
+          "resource": "repo://src/main.rs#L615-L625",
+          "version": "repo-lines-v1:sha256:bd0dee1321a88763fdce6fa9bc1af97c4e81eabf08a4e9b9c9bf5684d6cf7da8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3OTVjMDBjOWU2YTg1Njg0ZmVkNGI5YTZkNjM4M2NiN2IxZDI1MGM4YWIxZmY5YTkwNzBhZWNlODYyNjg3ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OWI2YzYwZmNmODM3NWE2YWMwMDRjNTI3MmJhNzVkYWQ1ZGE5NWFmNjk0MGVkODVkYzQ5MzcxNDU3MTMzNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZDE0MGU2ZWM4ZjhhNTA4NDllMGRmMGE3OTQ5MjhjZGIyMGU1ZTVmNjRiN2EyZTllMzdlNTM5ODk5N2Y1ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmNjc1MmQ4MjFkNDA1YzQwNzFiMmMyMmEwZWEzMjVhMGYwN2VmZDMzZTQ2ZjE1ZGFhNGJkYjIyNDU2OTk0M2UifQ"
+        },
+        {
+          "resource": "repo://src/main.rs#L660-L705",
+          "version": "repo-lines-v1:sha256:44093c56c40c88cddb9022ced6b2bf6c3846e3db3ee6db30325b1970108aa8ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MTQ4OWU3MTg5MzZkMjE0NWJjNDI2NTE3YTI0ZmQ2ODAxYjIzOTA4ZGE2ZTI5ZTI0YzQ3ZjM0NjFhZmFlYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3OWM5MWVmYmE4ZmE2NGVlOGU3Mzk2ZjM0OTg1MTI2NWE5M2IxNzQ0NzY0MWI5NGExYzdlNjZmZjBiNTM2ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlYjEzMjM4Yjc1YjA4MWFjZWEyMzZjNTIyMGI4ZmQyYjU2ZTQyZGZmM2U4YWE5MWZmYzcxNjFhZjkyYjBlMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjYzc5YTBkZjBjZWZmYzA5NmJjNWFmOTk0NWNkMjUwNzM2NTYzNTU1Y2JmOGJjOGIzODY5MmQ0NmU5MTQyMGUifQ"
         }
       ]
     },
     {
       "id": "claim_85b17b0c7afc43cd927d897af8dcff92",
-      "statement": "Unit tests pin the channel-aware behavior: a Stable-channel user at the newest stable is up to date even when a newer prerelease exists, a real newer stable is still offered on Stable, Stable falls back to overall when no stable exists, and Beta is up to date when the installed prerelease equals the newest release.",
+      "statement": "The tests pin that stable never recommends a prerelease, even if a newer beta exists or a stable release is unavailable.",
       "evidence": [
         {
-          "resource": "repo://src/update.rs#L509-L583",
-          "version": "repo-lines-v1:sha256:e3a7fe88f684e66f58ca8829d04ac2b533aa630b7fe191da54b9a29f3a78dd29:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjVlZGY1OTQ5Y2ZlYTY3ODIyY2Y2OTExMzIzNjNkNjhkNmYxZTE2OWY1ZTBkNGY3YzE0ZTVmYTFlNmQ0ZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNzgzMTliNmZmMGE4NGM0ZTE5MjY0NWM1YTRiYjQ3YjExMzY2MTI4ZTUxZDk0MjY4YjVhNTNjYTA5NzE2ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/update.rs#L639-L681",
+          "version": "repo-lines-v1:sha256:ea3be34d3cfa70b402de08e33528e7b35e0f609f87469b6bbfe392cad4951692:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMDFiZGFkNTE3ODhmMGFmNDA4N2JmMGZiMGI2ODZjYTY0MTFiMjY1MzI1MTQ4ODFmYmFlN2UwNDc3Nzg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjVlZGY1OTQ5Y2ZlYTY3ODIyY2Y2OTExMzIzNjNkNjhkNmYxZTE2OWY1ZTBkNGY3YzE0ZTVmYTFlNmQ0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMGRiMDQwZjI5MDliZjk3OGZmMGE5NTZhNTVlODNjNjUzNDE4ZGU2YmI2OGY4MDQxZGE5NzZmOGQzZDIyNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkZTE5MGFiYmNlZjY3Yjg4YTk1NGYyNWZmNzg1NWExNmQwZTY0ODUxZTZiMDI0MzVjMTdlN2E2NWFhNDExNzIifQ"
+        },
+        {
+          "resource": "repo://tests/cli_main_dispatch.rs#L600-L653",
+          "version": "repo-lines-v1:sha256:30170635d3d441424af5bdfd434bab32059743a503be6227874782d8efee77bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2Q0ZGI0OGEzNTBlOGYwYjQ3OTQ0YzQ2ZTNmZmRiYmExMzJkMjI5MGE5MWQ3MDEyYjU2ZWI0NmM4YWI0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2Q0ZGI0OGEzNTBlOGYwYjQ3OTQ0YzQ2ZTNmZmRiYmExMzJkMjI5MGE5MWQ3MDEyYjU2ZWI0NmM4YWI0ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNDdhZTM0OWE2NWVkNjY4NDIwM2IzNjhhNWY2OWI0YWQ1ZDYxNzZhZDYxMzViM2NhYTM3Njg4NDFhODUxNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlNGFmZjBmMjBiNTg2MjI5ZmZjZjkyMjViMzg1Y2U2NDNhMzgzNmMyMmI2MDc3YmQ4YzU1M2UzNmFjZjMzOTUifQ"
         }
       ]
     },
@@ -143,18 +131,22 @@
       "statement": "The update-check cache lives at update-check.json beside the config file (XDG resolution stays in one place), stores checked_at and the newest stable version, and is written atomically; missing, unreadable, or malformed caches all read back as None via a degrade-silently contract.",
       "evidence": [
         {
-          "resource": "repo://src/update.rs#L232-L280",
-          "version": "repo-lines-v1:sha256:357d75e033c8861ac83807e925f32555a743af834c0748af32b8aad8c112d9d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMWQ0NDRjZDgzNTk1NTk1YWVhNjA4YzZmYjVjYzM4OGVhMzVjNDg3MWQyZjJiOWVhMjkyNTIxYTA3ZDc5YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNjRjNTNmMmE1YWYzNDkyODc1Mzc2OWVkZTM3NDY1NTNiZTIwOTBlZmJkMDNkYTMwMjA1ZDA3ZWQ3YjZmNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMzEzNTkwMGFhNWFmZTdhZmZjODk1MTg3Zjg1MDM1NDZiMDg0YjQzM2Y5OGIwNmM4NGZlMDhjZGYzNGIzOGMifQ"
+          "resource": "repo://src/update.rs#L303-L350",
+          "version": "repo-lines-v1:sha256:987d2ef99d121442d7b3da8dd9ffb0126d7926ad661850d3596335c40e3551f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NWFmNzEyYmU5OTc1NTIwY2UxODE0NDg2MDA3MDI0MmEzZWExNmNlMjUxNjk5ZjIzMWQ4ZGE0NzAzODljNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNzZjYzk4MjNjNjAwMGVhMDBlNmMyMzU1NzBkNDk3OWViZjBiMTNlYThhMGQ0ZDkxZTExNzg5OGM0Y2IwNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZWE2MmZiNTY4NjI4YTJhZmU4ZWZhNjQ4ZjBlOTQ5YTU4Zjc0NmY4MGEyZDBmMmM0ZGQ2N2Q4N2NkMjEyMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MThiOTZmNTIwYjAzYzZjY2IzZDM4NmRiMzI1ZTlmZDNhZDkwNGMxMGU1YjZlNTNmYjdkMTg0MjdjZjg1MjMifQ"
         }
       ]
     },
     {
       "id": "claim_d60a779de3e140c5ad6b8ac86a73ce91",
-      "statement": "On a successful `claudebar update`, the cache always records the newest stable release independent of the reported channel; when no stable release exists nothing is recorded, so stable-channel users are never badged toward a prerelease.",
+      "statement": "The badge cache stores a stable version. The beta check preserves an older known stable value when the stable endpoint fails, falling back to the list only when no stable value was cached.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L655-L660",
-          "version": "repo-lines-v1:sha256:33f6ed568764db97abaf1f365b9e4e3454992f73b096805a596185fe65e8d03f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA2MGRiMjQ2YzU3YTkxMDJiOTUxZDUzYzA2MzM4NGRmMTBlNTkwY2JhNTQxMzU1ZDU3NGNjNjlhYTRhNWZlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzcyYTgyNzFkMDQ3M2YxMzMyZGFlYjY2MWMyYWQ1ZDg1OWE4MjJlYjMxNjNiNzJhM2MxZWEwMjdmOWE4YWNhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTUwNjFjNjdiZDUxMDFiNmEwYWZkMjA0ZTM5MmQ3YzkyODllODhiYzY2MDA4ZjMwZjBjYTNkYmQwMmJkNTFhZiJ9"
+          "resource": "repo://src/main.rs#L649-L659",
+          "version": "repo-lines-v1:sha256:aa1808d495bcfd427bb050fa9c6d839109293a7d43a38c7a82d1d47862553e0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MmE4MjcxZDA0NzNmMTMzMmRhZWI2NjFjMmFkNWQ4NTlhODIyZWIzMTYzYjcyYTNjMWVhMDI3ZjlhOGFjYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViNWJlMmY4OWE2NjUxYTU5MTU3MjZjNzlkMzc4Njc5M2U5NzQ4NGIzZDdjMTdlODI2Y2Y0OGVjN2Y4OTZlM2MifQ"
+        },
+        {
+          "resource": "repo://tests/cli_main_dispatch.rs#L654-L715",
+          "version": "repo-lines-v1:sha256:5c3c6f2cafdd731c6dddf40620d00381771e55e784362fd3fc1bb4f4e649fa02:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDI3YjJmYjEwNWI4ZjdkODI2ZTNlYmFmNWUzMDZkMTJlMmIzZGRlNDQwNGQ1MDZjZjU0ZGI4ODYxYzRiZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZTFhYjJmOWNiZGI5MGQ1YWM5ODhhNDY3MjUwMjFkYmM1ZDllMjE4NWZiNDUyN2ZmOTYzNTIyYzk0MTIzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NzQwODdkODRhZTI2MmY1YzBiNTAxMjM2Njk5ODlkYzllYjk3YTY4YTRmNzM3ZDRkNjc1ODYyZjBhZjViY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNzE2MGU2NWEwMzU3NGJjZGQ2Zjk0YzVhZGZlZmVmNTAzMTQ0MzliMGEyZmM3YWYwYWEyNjgwMDRmNjQzM2UifQ"
         }
       ]
     },
@@ -163,56 +155,52 @@
       "statement": "On a failed fetch run_update still stamps the cache with the current time and the already-known newest version, so a background refresh backs off for a day instead of retrying every render and the badge is not blanked for machines offline when the daily refresh fires.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L637-L654",
-          "version": "repo-lines-v1:sha256:db9ba2b447666cb2f7e400af22750beb2fd168731c6f37cc57ccc1bf2de515cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MjM5MTRlODkyMTk4MjdkYzA5OWU4MTA1N2I2ODY5YzkxZTBkOWUwNDA0NTVmNTVkODNkNjNkMzBlZjZiYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNjc1MmQ4MjFkNDA1YzQwNzFiMmMyMmEwZWEzMjVhMGYwN2VmZDMzZTQ2ZjE1ZGFhNGJkYjIyNDU2OTk0M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyYjlmNmFjYzczMzRmMDJjNWU0NTdlOWQxNmE5OTY4ZTBjMGY5YTUwMDllMjg0MDdlZTdhMjg1NDJmNDVhMmEifQ"
+          "resource": "repo://src/main.rs#L629-L646",
+          "version": "repo-lines-v1:sha256:5d92d7937cf0ac138c3ff1c0807ae0cae377ed5df15b1a62092332185e235e30:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOWM5YjgzOTgwYjg3Yzk2ZjZlNGM3ZjQxNWJmMjQ2OWVkMGYwZmU1ODJiMjYyMzRmMTU5YzgyMWNhYjE3MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyOTZjMmU2MjY0ZjdhMmViODIxNTFkZjE2YmQxZTBjNDFmMWY1MzllYmU4ZmMwZDQ1ZjVlMmFiY2Y0NjdmZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmNjc1MmQ4MjFkNDA1YzQwNzFiMmMyMmEwZWEzMjVhMGYwN2VmZDMzZTQ2ZjE1ZGFhNGJkYjIyNDU2OTk0M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzN2U3NGE3NDZmM2U0ZmE5OGQ3Y2I5OGRiMDdkMzBiZmY2NWNlZjY3NmYxN2FiMWVhNDkzYWM0ODQ5MDY4MTQifQ"
+        },
+        {
+          "resource": "repo://tests/cli_main_dispatch.rs",
+          "version": "repo-file-v1:sha256:fc890561faf6a863065b186afff580d05580fb7a4ffe0cae98800f28a468664c"
         }
       ]
     },
     {
       "id": "claim_ba13c6ff48bf4afeba3ab97baf186851",
-      "statement": "refresh_in_background only spawns a detached `update --check` child when the cache is missing or older than a day (REFRESH_INTERVAL = 86400 s); it claims the rate-limit slot by re-stamping the cache with the known version before the child's network call, the caller never waits on the child or sees its output, and nothing is spawned when no cache can be written.",
+      "statement": "The live render stamps a writable cache before launching a due child and never waits on the child's network request; an unwritable cache suppresses the launch.",
       "evidence": [
         {
-          "resource": "repo://src/update.rs#L218-L219",
-          "version": "repo-lines-v1:sha256:dba489afdf450d8cf6bd812c3c41c1d87c84e127f69d1e4dfbeafe999e2c9b6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIzYTc5MzllMjVhNDY5MTMwM2M4M2QyOTE2ZjUzZjcyYWNkNDQzNWRiNGFlYmE2MGQ1MTkzNzcwNzBlOWM3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgyYTJhZmY3MjQ4ZGE2NDI4OWFlMmEzN2IxMWJiYjRjYzM5NGU5OWU2NGM1OTliNjcwYzg4ZGU3MWQyNDYxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA2M2M0ZDFhZjhjZDg5YmIwYmRkNzY1N2ZmY2JmNjgwNmE2MTBkNzlkNmM4ZDRjMzA3YzI0MWRmMzkwMDUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWMwNmFiOWNiMWM4NzFmNThlMmQ4NDc3MGVlMWFkNWYxMTkyMzk2MjA4ZWQ0N2FhYzVlNTAwZjE4NWQ3ODJmYSJ9"
-        },
-        {
-          "resource": "repo://src/update.rs#L282-L331",
-          "version": "repo-lines-v1:sha256:c0e2d9465823c4582b7179402f8929f8a7c23e06b4203e560030e4aa0fff2d55:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNzZjYzk4MjNjNjAwMGVhMDBlNmMyMzU1NzBkNDk3OWViZjBiMTNlYThhMGQ0ZDkxZTExNzg5OGM0Y2IwNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjNjNGQxYWY4Y2Q4OWJiMGJkZDc2NTdmZmNiZjY4MDZhNjEwZDc5ZDZjOGQ0YzMwN2MyNDFkZjM5MDA1MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YWFhNjcwNjRlMmYyNDEwN2JjZjRiY2UyOTFmMmQwYzgwYzUwMjZmMDc5NTdkY2NlNGVkODJjOTJkNDNhZTkifQ"
+          "resource": "repo://src/update.rs#L350-L399",
+          "version": "repo-lines-v1:sha256:aca3f774f28a0190274d404ac346803185219d4598e328c51ee411abf06ee669:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNzZjYzk4MjNjNjAwMGVhMDBlNmMyMzU1NzBkNDk3OWViZjBiMTNlYThhMGQ0ZDkxZTExNzg5OGM0Y2IwNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjNjNGQxYWY4Y2Q4OWJiMGJkZDc2NTdmZmNiZjY4MDZhNjEwZDc5ZDZjOGQ0YzMwN2MyNDFkZjM5MDA1MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YWFhNjcwNjRlMmYyNDEwN2JjZjRiY2UyOTFmMmQwYzgwYzUwMjZmMDc5NTdkY2NlNGVkODJjOTJkNDNhZTkifQ"
         }
       ]
     },
     {
       "id": "claim_2a3cbb23a4a94213975779cb0659de20",
-      "statement": "render_line reads the update cache once and calls refresh_in_background when the update-notice segment is enabled, so the badge stays current without the render ever blocking on the network; when update-notice is disabled no cache read happens at all.",
+      "statement": "Every live render reads the cache once and considers a background refresh; sample entrypoints do not launch the refresh.",
       "evidence": [
         {
-          "resource": "repo://src/render/mod.rs#L111-L131",
-          "version": "repo-lines-v1:sha256:a056d2283373467aa0799bdc44790a349ab6558a6464b2463e44c24773016160:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNjU2MDc4NDJkNzRmY2RkZTNkNTlkOTNjODEyYmFkMDU5YzkzODI1NWNiOGUyZDQzNDc2ZTg0YWJkYWRkMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMzM3MTZjYjRiY2U3YzAwNTkwNWE4M2E1MTI3NDI4YmY1NDUyZWIwNjhlYWIwODdjM2ZiNDRhZGI3ODViNjkifQ"
-        },
-        {
-          "resource": "repo://src/render/mod.rs#L27-L37",
-          "version": "repo-lines-v1:sha256:36450ae78f96854430b5d41208b8e6e38924c88dbe5eb78f13e9d8decd09103a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZWIxMTYzZDk1N2JiNGUwOGRlNTUzMGViOWNlNzg4YjM2N2ZjZDA5M2IyMzRhOWY5OTFlNjRkYWZkMjA4YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYjVjNjQzYTg0NWMzNGYxMzFmYzI0Y2M1NmY5NjQ2YmZmMzIzZWUxZGJjZDExZWYyNmJhODFlYjAxMTAxZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjZTY1ZDU0OWMyOTc1NDEyMGI2ZjQyMjg4ZTE4NTE1MDI0NjUzMDMxZjMwZmYyMDFhMWQ3YTUxNmE3MjVkM2UifQ"
+          "resource": "repo://src/render/mod.rs#L18-L61",
+          "version": "repo-lines-v1:sha256:adc634ca39a295246c4854b212a7799dff013a9d11c35c9b1eddc7cec08f9f4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkODQyNzQwMzE5ZDQxMjIyMDY4M2U4ODliMGU4NGNiNzE1MzdlYzkyMTZjMGJhOTg2YTI4Zjg5NDNiNDc3MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NWIwNTEwZTdmOGU5Zjk4YjhiMjJiMDYxNzk2ZmM4NTIwNzk5YzJmOTNmMzg3Y2ZkY2E5ODI2M2FmM2U4ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNTliNjdhMjcxNzJkMjVkZWM1MWNmOTljNTFlNmJjNjRhMmM1NjAyOTFmMTZlMDhlNzk3NDIwNmNlNjI5MDAifQ"
         }
       ]
     },
     {
       "id": "claim_f0675de2566541aca2b83cd491b0851f",
-      "statement": "The update-notice segment is a pure formatter that renders the ahead glyph and cached version only when it is strictly newer than the running binary and shows nothing when there is no update; because it is the one segment that spawns a daily network check it stays opt-in and the sync command reports it instead of enabling it.",
+      "statement": "The notice is appended automatically in both layouts and emits only when provided a newer cached version; the formatter never fetches a release.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L426-L432",
-          "version": "repo-lines-v1:sha256:bc06f9d70c3d9e6ba0e96f2fe6c4d46893bb362305cbde4e6537009ee8bd7f1c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc0N2U1MzY2OTVhYzIzMmYwOWNkNWUxNzVhZTYxYjNjMTRjNjZkNzAyOThhZTBlMDI3NGY1YTczMjM3NWNkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2QwMDdjNGM5Yzk3NzYxMmE2ZjczMzRlYzljMjBhYTkzZDRjZTE4ZGQ3NDMwYTNmZmFlMTJiNWU2ZmI1OWU2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2YzY2NlNDA2OGJmMDdmNWRkYjNlYmRjMDI2ZjY3YmEwNDVjMDU1Yjk3MjdlYWNiODBiZjQ0ODAwMzNhZTQzYyJ9"
+          "resource": "repo://src/render/mod.rs#L111-L170",
+          "version": "repo-lines-v1:sha256:567dbb4894bdbe7b989bc3201809455c9f968b77115ee315af0edf2caad811a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNjFiMDIwNTYyMzE3N2M2YTkwNjRiZWNkNDAzNzEyNzFkMDM4ZWU2NGI5ZmNhMDcyYjhjMDM0YzhjYjk1ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YjE5ODJlOGRkNzQ4MTE4MTQ2YjM5YTJkMDA2MmY0MDgxZTM0Nzc5Yjg2NzVjMjM0YzRmYjEyNGRjMzkzOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0YzE1MWMyYjMxNjNlZDViZGU4OThlNGFiNjZkNjQ2NDU0NWQ2ZDQ4ZjkwZTBlMmFmMjUzNjcxZDA3YzZkOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjZGYyNjk4NWU2YjJjNTA0YTU0MGMyNTMwODAxZmQ2OWNhMDMwZmU5Y2U1YjQzZTlkMDQyZGZmMmQ1NWE4MzAifQ"
         },
         {
-          "resource": "repo://src/segment/update_notice.rs#L1-L26",
-          "version": "repo-lines-v1:sha256:11da25297b04722d60f389ebb838d8a46bcbae1e1d77b2f5826f6df7a942fe50:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZTAxYWI1M2VhYzU3Mjc3ZGJlZjBlNWZiNzQ2OTFjZWQwMGYyNDgwNTc3YWZiMzA2ZTlkYzVkMThmY2QwNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/segment/update_notice.rs",
+          "version": "repo-file-v1:sha256:96b50ec867a2bbb625b88de741eb5cdb864044247184331f071aa30034dff6c1"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-29T00:17:43.706Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T18:04:31.708Z"
   }
 }

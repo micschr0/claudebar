@@ -1,11 +1,16 @@
 ---
-type: concept
-title: "Segments: the composable statusline units"
-description: "How the 12 renderable statusline segments work — the Segment trait seam, the injected RenderCtx, the SegmentWriter emission API, SegmentKind enable/order semantics, and each segment's contract."
-tags: [segments, statusline, segment-trait, renderctx, segmentwriter, segmentkind, render, update-notice]
+type: concept-reference
+title: Segment catalog and per-segment contracts
+description: The reference for every renderable status segment — Directory, Git, Model, Context, RateLimits, DevContext, Cost, Lines, Duration, Burn, Clock, UpdateNotice — documenting each one's input fields, emission contract, threshold gates, colors, glyphs, and live side effects.
+tags: [segments, rendering, contract, reference, thresholds, claudebar]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-13T18:04:31.708Z
 sources:
   - id: openwiki-source-c5edfb46b7c4acb766451a37
     resource: repo://src/model/config.rs
+  - id: openwiki-source-5d4fb36fe9d34b6bc366e220
+    resource: repo://src/model/input.rs
   - id: openwiki-source-1d33473d874a4090bb6026e0
     resource: repo://src/render/mod.rs
   - id: openwiki-source-d977bd28254dbfcf5d7fe3bb
@@ -40,282 +45,423 @@ sources:
     resource: repo://src/segment/rate_limits.rs
   - id: openwiki-source-5d948000f74b098b1187bdc9
     resource: repo://src/segment/update_notice.rs
-generated: {by: "openwiki/0.4.0", at: "2026-08-29T00:17:43.706Z"}
-verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-29T00:17:43.706Z
+  - id: openwiki-source-d6e43e19ed4d1ddc97fba7dc
+    resource: repo://tests/render_golden.rs
+generated: { by: "opencode", at: "2026-12-13T18:04:31.708Z" }
 ---
 
-# Segments: the composable statusline units
+# Segment catalog and per-segment contracts
 
-The statusline is composed from **segments** — small, self-contained units that
-each render one piece of Claude Code session state (directory, git branch, token
-usage, rate limits, cost, time, a pending update, and so on). A segment
-implements the `Segment` trait, receives an injected `RenderCtx` and writes its
-colored spans into a `SegmentWriter`. The process of building one status line
-from the enabled segments (choosing separators, layout, and the single render
-entrypoint) is documented in
-[render-pipeline](/openwiki/architecture/render-pipeline.md); this page is the
-contract each segment must satisfy and how to add a new one.
+Each status segment is a zero-sized implementation of the `Segment` trait, and
+its rendering is governed by an explicit, documented contract: which `InputData`
+fields it reads, which `Thresholds` gate it, which theme slots and style glyphs
+it uses, and when it returns `false` (emitting nothing). This catalog is the
+reference for those per-segment contracts. See the [render
+pipeline](../architecture/render-pipeline.md) for composition and
+[cross-session state](../systems/cross-session-state.md) for cache files.
 
-## The `Segment` trait seam
+## The cross-cutting emission contract
 
-The extension point is defined in `src/segment/mod.rs`:
+Every segment obeys the same rule: **return `true` iff it emitted anything.**
+The composer interprets the bool together with `!writer.is_empty()` and places
+an inter-segment separator only *between two adjacent segments that both
+emitted something* — an empty or absent segment returns `false` and takes its
+separator with it
+([`src/render/mod.rs`](repo://src/render/mod.rs#L129-L211)). Segments never emit
+their own inter-segment separator or embed raw ANSI colors. `RenderCtx`
+supplies `now`, home, timezone offset and any update version; Git and the
+stateful segments also consult local process or filesystem state.
+
+Two segments — `Burn` and `RateLimits` — implement `render_mode(ctx, out, live)`
+and are dispatched specially in `render_segment` so the preview/TUI path
+skips their live recording side effects while still rendering
+([`src/render/mod.rs`](repo://src/render/mod.rs#L99-L107)). All other segments
+use the same implementation in both modes.
+
+## Thresholds and theme/style vocabulary used below
+
+The numeric knobs referenced throughout (from `Thresholds`) are:
+`warn` (default 50) and `crit` (default 80) color the progress bars;
+`weekly_show_at` (default 75) gates the weekly rate-limit window;
+`bar_width` (default 6) sizes every progress bar; `cost_decimals` (0–4, default
+2) formats the cost; `clock_mode` (`auto`/`12h`/`24h`/`off`) controls the clock;
+`burn_lookback` (default 600s) is the burn regression window; `limit_sync`
+(default off) enables the cross-session rate-limit store
+([`src/model/config.rs`](repo://src/model/config.rs#L82-L150)).
+
+The default `SegmentKind::DEFAULT` layout is `Directory, Git, Model, Context,
+Lines, RateLimits, Cost, Duration`. `SegmentKind::ALL` lists 11 selectable
+segments, adding `DevContext`, `Burn`, and `Clock`; the TUI and
+`claudebar list --list-segments` use that canonical order.
+`UpdateNotice` is automatic; legacy entries are accepted but filtered out
+before composition
+([`src/model/config.rs`](repo://src/model/config.rs#L29-L61)).
+
+---
+---
+
+## Directory
+
+**Input:** `input.cwd` (and `ctx.home` for abbreviation).
+**Hidden when:** `cwd` is absent or empty.
+**Colors/glyphs:** the whole path in `theme.dir`; no icon.
+**Thresholds:** none.
+
+The abbreviated current working directory: fish-style abbreviation with `~` for
+`$HOME`. The segment writes a leading space inside the colored run, then the
+path. The path is host-provided,
+so it is sanitized with `crate::sanitize::abbreviate_path` (which strips control
+bytes).
 
 ```rust
-pub trait Segment {
-    /// Write this segment's body into `out`. Return `true` iff anything was
-    /// emitted (an empty/absent segment returns `false` and is skipped, taking
-    /// its separator with it).
-    fn render(&self, ctx: &RenderCtx, out: &mut SegmentWriter) -> bool;
-}
+let cwd = match ctx.input.cwd.as_deref() {
+    Some(c) if !c.is_empty() => c,
+    _ => return false,
+};
+let path = abbreviate_path(cwd, ctx.home);
+out.colored_fmt(ctx.theme.dir, format_args!(" {path}"));
+true
 ```
+([`src/segment/directory.rs`](repo://src/segment/directory.rs#L17-L31))
 
-Every segment is a **zero-sized struct**, resolved to a `&'static dyn Segment`
-via `SegmentKind::as_segment()` (a `match` over all 12 variants). A segment
-never knows its neighbors, never emits a separator, and never embeds a raw
-ANSI/color code — it reads `ctx.theme` / `ctx.style` through the writer. This
-is what keeps segments independently testable and composable.
+The `strips_injection_bytes` test asserts an ESC embedded in `cwd` never leaks:
+only the segment's own two SGR codes (dir color + reset) may carry an ESC byte
+([`src/segment/directory.rs`](repo://src/segment/directory.rs#L57-L62)).
 
-## `RenderCtx` — the injected context
+---
+---
 
-The `RenderCtx<'a>` bundle (`src/segment/mod.rs`) carries everything a segment
-is allowed to see. **All ambient state is injected — never read from the
-environment inside a segment** — which is what makes rendering deterministic
-and testable:
+## Git
 
-- `input: &InputData` — the parsed hook JSON (`cwd`, `context_window`,
-  `rate_limits`, `cost`, `model`, `effort`, `pr`, `agent`, …).
-- `theme: &Theme` and `style: &Style` — the resolved color palette and glyph set.
-- `th: &Thresholds` — warn/crit bands, `bar_width`, `cost_decimals`,
-  `clock_mode`, `burn_lookback`, `weekly_show_at`, `limit_sync`, etc.
-- `now: i64` — current epoch seconds (for reset countdowns and the clock).
-- `home: Option<&str>` — `$HOME`, for `~` path abbreviation.
-- `tz_offset_seconds: i32` — local timezone offset in seconds east of UTC
-  (0 = UTC, the fallback when detection fails or for the TUI preview).
-- `update: Option<&Version>` — a cached release strictly newer than this binary,
-  only present when the `update-notice` segment is enabled; resolved **once per
-  render** in `render::render_with` / `render::render_line`, never inside a
-  segment.
+**Input:** `input.cwd` (must be a non-empty **absolute** path starting with `/`).
+**Hidden when:** `cwd` is relative/absent, git is unavailable, `git status`
+output is empty, or HEAD is detached (`## HEAD (no branch)`).
+**Colors/glyphs:** branch icon + branch in `theme.git_branch`; `theme.stash`
++ stash glyph; `theme.ahead`/`theme.behind` + glyphs; `theme.modified` +
+glyph; `theme.untracked` + glyph.
+**Thresholds:** none.
 
-`now`, `home`, `tz_offset_seconds`, and `update` are injected at the boundary
-(see [render-pipeline](/openwiki/architecture/render-pipeline.md)). The clock
-is the one segment that reads locale/the system only *through*
-`tz_offset_seconds` and a `LazyLock`-cached 12h/24h preference — it never
-shells out.
+The heaviest segment: it shells out to git twice, both scoped to `cwd`.
 
-## `SegmentWriter` — the single emission point
+1. **Status** — `git --no-optional-locks -C <cwd> -c gc.auto=0 status --branch
+   --porcelain` with stderr suppressed. The success gate is **non-empty stdout
+   only, never the exit status** — git can print a valid `## ` line while
+   exiting non-zero. `--no-optional-locks`
+   and `-c gc.auto=0` keep the status probe from writing lock files or running
+   background gc on every prompt.
+2. **Stash count** (only after (1) confirms a branch, skipped for non-repos and
+   detached HEAD) — `git -C <cwd> rev-list --walk-reflogs --count refs/stash`
+   with `GIT_OPTIONAL_LOCKS=0`, tolerating any spawn/exit failure as 0.
 
-Segments write into a `SegmentWriter` (`src/render/writer.rs`) that owns the
-active theme × style and resolves colors/glyphs internally, so a segment never
-hardcodes a color or decides whether icons render. Key methods:
+`parse_status` parses the `## ` branch line:
+- `## No commits yet on <branch>` → branch is `<branch>`.
+- `## HEAD (no branch)` → detached → `None` (segment hidden).
+- `## <branch>...<upstream> [ahead N, behind M]` → branch is the text before the
+  first `...`; ahead/behind parsed from the bracketed counts (each optional).
 
-- `colored(color, text)` / `colored_fmt(color, args)` / `dim(text)` — painted
-  runs, always terminated by a reset (`RESET`).
-- `colored_with(color, f)` — a closure body inside a color span; it restores an
-  outer active color on pop so nested `colored_with`/`icon` runs nest correctly.
-- `icon(glyph)` — a dim-colored leading glyph plus a trailing space, but only
-  when the active style has `icons` enabled; with icons off it is a no-op.
-- `raw(text)` / `raw_fmt(args)` — verbatim text the caller has already formed.
-- `bar_pct(pct, width, color)` — a progress bar (via `render::bar::write_bar`)
-  followed by `" <pct>%"`; the bar-fill/percent gap convention is owned here.
-- `window_gap()` — a dim-colored glyph joining two related windows *inside* one
-  segment, deliberately lighter than the composer's inter-segment separator.
+Remaining porcelain lines are counted: `?? ` prefixes are untracked (`n_new`);
+any other non-`## ` non-empty line is modified (`n_mod`). The branch name is
+control-stripped (host-provided) before emission
+([`src/segment/git.rs`](repo://src/segment/git.rs#L39-L100)).
 
-Host-provided strings must be pre-sanitized with
-[`strip_control`](/openwiki/concepts/security-and-sanitization.md) before
-passing to the writer; the writer emits them verbatim.
+Emission: branch icon then branch in `theme.git_branch`; a stash flag
+immediately after the branch when the stash count > 0; then ` ↑N`, ` ↓M`, ` MN`,
+and ` ?N` runs, each colored, for ahead/behind/modified/untracked when greater
+than zero; returns `true` once a branch was emitted
+([`src/segment/git.rs`](repo://src/segment/git.rs#L135-L176)).
 
-## `SegmentKind` — which segments, and in what order
+---
+---
 
-`Vec<SegmentKind>` in `Config` (`src/model/config.rs`) encodes **both** which
-segments are enabled (presence) and their render order. The enum is serde
-kebab-case (`rate-limits`, `dev-context`, `update-notice`), parsed back from a
-name via `SegmentKind::from_kebab` (which reuses serde's rename mapping). Two
-canonical arrays exist:
+## Model
 
-- `SegmentKind::ALL` — all 12 segments in canonical order:
-  `Directory, Git, Model, Context, RateLimits, DevContext, Cost, Lines,
-  Duration, Burn, Clock, UpdateNotice`.
-- `SegmentKind::DEFAULT` — the 8-segment default used by `Config::default`
-  (and therefore by config-less operation): `Directory, Git, Model, Context,
-  Lines, RateLimits, Cost, Duration`. It **deliberately differs** from `ALL`
-  order (placing `Lines` between `Context` and `RateLimits`) to mirror the bash
-  statusline's segment order; this parity is guarded by the
-  `default_matches_bash_layout` test, which also locks the default Tokyo Night +
-  Powerline theme/style.
+**Input:** `input.model.display_name` and `input.effort.level`.
+**Hidden when:** both are empty/`None`.
+**Colors/glyphs:** model icon (dim) + name in `theme.model`; effort icon (dim) +
+level colored by value.
+**Thresholds:** none.
 
-Adding a new segment means adding a `SegmentKind` variant (and its kebab name /
-label) and registering it in `as_segment()`.
+Strip control bytes from both host-provided strings, then render:
+- Model name, if present: model glyph (dim) then the name in `theme.model`.
+- Effort level, if present: a separating space first when a model name was also
+  emitted, then the effort glyph (dim) + level colored by value —
+  `low|medium → theme.dim`, `high → bar_ok`, `xhigh → bar_warn`, `max →
+  theme.effort_max`, **anything else → theme.dim** the catch-all.
 
-## Composition and separators
+Effort is **absent for models without the param** — gate on presence, never on a
+specific value, and never fabricate one. Returns `true` if anything was emitted
+([`src/segment/model.rs`](repo://src/segment/model.rs#L31-L66)).
 
-`render::render_fixed` (`src/render/mod.rs`) loops over `cfg.segments`, builds a
-fresh `SegmentWriter` per segment, calls `render`, and — only when the segment
-returned `true` **and** the writer is non-empty — appends it. A separator is
-placed between two *adjacent non-empty* segments, so an empty/absent segment
-takes its separator with it (there is never a dangling separator). The `auto`
-layout path pre-collects only the non-empty segments before wrapping, so empty
-segments cost neither a line nor a separator. The `Segments never emit a
-separator` rule means a segment cannot invent a boundary of its own.
+---
+---
 
-## The 12 segments
+## Context
 
-Each segment below follows a documented contract that mirrors the original bash
-statusline block.
+**Input:** `input.context_window.{total_input_tokens,total_output_tokens,used_percentage}`.
+**Hidden when:** there is no usable token count **and** no in-range percentage.
+**Colors/glyphs:** context glyph (dim) + bar + `<pct>%`; token glyph (dim) +
+count in `theme.token`.
+**Thresholds:** `warn`, `crit`, `bar_width`.
 
-### Directory
+The "session tokens + context bar" block:
 
-`src/segment/directory.rs`. Renders the fish-style abbreviated `cwd` (via
-`abbreviate_path`), collapsing `$HOME` to `~`, in `theme.dir` with no icon. It
-emits a leading space inside the colored run to match bash's `${C_DIR} %s`.
-Returns `false` (emits nothing) when `cwd` is absent or empty.
+- A single available token count is labelled `in` or `out`; when both are
+  present they are summed and formatted with `crate::sanitize::fmt_tokens`
+  (saturating, so `u64::MAX + 1` does not wrap).
+- The bar + percentage render **only** when `used_percentage` is present and, after
+  rounding, lands in `0..=999` (the upper bound rejects a leaked epoch while
+  still allowing over-limit values). Color: `pct > 100` or `pct >= crit →
+  bar_crit`; `pct >= warn → bar_warn`; else `bar_ok`.
+- Emission is `context glyph + bar(width bar_width, chosen color) + " " + <pct>%
+  in the chosen color + " " + token glyph + count in theme.token`.
 
-### Git
+Returns `true` if either a bar or a count (or both) rendered
+([`src/segment/context.rs`](repo://src/segment/context.rs#L31-L69)).
 
-`src/segment/git.rs`. Only runs when `cwd` is a non-empty **absolute** path
-(starts with `/`); otherwise returns `false`. It runs **two** git commands,
-both scoped to `cwd`, and suppresses stderr on the first:
+---
+---
 
-1. `git -C <cwd> --no-optional-locks -c gc.auto=0 status --branch --porcelain`
-   — gated on non-empty stdout, **never** on exit status (git can print a
-   valid `## ` line while exiting non-zero, matching the bash reference).
-2. `git -C <cwd> rev-list --walk-reflogs --count refs/stash` with
-   `GIT_OPTIONAL_LOCKS=0` — run only once (1) has confirmed a branch; its count
-   is parsed defensively to 0 on any failure.
+## RateLimits
 
-`parse_status` handles `## No commits yet on <branch>`, returns `None` for
-detached HEAD (`## HEAD (no branch)`), and parses `<branch>...<upstream>
-[ahead N, behind M]`; remaining porcelain lines are counted as untracked (`?? `)
-or modified. It emits the branch in `theme.git_branch`, the stash flag when
-`count > 0`, then `↑N` / `↓M` / `MN` / `?N` markers only when non-zero, and
-strips control bytes from the branch name.
+**Input:** `input.rate_limits.{five_hour,seven_day}` (each a `Window` of
+`used_percentage` + `resets_at`).
+**Hidden when:** neither window has anything to show (no pct and no future reset
+for 5h; 7d below the show threshold).
+**Colors/glyphs:** clock glyph (dim) + bar; reset glyph (dim) + countdown in
+`theme.reset`; weekly glyph (dim); `window_gap()` between the two windows.
+**Thresholds:** `warn`, `crit`, `weekly_show_at`, `bar_width`, `limit_sync`.
 
-### Model
+One segment renders both rate-limit windows, joined via `SegmentWriter::window_gap()`
+— a dim-colored glyph lighter than the composer's inter-segment separator, so
+the pair reads as one grouped segment rather than a boundary.
 
-`src/segment/model.rs`. Renders model name and effort level side by side:
-model icon (dim) + name in `theme.model`, then (after a separating space) an
-effort icon + the level string colored by value — `high` → `bar_ok`, `xhigh` →
-`bar_warn`, `max` → `theme.effort`, and **any other value** (including unknown
-strings) → `theme.dim`. Effort is *absent* for models without the param, so the
-segment gates on presence, never on a specific value. Emits nothing when both
-name and level are absent.
+**5-hour window** — shown whenever the window has a **percentage OR a future
+resets_at**. If `used_percentage` is present and in `0..=999` (rounded), color by
+`pct >= crit → bar_crit; pct >= warn → bar_warn; else bar_ok`, and emit
+`clock glyph + bar + " " + <pct>% colored`. Then the reset countdown via
+`crate::sanitize::fmt_reset(resets_at, now)`: if a countdown exists (reset in the
+future), emit `" " + reset glyph + " " + <countdown> in theme.reset`.
 
-### Context
+**Weekly (7-day) window** — surfaced only once `used_percentage >= weekly_show_at`
+(and `<= 999`). Color: `pct >= crit → bar_crit, else bar_warn`. Emit
+`weekly glyph + bar + " " + <pct>% colored`, then its own reset countdown. When
+shown after the 5h window, join them with `window_gap()`.
 
-`src/segment/context.rs`. Renders the session token count plus (when a usable
-`used_percentage` is present) a usage bar and percent. The count is
-`total_input_tokens + total_output_tokens` formatted via `fmt_tokens` and always
-renders — **even at zero tokens**, so new users meet the segment in its most
-benign form. When present, the percentage is rounded and accepted only when it
-lands in `0..=999`; the bar color follows thresholds (`> 100` or `>= crit` →
-`bar_crit`, `>= warn` → `bar_warn`, else `bar_ok`). Without a usable percentage
-it renders just the token icon + count.
+The percent range guard is shared: `pct_in_range(p)` rounds and accepts only
+`0..=999`, rejecting a leaked epoch timestamp while still rendering over-limit
+values (over 100% renders) ([`src/segment/rate_limits.rs`](repo://src/segment/rate_limits.rs#L44-L98)).
 
-### RateLimits
+### limit_sync side effect
 
-`src/segment/rate_limits.rs`. One segment rendering both usage windows of the
-Claude Code hook: a 5-hour window and a weekly (7-day) window, joined by
-`SegmentWriter::window_gap()`. See
-[rate-limits](/openwiki/concepts/rate-limits.md) for the full window semantics;
-in short the 5-hour window shows whenever a percentage **or** a future
-`resets_at` is present, the weekly window only once
-`used_percentage >= th.weekly_show_at` (and `<= 999`), each with a reset
-countdown via `fmt_reset`. Every percentage passes `pct_in_range` (rounds, then
-accepts only `0..=999`, which rejects a leaked epoch timestamp while still
-allowing over-limit values). The rate-limits segment also consults the
-cross-session store (see below).
+With `thresholds.limit_sync` enabled **and only on a live render**, the
+session's own `(pct, resets_at)` snapshot is first **recorded** into the shared
+store (`limit-5h` / `limit-7d`), then the shared **high-water mark** is preferred
+for display when it still describes a live window (reset in the future);
+otherwise the session's own values are shown. The 7-day window only contributes
+to the store when its own usage crosses the show threshold. This lets an idle
+session reflect another session's heavier usage
+([`src/segment/rate_limits.rs`](repo://src/segment/rate_limits.rs#L102-L146)).
+The store itself is documented in [limit_sync](#limit_sync-the-cross-session-store)
+below and in [cross-session state](../systems/cross-session-state.md). The
+`limit_sync_affects_live_renders_only` test pins that a preview/render (`live =
+false`) must never seed the store.
 
-### DevContext
+---
+---
 
-`src/segment/dev_context.rs`. Renders worktree name (from `worktree.name`,
-falling back to `workspace.git_worktree`), PR number + review state, and
-sub-agent name. Returns `false` when all three are absent. The PR renders
-`#<n>` in `theme.git_branch` with a review-state indicator (✓ approved /
-✗ changes-requested / ◦ commented / · pending), and the agent name uses
-`theme.effort`.
+## DevContext
 
-### Cost
+**Input:** `input.worktree_name()` (fallback chain), `input.pr.{number,review_state}`, `input.agent.name`.
+**Hidden when:** worktree name, PR number, and agent name are all absent.
+**Colors/glyphs:** worktree glyph (dim) + dim name; pull-request glyph (dim) +
+`#<n>` in `theme.git_branch` + review indicator; agent glyph (dim) + name in
+`theme.effort_max`.
+**Thresholds:** none.
 
-`src/segment/cost.rs`. Renders session cost in USD (`$1.23`), with decimal
-places from `th.cost_decimals` (clamped to 4). Hides (returns `false`) when the
-cost is zero or absent.
+Reads `worktree.name`, falling back to
+`workspace.git_worktree` via `input.worktree_name()`
+([`src/model/input.rs`](repo://src/model/input.rs#L220-L229)), plus the PR
+number/review state and agent name from the hook JSON. Returns `false` when all
+three sub-elements are absent. Emits sub-elements separated by a single space:
 
-### Lines
+1. Worktree: worktree glyph + name in `theme.dim`.
+2. PR: pull-request glyph + `#<n>` in `theme.git_branch`, then a review-state
+   indicator if `review_state` is present — `approved → bar_ok + review_ok glyph`,
+   `changes_requested → bar_crit + review_fail glyph`, `commented → dim ◦`,
+   `pending → dim ·`; any other value emits no indicator.
+3. Agent: agent glyph + name in `theme.effort_max`.
 
-`src/segment/lines.rs`. Renders lines added/removed this session (`+321 −87`)
-in a single `theme.lines` color slot. The `+`/`−` signs carry the visual
-distinction, so the segment avoids borrowing the `modified` color (semantically
-for modified files). Hides when both counts are zero or absent.
+All host-provided strings are control-stripped
+([`src/segment/dev_context.rs`](repo://src/segment/dev_context.rs#L29-L81)).
 
-### Duration
+---
+---
 
-`src/segment/duration.rs`. Renders session wall-clock duration (`42s`, `47m`,
-`1h02m`) in `theme.duration`. Hides when zero or absent; sub-second durations
-render as `0s`.
+## Cost
 
-### Burn
+**Input:** `input.cost.total_cost_usd`.
+**Hidden when:** cost is absent or `<= 0.0`.
+**Colors/glyphs:** cost glyph + value in `theme.cost`.
+**Thresholds:** `cost_decimals` (clamped to 0–4).
 
-`src/segment/burn.rs`. Range-to-empty projection: on each render where burn is
-in the segment list, a `(now, pct, resets_at)` sample is appended to a TSV cache
-file (`$XDG_CACHE_HOME/claudebar/burn-5h.tsv`, overridable via
-`CLAUDEBAR_BURN_FILE`, trimmed to ~1500 rows). A least-squares linear
-regression over `th.burn_lookback` (default 600s) yields a slope
-(pct/sec); the ETA is `(100 - current_pct) / slope`. States: `warming` (no
-samples yet, `↗ …`), `idle` (slope ≤ 0, `↗ ✓`), or `active`
-(`↗ {label} ⇢ {eta}`) colored red/yellow/green by urgency relative to the
-window reset. Samples are only recorded when the `resets_at` is within 6 hours
-(a plausibility guard against corrupt/sentinel snapshots).
+Renders `$<value>` with the configured number of decimal places. Hides for zero
+or absent cost ([`src/segment/cost.rs`](repo://src/segment/cost.rs#L12-L27)).
 
-### Clock
+---
+---
 
-`src/segment/clock.rs`. Renders the current time in 12h or 24h from
-`ctx.now` + `ctx.tz_offset_seconds` — pure computation with the `time` crate, no
-subprocesses. Controlled by `th.clock_mode` (`auto`/`12h`/`24h`/`off`); in
-`auto` it consults a `LazyLock`-cached locale preference (`LC_TIME` → `LC_ALL`
-→ `LANG`, checked against a country table). `off` or a negative `now` returns
-`false`.
+## Lines
 
-### UpdateNotice
+**Input:** `input.cost.{total_lines_added,total_lines_removed}`.
+**Hidden when:** both counts are zero or absent.
+**Colors/glyphs:** a single `theme.lines` slot; no icon.
+**Thresholds:** none.
 
-`src/segment/update_notice.rs`. Renders a badge (`↑ 2026.8.20`) for a release
-newer than the running binary, using the `ahead` glyph in `theme.ahead`.
-It is a **pure formatter**: the update check and version comparison happen in
-`render_with` / `render_line`, and the segment itself does no I/O, showing
-nothing when `ctx.update` is `None`. It is the **only segment that touches the
-network** — `render_with` reads the update cache and (in `render_line`) spawns a
-detached background check, both **gated on the `update-notice` segment being
-enabled**, so a disabled segment keeps the cache read and network activity off
-every other render path.
+Renders `+<added> −<removed>` (U+2212 minus), using a **single color slot**
+(`lines`) — the `+`/`−` signs give visual distinction without borrowing
+`modified` (semantically for modified files) or requiring a new theme slot. The
+trailing and leading spaces are padding around the run
+([`src/segment/lines.rs`](repo://src/segment/lines.rs#L14-L31)).
 
-## Cross-session rate-limit sync
+---
+---
 
-The `RateLimits` segment optionally consults the cross-session store in
-`src/segment/limit_sync.rs` (see
-[cross-session rate sync in rate-limits](/openwiki/concepts/rate-limits.md)).
-With `th.limit_sync` enabled, each render records its session's 5-hour snapshot
-into a shared cache (using `$CLAUDEBAR_LIMIT_SYNC_DIR` for tests, else
-`$XDG_CACHE_HOME/claudebar`, else `~/.cache/claudebar`), and the displayed
-value prefers the shared high-water mark when it still describes a live window
-(reset in the future). The 7-day path only contributes when its own usage
-crosses the weekly show threshold. Records are atomic `mkdir`s named
-`<reset:%010d>_<pct:%07.3f>` so lexical sort matches `(reset, pct)` ordering;
-`latest_*` keeps the single highest entry and GCs the rest. All filesystem
-errors are swallowed — the cache is best-effort and never breaks rendering.
+## Duration
 
-## Adding a segment safely
+**Input:** `input.cost.total_duration_ms`.
+**Hidden when:** duration is absent or `<= 0`.
+**Colors/glyphs:** duration glyph + value in `theme.duration`.
+**Thresholds:** none.
 
-1. Add a variant to `SegmentKind` (`src/model/config.rs`) with its serde
-   kebab-case name and `label()`; add it to `SegmentKind::ALL` (and `DEFAULT`
-   only if the bash parity requires it — the `default_matches_bash_layout` test
-   locks that set).
-2. Create `src/segment/<name>.rs` implementing `Segment` as pure functions over
-   `ctx`, writing only through `SegmentWriter`.
-3. Register it in `SegmentKind::as_segment()` (`src/segment/mod.rs`).
-4. Return `true` **iff** you emitted something, so the composer skips the
-   separator for empty segments.
-5. Never read env vars or system time, never embed a raw color, never emit a
-   separator, and sanitize host-provided strings with `strip_control`.
-6. Add `#[cfg(test)]` unit tests — table tests for pure helpers plus a render
-   test through `render_with`; add/extend golden coverage in
-   `tests/render_golden.rs` if the segment changes fixture output.
+Renders `⧖ 47m`, `⧖ 1h02m`, or `⧖ 42s` via `crate::sanitize::fmt_span`.
+**Hours are never folded into days** — a 25-hour session renders `25h00m`, the
+reason `fmt_span` takes a fold flag; sub-second sessions render `0s` as the
+minimum granularity ([`src/segment/duration.rs`](repo://src/segment/duration.rs#L12-L25)).
+
+---
+---
+
+## Burn
+
+**Input:** `input.rate_limits.{five_hour,seven_day}` plus its own TSV cache.
+**Hidden when:** neither window has a `used_percentage`.
+**Colors/glyphs:** burn glyph (`style.glyphs.burn`); `theme.dim` for
+warming/idle; `theme.burn` (red), `theme.bar_warn` (yellow), or `theme.bar_ok`
+(green) for active urgency.
+**Thresholds:** `burn_lookback` (default 600s).
+
+Range-to-empty: projects the time until a rate-limit window hits 100% at the
+recent burn rate. On **each live render** where `burn` is in the segment list, a
+sample `(now, pct, resets_at)` is appended to a TSV cache file
+(`burn-5h.tsv`), then a linear regression over the recent lookback window and the
+current five-hour reset yields a slope (pct/sec). The ETA is
+`(100 − current_pct) / slope`. Samples from **previous five-hour windows are
+excluded** even when their timestamps fall inside the lookback. The file is
+trimmed to ~1500 rows on write
+([`src/segment/burn.rs`](repo://src/segment/burn.rs#L1-L59)).
+
+`linear_slope` uses **centered timestamps** so epoch-sized values do not erase
+small differences in the least-squares denominator, and returns 0 for fewer than
+two samples. Computing an estimate:
+
+- **Weekly exhaustion takes precedence** — a measured `7d` pct `>= 100` renders
+  red `↗ 7d exhausted` (no ETA), overriding any reassuring 5h projection.
+- **5h exhausted** — a 5h pct `>= 100` **and** (`reset` is missing **or** the
+  slope is `<= 0`) renders red `↗ 5h exhausted`; with increasing history the ETA
+  shrinks toward `0s` instead.
+- **Warming** (no samples yet, fresh install): dim `↗ 5h …`.
+- **Idle** (slope `<= 0`): dim `↗ 5h ✓`.
+- **Active** (slope `> 0`): colored `↗ 5h ⇢ {eta}`, urgency colored —
+  red if ETA < time-until-reset (would run dry first), yellow if within a 20%
+  margin (`eta < time_to_reset * 1.2`), green otherwise.
+- **7d stateless fallback** (no 5h data): weekly urgency without an ETA —
+  red `>= 90%` or resetting within 1h, yellow `>= 75%`, else green. No weekly
+  history is recorded or projected.
+
+A far-future reset (> 6h ahead) is rejected before sampling — that is a
+corrupt/sentinel snapshot, not real state. Sampling is also **appended, not
+atomic**: the burn file uses `OpenOptions::append`, unlike the atomic writer used
+by limit_sync ([`src/segment/burn.rs`](repo://src/segment/burn.rs#L340-L420)).
+`CLAUDEBAR_BURN_FILE` overrides the path for testing.
+
+---
+---
+
+## Clock
+
+**Input:** none (uses `ctx.now` and `ctx.tz_offset_seconds`).
+**Hidden when:** `clock_mode == "off"`, `ctx.now < 0`, or offset/time formatting fails.
+**Colors/glyphs:** time glyph (dim) + value in `theme.clock`.
+**Thresholds:** `clock_mode`.
+
+Renders `◷ 02:45 pm` (12h) or `◷ 14:45` (24h) using the `time` crate — pure
+computation, no subprocess. **Timezone offset** is detected once per process via
+`UtcOffset::current_local_offset` (cached in a `LazyLock`, falling back to 0/UTC
+if unavailable) and injected as `ctx.tz_offset_seconds`. The TUI supplies
+zero offset for its fixed-time preview. **12h/24h preference** is detected from `LC_TIME` →
+`LC_ALL` → `LANG` against a static country-code table (`TWELVE_H_COUNTRIES`,
+with a `fr_CA` override to 24h; unknown locales and `C`/`POSIX` default to 24h)
+([`src/segment/clock.rs`](repo://src/segment/clock.rs#L61-L142)).
+
+`effective_clock_mode` resolves `auto` to the detected preference and passes
+`12h`/`24h`/`off` through; an unknown value defaults to `12h`. `off` and negative
+epoch return `false`.
+
+---
+---
+
+## UpdateNotice
+
+**Input:** `ctx.update: Option<Version>` (a cached release newer than the binary).
+**Hidden when:** `ctx.update` is `None`.
+**Colors/glyphs:** the `ahead` glyph (the same glyph Git uses for ahead counts) +
+version in `theme.ahead`.
+**Thresholds:** none.
+
+A pure formatter: this segment does **no I/O** — it shows nothing when
+`ctx.update` is `None`, and otherwise renders `↑ <version>` in `theme.ahead`.
+`ctx.update` is read once per render and injected, never probed inside the
+segment. Because `icon()` is a no-op in icon-less styles (which would leave a
+bare version number with nothing marking it as an update), the glyph is written
+as a raw run — the same ungated approach the Git segment uses for its
+ahead/behind glyphs
+([`src/segment/update_notice.rs`](repo://src/segment/update_notice.rs#L13-L25)).
+
+The composer **filters `UpdateNotice` out of the configured list** and appends it
+automatically at the end, so a legacy config entry never produces a
+duplicate notice ([`src/render/mod.rs`](repo://src/render/mod.rs#L152-L155)).
+
+---
+---
+
+## limit_sync: the cross-session store
+
+`RateLimits`' `limit_sync` mode is backed by a dedicated read-modify-write store
+in `src/segment/limit_sync.rs`. Semantic reason for existing: Claude Code only
+re-renders a session's statusline while that session is active, so each session's
+rate-limit numbers are its own last-seen snapshot and idle sessions drift stale.
+The store shares the **high-water mark** across sessions on a host: each render
+records its `(reset, pct)` for a window, and the displayed value is the highest
+`pct` any session has seen for the *current* window (the highest reset).
+
+**Storage:** one file per window under the cache dir — `limit-5h` and
+`limit-7d`, each a single line `<reset>\t<pct>`. Writes go through the crate's
+atomic writer (temp file + rename), so a concurrent reader sees either the old
+contents or the new, never a torn line. `$CLAUDEBAR_LIMIT_SYNC_DIR` overrides
+the directory (used for testing); otherwise the XDG cache dir is used.
+
+**Recording** is read-modify-write and keeps the higher `(reset, pct)`, and it
+skips writing when the stored mark already covers the snapshot (so idle sessions
+don't touch the file every render). A **newer reset supersedes a previous
+window's high-water mark** even when its percentage is lower, so a fresh window
+is never masked by the last window's mark. Two sessions writing at the same
+instant can both read the old value and let the lower write land last — a benign,
+self-correcting lost-update race: the session holding the higher number
+re-records it on its next render, at most one status-line refresh away. The
+previous directory-based store avoided this via `mkdir` atomicity but at the cost
+of a listing, a lexical-sort encoding, and a GC sweep on every read.
+
+**Plausibility:** both reads and writes reject implausibly-far-future resets —
+the 5-hour window at most 6 hours ahead, the 7-day window at most 8 days ahead.
+All filesystem errors are swallowed; the cache is best-effort and never breaks
+rendering ([`src/segment/limit_sync.rs`](repo://src/segment/limit_sync.rs#L1-L46)).

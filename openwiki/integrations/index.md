@@ -1,3 +1,3 @@
 # Files
 
-- [Claude Code hook: setup and statusLine wiring](claude-code-hook.md) - How claudebar wires into Claude Code by patching the statusLine key of settings.json (a foreign, user-owned file) through `claudebar setup`, and how the legacy bash statusline command it replaces is reflected by the Rust default layout.
+- [Claude Code hook integration (statusLine)](claude-code-hook.md) - How claudebar plugs into Claude Code as a statusLine hook — the settings.json wiring produced by setup, the stdin session-JSON contract with its forgiving Coerce parse, and the runtime constraints of the per-turn render hot path.

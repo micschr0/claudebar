@@ -1,32 +1,28 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b3f0462ef8e1fefc5a579d2ddfe29f8dd3ebf0491a63837759b21a4637d4d77b",
+  "pageVersion": "sha256:64340235852e07bf03f418d643b73909859b30534158932184630a87a088a5e0",
   "claims": [
     {
       "id": "claim_26b703167494443096772554d21d3b33",
       "statement": "claudebar integrates with Claude Code by patching the single `statusLine` key of the user-owned `settings.json` (a foreign file, not claudebar's own TOML) so it points at a fixed `claudebar render` command, leaving every other key untouched.",
       "evidence": [
         {
-          "resource": "repo://src/setup.rs#L1-L8",
-          "version": "repo-lines-v1:sha256:d1e46c941a240c064c870f2242b3205d76de0d5b3fd8203439f28e4ddadf627d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY1OTdiNzYzMGVmMTA2YThhNzY3MTU4NWEzZjI1NWU4NmMzMzBkMTQ5M2VjM2VkMGEyOWMwNDllNDY3ZDFiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdlYjU0Y2M1M2MyZWRlYzI5NmRkYjBkOWEzOTg4NmRiN2IxYWI3ODk4NjBmYzEyM2Q1ZWU3Y2Y3YTczN2Q3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODNhYzQ0ZmY2OTA0YzNjZWZkOTM3Njk1NzgyODdjZTg5NTNkOWJmNmVkMzM3ZDg1YTlkYmMzNTIwOGUyYjg0ZCJ9"
+          "resource": "repo://src/main.rs#L221-L352",
+          "version": "repo-lines-v1:sha256:e89394c990ef40971e510bcbf599a4b0759baed2e52f256a841645bc753ac6bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2YjBkZDExNzhiMGMzZDA0MmZmNDI5NGJlYTcxN2E3YTI3YzdjZjM4ZGVlYTA0OWMwMTdlN2Y3YjQ4MDE0YjAyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmMjdiMjBmNGQ4NGMzMzVmMWFmNjg1NDUzNjc2ODhiZDc1YmM2MTc1MTFlZGVkYTQ3ZDI5YmZhYTg4NmRkMjliIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmNWIxZjk2MDIwMWZlNjJiNTAzMmUzMzA3MTk3ZTM3ZjFkNWQwYWMyOWZmY2QxOTFhYjNlMTYwOTkzY2U3OWY3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwNTA0NDVkNGU3NGIyY2Y4NmNiZDE0ZjJmZDE4MDQ5NmQxYzU1YmJhNzJkZDA5MTUxNGY0NWQ0NzNmM2NkN2QzIn0"
         },
         {
-          "resource": "repo://src/setup.rs#L189-L194",
-          "version": "repo-lines-v1:sha256:0d3c27fcf293d2567c57c91499ad5a7a01cb51f52bd413f058a34761319dd558:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2QyNGU3MGMyYTRmZWFlZWMwM2NhNzBjM2ZiODFmYjcwYTFhMTczMTNlOGRiNmQ1ZmY5MTkxYzc4ZmMxYmQ1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Y3NmYzNjgwNDNlOGFlNjVmMDYzOTg1MGI3NWFkMDc2ZjFlM2FiN2QxNjdkOWE1NGQ2MDc0NjE0MjFmODMzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRkODgwNzQ2ZGZkOTE2NDBiOTlmZWFlZGIxMThiYmQwYThhZGQ5YWYyOTQ1ZmQwY2FmOTU2NDRkMmYwMzkzYSJ9"
+          "resource": "repo://src/setup.rs#L130-L184",
+          "version": "repo-lines-v1:sha256:91e65311e6f4f363dde14c724cacfbeb167fb4eb673b2f2a9f39581b13bc990d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmRmNGQxYzBmY2Q1Y2FjYjcwNjY3MjdlOTVhMDdlZjRlMTIzYjM5YmU5YWRiMGY0OTdlYzE2NGUwOTRmZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMWY1ODQwYzk5NjY1ZTQ0ZTg1MTI2NzZjNDI3MmEzMTk4MjFmZjVmMzdhZDllMmYwMDA5NzFlMmNkMjExYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNWQ0OTIwNWYwZDk3MTAzMmE3NDhmMmEyZDRlMjBmNTc1NGNhNWExZjc4ZmZlZDE3N2U1YTEzYTY3YzY1ZGYifQ"
         }
       ]
     },
     {
       "id": "claim_c28d0f6df69e4c6e8346d10eedf37ff1",
-      "statement": "The command wired into `statusLine` is the fixed constant `STATUSLINE_COMMAND = \"claudebar render\"`, serialized as `{\"type\":\"command\",\"command\":\"claudebar render\"}`; it is never built by formatting external input into the JSON command field.",
+      "statement": "The default statusLine value is a command that runs claudebar render; an explicit binary path is shell-quoted before adding render.",
       "evidence": [
         {
-          "resource": "repo://src/setup.rs#L119-L134",
-          "version": "repo-lines-v1:sha256:9c3c06db5a44dff7bf8b9963a4fe0ba90c16a79fe11237d7e0e3637cc01deb95:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwODkwZjYwODNmNmY0ZmJiYzQxNzliMTJmNDU3YTlmMTNmMDhkNjQ2ZDI4NGRhYThhOTQwN2UyZGUxZmRmMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNmI1NWM2ODQyOGJkOWU4ZDZiNGU0Y2YwYmJmYmI4Mjc4MWEzMjU4NjEwYWU5ZTAxMjI3NzA0NjM1MGQwN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNTAwNGIxOTc2NGE1YjA0NzU2ZWRlMzJkOGQ1YzBkOTExNjQzZTQ3MjYyYTFlYjRhZTk2Mjc3Y2UwNjk1NmYifQ"
-        },
-        {
-          "resource": "repo://src/setup.rs#L13-L15",
-          "version": "repo-lines-v1:sha256:993051ea3032892f5e33de75e32279a2a0b278e83f58010d43b76c8bd85c5023:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzYmVhOTFjYzQ1YzZhMjA0YmRlYThkNDMzM2U4MzY3M2I0YzY3MWQ1M2U5MDQ2NTFlZjAxNjRlMDE0NTVlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcwMDg2YTNkNjM5NzBiMzUxNGJhODdkM2VkZTRlNDhmMGRjNjNjNGE2MWM5ZTcwMGM1MTgxY2RhYjdiZDNjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjcwOWM1NDVkYjA3NzJiZGQ0ZWM2ZDk2YjNlZjdmOTI3ZWQwZWU1NzNiMDlhMDlmZTUwYzQ3MzQxYWEyNGU1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI4MTVhZjJlYzkwMmIwM2Y3ZWZiZDI5MWU0YWUxN2JlMzQzMDcwY2Q2OTJlMTU5NjM5OWIyYzJmZTk2MWM3MSJ9"
+          "resource": "repo://src/setup.rs#L118-L150",
+          "version": "repo-lines-v1:sha256:0123cc1ee5818a07eb71b5caf4a9141034d1dc4f04d837c1d043d96ac86f5620:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZGVlNjA3ODk1MjlkNGQ4YTk5ODA1OTk2YzliNjMyOGVhOGU2ZjJmOWZlNTVjYjhlYzVlMjlkZWI2MzBmMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NzhkNTM4M2RkMGUyM2E2MzU3YmM4ZjEzM2Y3YWZjMGRjYzAxODhmMzAwY2QwNmYwOTYzZWE4ZGUxYmRiMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNTU2ZGM5ZDc5MGM5MWNlNjYwYTFkYTY0MGM3ZTZlZDkyMGI0NDAwNWJjMzlmN2YzOGZjNDdkYzBjYTk2YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NDE4ODdmNmNhNDVkZWYzYTc0NWZjYjZlYmFkMThmZjI4OThmMTg2NGU2OWUzY2U0YWVkNTA3NzA1ZTRkMTIifQ"
         }
       ]
     },
@@ -35,16 +31,12 @@
       "statement": "`claudebar setup` (Command::Setup in cli.rs) resolves the settings path from `--settings-path`, then `$SETTINGS`, then `$HOME/.claude/settings.json`, and dispatches to `run_setup` in main.rs.",
       "evidence": [
         {
-          "resource": "repo://src/cli.rs#L121-L142",
-          "version": "repo-lines-v1:sha256:2604013c90b2567c4361ca8c77f8e0febf2e28bedd5d110b96aa73afdc29f421:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZTY1NjExNjQyZWE2YWZkMjkwYjhkZjk1ZDBiOWVkOTc2MTlmNmM0N2ZjNDhhMjJhYTUxMDE0MDc0MzU0NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMDAwZWE3MWIyMmQ1YWY2YzNjM2ZiMWU4YTI2NzUwY2VmZjFiNDFmNDg2ZTVkM2E5NDY5OTU3ODczMzMzODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlOGE5M2IzNDhhYWJmYjM5Y2Q1YTNhMDg2MmM4YWNmMjExZTJhY2YyMWYzNDM2NjFjMTQwZjFjYTU4NDBmYjkifQ"
+          "resource": "repo://src/main.rs#L221-L250",
+          "version": "repo-lines-v1:sha256:ba0f7605f4eb4524be5fdd3f65b04906c90dd86da16d9649c3fd285fd96d26f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMGRkMTE3OGIwYzNkMDQyZmY0Mjk0YmVhNzE3YTdhMjdjN2NmMzhkZWVhMDQ5YzAxN2U3ZjdiNDgwMTRiMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1YjFmOTYwMjAxZmU2MmI1MDMyZTMzMDcxOTdlMzdmMWQ1ZDBhYzI5ZmZjZDE5MWFiM2UxNjA5OTNjZTc5ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4NjI1YzFhNTBmNWNiNDk1ZWY1MmVjODI5MjFiOWY2MGJiN2E1YzdmYTYxZTE4YzNkYjhkNjU2Y2QyN2ZmOGMifQ"
         },
         {
-          "resource": "repo://src/main.rs#L220-L236",
-          "version": "repo-lines-v1:sha256:5b77a5d983cbb3eda7388efb3bb8b457e394af441eaa6cecce6d6377590f89d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMGRkMTE3OGIwYzNkMDQyZmY0Mjk0YmVhNzE3YTdhMjdjN2NmMzhkZWVhMDQ5YzAxN2U3ZjdiNDgwMTRiMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1YjFmOTYwMjAxZmU2MmI1MDMyZTMzMDcxOTdlMzdmMWQ1ZDBhYzI5ZmZjZDE5MWFiM2UxNjA5OTNjZTc5ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1YWMwN2ZjMzdhMzhhNDhjNTVhMDE3YWIwOTA5YjRiNjUxNGU0YmRhMzhkYjExYmEwM2Q3ZDkwYTM2YjkwZjgifQ"
-        },
-        {
-          "resource": "repo://src/setup.rs#L107-L117",
-          "version": "repo-lines-v1:sha256:8c5044aac206f6a6c3db90cff09b349a8121bc2a33c37fd8e1ee6731e7975d7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYzM3MmU0ZDk4YWJlODc4MDI4MGQ5ZjZjY2RlZjMxY2EyZGZiMTdmZjc3OWE5NWYwNDU3ZTcyN2UxM2EwZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNDY0MGUyMzFiZjgyNTk4ZjQ5ZTAxNDZmNjdlYmNmMzBjNWRlYmI3MTQyNGQ1MTRlMDljZjA2NDEyYWQ2M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViMDM3NzZjZDliZjkzZTE1YzAxN2IxYTdiMWI3OWYyOWQzMjE4YmE0OTI3YzgyMDE1MDk1MzM0NzIwZjI0NDcifQ"
+          "resource": "repo://src/setup.rs#L118-L127",
+          "version": "repo-lines-v1:sha256:97a89405f2e7708796f3af606819c6ea1d5dfd97539bf8bac5c2e46fef9fb628:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZGVlNjA3ODk1MjlkNGQ4YTk5ODA1OTk2YzliNjMyOGVhOGU2ZjJmOWZlNTVjYjhlYzVlMjlkZWI2MzBmMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTBhOWM5MzNkNGEyNThjODNhZDk1MWFhYjk5YTQzMDkzYTljZjQyNWE5NzNlNjA2MjI4NGY1NWFmNjdkMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNTU2ZGM5ZDc5MGM5MWNlNjYwYTFkYTY0MGM3ZTZlZDkyMGI0NDAwNWJjMzlmN2YzOGZjNDdkYzBjYTk2YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyOTg5M2Y5YzExZDk3ZThlYjI4NGI1NGJlMzljOTI5YmI1OTkyZTgwZTJlNzQ5Y2IxNDNiNjllODE2MWM1ZmQifQ"
         }
       ]
     },
@@ -53,12 +45,12 @@
       "statement": "An optional `--binary-path PATH` substitutes an absolute install location in the statusLine command instead of assuming `claudebar` is on `$PATH`; install.sh invokes `\"$BIN_DEST\" setup --yes --force --binary-path \"$BIN_DEST\"`.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L379-L379",
-          "version": "repo-lines-v1:sha256:3091c1fae9377bb93504f51faf180a3b7924bc0aae972cb0911361a503996f96:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA5MWMxZmFlOTM3N2JiOTM1MDRmNTFmYWYxODBhM2I3OTI0YmMwYWFlOTcyY2IwOTExMzYxYTUwMzk5NmY5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA5MWMxZmFlOTM3N2JiOTM1MDRmNTFmYWYxODBhM2I3OTI0YmMwYWFlOTcyY2IwOTExMzYxYTUwMzk5NmY5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk0ODdiMDEzYmExMDdkM2UwMTBlYjE2YTI2NDk3NzEwMjdmNzk2Njg1NmIwNDI5OWQyMjg5MTNlNTUzZjg1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjEzZTgyY2NiNTE5MTZlZjVmOGYxNzIwYzllMTQwOWY2OWJmYTc4NzU3ZmI4YWY4MjM4ZDM0NDkxYmJhNDRlZCJ9"
+          "resource": "repo://install.sh",
+          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
         },
         {
-          "resource": "repo://src/setup.rs#L119-L134",
-          "version": "repo-lines-v1:sha256:9c3c06db5a44dff7bf8b9963a4fe0ba90c16a79fe11237d7e0e3637cc01deb95:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwODkwZjYwODNmNmY0ZmJiYzQxNzliMTJmNDU3YTlmMTNmMDhkNjQ2ZDI4NGRhYThhOTQwN2UyZGUxZmRmMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNmI1NWM2ODQyOGJkOWU4ZDZiNGU0Y2YwYmJmYmI4Mjc4MWEzMjU4NjEwYWU5ZTAxMjI3NzA0NjM1MGQwN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNTAwNGIxOTc2NGE1YjA0NzU2ZWRlMzJkOGQ1YzBkOTExNjQzZTQ3MjYyYTFlYjRhZTk2Mjc3Y2UwNjk1NmYifQ"
+          "resource": "repo://src/setup.rs#L130-L150",
+          "version": "repo-lines-v1:sha256:1f73c66eef9a6f59e34b0419cbc584d4e8598641c54c5e0299fa03969c49d38f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmRmNGQxYzBmY2Q1Y2FjYjcwNjY3MjdlOTVhMDdlZjRlMTIzYjM5YmU5YWRiMGY0OTdlYzE2NGUwOTRmZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NzhkNTM4M2RkMGUyM2E2MzU3YmM4ZjEzM2Y3YWZjMGRjYzAxODhmMzAwY2QwNmYwOTYzZWE4ZGUxYmRiMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMWY1ODQwYzk5NjY1ZTQ0ZTg1MTI2NzZjNDI3MmEzMTk4MjFmZjVmMzdhZDllMmYwMDA5NzFlMmNkMjExYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NDE4ODdmNmNhNDVkZWYzYTc0NWZjYjZlYmFkMThmZjI4OThmMTg2NGU2OWUzY2U0YWVkNTA3NzA1ZTRkMTIifQ"
         }
       ]
     },
@@ -67,12 +59,8 @@
       "statement": "`classify` maps the current `statusLine` state to an Outcome: absent key → WillSet; equal to desired → AlreadyConfigured; differing with `--force` → WillSet; differing without `--force` → Conflict (refusing to overwrite).",
       "evidence": [
         {
-          "resource": "repo://src/setup.rs#L167-L180",
-          "version": "repo-lines-v1:sha256:a54bbc8c72e37d3b56f5d24f17882a5e2ea84a7a608eb1ea1a4ff1513e48b4d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMzU5MmVjMjZlYjE1YjllNWYyZjJkNTA1NTA4MGU5ZWIyYmJkYThkMDhmZDUxMWI2ZjQ0NWU3ZWM4MjViZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYTJiYzEzMTcyZjMwZDFmMGJkNzgzODdhMzFjNDBkODFlMGQ4MGMwZDg5NzBkOTZhY2I2NDM2NDM0NWM0YTMifQ"
-        },
-        {
-          "resource": "repo://src/setup.rs#L94-L105",
-          "version": "repo-lines-v1:sha256:4fb4e37b1bca97736f49c64232f3b67d19f9a2a724f1a47bc42c51bce3f1f181:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZjdhMzZlMDU4NmQ3NjI4ZDY2NTY2ODBhNWZmNTBkNWRmNGRmNzQ1MDNiN2JhYTkyMWY1ZTU4ODBmYjY4YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1MmZjMTliZjY1ZjI2OThhOTI2OGRlNGQzMzZkNmNhMWE0NWVhZGQwOGJlMDcxOThkZDQwNzhiOTRhZTljNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNWIyMzVjMTFjMjgzYjRmMjE0MGMyMGUxODFjYjVjYmYxZjljZTVjZTQ5MmRmZjllZGExYzVlOTg0M2Y5ODcifQ"
+          "resource": "repo://src/setup.rs#L158-L184",
+          "version": "repo-lines-v1:sha256:294d4b9af61439342ae5eb5bff52e0aff575760ee5b8c49fce578aafcf294bca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNWE2ZGY2MGI5MzI0OWIyODZjZDkyYzcwNjVmYjgwZDk2ZDkxNTE4NzY0OWM2ZjUwNjFjNzg4MTQ5MDY5ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhZmJjZDhmNjYyODMwYjM2MjEwYWZhNDViNDJiNWM2M2M5NmYwYjFlNmQyMWFjOWE2MGIxOTY3YzdjNzVjZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNWQ0OTIwNWYwZDk3MTAzMmE3NDhmMmEyZDRlMjBmNTc1NGNhNWExZjc4ZmZlZDE3N2U1YTEzYTY3YzY1ZGYifQ"
         }
       ]
     },
@@ -81,12 +69,8 @@
       "statement": "Both the WillSet and Conflict outcomes print a `statusLine:` diff block showing the old and new JSON lines; WillSet then prompts for confirmation unless `--yes`, and refuses (exits failure) in a non-interactive session without it.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L209-L218",
-          "version": "repo-lines-v1:sha256:c7b1bff02ebcf0a02b68d8e54a45f8716b670a5da0441edc66da6e94c02280b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMWUyNWVkNzFiOGEyZmFlZDk5OGU1YWEwYTFiNWJiMjU4OWRkOTFkNDJhNmM2MjM0MTI3MWFiZDMzNTM5Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzYjI0Y2ExODBlY2NmNDJjMzg0ODM1YTQzNjc3NjI1ODA2NTkwMGNiMDE0YmY3YTJjOTM5MjZmMjk0MTY2YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMmNkZmQ4YmEzOWM1YmQ2NGYzYTdmYThjMjc0MWM3ZmFiZWZiYjhkZmU3NmMyOTY2ZTNiNTc0MjQ1ZWJlZWEifQ"
-        },
-        {
-          "resource": "repo://src/main.rs#L284-L308",
-          "version": "repo-lines-v1:sha256:4765a96c3298b1f196fc46f3c70b1e8d96d96e48a4cf4dacc2ff5db39b526f38:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2Y2M3MGI1YTJlYzEzYmYxMDk2MTc2MzE3MTIwN2IwODdlMzY0OWM2YjgxYzkzMDdiMTFmYjQ3YTE4NTE5NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjMWE5NzRmZGIwZGQ0Mjc2ZmIzNGY4YzA1MzcyMTJjNWZmNjY4YjkyZTJmZmU1ZTFlZmEwMmJhNmVhYTU2YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwNzFkMjgzZjM2OWYzYjZjNWEwNDIwZmFkODBmYTM3NzdjZTdkOWYzYzBkYmI2YjI5NjkyNjc3NDU5NmVhMDkifQ"
+          "resource": "repo://src/main.rs#L270-L350",
+          "version": "repo-lines-v1:sha256:215c413030a282b436bee2bfb19413afd5d43465b75f24400a33657ea1387f70:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjOTI0NmQ3ZGEwOThlOTlhYTk0Yzg0OGFkNDNkNTI5ODA3YjRiZjhmOTExMGZiNTkyNzY3ZDBmMTlmY2Y1NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZWRkYzAwMDk0NjJlMGNhM2M5ZjVmNjA4YzZkYWIwZGFmODAzYTRlMzYyZDFjYTRiMDQwNzYxZmIxZTE5MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZWRiNmQ3ZjVkZjY0NTRlZTM1ODZhYTBmN2UwMzhkYWVhNWNkOGZiOGE1NjEzN2UyMzQ5M2MxZmU5NGRiNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMjI3MGI1YTFlZjQ5NjRjOWU2MmY2YWFkNDM4ZTJhZTkzZDU5ZWYzMmU1OWVkNjM2NDEzY2E2YjRjYjk4MzAifQ"
         }
       ]
     },
@@ -95,12 +79,12 @@
       "statement": "`--print` shows what would change and exits without writing; `--yes` skips the confirmation prompt; `--force` allows overwriting a different existing statusLine value.",
       "evidence": [
         {
-          "resource": "repo://src/cli.rs#L128-L139",
-          "version": "repo-lines-v1:sha256:b37a3df06b368dae2fff94fba37f8d19793d3f95ef0c86173ef072b384a64ca4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ODdjOWE0ZDI5YTdjNmRkZTg1YmNkYTI3NzZkOGJjNzQ0NzQ2YWJlNzcyOTlhNzM3MGQ3YTI4NzRmOWNmMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMmJiNjk4Mjk0OTQyNmFmODRlMGRiYzdhMDAwYTlkYjQ5MjA1NjZmOWI3MGYzZWJhNGFiYTQ3NWE0NGViZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkNjI5ZWUwN2QwNGJkZjk2NzM2MzIxMjZmNDQ1ZjMyYjQyMTJkMzg4OWY1YjgzNzRhNzFkMDQwMzZhNTdmYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkN2RhYzQ0YTE1MmFmOTg3OGZkYzgxNzU1MmRkOWJiNDQ1NjU2NjYzZDM2ODVlMWZjYmFiNGRlNzlkZGYyOGMifQ"
+          "resource": "repo://src/main.rs#L221-L352",
+          "version": "repo-lines-v1:sha256:e89394c990ef40971e510bcbf599a4b0759baed2e52f256a841645bc753ac6bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2YjBkZDExNzhiMGMzZDA0MmZmNDI5NGJlYTcxN2E3YTI3YzdjZjM4ZGVlYTA0OWMwMTdlN2Y3YjQ4MDE0YjAyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmMjdiMjBmNGQ4NGMzMzVmMWFmNjg1NDUzNjc2ODhiZDc1YmM2MTc1MTFlZGVkYTQ3ZDI5YmZhYTg4NmRkMjliIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmNWIxZjk2MDIwMWZlNjJiNTAzMmUzMzA3MTk3ZTM3ZjFkNWQwYWMyOWZmY2QxOTFhYjNlMTYwOTkzY2U3OWY3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwNTA0NDVkNGU3NGIyY2Y4NmNiZDE0ZjJmZDE4MDQ5NmQxYzU1YmJhNzJkZDA5MTUxNGY0NWQ0NzNmM2NkN2QzIn0"
         },
         {
-          "resource": "repo://src/main.rs#L287-L289",
-          "version": "repo-lines-v1:sha256:15622f3f5aca27e832f6a4e1b8256cd575f3ee4f101e901edb978837f18832b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU1ZDE3MzM4MjM5MzY3ZDZkZTgxYjM2OGQ2YWU5ODdmNzI2YTc2M2E3MWRjOGYwNjIyMDU2YjdiMWRjNGRhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUyMmM0MmNkMTljNmQwM2Q4MDhjNDUyNzIwNTUyODI1YjdlYTFjNWI0OTFiMjE4NTExY2FjNzQxNWNmOWQ5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIyZDEyN2NmMmYyNzEwZGQ0NGQ2NmFiZjlhOTRhMmI2ZTNiNmM1OTgxNjBlY2U5M2U2M2RkMzdkNDRiYzM0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE4MWNhMjM2ZTMyMGZjNmEwMjVhYzkwNDU5ZDE0ODcwMzY5ZWQxMzcxZTYyYTk1ZTQ5OGE2ZWE5NzkxM2FjNSJ9"
+          "resource": "repo://tests/cli_main_dispatch.rs",
+          "version": "repo-file-v1:sha256:fc890561faf6a863065b186afff580d05580fb7a4ffe0cae98800f28a468664c"
         }
       ]
     },
@@ -109,90 +93,64 @@
       "statement": "setup.rs intentionally does NOT follow the forgiving/infallible-parse philosophy: malformed settings.json surfaces as a typed SetupError (Io or Parse) per CLAUDE.md error-handling conventions, while a missing file loads as an empty JSON object.",
       "evidence": [
         {
-          "resource": "repo://src/setup.rs#L136-L165",
-          "version": "repo-lines-v1:sha256:010b881e6c8c4102ed71489095ad022e5a65adc2f48e7c76a661b939f27adccb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMTNlMTlkYjFmYTY4ODQ3M2NmMTUyNTNlZTg2ZDA2MjQ5MTFkNDVkOWIyMjZiNmY0ZTdiMTQ3MGRkYmVmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjNjNGQxYWY4Y2Q4OWJiMGJkZDc2NTdmZmNiZjY4MDZhNjEwZDc5ZDZjOGQ0YzMwN2MyNDFkZjM5MDA1MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhZmJjZDhmNjYyODMwYjM2MjEwYWZhNDViNDJiNWM2M2M5NmYwYjFlNmQyMWFjOWE2MGIxOTY3YzdjNzVjZmYifQ"
-        },
-        {
-          "resource": "repo://src/setup.rs#L5-L8",
-          "version": "repo-lines-v1:sha256:0bd9bdf5e63f73acb8f804bb410a7eebaafa0f9aef18e60d255ad1850163322d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YyOTYyMDYyYzhiMGI1NjYyN2JjOWY3ZjE4OGEwNzdlMjU5ZTBiNmVlY2E1ZjZjYzI2ZjIzZWJmNjhhYmI1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdlYjU0Y2M1M2MyZWRlYzI5NmRkYjBkOWEzOTg4NmRiN2IxYWI3ODk4NjBmYzEyM2Q1ZWU3Y2Y3YTczN2Q3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQ0YjE1ZDEzYmFkMDdlZjU0Y2IxMmMxNjFiNTk1NzhhMWY3ZjMyMTBlYWFjMmU4NjgxNzkwNGUxNTNhNGNkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODNhYzQ0ZmY2OTA0YzNjZWZkOTM3Njk1NzgyODdjZTg5NTNkOWJmNmVkMzM3ZDg1YTlkYmMzNTIwOGUyYjg0ZCJ9"
-        },
-        {
-          "resource": "repo://src/setup.rs#L85-L92",
-          "version": "repo-lines-v1:sha256:bad59d0d7075419afa1181d7373793b392ddd23ef9fd8f2a8945552bda5c26cb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNhMDdjZDUwNjQ1OThlZDQ3YjU3NGNhMzRiMjg3NjYzNzE5ODcwNDEwZDhhODNjZDliNWJiMzc1M2I1NGE1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTY3ZGNjYjAwZTYzN2U5ZmNkY2FmNGM1MGVhMDkzNzBhNGNkMDQ4Y2Y5MGRjMTgxYjc1NGUwYTQzOGMzNmVmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTM0MWRiYjdlZWNmN2NhNzA5YWIwMTBiM2QwNzIzODQxNWUwMDA4ZjE1MjExNTI5ODBkN2ExYTI2Nzg0M2U1OSJ9"
+          "resource": "repo://src/setup.rs#L246-L295",
+          "version": "repo-lines-v1:sha256:c842005e1baf41d85b7d7ac1e5d2a9ba49de400a8042685b3f4a89c16be30016:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NmUyNWIwNDVjN2ZkMjUxMDEwMzkxZTA1ODM5OTFiZDJhMzBkZTNhNmMyN2VhMjJiNTNjZDA4OTg3MTM4Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNWJhNDcyNWMwNmQzYTY4MTM2YmNkY2ZhZmZjZGY1NmE1MjgyOTI0ZDdhOTNhNjU1ZjYyZjM2MzNlOTViYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NmQxYzNhMDdjZjFmODE0ODZhMDkxMjc2NzY5NTMxMjBmMGJiMTk3NDQ3ZGMxOTcyMWYyMTRiYmQzZmFjMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYjMyZjdiOTAyMzgwNWY1ZTQ0ZGJhNTk5MmUyZWNiOTdjMmNhNGQ1NmE5MDRkYWIwNzBkM2U2ZDlkZGIxMDUifQ"
         }
       ]
     },
     {
       "id": "claim_52704ded21ae476ead7361b99981d463",
-      "statement": "On a parse failure of an existing settings.json, run_setup first backs up the file to `settings.json.bak-{now}` before surfacing the error, so the user's original file is never lost.",
+      "statement": "Malformed existing settings remain unmodified. Ordinary setup can save a backup before reporting the parse error; --print does not create that backup.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L245-L261",
-          "version": "repo-lines-v1:sha256:b6c428784fba62aae1fb45f4ad5861afce6c453458a606d64078773af6e8ed58:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1M2UwZjYyMDI5MjY2NWM3YjU4NWNhNDQ5YmQ1NDdlMTgwNTFlZjBiYmE1ZTVkODlkY2RhZWFiODQ2ZmY3ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZjIyMWNjNTQ0OTI5Njc2ODg1ODUxMGUyZGEzM2U5ZTZiYjM4ZGEzMzlkY2FkZDZkYzFhMWU5ZmM0ZDhlZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMjIzZjllMjgxMjg1Y2QyNDU1ZTcxN2QxNjNlNGVmYWY1NTc4MDdkNWYxYmYzZTUxMzM4NTA0MjMzMjc3MmMifQ"
+          "resource": "repo://src/main.rs#L221-L273",
+          "version": "repo-lines-v1:sha256:948859fb4e3fa0ac0a578b437f95a92a08ba7555146617ef8226694f46dcc149:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMGRkMTE3OGIwYzNkMDQyZmY0Mjk0YmVhNzE3YTdhMjdjN2NmMzhkZWVhMDQ5YzAxN2U3ZjdiNDgwMTRiMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1YjFmOTYwMjAxZmU2MmI1MDMyZTMzMDcxOTdlMzdmMWQ1ZDBhYzI5ZmZjZDE5MWFiM2UxNjA5OTNjZTc5ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNGUzYTVjYzVmMjhlZjU0ODJmYjk4NzU0YmNiNTAxMDk5Y2ExM2ZjYzNhMWJiNDlhYjYyYzIxYTc5ZGIyNDgifQ"
         },
         {
-          "resource": "repo://src/setup.rs#L196-L219",
-          "version": "repo-lines-v1:sha256:a21d12bdb25b918aab5dc62c474994734cd9d1a917d21af4e10af71fcb3f58ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZjdmZDYwNzlhNTQwZmI2Y2Y5OTY3MTZlOTdkNDc5MTljYjcwMTg0YjVlNjgxNGRmZWI3YWZjYzgwZGYzOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNTYxNGRiYWY4NGZiYmY1NWYxYzBlZWZhNmVhZWNmNGE2ZjNlMThmZDRkNzcyZTE3ZDVlMWJiMDk0YWE3N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NjA0NGIzMmIwYjJlZWMyNWZhMDU4NDE3NDJlMWI3NWMzYzg2ZjI2NTViMjlkNmMyNDQxZGE1Y2JjOThiMTgifQ"
+          "resource": "repo://tests/cli_config_commands.rs#L632-L651",
+          "version": "repo-lines-v1:sha256:988c8f34eed9f1b3812ea14c30ca8a9aad4c7b84830e5dad776fcd5abb3d01fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2Q0ZGI0OGEzNTBlOGYwYjQ3OTQ0YzQ2ZTNmZmRiYmExMzJkMjI5MGE5MWQ3MDEyYjU2ZWI0NmM4YWI0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMWMzM2IwMDU0N2Y4MmI0OWQyNGM2N2U1ZjkwNjY3ZWQ0MTQwZGMyMGFlNjI4NWY2MDAxNjdmMjU3ZjAwMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_5a99a85819a94bf7ad83effbeec8052c",
-      "statement": "Before writing, run_setup backs up the existing settings.json via backup_settings/backup_path (only when the file exists), then apply inserts the statusLine value and save_settings pretty-prints with a trailing newline, creating parent directories as needed.",
+      "statement": "Setup snapshots file identity and bytes, backs up an existing file, and rejects concurrent replacement and hard links before publishing a staged write.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L310-L332",
-          "version": "repo-lines-v1:sha256:1e93e4e22e9ade93679fb8c05d1a40b34f1ed613e619c93b285fe05b3d39c452:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExN2VkODdjN2RlZGFmOGRhNTk5MDIwMDFmZGJkYzg2NDFmODRhZjY1MTU5NjZmMzg0OWZkNmYzOTMyYWFhNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2Y2VmNGFiYzIwMzNkM2E4MDEzYjE0MjgyNjYwNTg0MmE5MWIzNThjMDQ1MDllOTZhY2NlNWM5YzlhNTk2NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwYjhkMDFhMmIyMWY0ZjA5NDNlNGEwMjNkN2M2ODMyOWIwZDAwZDA0M2ZhM2YwODMwMmRjYjkwMmMwNjNmNTYifQ"
+          "resource": "repo://src/setup.rs#L222-L242",
+          "version": "repo-lines-v1:sha256:b17431a26ec12b1b69cf163e587a161bdea14f27717e6358659599d8b99560ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkZGRkYjQ2ZDgwZjNhZWE5ZDY0Zjc3NWMwYjhmNDM2ZmUwNTYxMTk1ZDJmMzc0ZTQyYWMxNTNhODI2ZWNkODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMWM4ZTkyZjUyOGQyNGYwOThkNjYyOWYzZDBlNjU0NDMxOTY1ZDhhODA0ZjI3Yjk1MjczMmI2ZTRiMDVhNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1ODY1OTc2Zjk4NzA3NDhkMDg1ZjJhYjA2NGEwNGE3OTIyYjMzN2NlYzA0NDk5ZjY0MDE3YzE5M2ExYWZkOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NmQxYzNhMDdjZjFmODE0ODZhMDkxMjc2NzY5NTMxMjBmMGJiMTk3NDQ3ZGMxOTcyMWYyMTRiYmQzZmFjMTAifQ"
         },
         {
-          "resource": "repo://src/setup.rs#L196-L238",
-          "version": "repo-lines-v1:sha256:1f89ffe2a68cd6f8842f1d1b3ef456dfe2958d0c4f455670de86cdd37cddb142:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZjdmZDYwNzlhNTQwZmI2Y2Y5OTY3MTZlOTdkNDc5MTljYjcwMTg0YjVlNjgxNGRmZWI3YWZjYzgwZGYzOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNTYxNGRiYWY4NGZiYmY1NWYxYzBlZWZhNmVhZWNmNGE2ZjNlMThmZDRkNzcyZTE3ZDVlMWJiMDk0YWE3N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/setup.rs#L295-L379",
+          "version": "repo-lines-v1:sha256:05e9120065d61a48db5a14cc080e80c8ef9036f04285aea891e7b9724694efc0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNWJhNDcyNWMwNmQzYTY4MTM2YmNkY2ZhZmZjZGY1NmE1MjgyOTI0ZDdhOTNhNjU1ZjYyZjM2MzNlOTViYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZWU4NGJiMDBlMGIzZjg5ZWUyNmNjMWIzY2U1YTA4NzA5Yzg2MzljMDI0ZTY4YTkwNmQyNDUzNjM1ZjQyZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjYzg2ZGRiZjIwMGViN2UzNzdkOTkyN2U1ZmViZWI5N2I5NjRlM2M5ZDQwZGU4ZTZlYjFiYzBjM2Y5N2E5NzgifQ"
+        },
+        {
+          "resource": "repo://tests/cli_config_commands.rs",
+          "version": "repo-file-v1:sha256:b9926858a66fb8b7e0c00b47cc27052e2b28cd9088b40e5fb79204fc894e872c"
         }
       ]
     },
     {
       "id": "claim_a9380961543a49299f23f166c766baf0",
-      "statement": "After a successful write, run_setup calls print_setup_preview, which renders a built-in fixture through the real CLI config path so `setup` proves the wiring works without needing to restart Claude Code.",
+      "statement": "Setup and smoke use a built-in fixture via render_sample; setup resolves user rendering config, smoke uses defaults.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L328-L331",
-          "version": "repo-lines-v1:sha256:fe8e3a0f6a5899628ae8be8721172df98994833ee57e77d475cfa789e4457df1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAzNzBjMGIyOTM4MmNkYjBjYTRiNGM3MDI1YmJjZGUzYTQ0MmY3OTI1NjQ4ZTFkMWZjZWY4ZGZlZTkyZDFhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UzMzE4ZjQ4ODI4ZmFkNzlkMjM3MzY2NzdjY2I2NzFkNWRmY2EyOGZlZDMxNjc3M2Q5Y2QxMzkwMzcyMjU3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGY4ZDM0NDQyNTJhYThiZWE1MzQwZDkzNTBmNjY3NWM4OWIyOTQ1YWY3NWQxMDU0YjIwZWY1MzgzOGY5MjMyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM1MTEzZGRmOTZmNzVlN2VlNGY2MzAyNjhkNTY3MjhkOTJjMmFjNGJiYjZjYWIyZWMwNDFlOWIxZjgwNzI3ZiJ9"
+          "resource": "repo://src/main.rs#L350-L363",
+          "version": "repo-lines-v1:sha256:63b490f12fb291c12c50df47d751ff013d90edae59a4a56d6cf072ec05ca5cb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZWRkYzAwMDk0NjJlMGNhM2M5ZjVmNjA4YzZkYWIwZGFmODAzYTRlMzYyZDFjYTRiMDQwNzYxZmIxZTE5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NTk5MGJhNmY5OGJiOTJjZWI1MDVmYzUyNjJhN2Q2YzBjZjQ2YTZkZmM1MzAwNjg2ZDJkMTU4Y2I3OGViMTIifQ"
         },
         {
-          "resource": "repo://src/main.rs#L346-L355",
-          "version": "repo-lines-v1:sha256:3439322104e682f3d5911fa326c634e7b32e2ed481bc2cce5a4e227df5a24827:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NWVjNWU0YjA1ZGEyZmJkYjZjNDNkOTE4MWI4ZGZjMWUyNWIyYTQ3NmJhOWUyMWIxZjk1YWQxNGY0ZGVlZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjMjI3MGI1YTFlZjQ5NjRjOWU2MmY2YWFkNDM4ZTJhZTkzZDU5ZWYzMmU1OWVkNjM2NDEzY2E2YjRjYjk4MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NTk5MGJhNmY5OGJiOTJjZWI1MDVmYzUyNjJhN2Q2YzBjZjQ2YTZkZmM1MzAwNjg2ZDJkMTU4Y2I3OGViMTIifQ"
+          "resource": "repo://src/main.rs#L474-L479",
+          "version": "repo-lines-v1:sha256:445a3904da3104634af38c134416e7448bcc1f6a3d71a07a68337ef696d7d29d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRjN2YyN2Q4NGJmYjE3NWY2YjA3MjA4ZjZiYzBmNTVhMmQ3NjE2ZTM2NWVlZmM4MTVjOWYxZGFjMWQ1Nzc1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODM2MzE1YWRjMWUzOWEwMzU5NzFjMDVhMWE1OGRjNjJmNTkyMDQyYjMyY2NlZWNjNjJiMjEzNjkwZjhhNDc5NiJ9"
         }
       ]
     },
     {
       "id": "claim_f0896cef6b324f25a86388f887612984",
-      "statement": "`check_nerd_font` detects installed Nerd Fonts via `fc-list :family` and falls back to scanning common font directories for .ttf/.otf files with \"Nerd\" in the name; it is used by doctor and by config bootstrap to fall back to the unicode style.",
+      "statement": "Font detection tries fc-list and scans fallback font directories, including nested system and user directories on macOS.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L188-L195",
-          "version": "repo-lines-v1:sha256:fdb3b8022618d926e6ecdd78e971ccef1d82abd8ae017f4bf8e4a29cdfadae53:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FiOTAwODY1YzQ1ODVhNGEwNWU2MDRkYTFiMTMwODcwMDgyODdiNzYxN2ZjZjgzMzFjOTRhZmE0OTI4Zjc3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc2NWYxOGMxZjIwNTI1YmY1YWZmMGY0NTkwNTFiYmMyNWQzNWU1NDc4YzExMjdlYWZhMmU5MTQxOThkNjA0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQyNTc1ZGNiOGE4ZThlOGZhMjc0NzM3ODcxMWQ4NjI3NzNhYzk1NDk1ZjhjNjE0ODcxMGY5NmM2N2UwOGJmYiJ9"
-        },
-        {
-          "resource": "repo://src/main.rs#L523-L523",
-          "version": "repo-lines-v1:sha256:2a843d585d17411db871e871566571854f6b68a0b67f17420362818a76760cdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE4NDNkNTg1ZDE3NDExZGI4NzFlODcxNTY2NTcxODU0ZjZiNjhhMGI2N2YxNzQyMDM2MjgxOGE3Njc2MGNkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE4NDNkNTg1ZDE3NDExZGI4NzFlODcxNTY2NTcxODU0ZjZiNjhhMGI2N2YxNzQyMDM2MjgxOGE3Njc2MGNkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZjOWQ3NzNmZGE5Y2U3OThjZmE4M2ExMTNlZDE3MzJhMGRlZWUwNzY1NzM4MzQwZjJhMTE5YTE1NzY4NTc2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTEzZWNmNjFhNDIyNGQ2MTc3YjZhMWVhZTFkMWVhNDdmMTVkMjIwZWJjNGRlZTNlZGZiZmMxMmI2MzEzMjBmZCJ9"
-        },
-        {
-          "resource": "repo://src/setup.rs#L38-L84",
-          "version": "repo-lines-v1:sha256:07e533a05477e061f27c75161b04d5341522eedea31f44049a0656421bd2dbb7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNDg0ODA1YWIxMzE2MzJlOGU0MTkyNmM1ZWQ4MDY4MWRhN2NiMWQwODBlOTM0ZDlkNDUyYWExMmRmZTU0NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkOTMzYTk3ODU3Zjc1MDhjZDliOGYyZDU5NWRkOTFjYmMxMjkxMzdhZmJmZmFjNmQ3Y2M1MTY5OGU5NjZhNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxOTJkYzNjMThhNGQ2N2E4M2FlMGI4OGE4NTY0NWI1NDcwMTgwOTQwNjVkNmI0NTg3ZTBmZDUzOWYzN2E3YjAifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_74d11760a2044881b8ee72158adb8f46",
-      "statement": "`resolve_editor_from` picks the editor for `claudebar edit`, with EDITOR winning over VISUAL and falling back to `vi` when neither is set.",
-      "evidence": [
-        {
-          "resource": "repo://src/main.rs#L592-L596",
-          "version": "repo-lines-v1:sha256:0196d741405da80724b2dd90f2b7ac43bd5515a2427d4f91fc48331147a8259f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY3YTU4NWJhMzVjYWFmNjIxZjZiZjM4MjM0MzA0YjU2MjJjYzZkMDZkNDgzYmI4YzdiODY2MjYyMjUzMjRjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQzMzgzYTNjYjQ1ZjZhMjk1YjkxYTBmNjk0ZDlhMTQ0MmE5OTlkNTBjMGQ5MWZmYjZlMjM2NjA4YWYyYzYxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDMwZGQ1ODllMjk5NmQzMTc4NzMwMjdkYTViOTQwMzczOTgwMjBjMjNiYmYzYWJhOWJkNzA1YjkzODQ5Mjk2YyJ9"
-        },
-        {
-          "resource": "repo://src/setup.rs#L33-L36",
-          "version": "repo-lines-v1:sha256:5d3136d4bd58d33f8dfc307a39bcdef3df7f7448fc3a8f1e3f322b739a4308cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM1NWM1MGM0ZjFjYmY0ZTM1MDg1Zjk5Zjc0Nzc2YjE0YmIzZDY4ODVmODI0NzM1YmRjYWZlM2Y1MDIwNTgwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjRjNGI1YmMwMDM4ZTIzMzdhYTExMGZkODVkZGU3Y2RlODFhMzU0ZDIyNDg3NTUxNjQwODY2NTY2NDExMTVmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVlMWNlMjQ5YTM1NmE1YjY5MmQ0NzFlZWFjNWM1Zjk0ZWI2NzYxMGVhMjJlMDNlNzE2OTkxNDMwMzdjOTY0ZCJ9"
+          "resource": "repo://src/setup.rs#L25-L116",
+          "version": "repo-lines-v1:sha256:69b0068fb4e28174f15b7e232a99f0d481bd57a24c974e708bcbe3c7cb23563a:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNTVjNTBjNGYxY2JmNGUzNTA4NWY5OWY3NDc3NmIxNGJiM2Q2ODg1ZjgyNDczNWJkY2FmZTNmNTAyMDU4MDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5OWU4OTdhZmNiM2MxNDJhY2JkZTVlODc2YmMxNjg2MWUyZWQ2MDQzYTNmNWUzZTRjMmJkOGVkYWMwNTQ3MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1ZTFjZTI0OWEzNTZhNWI2OTJkNDcxZWVhYzVjNWY5NGViNjc2MTBlYTIyZTAzZTcxNjk5MTQzMDM3Yzk2NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiODMxNmUxYWQ3Zjc4OGMwYzY5ZDUwNDA5OTVlYjNkOTQ3OGZmYjMyNDcwNmViZmNiYmFjZTJkNDhlZDZiNWEifQ"
         }
       ]
     },
@@ -201,8 +159,8 @@
       "statement": "`claudebar doctor` checks five conditions including whether statusLine is configured by reading the `statusLine.command` string and reporting success if it contains \"claudebar\", and always exits 0 as informational.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L506-L562",
-          "version": "repo-lines-v1:sha256:b2ce01c2423e8215f3e0d0eb6a05c0d123612a1858bc0049abdd5bb4eec72d7b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNWYyNGJjNTdhMDRhZTljM2VkOTRmZjBiZWJmZWY1MjRhNzk4M2I5NzllZDM0ZmQ2OTZmZDlhNzZkZWE5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MDljNTgzMmIyOTNlNWZmMzIwNjFkNjg5NzAyYTU5YzYzZGMxZTRhYmFkZmFjNTkwZTIyMzBiODAxMzAyMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZmZkZTExMjM2YWVhY2I1NzhjNmJmNjkxM2Y4ZTAzNmYzYTBmZmQzYmI2OTdjMTA5ZGJlOWU5MGE4YmY3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2YzYxM2RhNDllOGQ0Y2YyOTM5NzQyZDcxMjUyNmYwZDZkMDBiYTcyOWMwYjQyN2Q1MjdiMWVhNWFiN2ZiNzMifQ"
+          "resource": "repo://src/main.rs#L488-L545",
+          "version": "repo-lines-v1:sha256:83c07259fc5f6e8becc0dfe9d9c5ff573899ed68b5b0fece076ea607f14a1510:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNWYyNGJjNTdhMDRhZTljM2VkOTRmZjBiZWJmZWY1MjRhNzk4M2I5NzllZDM0ZmQ2OTZmZDlhNzZkZWE5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZmZkZTExMjM2YWVhY2I1NzhjNmJmNjkxM2Y4ZTAzNmYzYTBmZmQzYmI2OTdjMTA5ZGJlOWU5MGE4YmY3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhZWUyNzUxYjQxOWRmOTgzMjMyYjI4YjQ2ZGJiYjcwMjA4ZGFkMzM4NWEyZWY0YTVmNjgyZGY5YjJlOTdlY2UifQ"
         }
       ]
     },
@@ -211,72 +169,36 @@
       "statement": "Render overrides (`--theme`, `--style`, `--config`, `--segments`) are attached to the setup subcommand via `Overrides`, and setup subcommand overrides win field-by-field over top-level overrides in `Cli::effective_overrides`.",
       "evidence": [
         {
-          "resource": "repo://src/cli.rs#L10-L28",
-          "version": "repo-lines-v1:sha256:0b6ead602535c69b9ff662abb43a683fe1cca5f419d4f32e130724732f2126dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNzgxOGMyYzU2NjY0NDcyNzQ4YTQxODVkMmRlOGE0ZWNkN2Q1M2Y2YjhhMDIzMDMyMzI2MDMwMDJhYWJkYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMzI0NzY3M2FiYmIzZjdmZmE1MzkwMjA4ODNmNDJjNjBjZmVmMjUwZTY2YWM1ODcwOWJiZjg2YzM3NmQwNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmMjVhYzc5MjAwZjA2NmVhMGZjYjJkMzQwZjNmMWE1ZmM4NWJjMTk5YTg5NjVjZjMzYWY4OWIxNDI2ZGEzMDgifQ"
-        },
-        {
-          "resource": "repo://src/cli.rs#L45-L76",
-          "version": "repo-lines-v1:sha256:7ca9ceddc93f5cf67aba53764cd1351ab1ebaf07b1fda297eb75bec690bfb76f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNmJlODUwZThlMTNhYjI1YzJkOTU4NGNhNmZkZmU5N2E4N2M3NjhlZWI3MGU1NWMwZTRmN2I0YjdmMGQ2OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzODNkYTI2MTkyYWIxZjVkNmFiOTZmYmI0YzI5OTgyMzYwZWM5MmRmODRiNTY3YzhmNzE0YzNlYjJmODVkMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjZWIyNDdlMjU2MzI2YjQ0ZmQ3OTQwZjQ4NjEzZmVmNDVhOGRkMDhjMzIzMDRjNGIzMGYwN2YzODVhYWJhMTMifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_424d6311d2b341eca8d56bf4c5f982f0",
-      "statement": "`statusline-command.sh` is the legacy Bash statusline: it reads session JSON from stdin, requires jq and git, and renders segments in the order `directory | git | tokens+ctx-bar | rate-bar+timer | dev-context | model` with the Tokyo Night palette and Powerline separators.",
-      "evidence": [
-        {
-          "resource": "repo://statusline-command.sh#L1-L4",
-          "version": "repo-lines-v1:sha256:74f4a4d38a4872e93310e724ab522825c685050d49ef23879d6021f1d18d9348:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg3NWY5Mjg1NDZhZWU3ODU1Y2IxZGI5YWZjOGFiM2YxYThhMzRkNDNkZTViYmQ2MmY3MDc2ZDdiYTlmMzkxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODAzMWNiNjU5ZDBlMWZmZDU1NDVhYmRlYWJhZjgwNDQ1Yjk4MDU5OTAzMDJmZjQxMmMzZDAyZmMwNjYxOTBkNSJ9"
-        },
-        {
-          "resource": "repo://statusline-command.sh#L102-L117",
-          "version": "repo-lines-v1:sha256:21149ba9b4870b479277da14b851fb934e9f72bbaa8abd297b8985c5b7a524d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxOGM1MjdkYTdiMzhkYTk5NzdkNzBiZWI0NDk5NzdiM2IzMDlmZTIxZDcwNWMzYTkzNmYzZjMzNThkYTFjOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNjIxZmUzYmEyYzI5MGM3NjVmNDFiMzZiNWVjNjQ3NTQ3MjhiNjUxZWRlMjRlOThjZDE0YWY3YWIwMmY2MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMDRkZmFhYjk5MzE5ZTA0NTllOTVlYjVjYmQ0MmQyNzk0ODdhNzU5NmJhOTU4MWU2Nzc0MGUwZGZmOTQ3NGMifQ"
-        },
-        {
-          "resource": "repo://statusline-command.sh#L254-L273",
-          "version": "repo-lines-v1:sha256:9b6211320990b6c7497dbeb2706ed4d3f5c2368e273e90cb862ab1c632939d91:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MTE1ZDhjMDA4NDQ3M2Q4NjhhMjlmNjRlM2Q5NzRkOGE5MTAwNmZlMmQ4OTA4NmE5M2FiOWZiZGI4Mjk2ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTFkYmRmYzA0MDJjZDRiYTYwZmFiMWJlMzI0NWRmZWM1NTljNWQ3YWZjN2UyMWI4N2U3OTVhNzNkMDVlNWYifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_9ee76808f0d24065890f56439b7698e4",
-      "statement": "The Rust `Config::default` layout deliberately mirrors the Bash statusline's segment order (placing `lines` between `context` and `rate-limits`) rather than the canonical `SegmentKind::ALL` order, and this parity is guarded by the `default_matches_bash_layout` test.",
-      "evidence": [
-        {
-          "resource": "repo://src/model/config.rs#L1-L9",
-          "version": "repo-lines-v1:sha256:3cb10f4ff446d8fec4ab4d46ff800c40173290cdb577f333145e469ba2118cbf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY4ODJiZDJhNTk0NDExMDk4ODllODgxZGY3NGExZTM4OWMyMTY1YzE0YWY1NWQ0YmE2NGY0YzAwNDA2ZjEwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM5NWQ3YWU1MzkwMDdkODdlNzVkZjAzYjVmM2YwOTZiZWIyNmEyMTkxZDczZjVmZTlmM2FkNzBlOTAzNDk0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGRhZjk0YTk4YmU3ZmFmYWI2NGY1NGIyN2E5MzBhZDkwZjgwMWIzZjhkOTI5YzU4NmM1MDUyZjM0MGQ2MzQxNyJ9"
-        },
-        {
-          "resource": "repo://src/model/config.rs#L244-L252",
-          "version": "repo-lines-v1:sha256:4f83aa8f3e8d053e703067c4568374f3f77e02ee4fc70ea7e9171d70f1f317cd:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiNWVkZjU5NDljZmVhNjc4MjJjZjY5MTEzMjM2M2Q2OGQ2ZjFlMTY5ZjVlMGQ0ZjdjMTRlNWZhMWU2ZDRlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDllYzNiM2ZjOWNlZGYwODIwNGJjYzRhZTBhNWYxMzBjOGQ4MTNiODE1NDRlZDQ0ZWFhYmNhMDg4MTM5ODYzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmM0MDUyZTNkOGVkMzM0OWI4YmU2YmIzOTk3Nzk0ODVjZjk0NDgzYWUyZjM5Zjg1MjNlYzcyYTA0MTU0YjUwMSJ9"
-        },
-        {
-          "resource": "repo://src/model/config.rs#L34-L59",
-          "version": "repo-lines-v1:sha256:22ddf19a28d0c60dfef6fd4a9b37d6ba0d1acc4d4b18e584135df77bc7e5bd99:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYmQ2NTM3MDYxZjFmYjhhN2IzZDRkMDkyMGQzMzRjNTQwZDViYTVmMzA0ZDQ0Zjc3MDU0MDdiZDE0NTUzNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTkyODBmNjE1NmMxZjY1MWI1MjJiMWIxODYxNjNiNjZkYjQ1YWRiZmE5YmM2NzFiZWQwNzM1MjllZWMxZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNzc5NTE4YmViM2UwMjM3OWNmN2JjMDQxNjU1NjQ1YWFkODYxYjAyZjAzYjI4M2I1ZDA2YTcxODg5ZTQyZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YTZiMDE5MDY2Mzg0M2VmMzBiMzYzMzRmMjZmZjE5M2IzODZlZmYwNTE5ZWE2YjkwNjE0ZjJmMTYwZDE0MTYifQ"
+          "resource": "repo://src/cli.rs",
+          "version": "repo-file-v1:sha256:3c4bc450fc27615926f66637f418ea46daa5528bb3c07aede9c7dbb42fe800f3"
         }
       ]
     },
     {
       "id": "claim_d671fabbe4814458b8ab37b42de83f2b",
-      "statement": "setup.rs unit tests cover desired_status_line binary-path override, all classify force/state combinations, malformed JSON and non-object roots surfacing as Parse errors, missing-file-as-empty-object, save/load roundtrips, apply preserving unrelated keys, backup path construction/copy, config-path precedence, and editor precedence.",
+      "statement": "Setup tests cover conflicting statusLine values, invalid settings, unrelated keys, backups and private file modes.",
       "evidence": [
         {
-          "resource": "repo://src/setup.rs#L258-L427",
-          "version": "repo-lines-v1:sha256:a2dce2ed7f9f58fb6a0b541392d8d616c55dce813e66417c484ce6588454d6e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5MmI1ZWRmNTk0OWNmZWE2NzgyMmNmNjkxMTMyMzYzZDY4ZDZmMWUxNjlmNWUwZDRmN2MxNGU1ZmExZTZkNGU1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0MTQwYmQxYzgyNGY5ZWQzNjc5NTNiODliMzY2MzFlNWI3NTQwM2UyN2EyODJlMzg4NjRkMDE3ZGJkY2FhYTJjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIn0"
+          "resource": "repo://src/setup.rs",
+          "version": "repo-file-v1:sha256:afb30344f81084d03066234f4c6c52b6c40f48d7c0dc0c9bc9b46f1a1195a42f"
+        },
+        {
+          "resource": "repo://tests/cli_config_commands.rs",
+          "version": "repo-file-v1:sha256:b9926858a66fb8b7e0c00b47cc27052e2b28cd9088b40e5fb79204fc894e872c"
         }
       ]
     },
     {
       "id": "claim_0dc8abd9034743939e71cf2270e80d60",
-      "statement": "Claude Code invokes the `statusLine` command once per session, piping its session JSON to the command's stdin and rendering the command's stdout as the status line; `claudebar render` honors this contract by reading all of stdin through the forgiving `InputData::parse` and writing the rendered line to stdout via `println!`, and `render_line` in `src/render/mod.rs` is the single rendering entrypoint shared by the hook, the TUI preview, and `smoke`.",
+      "statement": "Claude Code supplies session JSON on stdin to claudebar render. The hook parses the input and writes the composed ANSI string on stdout; the TUI and CLI samples share composition without live state writes.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L94-L108",
+          "resource": "repo://src/main.rs#L95-L109",
           "version": "repo-lines-v1:sha256:b38c3105b564657487b2989afc40aef34ba1268197bad6d34d221333de830527:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZmVkMjc0YWE2NjQ2MjAzNGZkYWQyYzQ5OWFhNzE5MzNiMDEzNjM4YzNhN2I3MWIwOTk3OTA0YjA4OWJkOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMGIwY2Y1ZjJkYzZlZjllMDQ3MTMyZjUxZTY0ZWVlMDg1ZjZkMzUyMTExOGQ4ODg3ZWJkNjJiZThkZGNmNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwY2Q2MDQwMGViODYwMmUyNjc4ZDQ1Njk1MDgwMzI0YzNjNjY3NDdlOTZhZTU4NTQwMjAwZjUwNGFmMjAyNjcifQ"
         },
         {
-          "resource": "repo://src/render/mod.rs#L1-L4",
-          "version": "repo-lines-v1:sha256:dc566641947085dbcb137419c0cc01de78918f575fe88b90fed485f8b517471b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI4MjFkZGQ0ZTI0NzQxMDBkMmVlMTQ5NzgyNGNmZDY3NWQyODg2OTM0MWZhMTIxZjIyN2Q0ZGQxMWE0Mjc4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzYxOGI0NTNlMDZlNTMyODM1MmJjNzE1OTc5NDQyNzA3NDRjNGFjNDAwMzRhOGFkNTg0M2UzZjE4ZmQ3N2JlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY2ZWNlNTFiMTYxZmUxZTVjNjZlYTUzNDBhNjE1ODk3YzFlMzI5YzYyNzdiNDM2MjUxNmRmZTQ1MTYyZTYyMyJ9"
+          "resource": "repo://src/render/mod.rs#L18-L105",
+          "version": "repo-lines-v1:sha256:d8c0071b7d6ec3236254eb433bc21c9c07dd0ab2f1bc7c84a83db04bd3cbdd75:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkODQyNzQwMzE5ZDQxMjIyMDY4M2U4ODliMGU4NGNiNzE1MzdlYzkyMTZjMGJhOTg2YTI4Zjg5NDNiNDc3MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4Njc4MDBmZDZiNWI4M2UzYTkzYjI2Y2IxNDlhYTFiZjA3ZDBkN2YzNDA1NTE1MmU0NmFmNTE0NzNiNGQ4MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NWIwNTEwZTdmOGU5Zjk4YjhiMjJiMDYxNzk2ZmM4NTIwNzk5YzJmOTNmMzg3Y2ZkY2E5ODI2M2FmM2U4ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
         }
       ]
     },
@@ -285,12 +207,12 @@
       "statement": "`resolve_config` resolves the config path from `--config` then `Config::default_path` (`$XDG_CONFIG_HOME/claudebar/config.toml`, falling back to `$HOME/.config/claudebar/config.toml`) and applies theme/style/segment overrides, warning on stderr — never failing — when a present config is unparseable (falling back to defaults), when a theme or style name is unknown, or when a segment name is unknown (dropping it from the list), so a corrupted config degrades to defaults rather than failing the status line.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L49-L93",
-          "version": "repo-lines-v1:sha256:7b8a8b7751ebd64b9cbb64b3c8ef64d36c1193e1e52a01e3a4d72b2da6ad2f0d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZmFjYmY2MmMzZTQ5ZmFhN2VmN2RjMjlkMDRlYWM0NjAzYjM1ODA2MTMwYTYzY2UzNTdkYjEzODA3MzBiYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMDNhNTI3MzNlODM1ZjVlNTI1MTkxZGRlNGQwYzNkYzJmOGRhNjlkNzVjNTcwNjMxMDBjZTIyOWQ2ZjdhNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZDA0OWQ0Y2U1YmUyNGVlNDA1YzdkY2RkMTk0MWUzNDQ5MWIyYjIzMzcwNWRmYzU3MjJlNjNhNTQ5YWU4N2EifQ"
+          "resource": "repo://src/main.rs#L50-L92",
+          "version": "repo-lines-v1:sha256:7078f295213cb042dbbff6775c6c1547485486e782e479c79419918f620c82c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZmFjYmY2MmMzZTQ5ZmFhN2VmN2RjMjlkMDRlYWM0NjAzYjM1ODA2MTMwYTYzY2UzNTdkYjEzODA3MzBiYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMDNhNTI3MzNlODM1ZjVlNTI1MTkxZGRlNGQwYzNkYzJmOGRhNjlkNzVjNTcwNjMxMDBjZTIyOWQ2ZjdhNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhZDQ4ZTM4ZWYzZDIzNTFkNzU0Y2NlYTAxNmM2NmIxM2FiNzllN2E4MGIwZmM2NmY3N2Q0MmEwMDQ2ZWE5YjkifQ"
         },
         {
-          "resource": "repo://src/model/config.rs#L177-L184",
-          "version": "repo-lines-v1:sha256:075203fb32b7db55581ce94ba6e527dd39b65f85c1a795a0ed73e796cd66247a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI2OGEwM2E5NzQ5ZTNmZmJmNTZkMjY5MDBmYmYzODcwYjIwNzU5NTYxNzI1YWRmMTM0YmI0Y2VlNTg0YWZjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTU1NzM3MzI4Njc0MWRmYmE2MGFiYjYyOWVmODkwMTNhYjMzNmFhYTRkM2JkNTE4ODY3N2Y3ZmI4YzkwYzYxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmI5Y2NmMzM4MTkyNzU1MzNmNWI0YTI3NzVjNDcwMDBjOWI1MmVjYjY3ZmMxOWI2ODk0NjkxYTUxMzYyYThkMCJ9"
+          "resource": "repo://src/model/config.rs#L167-L198",
+          "version": "repo-lines-v1:sha256:638708c0d4280935216c84998950ab2292787a0692ff03350bf4a89506a7bb41:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MDc5NGE2MDA2MzNhZTY5ZGFlMWYzOThjYTk3ZTc5Yzg3NDc5ZDFjNjE3MDg0ZTRkMTgyODZmMTlkODFjMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MDM3ZTJmZmM1NGYyNzgwNzhmYmZjNGJhNzc1MGU0NDQ2MjQ1Yjk3ZTk2ZDg3MDgxMTlmNWY1YjA0YTEyMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNzliNjM0Mzc2YmVhYjc3MmRhNTgyZjdmMDA0ZDZkYWY5MjM2NjcxZWY3Yjg2YTIwMTI1OWFlNTlkZmY5ZjUifQ"
         }
       ]
     },
@@ -299,12 +221,12 @@
       "statement": "`claudebar smoke` renders a built-in fixture through the default config at a fixed `now` for deterministic output and always exits 0, serving as an install-sanity check that points the user to `claudebar doctor`; `setup`'s preview reuses the same fixture but resolves the user's real config, so together they isolate whether a problem is the config or the install.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L346-L355",
-          "version": "repo-lines-v1:sha256:3439322104e682f3d5911fa326c634e7b32e2ed481bc2cce5a4e227df5a24827:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NWVjNWU0YjA1ZGEyZmJkYjZjNDNkOTE4MWI4ZGZjMWUyNWIyYTQ3NmJhOWUyMWIxZjk1YWQxNGY0ZGVlZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjMjI3MGI1YTFlZjQ5NjRjOWU2MmY2YWFkNDM4ZTJhZTkzZDU5ZWYzMmU1OWVkNjM2NDEzY2E2YjRjYjk4MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NTk5MGJhNmY5OGJiOTJjZWI1MDVmYzUyNjJhN2Q2YzBjZjQ2YTZkZmM1MzAwNjg2ZDJkMTU4Y2I3OGViMTIifQ"
+          "resource": "repo://src/main.rs#L350-L363",
+          "version": "repo-lines-v1:sha256:63b490f12fb291c12c50df47d751ff013d90edae59a4a56d6cf072ec05ca5cb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZWRkYzAwMDk0NjJlMGNhM2M5ZjVmNjA4YzZkYWIwZGFmODAzYTRlMzYyZDFjYTRiMDQwNzYxZmIxZTE5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NTk5MGJhNmY5OGJiOTJjZWI1MDVmYzUyNjJhN2Q2YzBjZjQ2YTZkZmM1MzAwNjg2ZDJkMTU4Y2I3OGViMTIifQ"
         },
         {
-          "resource": "repo://src/main.rs#L486-L497",
-          "version": "repo-lines-v1:sha256:2f666c75fe784be3d5696bc13974387e9bc7d690f717a785bf1fdd6e5378b807:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYzdmMjdkODRiZmIxNzVmNmIwNzIwOGY2YmMwZjU1YTJkNzYxNmUzNjVlZWZjODE1YzlmMWRhYzFkNTc3NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzNjMxNWFkYzFlMzlhMDM1OTcxYzA1YTFhNThkYzYyZjU5MjA0MmIzMmNjZWVjYzYyYjIxMzY5MGY4YTQ3OTYifQ"
+          "resource": "repo://src/main.rs#L474-L479",
+          "version": "repo-lines-v1:sha256:445a3904da3104634af38c134416e7448bcc1f6a3d71a07a68337ef696d7d29d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRjN2YyN2Q4NGJmYjE3NWY2YjA3MjA4ZjZiYzBmNTVhMmQ3NjE2ZTM2NWVlZmM4MTVjOWYxZGFjMWQ1Nzc1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODM2MzE1YWRjMWUzOWEwMzU5NzFjMDVhMWE1OGRjNjJmNTkyMDQyYjMyY2NlZWNjNjJiMjEzNjkwZjhhNDc5NiJ9"
         }
       ]
     },
@@ -313,14 +235,14 @@
       "statement": "Besides the statusLine check, `claudebar doctor` verifies that the current executable's directory is on `$PATH`, that a Nerd Font is installed, that `git` is on `$PATH` via `which_ok`, and that `config.toml` parses (a missing/absent config counts as fine); it is purely informational and always exits 0.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L506-L540",
-          "version": "repo-lines-v1:sha256:164d6f2749b849e251470c419d3fe9e4fb853ff28615472ad3e9691498196320:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNWYyNGJjNTdhMDRhZTljM2VkOTRmZjBiZWJmZWY1MjRhNzk4M2I5NzllZDM0ZmQ2OTZmZDlhNzZkZWE5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNmFhNTMyMWYzOWQ0ZGZlYjA0YjE3NGZkY2VlMDAwNzNhODU0MzYzMTlhOGRhMWY5ZjRjYzE4MTYwMmMxYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZmZkZTExMjM2YWVhY2I1NzhjNmJmNjkxM2Y4ZTAzNmYzYTBmZmQzYmI2OTdjMTA5ZGJlOWU5MGE4YmY3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0NTFmNzkzYzY5ZDgxN2EyNDgyM2EwOGEyYTUzOWEyZDBhMmQzOWRiYTQxMGYwZmRlYjU2YjJjYWI3MmM1MDEifQ"
+          "resource": "repo://src/main.rs#L488-L545",
+          "version": "repo-lines-v1:sha256:83c07259fc5f6e8becc0dfe9d9c5ff573899ed68b5b0fece076ea607f14a1510:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNWYyNGJjNTdhMDRhZTljM2VkOTRmZjBiZWJmZWY1MjRhNzk4M2I5NzllZDM0ZmQ2OTZmZDlhNzZkZWE5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZmZkZTExMjM2YWVhY2I1NzhjNmJmNjkxM2Y4ZTAzNmYzYTBmZmQzYmI2OTdjMTA5ZGJlOWU5MGE4YmY3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhZWUyNzUxYjQxOWRmOTgzMjMyYjI4YjQ2ZGJiYjcwMjA4ZGFkMzM4NWEyZWY0YTVmNjgyZGY5YjJlOTdlY2UifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-29T00:17:43.706Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T18:21:10.561Z"
   }
 }

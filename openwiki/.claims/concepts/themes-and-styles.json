@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:94363c4d7752f63de4524d484b15c45ece0eaea00edd879921289e593d966a82",
+  "pageVersion": "sha256:170cbb216996fde158e13d7824db6c38f94c7944392f580dc9a986dabbc696c7",
   "claims": [
     {
       "id": "claim_65999dbbdd0042dfa29f2ef3ded51f9f",
       "statement": "Color is a 256-color ANSI palette index (u8) rendered as the SGR foreground sequence \\x1b[38;5;<n>m; palette.rs also exports RESET (\\x1b[0m) that ends every colored run.",
       "evidence": [
         {
-          "resource": "repo://src/model/palette.rs#L8-L34",
-          "version": "repo-lines-v1:sha256:019b8b5b967be6a126f08d68b2ffebcbf44e79bb4d16b517e6bc37e3060b1fe6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NDIyODhhNDkxOTA0ZmZmYTc5ZWFhODFlNjU5NzhmYmExZGQ5NjlkNTgxODQ4MzJjMDUzZGRjMjQ0NTM1YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYzM1MDM5ZWY4YjMxOTFmODg1NDgyNzZlMmUxMDlhZWJjNTBmOGYyNjdkZWVkMjZlMmJiMDFiZjc1ODhlODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzODE3YmM3M2E3MTc3MDE5YzkzMjQ2YzU1NjFhYjI0ZmU3YjdhM2ZiZGM2MjdmMmYyZWRlYTc3NWI5OGUxNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmU1ZDEwYjM2NjU5YmNlNGI5YzYyNTY2Nzk0M2JlZDQ2Njc5ODdlNzEwYTFiNzEyNjMwYmUwZGI1OWEwNTAifQ"
+          "resource": "repo://src/model/palette.rs#L1-L34",
+          "version": "repo-lines-v1:sha256:4bbaf9ba081abc6dd23e91a693b9e5713f71760a88b4b19094aabf3654fad104:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYzUyN2JhODk4OGViNjZkNWQyOTZlZDAwZDliYWVjYjAzNmUxZWE0MmFlM2M3MzYxYzJmY2RmYjljYTcxYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NDQxZGE1MWZlNDQxYzNhYmQzMmNmMTc1YzU1YjU0ZjdkYjY4OWMyYzJkY2Y1NWMyZGQ5NjE4ZjUyZTY0NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhODc5ZTlmZGUwYmNmYTU2OGJhZmRmNjU3OWZkMmNjNTEyZmIzMGJhMDQxZDMzYjY4NWQ1ZWQxYzBkNmRhMTQifQ"
         }
       ]
     },
@@ -17,16 +17,16 @@
       "statement": "Color::fg allocates a throwaway String while Color::write_fg pushes the SGR sequence directly into a caller's buffer; all render paths (SegmentWriter, composer separator, bar::write_bar) use write_fg to avoid that allocation on the render hot path.",
       "evidence": [
         {
-          "resource": "repo://src/model/palette.rs#L12-L31",
-          "version": "repo-lines-v1:sha256:68e52033585fda76ae94924cdee0b2856e9962526555bf55f71e265fdcaf92bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4M2ZjYzUyMDVjMmM3YWQzMjM4NDRjZjkzNjJjZGFhM2JjM2I2NjE2MmExZGQ3ODJiNWM0ODI3MTJjMzY2MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjOGI4YmNmYWExNjMxZmRhNjJlOWM3MDU3MTJiYmU0NmM1NjQzOTAxZDMxZDQ4OGJkYTIyOGViZGYzZjgxMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiOWQ2ODkzMTlkZDhlZGE2Y2I0MmQxMDBmNWRhNTdhOTBlMzBiOTllMDRkZmY1YjAyNGNiZjlhMTQ1ZTg4MTgifQ"
+          "resource": "repo://src/model/palette.rs#L1-L34",
+          "version": "repo-lines-v1:sha256:4bbaf9ba081abc6dd23e91a693b9e5713f71760a88b4b19094aabf3654fad104:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYzUyN2JhODk4OGViNjZkNWQyOTZlZDAwZDliYWVjYjAzNmUxZWE0MmFlM2M3MzYxYzJmY2RmYjljYTcxYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NDQxZGE1MWZlNDQxYzNhYmQzMmNmMTc1YzU1YjU0ZjdkYjY4OWMyYzJkY2Y1NWMyZGQ5NjE4ZjUyZTY0NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhODc5ZTlmZGUwYmNmYTU2OGJhZmRmNjU3OWZkMmNjNTEyZmIzMGJhMDQxZDMzYjY4NWQ1ZWQxYzBkNmRhMTQifQ"
         },
         {
-          "resource": "repo://src/render/bar.rs#L33-L41",
-          "version": "repo-lines-v1:sha256:7d0f8fc925d3db5ab2fcb7640a5927ea07483ee735d1955309a1b66401093359:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlkYjc2ZmQ0NWJjMWY3NjI2MzlhM2Y0MjkyNDEzY2NmYzBhZmI0OTczNzQxMzZmMTFhNDVmNWYzOWM4Yjk1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjMWQzYWY1MDBlNTRkZDg0ZjcwYTEyZDBjY2MyOGU4ODU0N2MyM2JkYWFlYWY1MjA2MzAxZjcyODgzMmIwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Y4MmZhNzEwYmVhMWUwNTNiNDZhMWYxOTFkNWJjNjE1ZjRjNjVmZDc5MGUzZGZhZDU0OTgxMDFlNWMzNjQxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTUyMTYwNGIzNWZjNDBhZjAwY2JhNGVlYTJmZDVlMmMzYWYxODYzYjM5MTE4NWQ3YmY0YmIwOWU3MmQwYzhiMyJ9"
+          "resource": "repo://src/render/bar.rs#L11-L46",
+          "version": "repo-lines-v1:sha256:fad7619eb1270db7b64e31ed4570625ff1f581c0166799c1981616cf7d1ad73b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMTg4MDVjYjg3NzNmMGE1MDI1N2E0MjliMTE0ZTAwNTc3ZjEwYzkyODRjOTUxZmFlYzZlNjM2NmU3MGMzY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZmM4Y2YwZGMxNjlkNjhiNTM0MzA1NmE3YTM0OWMwOWNkODRhNmEzMWRjMzk5ZGNmYmZjMWViZmM3M2U4NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYTlhZjlkMmNmNmZmZWM4YzUzN2U2MzYxODRkNzQ5ZmZhNDQ1YzU3NDU3NjFkY2MyMjJlMjJmMWRiZWM1MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNmYwMGFlNmExNzRlMGQzZTU1M2FjYTc2Mzg1NTVhNjI4NzlmNDJiY2YzOTQ5NTgxMTQwZTljNDE0MTAwYWIifQ"
         },
         {
-          "resource": "repo://src/render/writer.rs#L46-L50",
-          "version": "repo-lines-v1:sha256:16666b1d66337c0a3d2075fb52156e748ddc60907635a300663a6dd3ac1ee4ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFhYWFlNzA1YjYzMzBiNTY5ZDY3N2RiNzFiNGY0MTYxZDczMDZlZTRiZGYxNGQ4ZGQyODM2NzIyN2IxYmNiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWNlN2JmMjE2ZTU5ZDhlYjljNDE0YzRiNjZiYjQyNzdiYmI1ZDRhOGM5YmE1NmNmODViODQ4YWZjOTgwMDBhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmIxMWNiNWRhNTQzOWIwNDkzNzJiN2UzMWYxOTJhMTVlNzM3N2ZhZmI4NGY0M2Y4ZjEzYWEzYzg1YTdlMTkyYSJ9"
+          "resource": "repo://src/render/writer.rs",
+          "version": "repo-file-v1:sha256:6038e0d7cc932df426ce06b9f4b21a4e0a96faefd35daf9d29becbf2adced86d"
         }
       ]
     },
@@ -35,8 +35,8 @@
       "statement": "A Theme is a fixed struct of named Color slots (one per semantic role such as dir, git_branch, bar_ok, separator, dim), not a map; adding a slot is a compile error in every theme that omits it, so a theme can never silently miss a color.",
       "evidence": [
         {
-          "resource": "repo://src/model/palette.rs#L36-L83",
-          "version": "repo-lines-v1:sha256:94c1125785b063cd3c61c0ea8ef21eef5ba74a1ce3bb8c64114ad37715bf13e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMzkyOWY4NGQ3ZDgzZjVmNzYyNzVjZjZjZDc1MDQ5YTU3MWM0MWVkNDc0ZTcxN2NjNzI3ZmFkM2U4MjY5MDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwN2M0NTJmMTc2YWZjMTJjMmE5YWVjZTgwOTM3Y2MzMzE4MmQ0MjY3OTA0ZTgwYmRiYTdmODQ3MDA0MjA4NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/model/palette.rs",
+          "version": "repo-file-v1:sha256:4ea06c431e39b45df7eb1fe9248b90eeec723043a457ce94669a26854679e310"
         }
       ]
     },
@@ -45,8 +45,8 @@
       "statement": "The stash slot conventionally falls back to git_branch in themes that predate that slot, implemented by setting the same Color index as the fallback slot.",
       "evidence": [
         {
-          "resource": "repo://src/model/palette.rs#L68-L73",
-          "version": "repo-lines-v1:sha256:2dd737f6763681219e72590f52c168e3c889e0ba8f5d7e7bc1808bd2342c630d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NjMmM2NmI5YTdhYTdhNDBmMDkxZmVhNGY3MzhiMmYzZDlmZmRiMTRlOWMyN2U4MDg5ZjRhNTgwZGU4NjRjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYzMmYzNDJkYjhiY2MwZjQ1YzJlNmM2NmIxZWYxYzRhY2NjYmM2NjYxM2NjZjFhNDA5MDk5OWNmNGM4YWQzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQ1YmU5MDYwMDU3ZTYxM2FlMWZmOGY1Njg2ZTc4YTMzODZjZDM1MGI1YTZhZmZjODg3MjZiZmIzN2Y3NzA3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY3NjA5NDU1MmQ5OWE3NDIyYjBlNTc5YTBlMWM2MGU3ZjAwYWVlMDAyYmE3YmZhNzNiODUxYTliZmRkYjljNCJ9"
+          "resource": "repo://src/themes/mod.rs",
+          "version": "repo-file-v1:sha256:ef8126e3fdfd0cb85ebaec618404830b4ca5d1a01a370ccf4faee3dc158e8c53"
         }
       ]
     },
@@ -55,30 +55,30 @@
       "statement": "All 16 built-in themes live in src/themes/mod.rs as pub const values with no per-theme modules; themes::get resolves by name and unknown names fall back to TOKYO_NIGHT (tokyo-night is the default theme, also set in Config::default()).",
       "evidence": [
         {
-          "resource": "repo://src/model/config.rs#L160-L168",
-          "version": "repo-lines-v1:sha256:0ac81118329004af323824e4f185fd17e713feb4bc0ae1eec8b8f0b71c1eeaee:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmViNmFmY2Y0M2Y0MmU0NmIyODkzZDk5OTM5ZGQ0ZTczYWU4ZmJmNmRiMWJmMzFkMWU2ODFiOWY4YzM1OTc3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzNmIwYzQ5YTM0NzEwM2I2YjkxOWIyYWVlY2I2M2ZiYWRlODU2ZDk1OTc4N2QxZmRjOTJhY2FjNDdhNDFiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzhiZjBhYTAwNWExN2E3Yjc1MzNhYTljODgzODlkOGY1ODc5Y2E4ZDI4MGFlZmJiNGJlNDdlNDQ2NTdiMjdmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGRhOGIzYjQ1YzZlODk0YzBkMWY4M2VjM2I0ZDA3NjFmNDliY2Y5NWRjMjM4NTU4YWJiMmI5MTUzZjU4MmZmMyJ9"
+          "resource": "repo://src/model/config.rs#L156-L165",
+          "version": "repo-lines-v1:sha256:cca0197f548abf39041710d265497af289c5f899f9e1593d5ea0612235d10c70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMWViMWY3NWU3NjZiYzA3OWNjMDk3Yzk5MTM1ZGZhYzdmNjhhNzBjMWJlYTQyNzY5NzA5NmFmMjQyYWNhMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmMjA2ZTBmOTYzNDM1NGI5MWYyNTBkODljYjBhMjM0OWQ0MzY3ZjI4ZDRmOTgzMWIyMzFkNjU1NWFiMDdhMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4NGYyY2ZlYTAzMjRkNGIyNmQwODRiNDM5YThkZmFmYTMyNTE4YTlmZGQzNjE2YzVjM2JkYjQ1YTRhMjNkMmQifQ"
         },
         {
-          "resource": "repo://src/themes/mod.rs#L1-L24",
-          "version": "repo-lines-v1:sha256:c9db7f9b3f72f40e2bda2d31fb5a84c3067cbd7b2c905495a26abc960aa842e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMGJmM2M0YTI4M2VlMTRmYWNmMjEyYWY1Y2U0Zjg1OGFhOGY4MjZjMWMyODBiYzk3MDM1OWYzZDY0N2JjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwYzFkMzlkMzI1N2Q1ZjAxN2VlNmFjOGNjNDJkYjRkNDUwZjMyYTliOTU3YTg3ZmMxNWNlMDE1ZjY1Y2Y3ODAifQ"
-        },
-        {
-          "resource": "repo://src/themes/mod.rs#L442-L463",
-          "version": "repo-lines-v1:sha256:a73a4e684ab88f06437ded5628dd23ee164c19dc9446e8a36b18af952237f8b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1Njk1Y2YwMDEyY2JkNzNiNDg2NDdjZDAzNWZkYjQ5MWViYTE5ZGRiMmQ4NzRlNzJkZmRjZDY2MmEzMjYwOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmI1ZjNkOGE4NjNlYmZhYjQwMDkzODAxNDAyMzEyMDZjMDNhYWVhNDg0MmMwZmNkZDllMzg5Y2RhYzE1ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/themes/mod.rs#L422-L439",
+          "version": "repo-lines-v1:sha256:4809a8af2d73a613a65253dc4a1e32989d012450e49a447f59b314bb3eb72fd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNWM5NWI4OTM5ZDk2NzNhNTQ5Y2FlMGQ1NjZlNmRmNjMwNDdjODE1NzkyYWQxZGI1OTU1MWQ3NTM2NTNiZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmI1ZjNkOGE4NjNlYmZhYjQwMDkzODAxNDAyMzEyMDZjMDNhYWVhNDg0MmMwZmNkZDllMzg5Y2RhYzE1ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
         }
       ]
     },
     {
       "id": "claim_494812c16b444e1382257fe790e5b750",
-      "statement": "themes::NAMES is the public display-order list of built-in theme names; the TUI config editor builds theme pickers and a swatch cache indexed by NAMES position (reordering NAMES or changing Theme fields requires updating the swatch code).",
+      "statement": "The theme macro generates NAMES in display order; the TUI builds theme choices and swatches in that order.",
       "evidence": [
         {
-          "resource": "repo://src/themes/mod.rs#L7-L24",
-          "version": "repo-lines-v1:sha256:fc636c246fb899b47ecfc02d8c2bd27800530338581ebb16341ff7d97ce92364:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjODk4YjYyMzQwNGFkODQ0MDEzMzdmMWIxOTg1NzA0NWYwNzUyNTY0MDMyMDk3NmIzMjQ5MTkyMzFjMWU5NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmYmQ3Zjc5MzIxMDkzM2E1YTJhZmYwNjQ2YWZmYTIxYzFiMzJjMzE3NTYwYzJjM2FhMTczYjY4OTYxNWRjMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwYzFkMzlkMzI1N2Q1ZjAxN2VlNmFjOGNjNDJkYjRkNDUwZjMyYTliOTU3YTg3ZmMxNWNlMDE1ZjY1Y2Y3ODAifQ"
+          "resource": "repo://src/lib.rs#L46-L92",
+          "version": "repo-lines-v1:sha256:1ffed36ca1f5c1c949d170536c27f667df0c9f4cfc144c52256eba436df57ecd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YWRmZmI5N2M3NjdmMWMyNjVmNjYxYzg0ZDk1MDRjNDQzNmMwNDdiYzY5Mzk5YzhjZjEwMjlhMzUxN2EyZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZjViNzZjYWFiMGE1N2QyNTVlOGYxZjAwMjZlZjUxYTFmNjYxODM0NGY4NWVmMzcyOGRiODA1OGMxMDc5ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MjU5Y2YxYTVmZTQxOGIyZDVhNTQ2Zjk5NzEwYmQ0ZDA5Mzg4NTNkMzdmN2ExZGZmYTBmMzg3YTEyMjFiOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YTY1MWRjZjJiYTY4YzVmNjU4NzM3ZTcyMDk4MjdjMWI5M2RiYTAxZTc0NWI2MDA5NmI2YjBhN2E1MjMzYWQifQ"
         },
         {
-          "resource": "repo://src/tui/app.rs#L109-L125",
-          "version": "repo-lines-v1:sha256:a8f3716c8e0daa172e3d59501e68a92892987e0273fb47d3319965f2007e51a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZTExMTAxZTQ5ZDMwOThhYTEzZjQ0ZTBkZDZhYTQwODY5ZTQ0Mjk1MGFkMzY0NmU1OTZhY2NiY2VkODlkYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYzY0NGM4OTA5NTY1YTMzNDJkOGIxMGQ0ZTg0NWZkNDRkZDljNWFkOGY5YzZkNDZkNTAxMThlMmM0OWMzN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyYmVjOTdjM2Q2ZjBhZDU5OWVhNjJiZTNiZGRjODc0ZjIyZmEyN2Y5NDY4Y2Y5ZjI5YWE1OTQ0YWFjN2ZjMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiODgwMGM4Y2FiZGUyNTE0ZjAyZGM5MWMwYjc4YWZhN2Y0MjBjYzdmOTdlMGIyMTljNGJkYTNmZmE2ZmE0ODMifQ"
+          "resource": "repo://src/themes/mod.rs#L422-L439",
+          "version": "repo-lines-v1:sha256:4809a8af2d73a613a65253dc4a1e32989d012450e49a447f59b314bb3eb72fd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNWM5NWI4OTM5ZDk2NzNhNTQ5Y2FlMGQ1NjZlNmRmNjMwNDdjODE1NzkyYWQxZGI1OTU1MWQ3NTM2NTNiZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmI1ZjNkOGE4NjNlYmZhYjQwMDkzODAxNDAyMzEyMDZjMDNhYWVhNDg0MmMwZmNkZDllMzg5Y2RhYzE1ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+        },
+        {
+          "resource": "repo://src/tui/app.rs",
+          "version": "repo-file-v1:sha256:bbb157d943014e983f105aca6ef09f9ed9a955fbd0b1a482e6241914720be62a"
         }
       ]
     },
@@ -87,8 +87,8 @@
       "statement": "A unit test enforces that for every built-in theme the three bar fill colors bar_ok, bar_warn, and bar_crit are pairwise distinct, so the warn/crit bands always remain visually distinguishable.",
       "evidence": [
         {
-          "resource": "repo://src/themes/mod.rs#L479-L486",
-          "version": "repo-lines-v1:sha256:2086ef73eece13d16c7293163882f9815809d73cbd991aa8317039159556672e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM5M2ZhZWVhZWFiOGRmZjhiNjRjMGNlMzYyYzUzOTJkMjg5NzkzZGQ3Zjg3ZjYwZTkwMTg5NWYzYWY5Mjk1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTcwZjQ0YjU4N2JlMjg1N2E4ZWYxZGVhMTAyM2JiMDQ5N2U3NWRlMzRkYzM4NjljN2QxZDYzNjA4ZTE2ZGVhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+          "resource": "repo://src/themes/mod.rs",
+          "version": "repo-file-v1:sha256:ef8126e3fdfd0cb85ebaec618404830b4ca5d1a01a370ccf4faee3dc158e8c53"
         }
       ]
     },
@@ -97,8 +97,12 @@
       "statement": "A Style is pure data carrying separator glyph, window_gap glyph, icons flag, a GlyphSet of per-segment glyphs, bar_fill/bar_empty chars, and a bar_dots: Option<[char; 5]> quarter-step bar field; segments never branch on the style, they only read these fields through the writer.",
       "evidence": [
         {
-          "resource": "repo://src/model/style.rs#L61-L81",
-          "version": "repo-lines-v1:sha256:2d2ea114d21768e52bcd3766d5439691fd769702b8bbb4a02b39d0aa6f2b74f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMjlmN2M2N2NmYmI5NWE0OWI4NDZhZjExYzM1MjZiYWYxMWU0Njc3YmIwOTQ1NDVmMDVlODJkMmYxODhhODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2MThmNWE3OTlhNGFiY2QwYTIyYzJjMzlmM2I0NGU0Yzc4ZmU3M2UyNjRhMmQwY2JjMGMwN2I0Njg4YmU2ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/model/style.rs",
+          "version": "repo-file-v1:sha256:7596c3fea43a3aee894fd69d1b1b415e9a911598e9c277cb6eb1e78a8b08d12e"
+        },
+        {
+          "resource": "repo://src/render/writer.rs",
+          "version": "repo-file-v1:sha256:6038e0d7cc932df426ce06b9f4b21a4e0a96faefd35daf9d29becbf2adced86d"
         }
       ]
     },
@@ -107,8 +111,8 @@
       "statement": "GlyphSet stores each per-segment glyph as &'static str (not char) because rich styles use Nerd Font PUA / multi-byte glyphs while ASCII fallbacks use ASCII characters.",
       "evidence": [
         {
-          "resource": "repo://src/model/style.rs#L7-L57",
-          "version": "repo-lines-v1:sha256:07eb1fbda8207099619deb4265c48e9cd4648993babcc4e67b48c670cf5700a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNTVhYTAzZmY0MjAzNWIyMjJlMTEyNDY1ZmI3MTk2ZjE5YjliNGZjYjNlOTRmNmU5Y2Q1YmExMWYwNzM3YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYjVjZDljMDViM2I2MGM5MGE0ZjNhMjU2MDNiMzE0NzBjZTI2MWU3NDIwZjc2MmMyMWJkODY2Mjg2MDYzMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2MThmNWE3OTlhNGFiY2QwYTIyYzJjMzlmM2I0NGU0Yzc4ZmU3M2UyNjRhMmQwY2JjMGMwN2I0Njg4YmU2ODYifQ"
+          "resource": "repo://src/model/style.rs",
+          "version": "repo-file-v1:sha256:7596c3fea43a3aee894fd69d1b1b415e9a911598e9c277cb6eb1e78a8b08d12e"
         }
       ]
     },
@@ -117,12 +121,8 @@
       "statement": "All 8 built-in styles (powerline default, lean, plain, rounded, minimal, unicode, ascii, dots) live in src/styles/mod.rs as pub const values with no per-style modules; styles::get resolves by name and unknown names fall back to POWERLINE.",
       "evidence": [
         {
-          "resource": "repo://src/styles/mod.rs#L208-L221",
-          "version": "repo-lines-v1:sha256:988aa84ef656b0cf894b5e524efe8a842719acf3ca0ef89ca7afe96ac041baf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOThjMmQxMzkxN2YzODAwNTQwNDM5NjFkYzE1NjQ0ZmZlMTJjNDhmMzExM2EyMWFiZmViNzMwZjAyOTY0YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZmNkNzNmMzIwODcyNGE1OWFkZDIwMTlmNTY0MGY1MDZkMzkxNDliZTNhMmI0M2Y0OTExMzI2N2I4YWZhZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
-        },
-        {
-          "resource": "repo://src/styles/mod.rs#L7-L16",
-          "version": "repo-lines-v1:sha256:f95d3fb130dd012b4b31f5cec2682c61b8142d3f6771e87a6025b0171489bf16:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjODk4YjYyMzQwNGFkODQ0MDEzMzdmMWIxOTg1NzA0NWYwNzUyNTY0MDMyMDk3NmIzMjQ5MTkyMzFjMWU5NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZTFkYTAwZWQzMTUzZjBmMDYzZGM2YjVkNzBkYzg5NDlkZDg4ZjBlZTk1MzAzODQ3MzQ0Yjg5NmYyNzVlYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxODQxODM3ZTI0NDJmY2I2NzJmMGRjYTFjODU0NzcyODlhMjZhZThlNmNmOWQzZWU4NDEwMjkwOTc2NmQ1YTAifQ"
+          "resource": "repo://src/styles/mod.rs#L173-L182",
+          "version": "repo-lines-v1:sha256:dc95340ffc9e3e057fb25aac8f8b56474af575a83fb9bc6bc049862deb544ad1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOTkyYWZlNzAwODgxOTEyMWEzZDE2YjFjMTQ0OGI0NTFkOTM5NTkyOWVkN2FiNDEyYjUwZWQwZGM3OTA4MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZmNkNzNmMzIwODcyNGE1OWFkZDIwMTlmNTY0MGY1MDZkMzkxNDliZTNhMmI0M2Y0OTExMzI2N2I4YWZhZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -131,16 +131,12 @@
       "statement": "lean, rounded, minimal, and dots styles reuse POWERLINE.glyphs; the icons flag (not the glyph table) is what suppresses glyphs, so minimal renders powerline glyphs but icons=false drops them without per-segment branching. minimal additionally overrides the review_ok/review_fail markers to plain unicode because those bypass SegmentWriter::icon and must not be Nerd Font PUA.",
       "evidence": [
         {
-          "resource": "repo://src/styles/mod.rs#L110-L125",
-          "version": "repo-lines-v1:sha256:bcc764a8f6f36f7be1a5e3e8c0fa2429e7cf5727c446ca9da63cce02ef75353d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMzg5NTAyM2E3YjE4MTJlYjY3ZWQzYzcwZDQ1YmE5MjJhM2ZiMzAzZjNlNmJjYmE4NjhkNjQ4Zjc3ZDI0ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZmNkNzNmMzIwODcyNGE1OWFkZDIwMTlmNTY0MGY1MDZkMzkxNDliZTNhMmI0M2Y0OTExMzI2N2I4YWZhZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3YTg1NzE2OTI5N2QxZDcwMGMyN2ZiZGUyM2I0ZTg0MGI5NzBiYjk1MDNkY2UzNDY0OTdhYjAyMDFlNGMxODkifQ"
+          "resource": "repo://src/segment/dev_context.rs",
+          "version": "repo-file-v1:sha256:49e731508abababcef50705794e690ee94d0acc6e811c2e52a9f99a2d5c0562f"
         },
         {
-          "resource": "repo://src/styles/mod.rs#L197-L206",
-          "version": "repo-lines-v1:sha256:54f70f47cb39a10666cb67b5ffcf4726623628868431ca17d8c82f399cc3d33c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMDY3MWE4ZTQ4OWNmZmMxZGJiMTY4MWUyZDJiMDUwNWQwMTY1OWViMGFjZDk3YTNkNDQwODU4MjZjYWM0YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMjQzZTQ0MWQwODFhNGI1YmQwZTAzMTZhMzdmYzQ3NWYxNmRhN2JiOTkyZTI5MjQ2MDIyZDMwYjMwMjdlOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzMjlmMGZhMTFmZTAwZDVjYzFmYmU0NmY1ODc0ODgxZmZkN2YyMTI3Njc1MmJhNjExNDE4MTNjYmU5YWE4NWQifQ"
-        },
-        {
-          "resource": "repo://src/styles/mod.rs#L53-L62",
-          "version": "repo-lines-v1:sha256:1a724123883ef9c1583c7e8a2aee60836b27e95c69fba05685e361c2d120cb52:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYWM0NWU0Y2M1ZGY4YjY0N2ZlMWNkZGU1YzY1NzhlMzBlN2NmNGE4ZGZkODdkY2M5N2UxMzg1NDgyNWRlNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMjQzZTQ0MWQwODFhNGI1YmQwZTAzMTZhMzdmYzQ3NWYxNmRhN2JiOTkyZTI5MjQ2MDIyZDMwYjMwMjdlOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NzZiNTFmOGMyOWU1OWFhYjRmZTAyNzExZTJjMzg4NjU0YjU3ZGQ2Nzk4ZTY0MTEyOGYxM2RmYjhiZmFhMGMifQ"
+          "resource": "repo://src/styles/mod.rs",
+          "version": "repo-file-v1:sha256:0e80d5873d8d30407e7ca74bbc4eaa46559ed464e731ac2d5439894c9c270cdf"
         }
       ]
     },
@@ -149,16 +145,12 @@
       "statement": "The composer's inter-segment separator paints the style's separator glyph in theme.separator with a space on each side (a segment boundary), while SegmentWriter::window_gap paints the style's window_gap glyph in the lighter theme.dim color as an intra-segment join between related windows inside one segment.",
       "evidence": [
         {
-          "resource": "repo://src/model/style.rs#L60-L69",
-          "version": "repo-lines-v1:sha256:f4a4e744aca5874a2b11c8cf4338453b0b6f8d19b8cf59ec08e4d036e8293c37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNDBlOTRiYTgxODRkNGI3YzA0ODJhYmI2ZTU1NDg5YzRhZmQwNjA3OGI0NDg5ZWNjMTViMWU0ZTNlMjRmOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMjMzNmEyOGYzODg0ZTIwZTc2ZjQ3YzJhYzcxOWZjNDcxYTYxNzA2YTAxZTgxY2QxZWZjNzBhNjIwYzRlODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMzY2NGQzZTY2ODg5NmVhOGFlYjM2ZjIzNWFhMzlhYWVkNDhjZjI3OGJhYzRjNjYxNzZlOWUxMzViMjI3NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1OGI5YjliNDIwMjEwOTExZTY1MTE0NjhlZmY0YjJmY2VlNTk2MzY1NWQwYzMzOTQ2NzUxMDBjOGQ4Yzg5ZTQifQ"
+          "resource": "repo://src/render/mod.rs#L250-L278",
+          "version": "repo-lines-v1:sha256:ceed75b91040981a9819fbc9d64bdd5d4eaaf72b3ad58c7eff1cb1109744fc85:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Y2Y1ZmMyM2YyYTZkMjNjM2VhNTFlNzJmNWU4OTZjNzU1NWZiYWEwNWNkNWIxZWExODJiZjk2MThhOGU4MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlYTM4ZDU4ODBkOWRiNjVlNjhkMDkyY2FlZjBkZjhjYmRmMDczY2M3ZThjOWNhYzZhZTViZGE0MWM0ZGY4NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExYmY2ZmFkMDBjMTlkYTRlYmRlNzc0YWU3NjdhZGJkNjNkMGFlNWY3MjU0NGYxZGY3NDJlMzUzMWMxYWRmMDMifQ"
         },
         {
-          "resource": "repo://src/render/mod.rs#L258-L272",
-          "version": "repo-lines-v1:sha256:85cf396a2c473bad2852445cff3752b0eafbd5671684f48a66faea5f890daeb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMmU1YTNkNDQzZmM5OWNlNzc0ZTg1MWEwMDg4ZmJkNzljNzdlMmQ5YjMzNDY1YTk3YjBhODMyYzU1MjQzYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
-        },
-        {
-          "resource": "repo://src/render/writer.rs#L155-L165",
-          "version": "repo-lines-v1:sha256:dd9838e8de797c398ce8c61d0aad93c56d1ee8dce954af03a336d9263699eded:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjN2U4MTk2ZmE5YmY1MGYwYzRkMTM2ZWJkZmNiOTJlZTUxNzIzZWU0Y2FhMzMwNDZjNGFlMjlmMWM1MTgxZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkM2YzMDcwM2I1ZjBjYjcyZGRkNDQwZjNhNWZiYmJjZWNmMDFmMmE2MmQ3NWI1YzQ4NTM3OWU4NWYxOTAzYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4MWRjNjA4MTI4OGRlNTg2ODBhMmE1MWExM2UxZjFmNWQ0MmQ2MDZmMTEyZTY5OTEwYTU0MTgyODE2MjM0NGMifQ"
+          "resource": "repo://src/render/writer.rs",
+          "version": "repo-file-v1:sha256:6038e0d7cc932df426ce06b9f4b21a4e0a96faefd35daf9d29becbf2adced86d"
         }
       ]
     },
@@ -167,20 +159,16 @@
       "statement": "render_line and TUI preview resolve theme and style once via themes::get and styles::get, thread them through RenderCtx into each segment, and SegmentWriter centralizes all color/glyph emission (no segment embeds a raw color or decides icon rendering).",
       "evidence": [
         {
-          "resource": "repo://src/render/mod.rs#L22-L31",
-          "version": "repo-lines-v1:sha256:362124e5c7d35517d030fdeca63d6fcb16be481206a4c52b133d99ecedd130ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMzljZTRlYmFjZWUyYTU1OGI1ZGY1N2NkYTZkMGYzMTk1Yjc0ZDI5Mjc1ZjMyMWFhODY0ZjcwMzQ1ZGZmYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNmRiNGY2OTI2OWVlZWEzNTE2NzIwNjJjYWUwZmE0NjY2Y2RjMWY4MjU4NzY2N2FhYmNjMGVhYTY3YzBjZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZWIzY2U5YmU2NTBhMDQ4ZTE5NTBjNjBmNjBkNmYyMWIxMmM0N2YwYjc5YzIyZDMwZjI1MTAzZjcyNjA5NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjNzE5YmE1ZDRjNjViZjEzYmRhMTUwZjA4ZWU3YmU2NmNhMzcxNWQ1NGJiOTNjYTBlOWRlNjc1MGM0NDQ0MTcifQ"
+          "resource": "repo://src/render/mod.rs#L32-L53",
+          "version": "repo-lines-v1:sha256:a56ef364bfbd05168d1718b78851d6f5a1ed7d25892b67a5e3d799312b236283:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZTEwMTU1ZTNiYjJhYzEwOTEzM2FiNGI4OGVhYjNkOWJlMTdmYzFlMTIyYjQ0ZTZjNTVmNWMyNThmYjBlMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MTA4MDc1MjVjYmQ4ZDI1YTBmMTUwYTQ0ODM0OGY2NjBlNmM4YWM3OTJhNzljNzA5N2M0NmNlOGEzN2Y2MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5M2IzOWYzMDMyMjczMzYzODAzOWEzYzM5OGMzZjI1MWE3M2VkNzRmZTAyZjYzNmFhNzliOTFkM2RkZTY5OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhY2I1N2QxYmIyYzRkN2I0ZTAwOTYzNTI5YjMxNzBjMWQxMGQ4N2QzOTg1MGU4OTVjZTM1NjI4MTNmMDhhM2IifQ"
         },
         {
-          "resource": "repo://src/render/writer.rs#L1-L4",
-          "version": "repo-lines-v1:sha256:5acbd4e7839f94d50a8d1287a8864e715bf1107d4f306ab7afd7351a21f0d3a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkzM2ExNjg4NWM0Mzg3OGFhMzQzZDU3ZTM2ODkxYjgwMjQ0YzYwOWI3NDY1NGJlNzM5YmMzYWFhOTE2NmY4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRjYzY5OGY5NjY5ZmQ0ZWRkNWU3YmU5YzEwOTM4YjBlYzljMWQ3OGVmYjg3ZjQ5ZTc4NmI5ZGZlZWRkNzA5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZmZWM3ZjRlMmY4YjliNDIxODk1ZWEzZTc2YzFjNmQ0NzEyYzU2MGZjOGU0MjhjZGFiOGQxOTU2Yjg4NGNjYyJ9"
+          "resource": "repo://src/render/writer.rs",
+          "version": "repo-file-v1:sha256:6038e0d7cc932df426ce06b9f4b21a4e0a96faefd35daf9d29becbf2adced86d"
         },
         {
-          "resource": "repo://src/render/writer.rs#L89-L102",
-          "version": "repo-lines-v1:sha256:75d77791aad134812179baaab9d3020d388154cd05a84b7aa3b884b56c5c3d51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlM2JlNThmNWQwMzU5YWVkYmU2ZTBjOTM2ZDE3MGQwZmUxNDZiZjM4MzIwZjk4Mzk4MDlmNGQyZmI0ZTYxMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlNWE3MWFjOTk5Y2Q4YWNlN2NhZDkyYzJlN2MxMzVhZjM5ZGMzOTcxYjFjNGVhNDQ0NmM1MDg3NTQzMzBlYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMjcxNDBiOTExZjgxMTdhZDdiYjExMWM4YWEyM2U0OWMwMzczMTZjMDEyMDc3NjM5ZDE1ODc3OGExNjQzMTIifQ"
-        },
-        {
-          "resource": "repo://src/segment/mod.rs#L25-L44",
-          "version": "repo-lines-v1:sha256:829cc6c2c6f643053ce2a8f25ae59f183b0cec77b6c8b5996b6c2454dcce30d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZDg5ZGRjNTRhZDI3YzJjMWUxNjVjNWRlZGYwMmI1YTU2YWQxY2U0Yzg4MzJkMTQyNGQyYjgwZDJhZDA1NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyYjE4OWEwMDJlODk0YThkM2Q1ZDYwNzdiMWNhMDVkNTZlNDkwOGIwYzVhMGQwNWU1MzBiMTViODg5NzcyYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4Mzg5ODVhZjA1NjM5NDBmNjI2MDM4NjRhYWZjNjUwMmY4ZjczNjQyNGIzMjkyYjYxOGI0ZTExMzdjMDE0ODgifQ"
+          "resource": "repo://src/tui/preview.rs",
+          "version": "repo-file-v1:sha256:00608992f96d6914be83c4481b011d34936ab72c323dd32b119ae1957b2c431f"
         }
       ]
     },
@@ -189,8 +177,8 @@
       "statement": "The float readout renders each float_segments entry with the ASCII style and strips ANSI afterwards, so the float file's plain text is independent of the user's configured theme/style.",
       "evidence": [
         {
-          "resource": "repo://src/render/float.rs#L38-L70",
-          "version": "repo-lines-v1:sha256:0cff09ff358d3f71e08eafeb43e1a69f438d83e8269e2e16b37752464ae10d09:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMDliZjc1ODI0ZmVmMzkwMWMzMDViNzM3N2I2ZTU4YTFmMWFlYjA3YjVjOGQ0NGZjN2ZjMzEyMjRjOTE4MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZjZkYWQ5MzFmMTE3MDFiMjVmYTM2OTA4MDc5MzE4MWMzMWY1ZjA3YTk5MGY4Y2E5M2NlM2E1YWE3YjM2ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwODBlNWFlNmIxYTQ1M2JjNjRlZjNhODFiN2RlNjdhZjBjNjgyZDI5OGVmZmFkY2M0ODE2NTViYzZkYmQzY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljMGYxOThhMTdkNWM4ZDhkZDkxYzAyNmNlNjYyZjFlMzMzODE1NjVhYWE4YWY4M2IyMDRkMDFmMjljMGYwMWUifQ"
+          "resource": "repo://src/render/float.rs#L47-L83",
+          "version": "repo-lines-v1:sha256:ec07b0938a3ebd0e520ccff9f2071a9298f6ab12a1ab9078f3c71ddbf78a7746:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZThmODYwMWEzZDVmNzlmNjFjZjhlNDU1ZTZkZDA2Zjg4YzY0ZTIxMTAwMmM4MDViNjYyNWQ5N2JlMzliMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwODBlNWFlNmIxYTQ1M2JjNjRlZjNhODFiN2RlNjdhZjBjNjgyZDI5OGVmZmFkY2M0ODE2NTViYzZkYmQzY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMDY4Y2Y5ODQ5ODdmM2ExNWJlYWU5OGNlNzdmMjZkNjdkMDYyOWQ2MjYzYTZhNmU4ZGExOGJlM2M0N2IxNGMifQ"
         }
       ]
     },
@@ -199,22 +187,30 @@
       "statement": "Config.theme and Config.style are String fields defaulting to tokyo-night and powerline; a missing config file yields Config::default(), and unknown CLI theme/style names warn and fall back to the defaults via the same registry fallback arms.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L68-L79",
-          "version": "repo-lines-v1:sha256:2fa659f824a973c19d120fedccbc4e426b91f2b67ce71df8dd7ce0adf109fb58:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3OGZiYjFlY2NkMjQ4Y2YwMzdmZWYxMDg0YTIyNDg2YTI0NWNlNDE4ODI4M2JkYzk0OGVlNjE4YzUyNzMzNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5NzUwM2I3ZDJiYmFjZGRkMWI4MjYwY2E1YjU0MzFhMzM2OWRiMzU1ZjZhYzVkZjE5OGYyODJjY2I2NThlZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1N2FlY2E4MmNlZDJhYzRjZWJmZGQ1M2MwNTA2NWM2ZDMwZGMwODI1ZjI5MGEwMjk4ZTA0NjJhNDBlZDUzNzQifQ"
+          "resource": "repo://src/main.rs#L50-L92",
+          "version": "repo-lines-v1:sha256:7078f295213cb042dbbff6775c6c1547485486e782e479c79419918f620c82c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZmFjYmY2MmMzZTQ5ZmFhN2VmN2RjMjlkMDRlYWM0NjAzYjM1ODA2MTMwYTYzY2UzNTdkYjEzODA3MzBiYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMDNhNTI3MzNlODM1ZjVlNTI1MTkxZGRlNGQwYzNkYzJmOGRhNjlkNzVjNTcwNjMxMDBjZTIyOWQ2ZjdhNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhZDQ4ZTM4ZWYzZDIzNTFkNzU0Y2NlYTAxNmM2NmIxM2FiNzllN2E4MGIwZmM2NmY3N2Q0MmEwMDQ2ZWE5YjkifQ"
         },
         {
-          "resource": "repo://src/model/config.rs#L151-L171",
-          "version": "repo-lines-v1:sha256:783f9040222c53806c0ca5bd9b2b9f782e266b92da571ec379521c8541cc109c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjYjQyMjIyZTJjNmI3NDgzODNhNzIwMzljZmY4OTUzYWJkNzIwMDYxZDBhNzI0ZDc2ZmNlZTI3YjY3ZjhlZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YmJhYTExODhjYTIwYzdjOWY3ZTlhYmQzYzcyYjMxNDc1ODk5ZjA1NTg2ZmVlYmQ3NmEyMGRmODEzNmU3NzEifQ"
+          "resource": "repo://src/model/config.rs#L156-L198",
+          "version": "repo-lines-v1:sha256:21a1da78c55f304e3b1668bd2f07d5ac0b3aed46b2bcd1c74742805dcd570b4d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMWViMWY3NWU3NjZiYzA3OWNjMDk3Yzk5MTM1ZGZhYzdmNjhhNzBjMWJlYTQyNzY5NzA5NmFmMjQyYWNhMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MDM3ZTJmZmM1NGYyNzgwNzhmYmZjNGJhNzc1MGU0NDQ2MjQ1Yjk3ZTk2ZDg3MDgxMTlmNWY1YjA0YTEyMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmMjA2ZTBmOTYzNDM1NGI5MWYyNTBkODljYjBhMjM0OWQ0MzY3ZjI4ZDRmOTgzMWIyMzFkNjU1NWFiMDdhMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNzliNjM0Mzc2YmVhYjc3MmRhNTgyZjdmMDA0ZDZkYWY5MjM2NjcxZWY3Yjg2YTIwMTI1OWFlNTlkZmY5ZjUifQ"
         }
       ]
     },
     {
       "id": "claim_422feb511b3d4fc3b67afadc869d446b",
-      "statement": "CONTRIBUTING-themes.md at the repo root is the canonical theme-contribution path: clone a src/themes/<name>.rs template, pick a Color(n) xterm-256 index (0-255) nearest to each hex color, and make the three one-line registrations in src/themes/mod.rs (declare the module, add the name to NAMES, add a match arm to get), then preview across styles and open a PR.",
+      "statement": "A new theme uses one complete const Theme and one registry arm in src/themes/mod.rs. The registry macro generates the lookup, names and distinct-value test.",
       "evidence": [
         {
-          "resource": "repo://CONTRIBUTING-themes.md#L15-L93",
-          "version": "repo-lines-v1:sha256:287cff5ad87fedba2f739d6786e1679dca3e46175ca05f4143bacc096617ec05:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1Zjc1MTgzOGVlY2YwOTViOWY2YjNhZjgwNWNiOWJlNzM5NTg5MzgxOWMxYTA5YzhhOWUyY2M0MGFkNWYxYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNjExMmMwZTgxMTExNDZmY2ExM2UxOTUxZGUwZjlkMmRmNTkwNzMwNjM0MGFjODBiMzhkOGNjZmQzYjVkNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwN2ZlM2I2NGM1ZGU0MGU4ZjZmMzgwMTU0NzU0OWRmN2FhMTgxM2NkOTY1NTkwNTE2MGNkZDdhNzQ2MGU5ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNjcyMmFlYmJlMmYxZjQxYzk1ODVjYTQwZjExN2YwNTc5NmNlODQ2ODUyYzdjMjA0MDY5ZjcwODA5YTQ1ODQifQ"
+          "resource": "repo://CONTRIBUTING-themes.md",
+          "version": "repo-file-v1:sha256:0c9f72e3f0c2b08145ed498bac1d854e07c3fd1784842e41a72db28d9fc8ba98"
+        },
+        {
+          "resource": "repo://src/lib.rs#L46-L92",
+          "version": "repo-lines-v1:sha256:1ffed36ca1f5c1c949d170536c27f667df0c9f4cfc144c52256eba436df57ecd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YWRmZmI5N2M3NjdmMWMyNjVmNjYxYzg0ZDk1MDRjNDQzNmMwNDdiYzY5Mzk5YzhjZjEwMjlhMzUxN2EyZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZjViNzZjYWFiMGE1N2QyNTVlOGYxZjAwMjZlZjUxYTFmNjYxODM0NGY4NWVmMzcyOGRiODA1OGMxMDc5ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MjU5Y2YxYTVmZTQxOGIyZDVhNTQ2Zjk5NzEwYmQ0ZDA5Mzg4NTNkMzdmN2ExZGZmYTBmMzg3YTEyMjFiOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YTY1MWRjZjJiYTY4YzVmNjU4NzM3ZTcyMDk4MjdjMWI5M2RiYTAxZTc0NWI2MDA5NmI2YjBhN2E1MjMzYWQifQ"
+        },
+        {
+          "resource": "repo://src/themes/mod.rs#L422-L439",
+          "version": "repo-lines-v1:sha256:4809a8af2d73a613a65253dc4a1e32989d012450e49a447f59b314bb3eb72fd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNWM5NWI4OTM5ZDk2NzNhNTQ5Y2FlMGQ1NjZlNmRmNjMwNDdjODE1NzkyYWQxZGI1OTU1MWQ3NTM2NTNiZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMmI1ZjNkOGE4NjNlYmZhYjQwMDkzODAxNDAyMzEyMDZjMDNhYWVhNDg0MmMwZmNkZDllMzg5Y2RhYzE1ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
         }
       ]
     },
@@ -223,12 +219,12 @@
       "statement": "A style's bar_dots: Option<[char; 5]> selects the quarter-step dot-meter bar when Some (the five chars are per-cell levels: index 0 = empty cell through index 4 = full cell); None selects the binary bar_fill/bar_empty bar. SegmentWriter::bar dispatches on this field.",
       "evidence": [
         {
-          "resource": "repo://src/model/style.rs#L76-L81",
-          "version": "repo-lines-v1:sha256:d92c86b0e6213d905a022866444e7be988529a172982de8cfac83dadbd4b5090:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMzYwODFjNzFhMTNlMmU2ZTI4ZTRjNWVhMDgwN2E3OTRlNzE2ZDRmMDZkZjkyYTFlMmQwM2NiYWZlZWVjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTczZDBjMDVjMWVhZmQ4Yzk1OWYxZmJiYzI3MDBlMTk3N2Y0M2EzY2RlOGI3OTkxMWZiMjBiYzZkYmFhYzM0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://src/model/style.rs",
+          "version": "repo-file-v1:sha256:7596c3fea43a3aee894fd69d1b1b415e9a911598e9c277cb6eb1e78a8b08d12e"
         },
         {
-          "resource": "repo://src/render/writer.rs#L120-L143",
-          "version": "repo-lines-v1:sha256:b718ecf8cfc8e5a234187fd3f968e09a74348d9855307371615d4e6c0fda47ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMDM3YTU0ZjUyZTE4ZTdiYzc4ZWJiY2UzNTlmNjNkNWY0Y2ViMjNiMmUzMDI2ODhlNDFmY2YyM2IzMTIxZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NDdkY2RiOWI5N2FhMzkwNzQ3OWM0MTg2YjY0MDQ5ZGI4ODNhMDIyNTg3ZDU0MzYzNTMwYTllZjI5NzEyNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmMmU5MDBhOTU2ZWY5NzNlYzBjMzcxODVkODZiMTFmZDcyOTgyODU3ZmRlZTBiNGI3Yjg0ZjBkNDMyZWIwZjcifQ"
+          "resource": "repo://src/render/writer.rs",
+          "version": "repo-file-v1:sha256:6038e0d7cc932df426ce06b9f4b21a4e0a96faefd35daf9d29becbf2adced86d"
         }
       ]
     },
@@ -237,12 +233,8 @@
       "statement": "bar::write_bar_dots builds the quarter-step dot-meter bar: it converts pct into a quarter-step count over width cells (pct*width*4/100, rounded half-up, clamped), fills each cell with the level matching its remaining quarters, and switches from fill to track color once a cell is not full; pct may exceed 100 and is clamped, and a non-zero pct always shows at least one quarter.",
       "evidence": [
         {
-          "resource": "repo://src/render/bar.rs#L102-L120",
-          "version": "repo-lines-v1:sha256:db184944579397f641c57ec2a298d218ec64b0dbab5cb8456f402997e400a0cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjVlZGY1OTQ5Y2ZlYTY3ODIyY2Y2OTExMzIzNjNkNjhkNmYxZTE2OWY1ZTBkNGY3YzE0ZTVmYTFlNmQ0ZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiMTA4ODQzYjBmNDdkYmJiOTMyMmM0ODU4MjIxOTNhZDA4MDZkZWJjMjEzZTI1ZjNkMjU4MGUyZTYxZTI1M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxNmJhYzQ5MTY3NmZjOTY0YjZkYzY2NjhmMWJmM2M0OWE0ZTk3MTA3YmI0ZWMzOTdhNjFiNzc1Y2RiOGI1MjYifQ"
-        },
-        {
-          "resource": "repo://src/render/bar.rs#L50-L84",
-          "version": "repo-lines-v1:sha256:c065b05468b237e5d3b4e26189ceff8fb9a2eca0369e18abf85d68a7ea59ff34:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMTk2MzI1ZGQ2ZWVjYzkxNmVmMTNlMDE4ODc2MThkNDMxYTdkMjhmMTRhMDQ1NDdmMWZkZDExNzVlNmZhZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNTE3MmNiZTk2MjkxZjk2N2EzMzNlN2JkYzI0Y2I0YTQxMGFiZmMxZTE4Y2E5NmEwYTIzYjRjNzU4MzM4MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/render/bar.rs#L49-L86",
+          "version": "repo-lines-v1:sha256:3d2263ab458ffc4d105e367a2c196d1b834dbb5fdcff59f24886ca4f0e25683f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMTk2MzI1ZGQ2ZWVjYzkxNmVmMTNlMDE4ODc2MThkNDMxYTdkMjhmMTRhMDQ1NDdmMWZkZDExNzVlNmZhZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMGFmM2ZkNGE0YzNhMWQ0N2M3ZjQ3MGVkMGQ4NmQ5MGQ5ZGUyMTBhNWViMTQ1NWZiZDk0NDgyYTQ3NjViNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNTE3MmNiZTk2MjkxZjk2N2EzMzNlN2JkYzI0Y2I0YTQxMGFiZmMxZTE4Y2E5NmEwYTIzYjRjNzU4MzM4MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzNzFkNTU0MzRkYTA0ZTE5YjUzM2I5MTUzNjY5ZTE0MzQzOGQxYWMxOWI2OWUwMTM0MWE2MmM3YjM3ZTNlMjcifQ"
         }
       ]
     },
@@ -251,18 +243,14 @@
       "statement": "The dots style is powerline decoration (e0b1 separator, POWERLINE.glyphs) with bar_dots set to the five dot levels ['○','◔','◑','◕','●'], selecting the dot-meter bar for progress readouts; it is registered in styles::NAMES and in styles::get.",
       "evidence": [
         {
-          "resource": "repo://src/styles/mod.rs#L197-L206",
-          "version": "repo-lines-v1:sha256:54f70f47cb39a10666cb67b5ffcf4726623628868431ca17d8c82f399cc3d33c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMDY3MWE4ZTQ4OWNmZmMxZGJiMTY4MWUyZDJiMDUwNWQwMTY1OWViMGFjZDk3YTNkNDQwODU4MjZjYWM0YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMjQzZTQ0MWQwODFhNGI1YmQwZTAzMTZhMzdmYzQ3NWYxNmRhN2JiOTkyZTI5MjQ2MDIyZDMwYjMwMjdlOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzMjlmMGZhMTFmZTAwZDVjYzFmYmU0NmY1ODc0ODgxZmZkN2YyMTI3Njc1MmJhNjExNDE4MTNjYmU5YWE4NWQifQ"
-        },
-        {
-          "resource": "repo://src/styles/mod.rs#L210-L219",
-          "version": "repo-lines-v1:sha256:627e033a531349166a1fde0df9f2e82a43ac8af4922dfecb5e58b9c103c18ab5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNjc0MmM1MTgwNWRhMWMwNjNkM2JlODYzN2IzZTZlY2UzMTAyYjJkODlhNjM4NTMxYjE4MzJhNzJhOGFiOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMGYxMjM1YTdmMWY0Mzg0ZDE0M2VmNDdiYjUwODZiMzZhNjIyOTkxZGFiNjdiYzkzZGNiNDNjNDRmMGZjMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzMjlmMGZhMTFmZTAwZDVjYzFmYmU0NmY1ODc0ODgxZmZkN2YyMTI3Njc1MmJhNjExNDE4MTNjYmU5YWE4NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
+          "resource": "repo://src/styles/mod.rs",
+          "version": "repo-file-v1:sha256:0e80d5873d8d30407e7ca74bbc4eaa46559ed464e731ac2d5439894c9c270cdf"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-29T00:17:43.706Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T18:04:31.708Z"
   }
 }

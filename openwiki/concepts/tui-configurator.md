@@ -1,22 +1,22 @@
 ---
-type: concept
-title: "TUI configurator (feature-gated)"
-description: "The optional ratatui/crossterm interactive configurator launched by `claudebar config`, which edits a Config in a split-pane UI, renders a live preview through the real render path, and persists the edited Config back to TOML on save."
-tags: [tui, configurator, ratatui, crossterm, interactive, preview, config, thresholds]
+type: workflow-guide
+title: TUI configurator (feature-gated)
+description: How `claudebar config` runs the ratatui/crossterm configurator — the two-panel edit model over segments, themes, styles and thresholds, the real-render-path live preview, the guarded reset/quit/reorder states, and the atomic TOML save back to the config path.
+tags: [tui, configurator, ratatui, crossterm, config, preview, keybindings, feature-gate]
 verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-29T00:17:43.706Z
+  - by: openwiki/0.9.0
+    at: 2026-12-13T18:19:34.701Z
 sources:
   - id: openwiki-source-651d1fb6c9e49916a916ab51
     resource: repo://Cargo.toml
-  - id: openwiki-source-c38906bbfa9e9c69417b11b5
-    resource: repo://src/cli.rs
   - id: openwiki-source-ed8bf05e307c6278442542c2
     resource: repo://src/lib.rs
   - id: openwiki-source-b55a21a31ede1b56cd31a6a6
     resource: repo://src/main.rs
   - id: openwiki-source-c5edfb46b7c4acb766451a37
     resource: repo://src/model/config.rs
+  - id: openwiki-source-763738302a84ffdcefbc9913
+    resource: repo://src/render/float.rs
   - id: openwiki-source-1d33473d874a4090bb6026e0
     resource: repo://src/render/mod.rs
   - id: openwiki-source-d498d54938db40c967e5c84b
@@ -29,223 +29,215 @@ sources:
     resource: repo://src/tui/sample.rs
   - id: openwiki-source-a6fdc4ded58d02706bae607e
     resource: repo://src/tui/ui.rs
-generated: {by: "openwiki/0.4.0", at: "2026-08-29T00:17:43.706Z"}
+  - id: openwiki-source-e6078ff042c5d55219bff634
+    resource: repo://tests/cli_config_commands.rs
+generated: { by: "opencode", at: "2026-12-13T18:19:34.701Z" }
 ---
+
 # TUI configurator (feature-gated)
 
-The TUI configurator is an optional interactive editor for `config.toml`,
-launched by the `config` subcommand (`claudebar config`). It is built only when
-the `tui` Cargo feature is enabled. Its defining property is that the live
-preview renders through the **exact same** `render_with` hot path the statusline
-hook uses, so what you see in the preview can never differ from what the hook
-emits; saving writes the edited `Config` back to the config path as TOML.
+`claudebar config` opens an interactive, full-screen configurator for
+`config.toml`. It is the only command that writes claudebar's own config
+through a UI: everything it edits is the same [`Config`](repo://src/model/config.rs#L147-L154)
+the render path consumes, and the preview it shows comes from the same
+rendering code; only the environment they inject and the live-only side
+effects differ (see [Preview pipeline](#preview-pipeline)).
 
-## Feature gating and the "never on the hot path" rule
+## Feature gate and entry point
 
-The TUI is isolated from the render hot path at the Cargo level. In
-`Cargo.toml` the `tui` feature pulls in the three optional dependencies —
-`ratatui`, `crossterm`, and `ansi-to-tui` — and is enabled by default:
+The configurator is behind the `tui` cargo feature, which is in `default`
+([`Cargo.toml`](repo://Cargo.toml#L18-L22)). A `--no-default-features` build
+still renders, but `config` refuses to start and points at the TOML route
+([`src/main.rs`](repo://src/main.rs#L111-L134)):
 
 ```
-[features]
-default = ["tui"]
-tui = ["dep:ratatui", "dep:crossterm", "dep:ansi-to-tui"]
+claudebar: built without the `tui` feature — configurator unavailable.
+Edit the TOML config directly (see `claudebar init --print`).
 ```
 
-These are optional dependencies, so they are only linked when the feature is
-selected; `render_line`, `render_with`, and the rest of the render path never
-depend on them. Because `tui` is in `default`, a plain `cargo build` includes
-the configurator, but building **without it** —
-`cargo build --release --no-default-features` — yields a minimal render-only
-hook with ratatui/crossterm/ansi-to-tui absent from the binary. In `src/lib.rs`
-the whole `pub mod tui;` is gated behind `#[cfg(feature = "tui")]`. Running the
-binary without the feature makes `run_config` print a message that the
-configurator is unavailable and points the user at editing the TOML directly,
-returning a failure exit code.
+On a `tui` build, `run_config` resolves the path from the `--config` override
+(top-level or subcommand-level, via `effective_overrides`) and falls back to
+[`Config::default_path`](repo://src/model/config.rs#L171-L173), then calls
+`claudebar::tui::run(path)` ([`src/main.rs`](repo://src/main.rs#L111-L134)).
 
-## Entrypoint and lifecycle
+## Startup, load, and terminal lifecycle
 
-`run_config` in `src/main.rs` is invoked from the `config` subcommand. It
-resolves a save path from the `--config` override, falling back to
-`Config::default_path()`, and calls `claudebar::tui::run(path)`.
-`tui::run` is the single entrypoint into the configurator:
+`run` loads the config **before** touching the terminal
+([`src/tui/mod.rs`](repo://src/tui/mod.rs#L80-L92)): a missing file yields
+`Config::default()`, while a present-but-malformed file surfaces as
+`ConfigError::Parse` and the process exits `1` without ever entering the
+alternate screen. The test `malformed_config_is_returned_before_entering_terminal`
+pins exactly that, and also asserts the broken file is left byte-for-byte
+untouched ([`src/tui/mod.rs`](repo://src/tui/mod.rs#L510-L535)).
 
-```rust
-pub fn run(config_path: Option<PathBuf>) -> Result<(), String>
-```
+Terminal state is owned by a RAII guard ([`src/tui/mod.rs`](repo://src/tui/mod.rs#L36-L71)):
+it enables raw mode, enters the alternate screen, enables mouse capture, and
+its `Drop` disables raw mode, mouse capture and the alternate screen again —
+so an early `?` or a returned error attempts to restore the user's terminal.
+Cleanup is best effort: every step in `Drop` ignores its own error, so a
+failing restore step leaves that part of the terminal state behind. One case the guard
+cannot cover is a panic in a release build: `release` (and `dist`) set
+`panic = "abort"`, so the process aborts without unwinding and `Drop` never
+runs ([`Cargo.toml`](repo://Cargo.toml#L44-L53)).
 
-`run` loads the config with `Config::load_or_default(config_path.as_deref())`
-(a missing or malformed file yields the default config, so a broken config can
-never block the editor from opening), computes the effective save path from the
-explicit path or `Config::default_path()`, constructs the `App` state, enters
-the terminal, runs the event loop, and always drops the `TerminalGuard` before
-returning.
+The event loop draws, polls for 200 ms, dispatches key or mouse events, and
+exits when `app.should_quit` is set
+([`src/tui/mod.rs`](repo://src/tui/mod.rs#L94-L116)).
 
-```mermaid
-flowchart TD
-  A["claudebar config"] --> B["run_config resolves save path"]
-  B --> C["tui::run(config_path)"]
-  C --> D["Config::load_or_default"]
-  D --> E["App::new(config, save_path)"]
-  E --> F["TerminalGuard::enter: raw mode, alt screen, mouse capture"]
-  F --> G["event_loop: draw + handle key/mouse"]
-  G --> H{"should_quit?"}
-  H -- "no" --> G
-  H -- "yes" --> I["drop guard: restore terminal (also on panic)"]
-```
+## Layout and the four sections
 
-Caption: The life of a `claudebar config` session, from CLI dispatch through the
-event loop to terminal teardown.
+The screen is a two-panel layout with a preview strip
+([`src/tui/ui.rs`](repo://src/tui/ui.rs#L55-L110)): a left menu showing each
+section's current value, and the right detail list for the selected section.
+The menu title gains a `●` marker while the config differs from the last
+loaded-or-saved snapshot ([`src/tui/ui.rs`](repo://src/tui/ui.rs#L108-L127),
+[`src/tui/app.rs`](repo://src/tui/app.rs#L123-L126)). The four sections are
+fixed by `menu_cursor` 0–3 — **Segments**, **Theme**, **Style**,
+**Thresholds** — and each section's item list length comes from `detail_len`
+([`src/tui/app.rs`](repo://src/tui/app.rs#L336-L344)): all `SegmentKind::ALL`
+variants, `themes::NAMES` (16 palettes), `styles::NAMES` (the 8
+glyph/decoration styles), and six threshold fields.
 
-## TerminalGuard: RAII terminal restore
+## Key map
 
-`TerminalGuard` owns a `Terminal<CrosstermBackend<Stdout>>`. Its `enter`
-constructor enables raw mode, enters the alternate screen, enables mouse
-capture, and builds the ratatui terminal. Its `Drop` implementation — which runs
-unconditionally when the guard is dropped, including on panic or any early
-return from the event loop — disables raw mode, disables mouse capture, leaves
-the alternate screen, and restores the cursor. This is the page's key safety
-invariant: no matter how the session ends, the user's terminal is always
-restored.
+| Key | Effect |
+| --- | --- |
+| `h` / `←`, `l` / `→`, `Tab`, `Shift-Tab` | Switch panel focus (both tab directions toggle) |
+| `j` / `↓`, `k` / `↑` | Move within the focused panel |
+| `g`, `G` | Jump to the first / last item of the detail panel |
+| `1`–`4` | Jump to a section and focus the detail panel |
+| `Space` | Toggle the segment under the cursor (Segments section, right panel) |
+| `m` | Enter reorder mode for an enabled segment (Segments section, right panel) |
+| `-`, `=`, `_`, `+` | Nudge the threshold under the cursor by −1, +1, −5, +5 (Thresholds section, right panel) |
+| `Space` / `Enter` | Cycle `clock_mode` (`auto → 12h → 24h → off`) and `layout` (`fixed ↔ auto`) |
+| `s` | Save |
+| `r` | Reset to defaults (two-press guard) |
+| `p`, `P` | Cycle the preview sample forward / backward |
+| `?` | Toggle the help overlay |
+| `q`, `Esc` | Quit (confirmation when the config is dirty) |
 
-## Split-pane UI and preview
+Two details are easy to miss. `g`/`G` only move the cursor — unlike `j`/`k`
+they do **not** apply the highlighted theme or style, because that
+move-is-select step lives on the arrow/`j`/`k` paths
+([`src/tui/mod.rs`](repo://src/tui/mod.rs#L297-L340)). And the segment and
+threshold keys are gated on the right panel being focused *and* on the matching
+section, so they do nothing while the menu has focus
+([`src/tui/mod.rs`](repo://src/tui/mod.rs#L340-L400)).
 
-`ui::draw` renders a two-row layout: a top row with a left **menu panel** and a
-right **detail panel**, and below it a **preview** strip, a one-line status row,
-and a hint bar. `draw` refuses to render if the terminal is smaller than 80
-columns by 20 rows, showing a "Terminal too small (min 80×20)" message instead.
-The panel `Rect`s are stored on the `App` (via `Cell` interior mutability) each
-frame so the mouse handler can hit-test clicks against the left and right
-panels.
+Mouse support is deliberately thinner than the keyboard model: a click selects
+a menu section or a detail row, and the wheel moves the **focused** panel, not
+the panel under the pointer. Mouse events are dispatched directly to the mouse
+handler and therefore bypass the keyboard guards described below — a click on
+a theme row selects that theme even while the help overlay is open
+([`src/tui/mod.rs`](repo://src/tui/mod.rs#L104-L111),
+[`src/tui/mod.rs`](repo://src/tui/mod.rs#L448-L490)).
 
-### Live preview via the real render path
+## Editing semantics
 
-The **preview** is the most important pane. `preview::render` resolves the
-current theme and style from the edited config, then calls `render_with` on the
-currently selected sample with a **fixed** `now` (`FIXED_NOW`, an epoch-seconds
-constant of `1_899_990_000`) and a fixed home prefix (`PREVIEW_HOME =
-"/home/me"`) so reset countdowns and directory abbreviation are deterministic;
-it also injects a zero timezone offset so the TUI preview is always UTC. It then
-converts the resulting ANSI string into a ratatui `Text` via
-`ansi_to_tui::IntoText`. Because it funnels through `render_with` — the same
-function behind `render_line` — there is structurally no second render path for
-the preview to drift on. (`render_with` internally performs its own cache read
-for the update badge via `cached_update`, unlike `render_line`, whose update
-knowledge is threaded in from `render_line` itself.)
+- **Segments.** `Space` toggles a segment's presence in `config.segments`,
+  which is also its render order. Reordering is explicit: `m` arms reorder
+  mode for an enabled segment, `j`/`k` move it, and `m`/`Enter` commits; `Esc`
+  commits with a confirmation banner. Pressing `m` on a disabled segment only
+  warns — enable it first
+  ([`src/tui/mod.rs`](repo://src/tui/mod.rs#L240-L273),
+  [`src/tui/mod.rs`](repo://src/tui/mod.rs#L365-L381)).
+- **Theme and style.** These sections are *move-is-select*: moving with
+  `j`/`k` or the arrow keys applies the highlighted name immediately (`g`/`G`
+  move the cursor without selecting)
+  ([`src/tui/app.rs`](repo://src/tui/app.rs#L269-L284)), so the preview updates
+  as you browse and `s` persists the current choice.
+- **Thresholds.** Moving `warn` or `crit` first normalises both values into
+  their valid relation — `crit` in `2..=99`, `warn` in `1..crit-1` — before the
+  step is applied; `weekly_show_at` is clamped to `1..=99` and `bar_width` to
+  `2..=20` after the step. A value loaded from a hand-edited TOML is therefore
+  repaired by the first nudge of its own field — or of either member of the
+  `warn`/`crit` pair — not by nudging an unrelated field
+  ([`src/tui/app.rs`](repo://src/tui/app.rs#L217-L244)).
 
-### Preview samples
+## Guarded states
 
-`sample::all()` returns six named `Sample`s, each an `InputData` parsed once at
-startup from a committed fixture so the preview is byte-identical to what the
-hook would emit for that input: `typical`, `over-limit 5h`, `no git`, `no
-effort`, `dev context`, and `weekly window`. `p` cycles forward and `P`
-backward through these samples.
+Reset and quit are two-press actions because both can discard work
+([`src/tui/mod.rs`](repo://src/tui/mod.rs#L159-L243)). `r` arms reset, then
+confirms with `r` (reset), `s` (cancel the reset and save), or `q`/`Esc` (cancel
+the reset and continue into the normal quit path, which may itself ask again
+for a dirty config). Both prompts treat the same set as navigation and leave
+the prompt armed: `j`/`k`, `h`/`l` (with `←`/`→`), `H`/`L`, `↑`/`↓`, `1`–`4`,
+`Tab` and `Shift-Tab`. Any key not handled above (for example `g`/`G`, other
+digits, or a letter) cancels the prompt silently. `q` or `Esc` on a dirty config asks for `s` (save, then quit
+**only if the save succeeded**) or `q`/`Esc` (quit and discard).
 
-## Configurator state and mutation logic
+The help overlay is keyboard-modal: it swallows every key except `?`, `q` and
+`Esc` ([`src/tui/mod.rs`](repo://src/tui/mod.rs#L122-L166)). It is not
+mouse-modal, as noted above. Reset and save remain fully available behind the
+guards — the guards decide *when* a mutation may happen, not *whether*.
 
-`app.rs` deliberately keeps all state and its mutating logic **free of ratatui
-draw calls** so the helpers can be unit-tested without a terminal. The `App`
-holds the live `config`, a `saved_config` snapshot taken at `new`/`save`/`reset`
-used by `is_dirty()`, cursor state (`flat_cursor`, `menu_cursor`,
-`detail_cursor`, `scroll_offset`), the rebuilt flat `list_rows` /
-`selectable_indices` / `section_starts`, the focused panel, a `swatch_cache`
-built from `themes::NAMES`, the preview samples, transient `status`, and the
-mode flags (`pending_reset`, `pending_quit`, `reorder_mode`, `show_help`,
-`should_quit`).
+## Saving
 
-The list is built by `build_list`, which orders rows in four sections —
-Segments, Theme, Style, Thresholds — placing **enabled segments first in config
-order, then disabled segments in canonical `ALL` order** with a divider between
-them, and records `section_starts` (the flat-cursor index of each section's
-first selectable row). Rebuilding happens on `toggle_cursor`, `reset`, and
-moves.
+`s` writes pretty TOML through `Config::save`
+([`src/tui/app.rs`](repo://src/tui/app.rs#L163-L188)): the target is followed
+through up to 40 symlinks and published atomically, and a successful save
+resets the dirty snapshot and reports `saved to <path>`. A file created by the
+save gets mode `0o600` (subject to the process umask); an **existing** file
+keeps its permissions, because the atomic writer reuses the destination's mode
+([`src/model/config.rs`](repo://src/model/config.rs#L204-L239),
+[`src/render/float.rs`](repo://src/render/float.rs#L160-L196)).
 
-Key mutations:
+A failed save keeps the edited state in memory and shows `save failed: …` in
+the status line. Only when no path can be resolved at all does the status read
+`no save path (set $HOME or --config)`
+([`src/tui/app.rs`](repo://src/tui/app.rs#L163-L185)).
 
-- **`toggle_cursor`** toggles a segment between enabled/disabled via
-  `toggle_segment`, then rebuilds the list and follows both cursors to the
-  segment's new position.
-- **`move_segment`** swaps a segment with its up/down neighbor in `Dir`
-  direction (boundary and out-of-range moves are no-ops); reorder mode drives
-  this with `j`/`k`, entering via `m` on an enabled segment and leaving via
-  `m`/`Enter`/`Esc`.
-- **`nudge_threshold`** moves numeric fields by a delta with mutual clamping
-  (warn < crit ≤ 99, bar_width clamped to 2–20); **`cycle_threshold_enum`**
-  cycles string-typed fields (`clock_mode`: auto→12h→24h→off; `layout`:
-  fixed→auto). In the Thresholds section of the right panel, `-`/`=` nudge by
-  ±1 and `_`/`+` by ±5; Space/Enter cycle the enum-typed fields.
-- **`apply_move_is_select`** applies the selected theme/style row to
-  `config.theme` / `config.style` as soon as the cursor lands on it (move-is-
-  select semantics).
+## Preview pipeline
 
-### The threshold editing surface
+The preview shares the rendering code but not the live environment. It calls
+[`render_with`](repo://src/render/mod.rs#L68-L89) with the edited config, a
+fixture sample, the fixed timestamp `FIXED_NOW`, the fixed home prefix
+`PREVIEW_HOME` and a timezone offset of `0` (UTC), then converts the ANSI
+string into ratatui `Text` via `ansi_to_tui::IntoText`
+([`src/tui/preview.rs`](repo://src/tui/preview.rs#L19-L38)). The call runs in
+non-live mode, so the preview writes no float readout, burn sample or
+rate-limit state and starts no update check. Because the environment differs —
+fixtures instead of live input, a frozen clock, UTC, `/home/me` — a clock or
+path-dependent line can legitimately look different from the hook's output;
+the shared part is the rendering logic itself — segment set, theme/style
+resolution and composition — not the environment-dependent details.
 
-Thresholds live in the right panel's fourth section and are driven by the
-`ThresholdField` enum, whose six variants are exactly
-`Warn`, `Crit`, `WeeklyShowAt`, `BarWidth`, `ClockMode`, and `Layout`
-(`detail_len` returns `6` for the Thresholds section to match). Each variant
-has inline help text produced by `threshold_help`, shown in the status line:
-`warn`/`crit` (bar color transitions at those context-usage percents),
-`weekly_show_at` (the seven-day window appears once usage reaches this percent),
-`bar_width` (progress-bar width in cells), `clock_mode` (12h/24h/off), and
-`layout` (fixed single line vs. auto responsive wrap). Numeric fields are
-nudged; enum-typed fields are cycled. (`max_lines` and `wrap_margin` remain
-TOML-only auto-layout fields; they are not part of the TUI threshold surface.)
+The six samples are parsed once from committed fixtures — `typical`,
+`over-limit 5h`, `no git`, `no effort`, `dev context`, `weekly window`
+([`src/tui/sample.rs`](repo://src/tui/sample.rs#L9-L57)). The `UpdateNotice`
+badge is fed from the cached release check (`render::cached_update`), so the
+preview can show the same upgrade hint the live status line would.
 
-A test invariant — `every_segment_kind_has_help_text` — ties segment help text
-to the `SegmentKind` enum: it iterates every variant in `SegmentKind::ALL`
-(12 segments, not just the 8 in `DEFAULT`) and asserts that `segment_help`
-returns a non-empty string containing that segment's `label()`. The purpose is
-to guarantee that a newly added `SegmentKind` variant ships with a help line
-rather than an empty description in the configurator.
+## Failure surface at a glance
 
-## Save, dirty tracking, and safe-quit/reset guards
+| Condition | Behaviour |
+| --- | --- |
+| Built without `tui` | `config` prints the feature message and exits `1` |
+| Config file missing | Starts from `Config::default()` |
+| Config file malformed | `ConfigError::Parse` before the terminal is entered; file untouched |
+| No path resolvable at all | Save reports `no save path (set $HOME or --config)` |
+| Path present but write fails | `save failed: …`; the edit buffer is kept |
+| Terminal cannot enter raw mode / alternate screen | `TuiError::Terminal`; already-entered terminal state is restored on a best-effort basis (cleanup errors are ignored) |
 
-`is_dirty()` compares the live config against `saved_config`. `save()` persists
-via `Config::save(path)` — which serializes to pretty TOML, creating parent
-directories — then replaces `saved_config` and reports the outcome in `status`
-(Success on write, Error on I/O or parse failure, Warning when there is no save
-path). A save path is always present under `tui::run` (it falls back to
-`Config::default_path`), but `App::save` still handles the `None` case.
+## Verification and tests
 
-`q`/`Esc` does not quit immediately if the config is dirty: it arms
-`pending_quit`, and the status line prompts `[s] save & quit`, `[q] discard`,
-or any other key to cancel. `r` arms `pending_reset` with a confirm/cancel
-prompt. These two-step guards are handled in `handle_pending_quit` /
-`handle_pending_reset`, which run at high priority in `handle_key` before normal
-dispatch. Navigation keys are silent no-ops while a guard banner is showing so
-the prompt cannot be dismissed by accident.
+The key dispatcher is tested as the real dispatch rather than through
+rendering: `tests` in `src/tui/mod.rs` drive `handle_key` and assert on
+`focused_panel`, `menu_cursor` and `detail_cursor`, covering panel switching,
+digit section jumps, `j`/`k` movement, the key steps and the two-press guards
+([`src/tui/mod.rs`](repo://src/tui/mod.rs#L499-L962)). Threshold clamping has
+its own tests in `src/tui/app.rs`, including the mutual
+`warn`/`crit` repair ([`src/tui/app.rs`](repo://src/tui/app.rs#L467-L480)).
 
-## Event loop and input dispatch
+## Related pages
 
-`event_loop` draws every iteration, then polls events with a 200 ms timeout so
-the frame refreshes even with no input. Key events are dispatched only on
-`KeyEventKind::Press`; mouse events are `ScrollUp`/`ScrollDown` (navigate within
-the focused panel) and left clicks (select panel and item via hit-testing the
-stored panel `Rect`s). Keyboard handling is strictly prioritized in
-`handle_key`: help overlay consumes all input, then pending-reset, then
-pending-quit, then reorder mode, then normal dispatch.
-
-## Relationship to the render pipeline
-
-The TUI is a *consumer* of the same composition layer as the hook. `render_line`
-(resolve theme/style, read `$HOME`, detect TZ, call `render_with`) is the hook's
-face; `render_with` is the lower-level seam that accepts already-resolved
-theme/style and injected `now`/`home`/`tz_offset`. The preview calls
-`render_with` directly with deterministic values, so it shares the fixed-vs-auto
-layout dispatch and every segment-rendering rule. See
-[/openwiki/architecture/render-pipeline](/openwiki/architecture/render-pipeline.md)
-for the shared path and
-[/openwiki/concepts/themes-and-styles](/openwiki/concepts/themes-and-styles.md)
-for the theme/style resolution the preview relies on.
-
-## Focused tests
-
-Because `app.rs` and the pure helpers are draw-free, they are directly
-unit-tested: `toggle` enable/disable/involutive, `move` up/down/boundary/no-op,
-`build_list` ordering (enabled before disabled), `reset` restoring defaults and
-clearing dirty, `save` clearing dirty, cursor-following on toggle and reorder,
-theme move-is-select updating config and dirty, sample cycling wrapping back to
-the first sample, and `every_segment_kind_has_help_text` tying segment help to
-`SegmentKind`. `ui.rs` tests that a style row shows its duration glyph only
-when the style enables icons, mirroring the render-time gating.
+- [CLI command surface](../operations/cli-and-config.md) — the `config` subcommand
+  in the full command list and the override flags it shares with `render`.
+- [Themes and styles](../concepts/themes-and-styles.md) — the palettes and
+  styles the two selection sections offer.
+- [Segment catalog and per-segment contracts](segments.md)
+  — what each toggleable segment renders.
+- [Render pipeline (hot path)](../architecture/render-pipeline.md) — the code
+  the preview calls.
+- [Model, config, and input parsing](../architecture/input-parsing.md) —
+  `Config` fields, defaults and load/save semantics.
