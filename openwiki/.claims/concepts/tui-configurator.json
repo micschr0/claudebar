@@ -1,32 +1,36 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f748cb869fba2a47e65f1014b55ce2e7cbf2ede828c0a11148d64272e168f79e",
+  "pageVersion": "sha256:61c6652eb6937155a1ccbd0ee17b020cb432c71cbcb0e16d1a0c1bb6b0097687",
   "claims": [
     {
       "id": "claim_3827ce00321c48dcaad19bfd300ff383",
       "statement": "The TUI configurator is feature-gated behind the optional `tui` Cargo feature, which depends on optional ratatui, crossterm, and ansi-to-tui crates and is enabled by default; `pub mod tui` is gated by `#[cfg(feature = \"tui\")]` in lib.rs, and building with `--no-default-features` yields a minimal render-only hook that never links the TUI dependencies.",
       "evidence": [
         {
-          "resource": "repo://Cargo.toml#L18-L36",
-          "version": "repo-lines-v1:sha256:c01526f82fe44dba5d0eb38b0d8d68c9ed4adcdb70307b0a8dfde295837be28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZjZjMWM3M2U0Njg1YjZmNTU3OTJhZTUzOTI1NTNmZjc5ZDNjYzA2N2IwYjc0ZTA2ODY5OGY2YjJjNzZiODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMzRiMTMyY2VlMmI3OTAxMmRmNGRlMDE0MTY5MDYwOGE2ODE3NzNlMzkyNmVmYjM0MGIyNGZlMTBkNDM1NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4ZTFlZmViODAzMjJjZjQwNjE2ODQ3ZmJjZTAyYmRjOTA4OTRhMzYwY2JjMDI1ZGMzMTZhZGZlMDg1OTcwZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjNWQ2YWQzNTA4YmUzMWEzOGU2YmYxMjllZjA2OGI5OWZhMGRiOGFkMjM4NWUwOGNiNWQyZDMxNTRkMzllYTAifQ"
+          "resource": "repo://Cargo.toml",
+          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
         },
         {
-          "resource": "repo://src/lib.rs#L48-L49",
-          "version": "repo-lines-v1:sha256:e7799876f6ba4c732a704ac825a94ac80509b97e8678e637c75c5dffed550f35:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjllN2MyNTRkNGU1YzVjYjYxZjVjNmExZTM2NGM5OTczMzQwMjJiNDZjYmIxYTI4ZTEyMzU4ODIzNzVlMDJjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5ODU4NWU3ZjBiZTBkNzcyMjZhYTc5NzgyNWIyMGY2MzQxMThhZTYwODdiZmEzMWUwMzI4NWYzMGY4YmI1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTllYTg0NmQxZTg0OTViYWRjZTJmZDM2OWZjODRjMzE3NDQxYmY1ODdlZTQyOGJkMzlkZjI1ZDk3NGRiNDNjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUwMjYwMTgxYzQ2ODkzMjZmYWM3Mzg4YWQ4ZTg4M2Y0M2E1YjM5MDgxMmRmNmUwZWE2N2M4NmNmNmIxYmEzMyJ9"
+          "resource": "repo://src/lib.rs",
+          "version": "repo-file-v1:sha256:8542b0ba16ad3d49cfe983d86532083a52df44d69e5443abfc21dcdba07dc62d"
+        },
+        {
+          "resource": "repo://src/main.rs#L111-L134",
+          "version": "repo-lines-v1:sha256:d6185a415f27e7056971ab7a580dce1572e0e5d5b99c5c89282062be46acca94:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYzBhOTlkN2E4YzJkMDZmMWU4MjM1ZWQ1NzExYzFmMjgzNDViZWM2MzI3ZDU0YzEzMTA3NGE2ODY1M2IwMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZmZkZTExMjM2YWVhY2I1NzhjNmJmNjkxM2Y4ZTAzNmYzYTBmZmQzYmI2OTdjMTA5ZGJlOWU5MGE4YmY3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhNDY1MDg2ZDliYmE2MjNmNzIxZjM1Yjg3MWJiYTI4NmRiNTAzNGFhZWI2YzQ2YTEzOWRhNjExOWU0YjBmNjcifQ"
         }
       ]
     },
     {
       "id": "claim_a9dfffb771bf4ae1865b70c0cbaa4d69",
-      "statement": "The TUI is never linked on the render hot path: the optional ratatui/crossterm/ansi-to-tui dependencies are only compiled when the `tui` feature is selected, and `render_line`/`render_with` never depend on them.",
+      "statement": "The default tui feature selects the optional configurator dependencies; --no-default-features omits them.",
       "evidence": [
         {
-          "resource": "repo://Cargo.toml#L33-L36",
-          "version": "repo-lines-v1:sha256:32da7a85c3b2d57a2948313832dfea5b815bd83e025258489c79ced779ce3ff4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMzNzcwNWNkN2VhZjIwNzgzM2MyOTUyMzBiM2IzYzZmNTEyNTVmZTdlNWY2NTRjOTQ2ZjM2MjU2MjliMjZkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAzNGIxMzJjZWUyYjc5MDEyZGY0ZGUwMTQxNjkwNjA4YTY4MTc3M2UzOTI2ZWZiMzQwYjI0ZmUxMGQ0MzU0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWI5ZDVlODlmMzUxZDFlYjk5YzFkODA5ZGE2ZjMxYzY1Yjk1OTQ4NWZiNzE5MDE0MWJmYjVmMDYwZjQ1NzRkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWM1ZDZhZDM1MDhiZTMxYTM4ZTZiZjEyOWVmMDY4Yjk5ZmEwZGI4YWQyMzg1ZTA4Y2I1ZDJkMzE1NGQzOWVhMCJ9"
+          "resource": "repo://Cargo.toml",
+          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
         },
         {
-          "resource": "repo://src/render/mod.rs#L1-L52",
-          "version": "repo-lines-v1:sha256:55f6cf6d9237d840e326daf4ec773919ea4aa2d86b48f874d59e6457c647825a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiODIxZGRkNGUyNDc0MTAwZDJlZTE0OTc4MjRjZmQ2NzVkMjg4NjkzNDFmYTEyMWYyMjdkNGRkMTFhNDI3ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmYmZiYWYwOGZkOWFmZjc1NzM4ZGQzZWY4MWNlMGEyMmEwZDg5YTRjMWEyYjZlZDdhYzEwMGQ4MDQ0MWU1ZDcifQ"
+          "resource": "repo://src/lib.rs",
+          "version": "repo-file-v1:sha256:8542b0ba16ad3d49cfe983d86532083a52df44d69e5443abfc21dcdba07dc62d"
         }
       ]
     },
@@ -35,32 +39,36 @@
       "statement": "The `config` subcommand dispatches through run_config in main.rs, which resolves a save path from the `--config` override or `Config::default_path()` and calls claudebar::tui::run(path); without the `tui` feature it prints that the configurator is unavailable and points the user at editing the TOML directly, returning a failure exit code.",
       "evidence": [
         {
-          "resource": "repo://src/cli.rs#L78-L96",
-          "version": "repo-lines-v1:sha256:e58d38d0a126997c140a0cbe03f18f60a89da8999d8a968b914179ccee708e53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZjE2MzI3YjIzNzE5MjcwOGRjODVjYTc5MWQ0MGE4YmQzOTA1YzFjZDYwMjhjMzYyNjM3ZjU0YzFjMTY5NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZjE4NGRhNDYwZWRmMmUzYjc5ZDdlYTIxNjM4MmEwZDg0ODAxZTEyM2EwMmE5YmU3YWFkMjZjZDg1NTc1NzQifQ"
-        },
-        {
-          "resource": "repo://src/main.rs#L110-L133",
+          "resource": "repo://src/main.rs#L111-L134",
           "version": "repo-lines-v1:sha256:d6185a415f27e7056971ab7a580dce1572e0e5d5b99c5c89282062be46acca94:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYzBhOTlkN2E4YzJkMDZmMWU4MjM1ZWQ1NzExYzFmMjgzNDViZWM2MzI3ZDU0YzEzMTA3NGE2ODY1M2IwMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZmZkZTExMjM2YWVhY2I1NzhjNmJmNjkxM2Y4ZTAzNmYzYTBmZmQzYmI2OTdjMTA5ZGJlOWU5MGE4YmY3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhNDY1MDg2ZDliYmE2MjNmNzIxZjM1Yjg3MWJiYTI4NmRiNTAzNGFhZWI2YzQ2YTEzOWRhNjExOWU0YjBmNjcifQ"
         }
       ]
     },
     {
       "id": "claim_b928b98f44cf41c8b5751fe4dc33f2b0",
-      "statement": "tui::run loads the config via Config::load_or_default (so a missing or malformed file becomes the default config and can never block the editor from opening), computes the effective save path from the explicit path or Config::default_path(), builds the App, enters the terminal via TerminalGuard, runs the event loop, and always drops the guard before returning.",
+      "statement": "The configurator loads configuration before entering the terminal; a missing file permits defaults, but a malformed existing file is reported and does not open the editor.",
       "evidence": [
         {
-          "resource": "repo://src/tui/mod.rs#L55-L70",
-          "version": "repo-lines-v1:sha256:222492ddbc0deaa5d900fb97e32dd413348dd5c4118986528b304e22e49a92ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZWJlNGI1NGFmNGE3NTJjYmQzNmQxY2I1ZDljOTQ1MjkwNDAyZDg4N2MwOWU3ZmQ1OGQ4MGVjODJmNWFkMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1OGZiNjQxMjAxZThkOWQxNDQ5NTIxNDgzMzlkMjg3ZTMxYmM3ZTY2OTZkNjQwN2JhYjA0NjUyYTFkZGYzZDAifQ"
+          "resource": "repo://src/model/config.rs#L175-L198",
+          "version": "repo-lines-v1:sha256:5c11b6e64eae0327c8b4f87463706d49f66344a35c4bd67e868733339c642237:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZmNiZTA1Y2IyYmU4Y2QzNDBlYTE5OGVhMWEzOTI2YjkwMDUzZjIyZDFmYjIyNTI2YWNkNjE4MGFiNjFkNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MDM3ZTJmZmM1NGYyNzgwNzhmYmZjNGJhNzc1MGU0NDQ2MjQ1Yjk3ZTk2ZDg3MDgxMTlmNWY1YjA0YTEyMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjYmI4MzEyNmViZjg1ODNmZmQ1NjczZDRjYmQ5OTM3MTMzNzY2YjA3ZmY0MjFkZjQ5NGFhN2JkOWJhNTQxMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNzliNjM0Mzc2YmVhYjc3MmRhNTgyZjdmMDA0ZDZkYWY5MjM2NjcxZWY3Yjg2YTIwMTI1OWFlNTlkZmY5ZjUifQ"
+        },
+        {
+          "resource": "repo://src/tui/mod.rs#L505-L526",
+          "version": "repo-lines-v1:sha256:a2f3ce456a730c33c4e9a025c329a93802615fc5a198c85506063228891db722:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNmQ3N2MxMmQ5NDQ0NDVhNWY0OGQxZDZjZjZjM2FlYjA4ODIxOTAzYTYzMTAxMWQxMWNhODk1N2ZkYjliNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1NTNiMjU0MmYyNjk3OTEyOWY3ZjczYjk5ZTZlNjg1NzY1MzRmYTc2ZDAyOGJhNGE5M2MwMjA0Mzc5MDk4MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2YzRjYmFmN2JlZDNmMmQwNDkwMGYxZDk5ZDYxY2ZmZmNiOThmODE5MjFiMDRlOTAzODRhNjZkYmYyZDg2YTUifQ"
+        },
+        {
+          "resource": "repo://src/tui/mod.rs#L72-L92",
+          "version": "repo-lines-v1:sha256:dd5d083c75c05c71cb207f726036d864baf5047415d3e1280c34fa0963921430:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwOGJlYzNhNjVjNDU4NzYzZGRmOTg1OTNhMTkyOGJkNTYwZGEzZThjYjcxZDlhMjQzNWUzMGQ1YjMxNzEzZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1OGZiNjQxMjAxZThkOWQxNDQ5NTIxNDgzMzlkMjg3ZTMxYmM3ZTY2OTZkNjQwN2JhYjA0NjUyYTFkZGYzZDAifQ"
         }
       ]
     },
     {
       "id": "claim_a96bf8671571419abb5128f155f67694",
-      "statement": "TerminalGuard is an RAII guard owning the ratatui Terminal; enter() enables raw mode, enters the alternate screen, enables mouse capture, and builds the terminal, while its Drop implementation restores the terminal unconditionally (including on panic or early return) by disabling raw mode and mouse capture, leaving the alternate screen, and restoring the cursor.",
+      "statement": "TerminalGuard installs its restoration guard before raw mode and alternate-screen initialization; on error or normal exit it disables raw mode and restores the terminal.",
       "evidence": [
         {
-          "resource": "repo://src/tui/mod.rs#L26-L53",
-          "version": "repo-lines-v1:sha256:44e997f3149d1d15d263d4b7918ecef12ca9dd2918e33e446bf0af58f84f0239:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYmZkNTgyYTZkZDA1NzhhMTVjZGU4Y2VlMWEyOTRhNmJmN2QzMWFiMWZjM2UyNDk5ZTgxNjAzMTY4YjNhNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYzg0MGMxZTFmZmYzNzdlYmIxMzZiNTJlZmI0OTdmMGI1ZGQ1ZDZjODZjYzliZDhlNGQ5MWM1NGY4NDBiMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNGI4OGIzMDNhMTJjZmUyMjM1ZTFlMmU4ZmM0ODkwYWQ3NzE2ZTIwY2E1YTgyZjM0NWEzZTllZTM4ZWE4MjAifQ"
+          "resource": "repo://src/tui/mod.rs#L29-L69",
+          "version": "repo-lines-v1:sha256:627a0e30795281cf79a6dd8c004a305f1cf269f1bc2bb91cba58742434e3201f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3M2U3MWNmZDRhMzUzMmM5NDA1ZTQ4NGZkMzNlNWZhY2MyMmZjMzliY2M5ODA2NDA4N2E3ZWM2NTY1ZGE1OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YjUwMmY3YjU5NzljMGEzNjhmNzEwNDBhNjA3MThjMDQ3Yjg0YzcwYmQ2YWE1MzEwNmY1ZjkwMTc0YzZmMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzNjY0OTk2NGJjOThmOTQzZTc4MGMyMDJjZTlhNDRjMzYxNTg0YWMwMTFiMzUyNzdjYmNkODczMjg1M2QyODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
         }
       ]
     },
@@ -69,44 +77,40 @@
       "statement": "The TUI uses a split-pane layout rendered by ui::draw: a top row with a left menu panel and a right detail panel, and below them a bottom live-preview strip, a one-line status row, and a hint bar; draw refuses to render below 80 columns by 20 rows and stores the panel Rects on the App each frame (via Cell interior mutability) for mouse hit-testing.",
       "evidence": [
         {
-          "resource": "repo://src/tui/ui.rs#L55-L105",
-          "version": "repo-lines-v1:sha256:e9ef242b7b25ca16e1126e64010cb830e7d605519e27ced0bc77614ebe4d2401:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYmVlMDcyYjJmNjdmMWFkM2QyYTdlMjc3NmNmNGNmMTgzOWVhZGRlNzI1YjkzZGFhOGM1OTM1OWE5YjQ3ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3YzI3NGJiZmY3NzJhZDcyOGVjNDUzYmNjN2Y3ZTdkYzQ5ZDM0OTYxYmE3OTYwMzM5NzZlNmIyOTlmMTJmZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZTZkYjM2YzEyYmRlMzMwNjQ0NGEwZmZhZjhkZThiMmE3ZTcwYWE2OGYwNzZhMmVmM2YxMzMxYzBmNDE0MTIifQ"
+          "resource": "repo://src/tui/ui.rs",
+          "version": "repo-file-v1:sha256:db0afe82f1202836a70d361910db70e484b149543ad9daf4777171941d3f8322"
         }
       ]
     },
     {
       "id": "claim_476843e039904c1e821f4b1df3c0f00e",
-      "statement": "The live preview renders through the exact same render path as the hook: preview::render resolves the theme and style from the edited config and calls render_with with a fixed FIXED_NOW epoch, fixed /home/me home prefix, and a zero timezone offset for determinism, then converts the resulting ANSI string into a ratatui Text via ansi_to_tui::IntoText, so there is structurally no second render path for the preview to diverge on.",
+      "statement": "The preview supplies fixture data and fixed time, home and timezone to the shared compositor; it writes no float, burn or rate-limit state and does not start an update check.",
       "evidence": [
         {
-          "resource": "repo://src/lib.rs#L3-L6",
-          "version": "repo-lines-v1:sha256:6de52041c6d166b638fa5aebe398279514d798202f1aca5a9edfd9026666dfcc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA2NTczN2UwNzFmOWZiY2RmNTRiOGFkMzhlNjZlNGI2ZjFmOWZhMWMwMWVkNmFmOWQ5NjY0ZDIyMmE5NjQwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAzOGQ2YWYyZTBjYTEzNTAwOWQ4OTBmNDQxZWJjZjNjYTAwZmU4MGU4OTc0ZWJmMmNlZGUwZTVlMGNhY2ZiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGIyYzBiNmNlOTEzODdhMmZjNmM5MTk2ZWFlYzI4YzkxN2QwYmY1Njc1ZTY2MjdhNzJhNDFlOTliZWNmODIxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWEwMWM4ZmNhMGVjZjIyNTBmOTYxNzNkMjEyNmE5OTEwNTM0ZmMwZWZjYzNhZDBhODVkZGRiODAwOGZhMDRjNiJ9"
+          "resource": "repo://src/render/mod.rs#L63-L106",
+          "version": "repo-lines-v1:sha256:4906837104ef6ed69e9ff6c4c3d43b9b8c5e7028dcf1fd15cb2188578fe6d29a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZTFhOTVlYjFlMjQwNGVhZWEzYWZjZDE1MGJhZTM4YzIxYzU0MjZiNjY1NjQ0MDYxYTNmMjAxMzk4Mzc4MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNTdlYTRjNWE3ZWI1NzQ2ZmQ3MjRlZDhjN2NiNjZhZDkwZmNmMGI4MTNlMzJmZWIyZTRjOGYxOTNmOWFjZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwOGY0MWIzNzBiOGM1YTBlMTZhYjRmZjk5YTEyMmE0MWM1NjQxMTcxNjVkZmM5NmUxYTg1NWRlNmUwNGE4MWYifQ"
         },
         {
-          "resource": "repo://src/render/mod.rs#L57-L81",
-          "version": "repo-lines-v1:sha256:55c8492d7e7ebfed846bb4ef2eed722440fdf7d34a637786caeb8cb0547f54b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNzE4Mjk3YTczYWE4ZTZjN2NmODM2YWRiZjI4MTUzNWRiNTQzZDk5NTllOTg0Zjk0M2JkZWRmZjY5ZWJlZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MDIzOWU3MTc5M2NmZGVjOGFjNzExZTEzMzliZGYzY2U2MjEwNTVjYWYxMGQxOGUxYjJmNzlmNWUwMjQ1MGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkZjgwMjEwN2NiMDk4YzhmNWJjNDMwYjllNWI1OGZhMzU4N2NmM2RlNDM5ZWUyMDIwYjcyYmZkZDg5YTljMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjMWFkYTQ5ZmRmZTA2ZjYzMmY5NWE2YWFhNTNmYTZkOWQyNjI3ZGE4OWVmNzQ3MTI4YTYxOTA3YWIwNDMyZGEifQ"
+          "resource": "repo://src/tui/preview.rs",
+          "version": "repo-file-v1:sha256:00608992f96d6914be83c4481b011d34936ab72c323dd32b119ae1957b2c431f"
         },
         {
-          "resource": "repo://src/tui/preview.rs#L12-L33",
-          "version": "repo-lines-v1:sha256:6da5667d14a839367b5e19ca9b3570407513eed29f8197e7c3cd382699c495ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZWE0OGMxOGRmZjg2ZjAzZTM5YzhjNmYwZDQxODg0YThjYTJhOThlYzVjZjFiYjAzYTA5NTQzZmQxMTU0NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkYjZjNDBkYmE0ZDkzMjE5ZDMyYzVlNTRjNzEzNzczNTVmMGQyNzU3MzBiYjc0YzMzODE5MjdjNTZmM2MzYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://tests/cli_config_commands.rs",
+          "version": "repo-file-v1:sha256:b9926858a66fb8b7e0c00b47cc27052e2b28cd9088b40e5fb79204fc894e872c"
         }
       ]
     },
     {
       "id": "claim_f7574e21264a432795ea57890dc29ce4",
-      "statement": "sample::all() returns six named Samples (typical, over-limit 5h, no git, no effort, dev context, weekly window), each an InputData parsed once from a committed fixture so the preview is byte-identical to what the hook would emit for that input; the App cycles through them, and p/P advance forward/backward.",
+      "statement": "The configurator cycles six fixtures with p/P; the samples are parsed when loaded.",
       "evidence": [
         {
-          "resource": "repo://src/tui/app.rs#L172-L180",
-          "version": "repo-lines-v1:sha256:798a8cda7a81b516840948337298462d9c260d7231b3d6c78624853317fdde1f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y4ODVkY2ZkODAwODQ0YjE2ZWQ1ZjNmMDk5OTVjMGI2MTkyYTZiNzNiYWY1MzQ4NDFkZjQ1N2QxYzFkY2QwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIzOTY2NWVmYjNjYjVjZGM5MTU4MDM1OWQzZTY3N2FmYzU3NzhhZDc4N2M0N2NmMDM5MmRmYzEzNDg0YTA1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWJiYmRkZTY5MThkMGE1NTQwMGQwNTYyY2M0NjZkZGU0NDY0YjgxNWYyNjFjMDA0YjU5OWI3YjVlOWU1NTdjMSJ9"
+          "resource": "repo://src/tui/mod.rs#L831-L852",
+          "version": "repo-lines-v1:sha256:4c72a9b1149dfb03e044e3e397c39d48b15b619acaea73a3e299f292bbcfbeb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYTNhMzY3ZWE1MjM1Zjk5ZDM2YWI4OTEyNGJlY2MyNzRmZjI4MjUwMTAyYTVjNTUzM2FiMGJkNTk3YzQxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNGFmMWExYjgyY2E1ODIyNzMxZjE5YTc4NDZmNDI2NDA2YmEyOGQ1Mzc2OTM0ODdkNjcwOWMyYzdlM2EwMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MGI3ZjA4ZDc1MmY3ZWFlOGRjNDQ5ZTIwYjEyMTNhZWNhYWNkODVjZDFiMTBhOGUyMDhkOTU5N2Y2ZjExYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMzhjNTFjYTE1MmYwZWVkMjdiNGJjYWNiZDkyZTE4NmI4N2MxZTQyZDg5MThkOTcwMmE5M2E1ZWQ1Y2Q2OGEifQ"
         },
         {
-          "resource": "repo://src/tui/mod.rs#L425-L430",
-          "version": "repo-lines-v1:sha256:5457231e143d425426e082c6112bdb701a858fdda2a819f976e574426c3acf71:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEzMGI1YWI4ODlmOTVmMzc0OTUxZjM5NTUwZDZjMzNhMWRiNTlkZDc3Yzc3M2U3YmJiOGQ4NWI2MTdjNzliNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJiNGQ5YzljZTY1NDg0NWJkZmIzODQ0ZjFiYjQ3NmY0MzUzZjFkMTgxODJkZTdhYWFiNDNlNjllMjQwNWU1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjllNGE4MWEyNzg5MjkzZjhiYWY1OGFkOWU2Zjg2ZDg4ZWU0YzBhZTYzNzhlMmU1M2MyNmQ5ODY3MDExMjlmMiJ9"
-        },
-        {
-          "resource": "repo://src/tui/sample.rs#L13-L41",
-          "version": "repo-lines-v1:sha256:75038afb64aa9971b1fdc384bb0716636760b57008c32f68fb5a0960fe6f1be0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZjQwNjYwNGVhNjNlZmM4YjZhZTIwNGE0MjhjNzY2Yjk3ZWRlYmZkNDQ3ZjA2NjE3NTBiMzNjNWM4NmQ2MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMDI2MTIzN2ZkZGFkYzM5MTFkNzljMzQ2NTNhYjUyM2FhYmYwZDc4M2E1MDNiZWM5M2ZkNmQzOTgyOTZlM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/tui/sample.rs",
+          "version": "repo-file-v1:sha256:64a6a3ce252a6059ac4e1dc7e48e76036a8896ece99fb55bab77092044fa20fe"
         }
       ]
     },
@@ -115,8 +119,8 @@
       "statement": "app.rs deliberately keeps all configurator state and mutating logic free of ratatui draw calls so the helpers can be unit-tested without a terminal; App holds the live config, a saved_config snapshot used by is_dirty(), cursor state, the rebuilt list_rows/selectable_indices/section_starts, the focused panel, a swatch_cache from themes::NAMES, preview samples, transient status, and the mode flags pending_reset/pending_quit/reorder_mode/show_help/should_quit.",
       "evidence": [
         {
-          "resource": "repo://src/tui/app.rs#L1-L3",
-          "version": "repo-lines-v1:sha256:83635bcf421f23f5afab38dfe37611d85b54e5d6d18c16be0c23bd0a85a0005c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWEwZmE4ZTJhNmRlNjJjNjJmMjQzOTM1MDg5Nzc4ODA0Yzg5M2ZlNWY0MjBlNjM3OTBhNzFkNmM4OThhY2RmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg4NGI5ODFiMGE5N2RiYjUzMTZlMDE4OTVlZWIyNDhkN2Y3ODA5NDIwZmFjYTIzNmJlZGMyYWQ2ODI1MDZjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU5NjJmM2NkNzE3MmE4NmExZDRkYTcyMTliODBiNzU0NjE4ZjUxZmQ3ZDE0MGM3ODc3M2MxMjBjOTA2OTFkNyJ9"
+          "resource": "repo://src/tui/app.rs",
+          "version": "repo-file-v1:sha256:bbb157d943014e983f105aca6ef09f9ed9a955fbd0b1a482e6241914720be62a"
         }
       ]
     },
@@ -125,34 +129,26 @@
       "statement": "The threshold editing surface in the Thresholds section is driven by the ThresholdField enum with exactly six variants — Warn, Crit, WeeklyShowAt, BarWidth, ClockMode, Layout — matching detail_len()'s return of 6 for that section; each variant has help text produced by threshold_help and shown in the status line. Numeric fields are nudged via nudge_threshold with mutual clamping (warn < crit ≤ 99, bar_width clamped 2–20), while ClockMode/Layout are enum-cycled via cycle_threshold_enum (auto→12h→24h→off and fixed→auto).",
       "evidence": [
         {
-          "resource": "repo://src/tui/app.rs#L24-L33",
-          "version": "repo-lines-v1:sha256:8dd93c425ef5bbaf2aab4d7a0feaa02ff6343e81910a52618b071d411ec49603:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NGFiYWQyYWZlNGZkZDljNTEwZmE1OWUxY2ZmNzQxNjg1MTBjNTU1NjI2Yzg4MzE0NzI2MzViNzA5ODU1ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMmQ4Njk1MmMyYzQ4YzliYjRkOWNhMjc1MmI2OTM4ZDY4ZDJmMjhhMjNlZTM0OWI4MjdhMzk4ZDI5MDRkMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MmI4YjRlZjY1MWZiMDkxOWJiMjUxN2JiMWU4MjlmOTMwYTFkM2Q4YjJlOGNhZjZiNzhmMGNkYzFjODliOTUifQ"
+          "resource": "repo://src/tui/app.rs",
+          "version": "repo-file-v1:sha256:bbb157d943014e983f105aca6ef09f9ed9a955fbd0b1a482e6241914720be62a"
         },
         {
-          "resource": "repo://src/tui/app.rs#L288-L334",
-          "version": "repo-lines-v1:sha256:166e7f5155e937baac5c3303ff0ed81ad1bf3f0ba78ff2962464d5f4d91abe5c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMDBmZWFmOTNiOTU0OWU1OWU0OTdjODY4YThhMzRlNjEwNDZjMWExMDA0ZjA3ZTJhZjEyMmZiMzYyOGIwNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNDg1ZWViNjI2MmJmMjZiYjQyNDk4NThiMzZlODVmOGUwNDVlNDdiYTc2MGEwMDcxOGVhYTIxZjU1MzY1MWUifQ"
-        },
-        {
-          "resource": "repo://src/tui/app.rs#L498-L507",
-          "version": "repo-lines-v1:sha256:9c01061493b809cac24f8e0123f1e3c30a2878e1fa0914d215b9e873eabc6163:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMTM5OWRmMmZhNGE0MWE5YjA0YzE2Y2MwZWM4NzQyYzkyMGNjZGQ0ZTYzNGJhMDMwMTA3NjgwMmY3OWM0M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0OWEzZGMwZDg4NDQ3ZThkZDc3Y2UwOTcyN2I0NDU3Yzk5MDVmNjgxOTZlMmNjMjE5YzdmYjNmZTYwNTEwYzcifQ"
-        },
-        {
-          "resource": "repo://src/tui/app.rs#L530-L541",
-          "version": "repo-lines-v1:sha256:57138d80063f1552822867b4bc0ac43838c3a7c458726166224c9ff75e219218:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NjgwNGU1OGIzZDAxM2Y4ZmQzOTMzZTk1ODc3ZWYzYTI1ODhhNGZlN2IyODg4ZmM1ZTRkZmJkOGZlMWUzMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/tui/mod.rs#L430-L442",
+          "version": "repo-lines-v1:sha256:e8c07b65649913edd1bf5c75ad1e2a8a783e154cedc19db8602b170120cf6b2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmYWYzODhhMmZiZDgwODU5NmQzOGQyYTJhNDlhZDc2MjVmNTg5MWQ4NjZlNzFmOTYzOGQ3ZDA1M2U1YTY3N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWVmNmQzZjU4Nzk4M2ZhNWRmNzIxZjJmNmE5NGI0ODI1ZmNmMzQxNmM3YWM3YTVhMjc4YzgyOTdmNjIxZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmZDkwNDg3YWQ0MTY5YjBkYzdjOWMxNGIwZDVmNmEzMWVmNTQ3ZGQwNTVhYTExNzBkMDJiY2U3N2NhNDE1MmYifQ"
         }
       ]
     },
     {
       "id": "claim_47d9473ddb9e45379377adc0606ba6a5",
-      "statement": "A test invariant, every_segment_kind_has_help_text, iterates every SegmentKind variant in SegmentKind::ALL (12 segments, not just the 8 in DEFAULT) and asserts that segment_help returns a non-empty string containing that segment's label() — guaranteeing that a newly added SegmentKind variant ships with a help line rather than an empty description in the configurator.",
+      "statement": "The help-text test covers every selectable SegmentKind in ALL, which excludes the automatic update notice.",
       "evidence": [
         {
-          "resource": "repo://src/model/config.rs#L33-L49",
-          "version": "repo-lines-v1:sha256:7711e52ac7b1ffe86c9322fb2170c5678e6cdf69456fea8d436b8e5ca7a6ca02:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNWEzNjJhZTgzMGU4YTU2ZGMwNGJhMWE5YWYwZjE1MjY3ZGRkNjQzNTBmZjFkYThiM2MyYWRiYjlmYmY4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1MzdkYWQwMDA5NzdhMDkxNTRhNzIwNWFlOTZlYTEzYzZlYzE1MDVjODVjODhjMGEwZTA2MDE5NzUxZGQ4MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNDhjOGNmYzQ1NWZmNTAyYWM3MDg5MWYyNTQxOWQ4YjIwNmVlNTI3YWZhMjBiODM4M2VjMDQyMWNiMTU4MWQifQ"
+          "resource": "repo://src/model/config.rs#L15-L47",
+          "version": "repo-lines-v1:sha256:1e4b2c5b06bf521d10ebd5a9007265a588345b70dcd05a60447fc70e6ebee2ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYTljZGU4YmM2MWZlZGNmNWJjMWQ2ZTE0ZDgwNjk1NDJiNGNmZGI0ZmZiNWU2MjRjNmU5MjQzMWEyMjc5ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMWQ2MjA2ZjEwNDU2ZTQxNzZmMGNhZTYxYmZlYjkwYzFkMTE2N2I2NWY2MjI5OTA1MDk3YjVlNjQ4YzQ2MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhODI3N2FkYWJiNjVkNmI1ZmVjNmFiOTcxY2ZiNzI4YTg3NmZhYmM3MzkzODNlMDAyYzFiZGE1ZjMzYjY3ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NDg2ZTk2NGFkNmUyYjYzMmJlZGViODhiZDk1ZWJiNTE4YzhlZmM0YmUyMzQ2YWEwZDkzNGI4ZGQ3MDE0NjYifQ"
         },
         {
-          "resource": "repo://src/tui/app.rs#L546-L558",
-          "version": "repo-lines-v1:sha256:c0ea97f64ef5fd695dcac69bcfcf7d9a1178475f8e47ed70065d9968793609ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOWFmYWM3YjY1MDA5OWJlYmYzMGU5M2VmOTM3MTlmMzFlNTM3OWY2NGMxOGQ4Y2JkMjA3NjQxODFlODc5MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMmFiMjk4NDhhZGY2OTA0YjI3YWIwNDdkNmVmOWRmYzFjZTBhMWM2ODZjODc2NjVjYzA0ODA3ZThmOTk3ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZTk5NjVjZTRhMzJmOTdmOWYzM2M1NTM4Y2VmOWQxNDY3OGIxNDRkODg4NWQ2NjI5OGE2ZGUyYzg4NzU2ZTEifQ"
+          "resource": "repo://src/tui/app.rs",
+          "version": "repo-file-v1:sha256:bbb157d943014e983f105aca6ef09f9ed9a955fbd0b1a482e6241914720be62a"
         }
       ]
     },
@@ -161,8 +157,8 @@
       "statement": "preview::render uses fixed deterministic inputs so the preview cannot vary across renders: it injects FIXED_NOW (an epoch-seconds constant of 1_899_990_000) as `now`, PREVIEW_HOME=\"/home/me\" as the home prefix (for fish-style directory abbreviation), and a zero timezone offset (always UTC).",
       "evidence": [
         {
-          "resource": "repo://src/tui/preview.rs#L12-L33",
-          "version": "repo-lines-v1:sha256:6da5667d14a839367b5e19ca9b3570407513eed29f8197e7c3cd382699c495ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZWE0OGMxOGRmZjg2ZjAzZTM5YzhjNmYwZDQxODg0YThjYTJhOThlYzVjZjFiYjAzYTA5NTQzZmQxMTU0NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkYjZjNDBkYmE0ZDkzMjE5ZDMyYzVlNTRjNzEzNzczNTVmMGQyNzU3MzBiYjc0YzMzODE5MjdjNTZmM2MzYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/tui/preview.rs",
+          "version": "repo-file-v1:sha256:00608992f96d6914be83c4481b011d34936ab72c323dd32b119ae1957b2c431f"
         }
       ]
     },
@@ -171,12 +167,8 @@
       "statement": "The event loop draws each iteration and polls input with a 200 ms timeout so the frame refreshes even with no input; key events are dispatched only on KeyEventKind::Press, and handle_key is strictly prioritized: help overlay consumes all input, then pending-reset, then pending-quit, then reorder mode, then normal dispatch.",
       "evidence": [
         {
-          "resource": "repo://src/tui/mod.rs#L72-L97",
-          "version": "repo-lines-v1:sha256:40fcf08369287561616f29a8251232b5dad39d278a504e5a8992b5f015a17fd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YThiOGYxZDBiN2ZjZjRkMTA5MTAxYmQ1YjNjYzhiZWRmZGNkY2EwNWIyOTQyN2UxMTAxMGIxNmIyNjcyYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyYjFlNGNmYTJlMWVlOWYyMWNjNGU1NDdhNTBiNDgzNmY0MzZmMzkwOWYwMWQxMjE1Y2Y2YzA3NTVlYTE3ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiYzBkMjEzOGQ4YWRmNzQ1YTg1MDJlNmQ0MzdhZDlkMDdiZTg4MGQzMGY2OGUyNjkzNzViMDA3YWZjYWRkMzEifQ"
-        },
-        {
-          "resource": "repo://src/tui/mod.rs#L99-L134",
-          "version": "repo-lines-v1:sha256:e095b17ca11cf7bd59c31f5ff5cb4a5ed11b1b8bdedf23c5400ae04fb66544f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNDdkZDEwMTUwOTAwOGVjOGQwNTYyNzFmMThiYWNiMzFiNmNkZTFiYjY1NjY4NDcyNzcwZGFhMjA2NjE0MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxOWUwODQzNDI1YTk4ZTY4NzVkY2JiMjA2MThkNmY4NmY1MDJmYjllNmQxOGJiN2RiZWFkMDUyOGVjNmE3NmQifQ"
+          "resource": "repo://src/tui/mod.rs#L94-L157",
+          "version": "repo-lines-v1:sha256:176a784ef9905793119df870bf350bb0382c003d09011ad5ee5e2897b8f492b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YThiOGYxZDBiN2ZjZjRkMTA5MTAxYmQ1YjNjYzhiZWRmZGNkY2EwNWIyOTQyN2UxMTAxMGIxNmIyNjcyYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyYjFlNGNmYTJlMWVlOWYyMWNjNGU1NDdhNTBiNDgzNmY0MzZmMzkwOWYwMWQxMjE1Y2Y2YzA3NTVlYTE3ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxOWUwODQzNDI1YTk4ZTY4NzVkY2JiMjA2MThkNmY4NmY1MDJmYjllNmQxOGJiN2RiZWFkMDUyOGVjNmE3NmQifQ"
         }
       ]
     },
@@ -185,18 +177,32 @@
       "statement": "In reorder mode (entered with m on an enabled segment and left with m/Enter/Esc), j/k/Up/Down drive move_segment to swap the focused enabled segment with its neighbor; boundary and out-of-range moves are no-ops, and the list is rebuilt so cursor follows the moved segment.",
       "evidence": [
         {
-          "resource": "repo://src/tui/app.rs#L485-L496",
-          "version": "repo-lines-v1:sha256:371157fb07063327e2c1620d7794c5b213e4da146bd8ebbf2b2c76b941022829:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3YzM1MDQ0ZjA1NjZkNTdmZGM1MjI2MDJhYTI1M2U4MDM5MGMwYjRjMGY0NDUyM2QzZWVhMWUyMGY5ZDU1MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZDg5MzgyNjc0YzdlY2NjY2MwNjVhODNkY2JhODNmZWJmODFiMmFmN2Q0NGUzODVmYWI1MDcwZDYzYzk0OTkifQ"
+          "resource": "repo://src/tui/mod.rs#L238-L284",
+          "version": "repo-lines-v1:sha256:73c5fa839af42441fe6f202dee01d4ecc40c9667fb702b5a2153a11c76114e22:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYTU5MzgwYjg2YWY4NGEzMTBiYjVkNTJjNjZhYTExZmM3YjIzODJjYTFjOWQwZTczODM3Mzg3MzA3YmE2MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmZWUyYmI1ODA3NmFjMzgxYWZmZTE0NDRhYTYwZTY3YmZlMjQxMTQwY2Y2YzIxNWVhYTc0NzczNjEzNWNmYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eecaa636e9974ac988e17797c5f3a2be",
+      "statement": "Saving calls Config::save, which follows config symlinks, preserves existing permission mode and stages private new config files; a failed save leaves edits dirty.",
+      "evidence": [
+        {
+          "resource": "repo://src/model/config.rs#L204-L239",
+          "version": "repo-lines-v1:sha256:0cb669a748cfd07883a80030d514e9c67fe8dc9dee17e1640e6bf2d16a2173d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwOGY0NjA4ZjMwOWI1YWM2NWE4NTYyOTQ1MWZhYjJjMmJhZGE3NGVlN2EzYmQ4ZWZlMzFmNzgwMDBiYWI1MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YjYwNTg0ZDgxYjQ4ZWU2NjUwYWQwMDg4ZjZmZjk5ZmFiYzk5ZDBmZDAzNmNmZmJmN2M1ZjcyYjU2ZmZhZGEifQ"
         },
         {
-          "resource": "repo://src/tui/mod.rs#L221-L258",
-          "version": "repo-lines-v1:sha256:6338118bef3a52b67a54626780107f2d3445daafbcda29628eacd223d4878cf2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYTU5MzgwYjg2YWY4NGEzMTBiYjVkNTJjNjZhYTExZmM3YjIzODJjYTFjOWQwZTczODM3Mzg3MzA3YmE2MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxZWE3OWUwNzQ4ZTE5ZTU3ODQ3YWZmZmViZGUzZWQzMzQ0NmNlZWNjMzQzMTZjMGViMTE0ZGYyNWZmN2YxNjYifQ"
+          "resource": "repo://src/render/float.rs#L150-L200",
+          "version": "repo-lines-v1:sha256:1a9f6acf012f5b8765d5243cb01d80496e09a9b582b64b272699715a4503c515:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMDcwZWJiZmNhYmZiOWZiOGJlNzE1OWFkNDYyNTBlNGYwZTQ4MmY4YTRmNjdkYTEwYjJjNzg2NDhiNjFkMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2YTEwZWJjMjVhNmZmYzcyMTA3N2EwY2YzNWEyN2VlZTZjNzYzNWM1OTg2MThkZTk4NTI1ZGE4Y2Q4NGRmZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYTEwMzdmMDcxOTYxZmIzYjEzYTdkYWZmNjlhY2MyYmFiODEwZmU4YmRhMTZhMmIyMjcxNTU0MzcxNGNjNzUifQ"
+        },
+        {
+          "resource": "repo://src/tui/app.rs#L163-L188",
+          "version": "repo-lines-v1:sha256:c3bfedac4f3fa425d0b1bd2348ee8a0652f3cb7ae096465b743f44714e532c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NjZlMjY3NWE1N2ZhZGMyNTY4ODE5NDEyNGE2YjJmYjJlMzRkMGQyZThiOWNmYTU3NGU3ZmE2N2EyYWNhNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNWQwZTRhODNhYTMwZmY1MWNhMjZmNjMwZDBlY2M3NzExY2UyMDYzMTc0ZmY2YWMxNDgyMWU5MDNiNmFmOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMzRiOGIyMWE1OWQwNTU0YTUzN2I5MmJhOGIxMmRlNjdiZjQ0Zjg4NzdhYzRiMDM1Njc1ODhkODk4ZmM5OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZjk2YzI2NjFiYjQyNTU1MjAxYTk3ZGRiMTFhODY1MTI4YTUxNDI5MjA3OTZkNTgwN2Q4Y2NkYjMzZjg3ZjIifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-29T00:17:43.706Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T18:19:34.701Z"
   }
 }

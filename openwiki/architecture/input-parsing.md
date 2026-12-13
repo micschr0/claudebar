@@ -4,8 +4,8 @@ title: "Input parsing: forgiving Claude Code session JSON"
 description: "How claudebar's stdin session JSON is parsed into InputData via a forgiving Coerce deserializer so any malformed field degrades to None rather than aborting the render."
 tags: [input-parsing, deserialization, stdin, coerce, fixture]
 verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-29T00:17:43.706Z
+  - by: openwiki/0.9.0
+    at: 2026-12-13T18:19:34.701Z
 sources:
   - id: openwiki-source-0f9fd3628999e2c247e13c10
     resource: repo://fixtures/bad_types.json
@@ -31,11 +31,13 @@ sources:
     resource: repo://src/segment/model.rs
   - id: openwiki-source-d4594996ae77710bcd28b71f
     resource: repo://src/segment/rate_limits.rs
+  - id: openwiki-source-f1010f412e64365e722e378c
+    resource: repo://src/tui/preview.rs
   - id: openwiki-source-2cbce1a3d1f3f268d3a01667
     resource: repo://src/tui/sample.rs
   - id: openwiki-source-d6e43e19ed4d1ddc97fba7dc
     resource: repo://tests/render_golden.rs
-generated: {by: "openwiki/0.4.0", at: "2026-08-29T00:17:43.706Z"}
+generated: { by: "opencode", at: "2026-12-13T18:19:34.701Z" }
 ---
 
 # Input parsing: forgiving Claude Code session JSON
@@ -113,19 +115,20 @@ When present, it formats the milliseconds as `⧖ 47m`, `⧖ 1h02m`, or `⧖ 42s
 `Coerce<T>` holds an `Option<T>`. Its custom `Deserialize` implementation
 accepts a JSON number, a numeric string, or `null`, and turns any *other* type
 (bool, array, object, unparseable string) into `None` rather than erroring
-([`src/model/input.rs` L169-L179](repo://src/model/input.rs#L169-L179)). The
-`Visitor` routes `visit_u64`/`visit_i64`/`visit_f64`/`visit_str` through
-`FromJsonNumber`, treats `null`/absent as `None`, and returns `None` for bools,
-sequences, and maps — including draining the ignored entries so parsing stays
-well-formed ([`src/model/input.rs`
-L277-L331](repo://src/model/input.rs#L277-L331)).
+([`src/model/input.rs`](repo://src/model/input.rs#L341-L377)). It reads a
+`serde_json::Value` and routes numbers and numeric strings through
+`FromJsonNumber`. Invalid JSON tokens, such as an out-of-range literal
+`1e400`, can still cause the whole payload to fall back to defaults.
+Wrong-shaped optional strings and blocks are handled separately so valid
+sibling fields survive.
 
 Two accessors expose the value: `or_default()` returns `T::default()` when the
 field was absent or coerced, and `get()` returns the raw `Option<T>`
-([`src/model/input.rs` L181-L195](repo://src/model/input.rs#L181-L195)).
-Consumers pick which to use: the context segment totals tokens with
-`or_default()` but reads the percentage with `get()` so it can branch on
-presence ([`src/segment/context.rs` L29-L53](repo://src/segment/context.rs#L29-L53)).
+([`src/model/input.rs`](repo://src/model/input.rs#L246-L260)).
+The context segment uses `get()` for percentage and both token counts. It
+saturating-adds two valid counts, labels a single count `in` or `out`, and
+omits the count when both are absent
+([`src/segment/context.rs`](repo://src/segment/context.rs#L24-L65)).
 
 ### Range-checked numeric conversion
 
@@ -162,9 +165,9 @@ flowchart TD
     H --> I
 ```
 
-`render_line` is the single rendering entrypoint shared by the hook and the TUI
-preview — there is no second rendering code path ([`src/render/mod.rs`
-L1-L4](repo://src/render/mod.rs#L1-L4)). Every segment receives the parsed
+The live hook calls `render_line`; samples and the TUI preview use sample
+entrypoints that share its composition without writing live render state
+([`src/render/mod.rs`](repo://src/render/mod.rs#L18-L105)). Every segment receives the parsed
 `InputData` through a `RenderCtx` and decides from `Option`/`Coerce` presence
 whether to emit anything ([`src/segment/mod.rs`
 L25-L52](repo://src/segment/mod.rs#L25-L52)).
@@ -176,9 +179,8 @@ context window can legitimately exceed 100 when you are over the limit. The
 `used_percentage` fields on `ContextWindow` and both `Window` types are plain
 `Coerce<f64>` with no upper-bound coercion, and the docs flag "can exceed 100"
 ([`src/model/input.rs` L49-L76](repo://src/model/input.rs#L49-L76)). The render
-side then *clamps for display only*: both the context and rate-limit segments
-clamp the percentage into `0..=999` (rejecting a leaked epoch timestamp while
-still permitting over-limit values), and the context segment colors anything
+side rounds the percentage and rejects values outside `0..=999` instead of
+capping them at the boundary, and the context segment colors anything
 above 100 as critical ([`src/segment/context.rs`
 L34-L48](repo://src/segment/context.rs#L34-L48), [`src/segment/rate_limits.rs`
 L37-L46](repo://src/segment/rate_limits.rs#L37-L46)). So parsing preserves the
@@ -186,8 +188,7 @@ real value; display logic decides how to render it.
 
 The `Window` type also treats `resets_at` as Unix epoch **seconds**, parsed
 through `Coerce<i64>`, which the reset-countdown logic consumes against the
-<!-- openwiki: broken internal link [repo/src/model/input.rs#L68-L76] file "repo/src/model/input.rs" does not exist. Fix the href or restore the target, then delete this comment. -->
-injected `now` ([`src/model/input.rs` L68-L76](repo/src/model/input.rs#L68-L76)).
+injected `now` ([`src/model/input.rs` L68-L76](repo://src/model/input.rs#L69-L77)).
 The weekly (7-day) window is only surfaced once its rounded `used_percentage`
 reaches the `thresholds.weekly_show_at` show threshold (default 75), colored by
 `crit` only when it also crosses the critical threshold
@@ -226,15 +227,15 @@ TUI preview. The golden suite iterates **every** `*.json` fixture under the
 default config with a fixed clock and `$HOME`, asserting deterministic
 snapshots and proving no raw ESC from host strings leaks through
 ([`tests/render_golden.rs` L1-L36](repo://tests/render_golden.rs#L1-L36)). The
-TUI preview cycles six of them so the preview is byte-identical to what the
-hook would emit ([`src/tui/sample.rs` L14-L41](repo://src/tui/sample.rs#L14-L41)).
+TUI preview cycles representative samples using the shared compositor with
+sample-mode side effects disabled ([`src/tui/sample.rs`](repo://src/tui/sample.rs)).
 
 | Fixture | What it exercises |
 | --- | --- |
 | `typical.json` | A representative well-formed session: `cwd`, context tokens at 67%, a 5-hour window at 48%, model `Opus 4.8`, effort `high`. Used by `golden_matrix`'s 16-theme × 2-style matrix and the `smoke`/`setup` preview ([`tests/render_golden.rs` L59-L73](repo://tests/render_golden.rs#L59-L73)). |
 | `injection.json` | Host-controlled strings (`cwd`, `model.display_name`) carrying ESC/BEL/CR/LF. Proves no raw control byte reaches the output ([`tests/render_golden.rs` L75-L118](repo://tests/render_golden.rs#L75-L118)). |
 | `bad_types.json` | Wrong-typed numerics (`"35000"` string that must coerce, `true` that degrades, `"abc"` percentage that degrades) — proves each bad field degrades independently while the rest of the line still renders. |
-| `over_100_context.json` | Context `used_percentage` of 142 — validates the over-100 context path (display clamps to 999 but keeps it distinct, colored critical). |
+| `over_100_context.json` | Context `used_percentage` of 142 — validates that over-100 values in the displayable range are kept and colored critical. |
 | `over_limit_5h.json` | 5-hour window `used_percentage` of 105 with a future `resets_at` — the over-limit rate-limit display and a TUI sample named "over-limit 5h". |
 | `empty.json` | Just `{}` — the fully-empty input that must still produce a (default) line. |
 | `dev_context.json` | Adds `worktree.name`, `pr` (number + `approved` review), and `agent.name`, plus a 5-hour window — the dev-context/`worktree_name` sample. |
@@ -261,7 +262,7 @@ L132-L182](repo://tests/render_golden.rs#L132-L182)).
   numeric field; sibling fields survive the parse
   ([`src/model/input.rs` L355-L361](repo://src/model/input.rs#L355-L361)).
 - **Percentage over 100 is data, not an error.** The parser preserves it and
-  display clamps it.
+  the renderer checks whether it is in range for display.
 - **Values outside numeric range are rejected, not wrapped.** The strict
   `2^64`/`2^63` guards prevent silent truncation of out-of-range integers that
   round upward through f64.

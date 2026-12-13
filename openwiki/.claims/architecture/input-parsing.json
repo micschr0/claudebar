@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:dddbd0c9a6c174f26d31fa4ba24ac10da80a735a464cae44a1d7dc7a23740e2e",
+  "pageVersion": "sha256:5716099b6c23b499bb3cddc576b097937ffaf4ef3a36aec7eccf08e1163b0add",
   "claims": [
     {
       "id": "claim_5d972441787d4ee5aed849c8b1908548",
-      "statement": "Every numeric field in the parsed session JSON is wrapped in Coerce, a forgiving deserializer mirroring jq's `tonumber? // <default>`: a wrong-typed or unparseable value degrades that one field to None instead of aborting the whole parse.",
+      "statement": "Coerce isolates well-formed values of the wrong numeric type; invalid JSON tokens can still make the complete parse fall back to defaults.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L1-L16",
-          "version": "repo-lines-v1:sha256:4105fd1b2e0a7ae625780d169ce5092432ab9a31e4eb8e9f4ab28529b9232e3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMjA1YTNlNmQzYmU5MTE1NzFjYWUyM2Y0OTNkM2RmMGM3MGFiMzQ3NzBlODY5MDA1ZTdiNGMwNjhkOTU4ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMjczYjA3MzgxMjIxMzY4OWU1MmZjZGY2ZTVjMzMzMWY5NjUwODIyNjIzODk1NDEzMTczOGM2Y2IwODdlMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5MDQ3OTc0MjhhMDgxMzEzOWRhNmFmMmQ0MTFkODdjNWZmOWU0MjI3ODk1YjJjMGU0M2EzNGFmOTI3MGM1YzUifQ"
+          "resource": "repo://src/model/input.rs#L214-L218",
+          "version": "repo-lines-v1:sha256:f40176502956409974eede691ecc1b12674db25f7202f63245c498fd9649fe8c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI2OGEwM2E5NzQ5ZTNmZmJmNTZkMjY5MDBmYmYzODcwYjIwNzU5NTYxNzI1YWRmMTM0YmI0Y2VlNTg0YWZjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY0ZmU4Y2YyOGNhNjRkNTlmN2Q3MGRiOThlM2E4ZjM5OGMwYTcwYTVmMzRhYTAzMDFmZDIwODg0OTgxNjAzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE0MTliOGM0Y2JlMTBiMzA0ODdmZGVkMjNjNWY0MDNiMTI2NzgzMjRhYWYyNjk1NGY1ZjkwZWRmN2FiYmZlYyJ9"
+        },
+        {
+          "resource": "repo://src/model/input.rs#L341-L377",
+          "version": "repo-lines-v1:sha256:26d4535b339090b3f44126a18355b8dc5abf5373072bc26f32dd222a1189bf02:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OWYwZGVkZWFiOTE5ODBiYzVlODY2YTUxZGUzYzVhZGU0Y2ZkZjBhYTNlYjQ5NmZmOWE4Y2MzODc0MDE2M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
         }
       ]
     },
@@ -17,7 +21,7 @@
       "statement": "InputData::parse runs serde_json::from_str(s).unwrap_or_default(), so even fully invalid JSON returns InputData::default() and the render path always produces a line.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L147-L153",
+          "resource": "repo://src/model/input.rs#L211-L217",
           "version": "repo-lines-v1:sha256:42531db528c65bd535237aeaf632a6767ba78c12f1d0c6c610ef03114205fdba:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFlYWI2YTQ4MjQyYzZjMTE0MzI3YWY2Y2FhYjliZjU1ZGQ5N2IxNTg4MDg5MWZiNWE3MDQ5Yzc4YzE4ZTk3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRmMThlYmQ0YTBmNDJjZTExMTUxZWMzMjJmN2YxODMyNjk3MzA3NWIxMjQyZDgzZGU2MDgyZWU4ZDc1NDhhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFhMWNjMmRjMGVmNDNkMTU5ZmMzYjZmYWExY2ZkYzFkMGVkN2ZkNjI1YjE0MmMwNTkwYWIyNDA0YjVjYTQyMSJ9"
         }
       ]
@@ -27,7 +31,7 @@
       "statement": "main.rs reads the Claude Code stdout JSON from stdin into a String and calls InputData::parse exactly once before rendering the line via render_line.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L94-L107",
+          "resource": "repo://src/main.rs#L95-L108",
           "version": "repo-lines-v1:sha256:07aa8a4222b57b7e53c64df4f4a7ea9450f6b95053e8277e4eb68c5331e472d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZmVkMjc0YWE2NjQ2MjAzNGZkYWQyYzQ5OWFhNzE5MzNiMDEzNjM4YzNhN2I3MWIwOTk3OTA0YjA4OWJkOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MDljNTgzMmIyOTNlNWZmMzIwNjFkNjg5NzAyYTU5YzYzZGMxZTRhYmFkZmFjNTkwZTIyMzBiODAxMzAyMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMGIwY2Y1ZjJkYzZlZjllMDQ3MTMyZjUxZTY0ZWVlMDg1ZjZkMzUyMTExOGQ4ODg3ZWJkNjJiZThkZGNmNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMTM2Mzk5YzFmOGRhMTRiNmM0MmI2MGNhMGE5OWQ0ZDljOTBiMzc1YmIyZTk5MzNlZjk1OTk2MjdlY2MzMzYifQ"
         }
       ]
@@ -37,8 +41,8 @@
       "statement": "InputData is a flat aggregate of optional subgroups (cwd, context_window, rate_limits, model, effort, pr, worktree, workspace, agent, cost, output_style); every field is #[serde(default)] and independently absent.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L22-L47",
-          "version": "repo-lines-v1:sha256:d4c19aee7bc8294f1d1b7fabf364558128aa712fbc45c751e0077be70544541b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZjI5NzFhYjQwN2UwNzViMmQxYzJhOGViYTUxODFhMDIzMWY4MTk3NGJmMzIzMzI3NTJiNWQzNzM4MDllYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwOWNiNzRlM2UyY2FkNjczOGY1NzBjZGQ1NTIzNGU3MjVkNTNhYjU4MzgzZGMyODI3Zjc0ODFmNWYzZmNjYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMDRiZWZiNGZiYjk3MTBlZWE2OGE0OGZkMzM2ZjU5NmZiYzVjMGFkMTY2ODE2ZTFlYjlhZWQ5NDRlY2RiZjgifQ"
+          "resource": "repo://src/model/input.rs#L23-L48",
+          "version": "repo-lines-v1:sha256:5aeba9ae739b9e0ebf3a95e25236f23639b394d1578680c7679924c3b05f2ec5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZjI5NzFhYjQwN2UwNzViMmQxYzJhOGViYTUxODFhMDIzMWY4MTk3NGJmMzIzMzI3NTJiNWQzNzM4MDllYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMDIxMzRhNGVmOTczMTEwOWM4NGE1NTFkZTRhODJkNDA2ZDA5YzMwMjY3Yzk5ZjE2MmNjMGQyZDE3OGQyOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMDRiZWZiNGZiYjk3MTBlZWE2OGE0OGZkMzM2ZjU5NmZiYzVjMGFkMTY2ODE2ZTFlYjlhZWQ5NDRlY2RiZjgifQ"
         }
       ]
     },
@@ -54,25 +58,29 @@
     },
     {
       "id": "claim_7c96c1d949064a34994ea7480e546a59",
-      "statement": "Coerce's Deserialize visitor routes numbers and numeric strings through FromJsonNumber, treats null and absent as None, and returns None for bools, sequences, and maps so any other JSON type degrades instead of erroring.",
+      "statement": "Coerce reads a serde_json::Value, converts numbers and numeric strings with FromJsonNumber, and treats null, booleans, arrays and objects as absent.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L277-L331",
-          "version": "repo-lines-v1:sha256:16eb907fa29d438fbc902d6c5e261d464e758c28846c606bc4af0eb7350b8ed4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OWYwZGVkZWFiOTE5ODBiYzVlODY2YTUxZGUzYzVhZGU0Y2ZkZjBhYTNlYjQ5NmZmOWE4Y2MzODc0MDE2M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/model/input.rs#L341-L377",
+          "version": "repo-lines-v1:sha256:26d4535b339090b3f44126a18355b8dc5abf5373072bc26f32dd222a1189bf02:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OWYwZGVkZWFiOTE5ODBiYzVlODY2YTUxZGUzYzVhZGU0Y2ZkZjBhYTNlYjQ5NmZmOWE4Y2MzODc0MDE2M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
         }
       ]
     },
     {
       "id": "claim_0edc0500304e4e6583092cb6e21f916f",
-      "statement": "Coerce exposes or_default() returning T::default() when absent or coerced, and get() returning the raw Option<T>; consumers choose per field (context totals with or_default, percentage with get).",
+      "statement": "Coerce exposes or_default and get; the context segment uses get to preserve an available input or output count even if the other count is absent.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L181-L195",
-          "version": "repo-lines-v1:sha256:42b8fb220f37f3f510f80f16bed7272e55391a748fe402ecb274eae231d1f227:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MDNhZjVmYmMxYTMwMjViNjRiMTk1Mzk4M2E0MTFmNTMwZTNjNzM3NjYyNTdjYzZjZWFjMGUwMGUzZDhhNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhYTNjMzMwMWVmYTNmMmI2YzczNDNjMzYzMDU4MGMxZGViMzkwNWE5N2JjODNiNDk4MGM4MmY4MTI3YzMxYTMifQ"
+          "resource": "repo://src/model/input.rs#L246-L260",
+          "version": "repo-lines-v1:sha256:9a84caf1523acc91c1c1ffd788d11e62fb37e40fb4949fdb773b17dc0f3fd838:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MTVmYzViNzE2YzAwMWRjYTQyOGU3OWQ3NDg5Mjg3ZjM0NzM3NDA2Njc3ZjE5ZGI4N2NiYjFkMWM1Y2ViYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1M2FjYTA2ZDE2YzYxNzEzZWJhZmI4ZGIzM2I5ODg1MDI3N2Y3MDI0Nzc2ZmVlNTgzNmY0Mzg1NmY2ZTUyZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2ZjM2NDk1ODY3MmQyMjczMjcwODNkMzk3ZTg2MjEzOWFhZTJjYWYyMzYxMDNjZGY0Y2EzMTAxMDRkZGMxNzIifQ"
         },
         {
-          "resource": "repo://src/segment/context.rs#L29-L53",
-          "version": "repo-lines-v1:sha256:9cde1784051e905df8073259dd7eb7ee81c5db62abeed41c4a898f882a50b8a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NGMyYzdiY2M2ZDVhMzVlYWJhOTFhOTFjYzA3ZTJiMWJhNWViMzAzZjM1ZmZkMzBlYjc1Yzg3NGYyMDM1OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxZDU2NTNhNmExMjcwN2U0Njg0NzhkZGNhMjkwMzkzZGZkMzY5MDkzMjUyODA4MmE5YzYwNTFhZDdmYzZjZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MTJlNzg0YjMxYzNhY2RhZTIxN2M1Y2MwOWM5OTM4YjUzZGUzNDA0NzFjYWZhNjRkMWMwMDMxYjNmZjFhNGUifQ"
+          "resource": "repo://src/segment/context.rs#L24-L65",
+          "version": "repo-lines-v1:sha256:55b7d5a7d820c0803d9dba4d0ed9da933a8836fd58980a0024b07beb3f48b575:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZjA3MDVlYWZkOGE3YTA0YmUxNGI0M2MzNWU1MmJlMjkwNzhhODc0NjhlYmQwMzhmN2E5ZGNhZjkzMzMwZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNzE5Y2I0MGZiNDI2NGUxMGJhNDMzM2MwN2FhMDIzNGU2MzUzM2YwZTUxYTFiOGJlZGIyYTg5OGQ1MTVmN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDRmNDUyMWU2NWFmMDFlYTMwOWQ4OWMxYWM2ODNkNjE5ZWM3ZDVlNTZjZTM1ZDI2YWMxMWFmOGMzZjQyODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
+        },
+        {
+          "resource": "repo://tests/render_golden.rs#L39-L59",
+          "version": "repo-lines-v1:sha256:6d28736e30d0696f2564798b2fd80d90cc5ce36645c9adf13347decdc4b49ded:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2Q0ZGI0OGEzNTBlOGYwYjQ3OTQ0YzQ2ZTNmZmRiYmExMzJkMjI5MGE5MWQ3MDEyYjU2ZWI0NmM4YWI0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMjFmYWYxZDhlMzA5OGI0NTEzZTg3NmJiY2IwMjA2MGVkOTE0OWU2YmU2MzBkNzBiNzM4NDcyODE3MTI1MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZmY2OTE5YjZiY2Y3ODI2MmQ5ODI1YjYzYWQxZTk1NDY1OTBkNDMzMWZhZTgzODVjNDFhYjg2ZDM3ZmRiNmMifQ"
         }
       ]
     },
@@ -81,7 +89,7 @@
       "statement": "FromJsonNumber is implemented only for u64, i64, and f64 and performs range-checked f64-to-integer conversion that rejects values at or above 2^64 / 2^63, because MAX as f64 rounds up to those exact powers of two.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L197-L259",
+          "resource": "repo://src/model/input.rs#L261-L323",
           "version": "repo-lines-v1:sha256:91bec3542a8df1cc1610c3fc0f8412290423c1c1dee898472cbeaca16c33e75a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMjZhZjNlYjQ3MTFkMzJiNzI4NjJhZjEzNjMyNWZjOWU5YmZmYmMzNzU2NjkwZmVhYTJhNDYwNTA5ZjFhYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MTYzMmE1MTM5ZTk0NmM0NjE4MDcxOGMwNjI5YWQxOTE5YjY3ZDJmMzgyZDVkNzZlOWQ1NGM3YTlkZDlkMmYifQ"
         }
       ]
@@ -91,36 +99,40 @@
       "statement": "Unit tests cover the numeric boundaries: out-of-range strings, null, wrong types, negative i64 to u64, rejection at 2^64 and 2^63, and acceptance of the largest f64 strictly below 2^64.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L341-L477",
+          "resource": "repo://src/model/input.rs#L420-L556",
           "version": "repo-lines-v1:sha256:9ec8df63e3f6c0650d8d587764ad4f70d93fd82542c2da8d8e3a23cf6c61585f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5MmI1ZWRmNTk0OWNmZWE2NzgyMmNmNjkxMTMyMzYzZDY4ZDZmMWUxNjlmNWUwZDRmN2MxNGU1ZmExZTZkNGU1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1MjdjZjM0NDk2ODViOWFlYWQyMDg4NzNhZTExNGJjMGU4MWY0M2MzN2Y4NjZmYTA5NDgwZjdhODE5ZmE4Yzg2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIn0"
         }
       ]
     },
     {
       "id": "claim_de28a61a0c6941ecbc1188c0b750c42f",
-      "statement": "used_percentage on ContextWindow and both rate-limit Window types is plain Coerce<f64> with no upper-bound coercion, so percentages can legitimately exceed 100 when over the limit; display logic clamps to 0..=999 only for rendering.",
+      "statement": "Percentages are parsed without a 100 percent cap; the context and rate-limit renderers round and reject values outside 0 through 999.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L49-L76",
-          "version": "repo-lines-v1:sha256:601b20bc167588566e66d5ce58c50d5f70c44b25959f4da15ea39dd06098b0a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MjZjNjUzOGRhOWEzMTg0M2JhNWExMjU2NzMzZThiY2NjMmU5M2U1ODdmMmRkMDdiNDkzYzYxNWYzZWM4YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNGZhN2I0YTQwZTc5ZmZiZDUyY2I1ZmM0ODNjZGQ5OTRiYTljOGFiMjM3NzVmMmRhMDU5NzcwMmU3MTcxMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3OGY3ZTE1NmI4YTY0MWRiZmYyYmUwNWI0ZTY3N2MwODQ2MWJlZjI5OGZmOWNiOGFmMjVlZTc0MDhlNTI2NjYifQ"
+          "resource": "repo://src/model/input.rs#L50-L77",
+          "version": "repo-lines-v1:sha256:4bdd16fc9e3e761ef982fd1bbae90b89bc0dd92e971d9a7b53b7fd2b6a8ac7fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MjZjNjUzOGRhOWEzMTg0M2JhNWExMjU2NzMzZThiY2NjMmU5M2U1ODdmMmRkMDdiNDkzYzYxNWYzZWM4YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNGZhN2I0YTQwZTc5ZmZiZDUyY2I1ZmM0ODNjZGQ5OTRiYTljOGFiMjM3NzVmMmRhMDU5NzcwMmU3MTcxMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3OGY3ZTE1NmI4YTY0MWRiZmYyYmUwNWI0ZTY3N2MwODQ2MWJlZjI5OGZmOWNiOGFmMjVlZTc0MDhlNTI2NjYifQ"
         },
         {
-          "resource": "repo://src/segment/context.rs#L34-L48",
-          "version": "repo-lines-v1:sha256:92334571f709cf9d629959d0f290d34d8e4177478253f83484a6f52fdf84fe69:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhYzhjMDg1Yzg3MGMxYjJkODI2ZDIzMmUwOWY5NWRmMWViOGQxYzRiZjA4MDlkYjg2YWU4YmFmMTgyYThiNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZjMwODEwZjg3NTdiZGU0MTkyYmFhNmQ3OGVkYjkzNWZhYTNlMGYwZTk3NDU0MDFjNzUyNjUwMGJmYmI4MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlYTVmYjY4YjQxODRhMzAyZjFkYzkyNjk5MzhiMDgwZGFiMTZjNDg2OTg5MDI1MzZmMjI3MmE2MTRjMDJkMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3MjM4NTZkNjA4OGM0ZmNkNGVkODZjMjBiZTlhMGVhNzg0MGVlZGJlZWRiYTU4MWFkMWFhYTJiNDYzNTAzOTEifQ"
+          "resource": "repo://src/segment/context.rs#L35-L54",
+          "version": "repo-lines-v1:sha256:c7765d3034fb7ad20b23e5451337fd47d0fec2233c3c216c2b8e6b62085a161d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNjQwMWFkYmJkODNjNzMzMjZjZDA0OTEzOWJmMmYzNTk2OWM2OTdmNDBlMWU3MTlkZTM2YjE5MTA4NDIwODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxYmM3OWQwNTE0YmM1YTNjNzAwNzk1YTYyN2U2NGIyYmJhMTAzMDRhMGRmOWExYzAyODRlMzM1NDc1ZGU3ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhODk2NWI1Nzc1ZWJiOThlZTRkZTJjY2Y1NDE0YjMxNGZjODg2ZDZlZWJkNjk0MmJkYTgyMGQyNWYxNGRhM2QifQ"
+        },
+        {
+          "resource": "repo://src/segment/rate_limits.rs#L37-L46",
+          "version": "repo-lines-v1:sha256:6cc083b41e49bb4b16789cbfa21243b7c64e990c61774911019ea5edf80005bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMWQ5NzMyY2YwZGY1NzQwNWVlODY5NzVhNDJhOTMyYzA1ZmQ3MmZlMDE1YmQ2ZjBmMmI3YTYwOTBlMzg4NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYmZmNzE4Yjg2ZDkwMTYyNDUwODBlMGMxM2VlMTY0MmRlMDQ1ZjI4MTdhMjZiMWRjYzg2ZTMwZDE0NzQ5YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNjU3ZTFmYjg5MTJjZjQ4OGQyNWVjMzJiNjBkOTJiZTgwYjYyNDQyZjI1NWEwMTZiYTE3NDUxYTdlZTdlOGYifQ"
         }
       ]
     },
     {
       "id": "claim_cb947bc6456d492d92784e235909f63d",
-      "statement": "The rate-limit segment clamps percentages into 0..=999, rejecting a leaked epoch timestamp while still allowing over-limit values, and colors the weekly window by crit threshold only when above weekly_show_at.",
+      "statement": "A weekly percentage is shown at or above weekly_show_at if it rounds to a displayable value. The critical color starts at crit.",
       "evidence": [
         {
           "resource": "repo://src/segment/rate_limits.rs#L37-L46",
           "version": "repo-lines-v1:sha256:6cc083b41e49bb4b16789cbfa21243b7c64e990c61774911019ea5edf80005bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMWQ5NzMyY2YwZGY1NzQwNWVlODY5NzVhNDJhOTMyYzA1ZmQ3MmZlMDE1YmQ2ZjBmMmI3YTYwOTBlMzg4NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYmZmNzE4Yjg2ZDkwMTYyNDUwODBlMGMxM2VlMTY0MmRlMDQ1ZjI4MTdhMjZiMWRjYzg2ZTMwZDE0NzQ5YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNjU3ZTFmYjg5MTJjZjQ4OGQyNWVjMzJiNjBkOTJiZTgwYjYyNDQyZjI1NWEwMTZiYTE3NDUxYTdlZTdlOGYifQ"
         },
         {
-          "resource": "repo://src/segment/rate_limits.rs#L62-L93",
-          "version": "repo-lines-v1:sha256:082301b64d2f1cdc73462a7f4cab2abae7a2ca3580ad759f300a3f4309a6f05d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZWM2OGEyNGIzZmFhODU0Zjg4N2IwNjZiNDg3MjIxYjVlOGUyNDBhYTg4MzVjMjhhYjY2OGRhZDc4MWFhZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjYWRmN2MzYTc1MDYzYTFhZDQyNjQ0N2VhMDZlMDI5YTlmNWM0OWZkNWY3YjEyM2Q1MDBkNThjMTJkOTEwMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2M2ZkYjdiZDA4MTMzZGI2YjViZmVhNTgwMmJhNTQxNjJmYzM1MzlhYzcxZGMxYjE3YjllYzIzMjRjZTYyOWIifQ"
+          "resource": "repo://src/segment/rate_limits.rs#L78-L95",
+          "version": "repo-lines-v1:sha256:b5d99971f49b8d3b01da64837c88eeafb4fb9e3fe2366fb7709ddd26b0436e6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNTljZmY4ZjBjNmY5NDg5MzUwODg0OTcwNzMxNWZiMzlmOTFhMmNhZTJjMTkzMWMxYTJjYmY3Y2M3NmUzMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZmYwZDY1MmYxYTZiNDllZDkyZTEyNDAwN2VkZTQ5NTI0ZmE0OTQyZTQ3MDYxMTQwNzQ5ZWE5MTkzZmZjYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyOGM4OTE3YTVlNmUxNzEzZmM5YWU3YmNjMjc0NGI4ODE3OWFmOTZjYmEyOWVlMGQ3NTAzYjJhMGRlMDQ2ZGMifQ"
         }
       ]
     },
@@ -129,7 +141,7 @@
       "statement": "Window.resets_at is parsed through Coerce<i64> and interpreted as Unix epoch seconds, consumed by the reset-countdown logic against the injected now.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L68-L76",
+          "resource": "repo://src/model/input.rs#L69-L77",
           "version": "repo-lines-v1:sha256:1ef9181ecb14add0624100fc0ae3a3879411d34454672964c457751b1cee7b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkyNmM2NTM4ZGE5YTMxODQzYmE1YTEyNTY3MzNlOGJjY2MyZTkzZTU4N2YyZGQwN2I0OTNjNjE1ZjNlYzhhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDBkODNhYzE5NWRiNjIyZmVhNWFkZTFmZjE0M2MyY2NmNzIyNmZhZjQ2Y2UyMjE2NDM3YzQ2MjA0YTE0MjJhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc4ZjdlMTU2YjhhNjQxZGJmZjJiZTA1YjRlNjc3YzA4NDYxYmVmMjk4ZmY5Y2I4YWYyNWVlNzQwOGU1MjY2NiJ9"
         }
       ]
@@ -139,7 +151,7 @@
       "statement": "InputData::worktree_name() tries worktree.name first and falls back to workspace.git_worktree when the primary worktree object is absent; the dev-context segment is its sole consumer.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L155-L166",
+          "resource": "repo://src/model/input.rs#L219-L230",
           "version": "repo-lines-v1:sha256:d6ca06197b9f00197e14e61ad7d58114d74eac04de9142b9e155beef498b046c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZGMxMmQwZWQ3ZDNjYWZhOWZmZmEzYzA4YmMwNGZlN2ZkMzhiNjU3ZTYxMGYxYmI3NDE5ZDQ4ZTk4NTY3MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NDEwYjFjYjU2OGVmMmY1ODFkNWIxODk3ZDZmNmU3NWE1YjM1OGY5ODVmZmVjYmEzODU5ZWFmMzA5MDY1NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkYjZhNGU5MTFlZDYzMTdmNzYyYjQyNTJjYTAyODIzZjk5Zjc4YzE1NjczNjMzY2Q5OTBmNGUzMDYzZTZjZjkifQ"
         },
         {
@@ -150,11 +162,15 @@
     },
     {
       "id": "claim_625134f85027429489a4978f39e805e0",
-      "statement": "The render_golden golden_lines test globs every fixtures/*.json under the default config with a fixed clock and $HOME, asserting deterministic snapshots and proving no raw ESC leaks from host strings.",
+      "statement": "The golden_lines test iterates the JSON fixtures under the default configuration with a fixed clock and home to pin output snapshots.",
       "evidence": [
         {
-          "resource": "repo://tests/render_golden.rs#L1-L36",
-          "version": "repo-lines-v1:sha256:957ea3c73bf607cec79293c31617c0f6164a6cc739c8a0af5b56bcd4e9bbe272:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MGU0ZjM0YjQ0NGQxNDI1Zjk5N2Q2NmNmNzgyMzgzOTllYmJkY2E3ODhmMmMwNGJjZDlkODQyOTY4ZGUzMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZjlmNGE5ZGNiODgzZDY0YTc4NTg5YmY0NTY2N2U4NzUxMDllYjE4YmMwNDUxZDljYjc4N2NiYmY1NjcxZDQifQ"
+          "resource": "repo://tests/render_golden.rs#L14-L38",
+          "version": "repo-lines-v1:sha256:f08b85fb5d8f1eb6abfd4e232dc48aa526d7bcdfb7e697c2d4f532bcb7087720:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2MGVhZGUzZWYwOTE3YTlkMjYzMGQyYmE0MzdlZThhODhkNDE4YzAwMzY0NGY4Y2U5ZWZiZTVkYmJkNmM4ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4ZjdmYTc5ZjkzYzA0YmViOTBmMWI4Yjk5Nzc2MjI0ZTVmY2IyZDAzODcyZjRkNjU3ZTk0Y2JhY2M2N2FlNGMifQ"
+        },
+        {
+          "resource": "repo://tests/render_golden.rs#L77-L83",
+          "version": "repo-lines-v1:sha256:504f1a0e18f6f3e0b8ef782c9465f41a9be07836577aa7cc50babeb889f09c79:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJjZDRkYjQ4YTM1MGU4ZjBiNDc5NDRjNDZlM2ZmZGJiYTEzMmQyMjkwYTkxZDcwMTJiNTZlYjQ2YzhhYjRmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZThmOWY0YTlkY2I4ODNkNjRhNzg1ODliZjQ1NjY3ZTg3NTEwOWViMThiYzA0NTFkOWNiNzg3Y2JiZjU2NzFkNCJ9"
         }
       ]
     },
@@ -163,8 +179,8 @@
       "statement": "The injection.json fixture places ESC/BEL/CR/LF into host-controlled strings, and the injection_no_control_byte_leak test asserts no such byte survives after stripping the renderer's own SGR runs.",
       "evidence": [
         {
-          "resource": "repo://tests/render_golden.rs#L75-L118",
-          "version": "repo-lines-v1:sha256:9909509cc6cedda52cbb2f915f30d46822670849f06ea98a0d37e4c19dba42bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMjM5M2IzNTVhYWZjNzdhZTM5YTY5ZWIxYjBlZWFiZDg4M2EwZDNiYjA3MDE4MmM0NzQ0MmZjYTcyZTMwNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZTU0MTY1YmQyODQ0YzRhNzQ4Yjc0YTAzYjZjM2E4Y2Q0ZDdiODVhMzM3ODRjNDA1ZTUxYjU2Njc3YmFjMzMifQ"
+          "resource": "repo://tests/render_golden.rs#L144-L195",
+          "version": "repo-lines-v1:sha256:aa71019584b90ae14ffa416e3bb2049a40a28c2aaa3f5c77302df131322cbab9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwOWM1NjBlZjhiOTcwNzcyYzRlNmNmOTRjNWVmODkxZTJkY2M2MjBiM2E2MmNmZWZjZjViOWFjNWU4MjI2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNGFmNWRjNGJiZjYyODYzMjc5YTIxNDA5NzQ3MGVjNzg0MjRmZmEzMWEzMDliNjUyMjAxM2E5ZGJiYjU2ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZTU0MTY1YmQyODQ0YzRhNzQ4Yjc0YTAzYjZjM2E4Y2Q0ZDdiODVhMzM3ODRjNDA1ZTUxYjU2Njc3YmFjMzMifQ"
         }
       ]
     },
@@ -173,12 +189,16 @@
       "statement": "typical.json is the well-formed baseline used by golden_matrix's 16-theme x 2-style matrix and by the smoke and setup-preview commands.",
       "evidence": [
         {
-          "resource": "repo://src/main.rs#L486-L497",
-          "version": "repo-lines-v1:sha256:2f666c75fe784be3d5696bc13974387e9bc7d690f717a785bf1fdd6e5378b807:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYzdmMjdkODRiZmIxNzVmNmIwNzIwOGY2YmMwZjU1YTJkNzYxNmUzNjVlZWZjODE1YzlmMWRhYzFkNTc3NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzNjMxNWFkYzFlMzlhMDM1OTcxYzA1YTFhNThkYzYyZjU5MjA0MmIzMmNjZWVjYzYyYjIxMzY5MGY4YTQ3OTYifQ"
+          "resource": "repo://src/main.rs#L350-L363",
+          "version": "repo-lines-v1:sha256:63b490f12fb291c12c50df47d751ff013d90edae59a4a56d6cf072ec05ca5cb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZWRkYzAwMDk0NjJlMGNhM2M5ZjVmNjA4YzZkYWIwZGFmODAzYTRlMzYyZDFjYTRiMDQwNzYxZmIxZTE5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NTk5MGJhNmY5OGJiOTJjZWI1MDVmYzUyNjJhN2Q2YzBjZjQ2YTZkZmM1MzAwNjg2ZDJkMTU4Y2I3OGViMTIifQ"
         },
         {
-          "resource": "repo://tests/render_golden.rs#L59-L73",
-          "version": "repo-lines-v1:sha256:c675304df07103cfa8d7f82d94a9f32f4fa13217796b38402f53a3ce892e85e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZjRhM2UzZDdiYzIxYzEyYzhlMzIxMGQ0YjU2NmU4NTkyY2Y1NzgyNzY4NjZhNjY3NDdmNWM3NTE3MmY5MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiMTBkMjRjZjM1ZTQ4OGI0YjQzOTIwNmZmNjY3M2U4ODljY2VkNDI3ZWE5NjJhYjc1YjM0ZDlmOGJmZjZjZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlZjRiYzNiY2U2N2UwNGI1ZWY5ZGIzNTU2M2Q3YWFkYTczNjJhMTA2MzQ0MDVhYWNhMDcyZmRjNmFlNDlhMTEifQ"
+          "resource": "repo://src/main.rs#L474-L479",
+          "version": "repo-lines-v1:sha256:445a3904da3104634af38c134416e7448bcc1f6a3d71a07a68337ef696d7d29d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRjN2YyN2Q4NGJmYjE3NWY2YjA3MjA4ZjZiYzBmNTVhMmQ3NjE2ZTM2NWVlZmM4MTVjOWYxZGFjMWQ1Nzc1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODM2MzE1YWRjMWUzOWEwMzU5NzFjMDVhMWE1OGRjNjJmNTkyMDQyYjMyY2NlZWNjNjJiMjEzNjkwZjhhNDc5NiJ9"
+        },
+        {
+          "resource": "repo://tests/render_golden.rs#L110-L131",
+          "version": "repo-lines-v1:sha256:e1889fa4cacc7a1356349ee4280559b5ccad43f9708dd246d26d6408ec59721e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0NDQ2ZTMyNWNhMTkzYWY3ODIwMTMzNThmMGUzZDBlNDUwY2RkODIwNWFlNGIyMjA2OGE4MTQyNjE2NTkwMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YmFkZDI4MGZhOTAzNDg1YTM3NTg3MzE1NTU3YzczZDhlMzY1Mjc5NzZkYTFmYWFlMGY3MmM1YjViMjcyNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ODYxZGEyMzhiYTJmYTJiNTU4MzI2N2E5YmE3OTEzZTA2YmNlMDI2OTIxNjQyMDA0YjU0NDEwZmEzYTAyZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhYmM5OWNmMTUzOTgxYTI3ODI1MGM2ZDAzNDAyMjlkZjdjNjQyM2I1NDAwYjljNTg2NTM0ZDBkNGJlYjhmNGQifQ"
         }
       ]
     },
@@ -194,11 +214,19 @@
     },
     {
       "id": "claim_2bb88da077b94c0ab292b7568988c6b2",
-      "statement": "The TUI preview cycles six fixtures (typical, over-limit 5h, no git, no effort, dev context, weekly window) so its preview is byte-identical to what the hook would emit for that input.",
+      "statement": "The TUI cycles representative built-in input samples and uses the same composition as the hook, with writes and background update launches disabled.",
       "evidence": [
         {
-          "resource": "repo://src/tui/sample.rs#L14-L41",
-          "version": "repo-lines-v1:sha256:64aa02c970e436dbaa536bec1cf27ffee2e736c3743e5e524217f025bbe8fbff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZjY3NWQwOTY1ZGI1YzhlZGRkMGUxMzhhZGM3ZTZjZmM5ODNlYTU2YjQ1NDU3YWZlODgyYTRmZDc0MDVlYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxYTg1MGZmNjJmZThlYzNmOWMxNTliNDFjYWU2YTY2MWVjNzEwMzU3NWMxMGFiNmY0YTE3OTZmYWJlY2UwOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzk4ZDZiMGRjNDkyYzUwMTZkZjEwODA1YTNhNTRlYjljMTg0YTVhNjEzN2U3ZjRiZWNmYTBjMjIwNTUwZDAifQ"
+          "resource": "repo://src/render/mod.rs#L63-L106",
+          "version": "repo-lines-v1:sha256:4906837104ef6ed69e9ff6c4c3d43b9b8c5e7028dcf1fd15cb2188578fe6d29a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZTFhOTVlYjFlMjQwNGVhZWEzYWZjZDE1MGJhZTM4YzIxYzU0MjZiNjY1NjQ0MDYxYTNmMjAxMzk4Mzc4MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNTdlYTRjNWE3ZWI1NzQ2ZmQ3MjRlZDhjN2NiNjZhZDkwZmNmMGI4MTNlMzJmZWIyZTRjOGYxOTNmOWFjZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwOGY0MWIzNzBiOGM1YTBlMTZhYjRmZjk5YTEyMmE0MWM1NjQxMTcxNjVkZmM5NmUxYTg1NWRlNmUwNGE4MWYifQ"
+        },
+        {
+          "resource": "repo://src/tui/preview.rs",
+          "version": "repo-file-v1:sha256:00608992f96d6914be83c4481b011d34936ab72c323dd32b119ae1957b2c431f"
+        },
+        {
+          "resource": "repo://src/tui/sample.rs",
+          "version": "repo-file-v1:sha256:64a6a3ce252a6059ac4e1dc7e48e76036a8896ece99fb55bab77092044fa20fe"
         }
       ]
     },
@@ -207,56 +235,56 @@
       "statement": "CostInfo.total_duration_ms is a Coerce<u64> field in src/model/input.rs parsed as the forgivable session wall-clock duration in milliseconds, so a missing or wrong-typed value degrades to None under the same forgiving contract as the other Coerce-backed numbers.",
       "evidence": [
         {
-          "resource": "repo://src/model/input.rs#L135-L137",
+          "resource": "repo://src/model/input.rs#L136-L138",
           "version": "repo-lines-v1:sha256:9da8d12a78a70b5430b814d790ce293eaa9296260840530a688808eb89c1d891:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAzMzU2ZjdjYTVlOWNmNjM1NmRmN2ExYzcyOWVkMjJiMzVjMTk3OTJkMDYxMDdiODAxMjRjMDE5MDczM2E5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE1NWQ3YThlNTZiMWViNzRkODA4OTYzNzk2MGI2MzIyOTlmYWU1ODJlNDE3OGY2ZTAwYTZmOTJiZGIzYjlkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI2OGY0MTc5YmI5YTg4ZTcwM2I2ZjhiNmEyYmY4ZGQwODI5YjBjMWUzZmUwNDVhNmQ4N2U0NTMxMzg5ZjhjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGM3NTM2MTAwZmY0OTgzYTY3NDI5OTU5NmI1MWI5MWY0MDRlM2Q5MmZiMjkzZDJmZGFhNGQxNjk3NzZjYTY2MyJ9"
         }
       ]
     },
     {
       "id": "claim_f3070e4315464a2b870432833f3c43d2",
-      "statement": "The Duration segment reads ctx.input.cost.total_duration_ms.0 and returns false (emits nothing) when the duration is absent or zero, otherwise formatting it as h/m/s (e.g. `⧖ 47m`, `⧖ 1h02m`, `⧖ 42s`).",
+      "statement": "The Duration segment omits absent and zero session durations and formats nonzero durations with the shared duration formatter.",
       "evidence": [
         {
-          "resource": "repo://src/segment/duration.rs#L10-L24",
-          "version": "repo-lines-v1:sha256:af96dbb45deb9ee236df78353273bc8dabbeb9952c6628ff7a6787c673a2f12d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYTI0MTVhMjYxMzE2NWJmZWZhZTZlMTM1NDViMDEyM2YyZjRhZTVkMmQ4NmRmODcxZmU0N2ZjMjFkNzliYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZWUwYTVmMDNhOGQ3NGIzNDVjNmQ5MWFkZDA2YTUwYzJmNzBhOGMyOGRiMTRmNDBkNDA3Nzg5MWNkZmI2MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYmE0M2NhZDkxZDNhMGEzY2MwNzI1ZDU0M2NlMmI1ODE1N2ZmODNmYzQ2ZGYwM2E2ZTdmMTY1MDEwODRiOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwNDYyNGFkYjk0MWU2NmVlYWFiMDQ0ZWE0MDRlMTMxNjU3ZGQ1OWQzMmFjNmJhZjdkZTZjYWQ2MjA0Y2ZhZDEifQ"
+          "resource": "repo://src/sanitize.rs",
+          "version": "repo-file-v1:sha256:89754c09632d7d96255b16afa63a0933a8762b80fc5080e902aef7cdc7185dfb"
         },
         {
-          "resource": "repo://src/segment/duration.rs#L27-L43",
-          "version": "repo-lines-v1:sha256:e46a2b6d5cf19eacc93241c3581bf0e4eec5eb215ab3d14ebed7e0e1fc67ccb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MDJkNmNmNmVlMWIyMjg3ZjZmNDllNTMxZWU2ZTE1M2MxZDA4YzI5ZjEzMjQ5ZWUyYWI3M2JhM2Y0ZTg2NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxYjhmNDJlODBjNTUzY2Y2YjMzNmU5YmIzY2Y4MDI4ZjYwNjkxNjcyMjBmMmU2OTkwYzIyNzdjMTUzZWJjYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MjE2MDRiMzVmYzQwYWYwMGNiYTRlZWEyZmQ1ZTJjM2FmMTg2M2IzOTExODVkN2JmNGJiMDllNzJkMGM4YjMifQ"
+          "resource": "repo://src/segment/duration.rs",
+          "version": "repo-file-v1:sha256:357fbfc782ecd8125576673e9abe7c19def58e33c62f683d2a942acb0d5f63bd"
         }
       ]
     },
     {
       "id": "claim_d278aac9ac744692a4f5cde851841580",
-      "statement": "The render pipeline has a single composition entry point, render_line, shared by the hook and the TUI preview, with no second rendering code path.",
+      "statement": "The live render and preview use different entrypoints into the same compositor; live render alone performs the float write and background update launch.",
       "evidence": [
         {
-          "resource": "repo://src/render/mod.rs#L1-L4",
-          "version": "repo-lines-v1:sha256:dc566641947085dbcb137419c0cc01de78918f575fe88b90fed485f8b517471b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI4MjFkZGQ0ZTI0NzQxMDBkMmVlMTQ5NzgyNGNmZDY3NWQyODg2OTM0MWZhMTIxZjIyN2Q0ZGQxMWE0Mjc4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzYxOGI0NTNlMDZlNTMyODM1MmJjNzE1OTc5NDQyNzA3NDRjNGFjNDAwMzRhOGFkNTg0M2UzZjE4ZmQ3N2JlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY2ZWNlNTFiMTYxZmUxZTVjNjZlYTUzNDBhNjE1ODk3YzFlMzI5YzYyNzdiNDM2MjUxNmRmZTQ1MTYyZTYyMyJ9"
+          "resource": "repo://src/render/mod.rs#L18-L96",
+          "version": "repo-lines-v1:sha256:c48bd9000114adc6624ddf59050928ce2fdecfa9164a46ecdfe1c319c51eaa01:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkODQyNzQwMzE5ZDQxMjIyMDY4M2U4ODliMGU4NGNiNzE1MzdlYzkyMTZjMGJhOTg2YTI4Zjg5NDNiNDc3MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NWIwNTEwZTdmOGU5Zjk4YjhiMjJiMDYxNzk2ZmM4NTIwNzk5YzJmOTNmMzg3Y2ZkY2E5ODI2M2FmM2U4ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMGM0NWRjZTZmYTVkYWY5ZWE3MzFhNWU1NTBmMWRmZWNiYjZkMDRmYTlhY2MyMDBhODZhYWI1ZDc2YTFmODQifQ"
         }
       ]
     },
     {
       "id": "claim_a0c4b2665eaa4bef8f146b33dc301987",
-      "statement": "Host-provided strings (cwd, git branch, model.display_name, effort.level, worktree/PR/agent names) are sanitized at render time through crate::sanitize::strip_control, which removes ESC/BEL/CR/LF to block ANSI/OSC escape injection; SegmentWriter emits text verbatim and requires callers to pre-sanitize.",
+      "statement": "The formatter removes Unicode control characters from host text before SegmentWriter emits it; SegmentWriter does not sanitize text on behalf of its caller.",
       "evidence": [
         {
-          "resource": "repo://src/render/writer.rs#L43-L50",
-          "version": "repo-lines-v1:sha256:a34a40701550484d0c2239a98619c1866db4074b10994e1d21de983ff2604cb9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJmNmUzZTE0ZjFkMjk3OTM4YzEwYjhkOTk5NmRlZWYzMzRkMGU1NGIzOTVlMTMxMWU0YjVlMjRkNjkyYmJiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmRiYThkMDJlMzBjN2Q5OTdjZjg3ZmMxNzk4MTM1NjJjZjMyZjRkMWU5NjUwOTVhNjhhNmViNmZiYjk5NTM4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmIxMWNiNWRhNTQzOWIwNDkzNzJiN2UzMWYxOTJhMTVlNzM3N2ZhZmI4NGY0M2Y4ZjEzYWEzYzg1YTdlMTkyYSJ9"
+          "resource": "repo://src/render/writer.rs#L38-L62",
+          "version": "repo-lines-v1:sha256:4b6aa060d5bdd54beb2ac2aeffed6a93e17298d59ef0d357b53b2bd86a6dccd1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MjRiODA5NDJiOGY5MWRhYTJmZThkMzAzZmZhNDQ0NmExMjRiOWQ1MmJmYzAxMjM1MjczODg4Nzc0MjgyMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMGRkNDBkYzYzMjMzOGFiYjdiMjU4YWQzZTc4NTA0YjllYmFlZWVhZGRmODM0ODEwZDI2NThiNzc4NTg1NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2M2IyMmE5OWU2MDkwNjcyODdiYzg4N2M2Y2UyNTAyMmRhMTIwZWM0MWU4YWRmOWM3MjM2YWQ2YTY2NmNhZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1MWVmZTM2ZjhiZGE0OWUxZGJmNDg3ZTE1MDY4YTUwNjk3MDZlMTkxOWE3NTA2YzgxYWEyYjI3NTg0NmQ3OTgifQ"
         },
         {
-          "resource": "repo://src/sanitize.rs#L4-L12",
-          "version": "repo-lines-v1:sha256:5c355e67f2fcbe7f55e33afd6a40012bf43d59eef35a963a203ee25ce3c5d11e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI4NTg5YWE4MTkyZTdhN2I5ZWRlYjYyYjM3NjE2MTBkZDY3ZGFlYmFlNzAwMjg4YjVlZjExM2UwZjU3YzBiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg1MDkyMThlNGRkODVlOTM2MDBhOTBkZjhhZDJmNWM2ZmIyOTkwMzI3YmUxNzNkMWEzZGQ0Y2Y5MmI4ZmJjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg3OWUxZjE5NjkwNDRjZjQyMTVjY2RmNzZiNjk3MDQ1YjYzZTM1MDE0YTM5MGUzNjY5YmQ4OWE5OGMwMGU4NCJ9"
+          "resource": "repo://src/sanitize.rs#L4-L10",
+          "version": "repo-lines-v1:sha256:db0ca3ea2cb8af03038d57a6d64c38943b980fd326a5636224e1b4a348cc3759:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJkYzRiNTcwMDc0NTliMWVjZDE3ODc4MDExZDEyZmI3ZDQyMmZjMTFmOTQzZDA0NDNmNmZiNjExMjQ0NTc4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg1MDkyMThlNGRkODVlOTM2MDBhOTBkZjhhZDJmNWM2ZmIyOTkwMzI3YmUxNzNkMWEzZGQ0Y2Y5MmI4ZmJjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg3OWUxZjE5NjkwNDRjZjQyMTVjY2RmNzZiNjk3MDQ1YjYzZTM1MDE0YTM5MGUzNjY5YmQ4OWE5OGMwMGU4NCJ9"
         },
         {
-          "resource": "repo://src/segment/model.rs#L26-L41",
-          "version": "repo-lines-v1:sha256:3eabf0da317fa225b5f205b821ee8d8fc674277c15a0648efb5491dc887fd5c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYjNiNTgyOWVhYWRhNDUxNmM3YWM2NWVlOTQ5NDIyODNlNjBlOGY5ODQ4YmI4ODE2Zjc5MGY3MDRlZDYzM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGNiMTY2NjVhNzZhYWM5YjA1ODBlMWE1ZDBhZTdkNWMzMjVlNjlhNGUxNTdlNTU5NTI0Yjg5MWMyOGE2M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZjU4MWFjZjFmODA5OTMxNDUyZjkyOWEyMzZmZWJhNTA4MjdiMWQ3YTA4YTY2MDMyMDFlY2RmOGI1NzQwYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZWI1MjA0M2YzMWZiOGFjYTcxZTVhYzdlZjI1OTc3YmQ3ZTI5ZGVkOGMwY2YyZTJiZmU0NjNhYWI1ZmNjZDMifQ"
+          "resource": "repo://src/segment/model.rs",
+          "version": "repo-file-v1:sha256:8e04183c7b72f7c92d6bbc98f2b9422b780b675abb7e254c10dda1160d95aa57"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-29T00:17:43.706Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-13T18:19:34.701Z"
   }
 }

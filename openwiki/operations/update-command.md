@@ -1,14 +1,12 @@
 ---
-type: concept
-title: "Update command and release channels"
-description: "The manual `claudebar update` command: how it compares the installed CalVer version against the GitHub releases API in a channel-aware way, its documented exit codes, and the daily background refresh cache that keeps the update-notice segment's render path offline."
-tags: [update, releases, channels, calver, semver, exit-codes, curl, github-api, cache, update-notice]
+type: workflow-doc
+title: Version check and release channels
+description: How claudebar checks for and offers updates — the manual, offline-friendly `update` command that never runs on the render hot path, the channel-aware CalVer comparison behind the stable/beta split, and how the cached update badge feeds rendering.
+tags: [update, release-channel, calver, version-comparison, caching, update-notice, install]
 verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-29T00:17:43.706Z
+  - by: openwiki/0.9.0
+    at: 2026-12-13T18:04:31.708Z
 sources:
-  - id: openwiki-source-c38906bbfa9e9c69417b11b5
-    resource: repo://src/cli.rs
   - id: openwiki-source-b55a21a31ede1b56cd31a6a6
     resource: repo://src/main.rs
   - id: openwiki-source-1d33473d874a4090bb6026e0
@@ -17,218 +15,182 @@ sources:
     resource: repo://src/segment/update_notice.rs
   - id: openwiki-source-0ecba5538b5fd9860f10332f
     resource: repo://src/update.rs
-generated: {by: "openwiki/0.4.0", at: "2026-08-29T00:17:43.706Z"}
+  - id: openwiki-source-794a8a61d981f5bedfb57b2d
+    resource: repo://tests/cli_main_dispatch.rs
+generated: { by: "opencode", at: "2026-12-13T18:04:31.708Z" }
 ---
 
-# Update command and release channels
+# Version check and release channels
 
-claudebar ships a manual, user-triggered update check (`claudebar update`) rather
-than any implicit network activity during normal rendering. The command is
-implemented in `src/update.rs` (version model + release fetch + comparison +
-cache) with the CLI wiring and exit-code handling in `src/main.rs`, and its
-subcommand declaration in `src/cli.rs`.
+claudebar's update story is built around one invariant: **the render hot path
+never touches the network.** Checking for a newer release is an explicit,
+manual `claudebar update` command with documented exit codes; a separate,
+rate-limited background check keeps a small cache so the status line can draw a
+badge without ever doing I/O on the hot path itself. Release *channels* are
+mapped onto the same version-comparison machinery: prereleases (CalVer
+`...-beta.N`) ship on a separate beta channel, so stable installs never drift
+onto a prerelease by accident.
 
-## Design intent: the render hot path stays offline
+## Design contract: updates are off the hot path
 
-Updating is a **deliberate design choice**: the render hot path never touches the
-network, and the statusline hook stays offline and fast. `claudebar update` is an
-explicit command with its own exit codes so a script or a user can find out
-whether a newer release exists and how to install it. The CLI subcommand
-documentation repeats this — it is "a manual, offline-friendly check" that never
-runs during normal rendering.
+The pipeline is `src/update.rs` (fetch/compare/cache), the `UpdateNotice`
+segment (`src/segment/update_notice.rs`) that draws the badge, and the
+`update` subcommand wired up in `src/main.rs` / `src/cli.rs`. The render path
+consults the cache and, at most, spawns a detached background refresh — it never
+performs a synchronous network call.
 
-The same principle governs the `update-notice` segment: the render path may read
-a cached result, but it never performs a network call itself — a detached child
-process does that in the background, at most once a day (see below).
+```mermaid
+flowchart LR
+    subgraph manual["User/script"]
+        U["claudebar update [--check] [--channel beta]"]
+    end
+    subgraph hot["Render hot path (render_line)"]
+        RC["read_cache (one file read)"]
+        BGD["refresh_in_background (spawns detached child when due)"]
+        BADGE["UpdateNotice segment — pure formatter over ctx.update"]
+    end
+    subgraph network["Network (never on hot path)"]
+        GHA["curl → GitHub releases API"]
+    end
+    subgraph cache["update-check.json (beside config)"]
+        C["checked_at + latest"]
+    end
 
-## Version source and channel model
+    U -->|fetch_latest_with_stable_status| GHA
+    GHA -->|write_cache| C
+    hot --> RC
+    RC --> BGD
+    BGD -->|"claudebar update --check (detached)"| U
+    C --> RC
+    BADGE -.->|"shows nothing when ctx.update is None"| hot
 
-The version source is the **GitHub releases API** (`releases?per_page=30`) — the
-same channel that `install.sh` and the Homebrew tap publish to. Since claudebar
-ships prereleases (CalVer `...-beta.N`) on a separate channel, the comparison is
-**channel-aware**:
+    style network fill:#fdd,stroke:#b00
+    style hot fill:#dfd,stroke:#070
+```
 
-- By default (`stable`), it compares against the newest **stable** release (the
-  default install path).
-- Prereleases are only offered when the user opts in with `--channel beta`.
+`render_line` is the only entrypoint that feeds the badge on a live render
+(`render_sample`, used for previews, deliberately skips both the cache read and
+any refresh). In `src/render/mod.rs`, `render_configured` reads the cache once
+when `live` is true, calls `refresh_in_background`, and computes a "newer than
+installed" value that becomes `RenderCtx.update`. The `UpdateNotice` segment is
+a pure formatter over `ctx.update`: it emits `↑ <version>` when a strictly
+newer release is cached and **shows nothing when `ctx.update` is `None`**.
 
-The command takes two flags:
+## The `update` command and exit codes
 
-- `--check` — never exits `2` for "update available"; always exits `0` on success,
-  so it is safe inside `set -e` shells and `&&` chains. The result is still printed
-  on stdout.
-- `--channel` — a `clap` value enum defaulting to `stable` (`Channel::Stable` /
-  `Channel::Beta`), displayed as `"stable"` / `"beta"`.
-
-## Exit codes
-
-The documented, script-usable convention:
+`claudebar update` (`src/main.rs::run_update`) parses the installed version
+from `env!("CARGO_PKG_VERSION")`, fetches the latest release for the requested
+channel, updates the cache, and reports the outcome. Exit codes are a documented
+convention useful in scripts:
 
 - `0` — up to date (or, with `--check`, the check succeeded)
 - `1` — could not check (network / parse error)
 - `2` — an update is available (only without `--check`)
 
-When a check fails, `fetch_latest` surfaces a message and `run_update` prints a
-hint ("ensure `curl` is installed and you are online") plus a usage link, then
-returns `ExitCode::FAILURE` (1). When an update is available and `--check` is not
-set, it returns `ExitCode::from(2)`; the `--check` path always returns success.
+`--check` removes only the "update available" signal from the exit status: it
+never exits `2` and returns `0` on success, while still printing the result to
+stdout. It does **not** mask a failed check — a network or parse error still
+exits `1`, so an unguarded `--check` call in a `set -e` script or an `&&` chain
+still aborts there. When the fetch fails, `run_update` stamps a failed attempt
+(with the previously known version preserved so the badge doesn't blank on
+offline machines) and prints usage docs pointing at the "checking for updates"
+section of the README.
 
-## Control flow
+## Release channels
 
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: a semicolon inside a label breaks rendering; rephrase the label. -->
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: an unescaped angle bracket inside a label breaks rendering; rephrase the label. -->
-```text
-flowchart TD
-    A["run_update check channel"] --> B["parse CARGO_PKG_VERSION"]
-    B --> C{"installed parses?"}
-    C -- no --> D["error unknown installed version, exit 1"]
-    C -- yes --> E["fetch_latest via curl"]
-    E --> F{"fetch parse ok?"}
-    F -- no --> G["print hint plus usage link, exit 1"]
-    F -- yes --> H["recommend installed latest channel"]
-    H --> I{"current >= target?"}
-    I -- yes --> J["print up-to-date, exit 0"]
-    I -- no --> K["print update available version"]
-    K --> L{"check set?"}
-    L -- yes --> M["exit 0"]
-    L -- no --> N["exit 2"]
-```
+`install.sh` and the Homebrew tap publish to two channels:
 
-Caption: the `claudebar update` decision flow — parse the installed version,
-fetch/parse releases, compare channel-aware, and map the outcome to an exit code.
+- **stable** — the default install path; the latest *stable* GitHub release.
+- **beta** — prereleases (`...-beta.N`), opted into via `CLAUDEBAR_CHANNEL=beta`
+  or `--channel beta`.
 
-## Fetching and parsing releases
+The channel drives both which releases are *offered* and which `Version` is
+compared against the installed binary:
 
-`fetch_latest` shells out to `curl` (the same tool `install.sh` relies on) rather
-than pulling in an HTTP dependency — acceptable because the render hot path never
-calls this code. It runs:
+- `Channel::Stable` compares against the newest **stable** release (a prerelease
+  that happens to be newest is never offered; if no stable release can be
+  determined, the recommendation is `Unavailable`).
+- `Channel::Beta` compares against `Latest.overall`, the newest release among
+  the recent releases and the latest stable.
 
-```text
-curl --fail --silent --show-error --location --max-time 15 \
-  https://api.github.com/repos/micschr0/claudebar/releases?per_page=30
-```
+The Homebrew split mirrors this: `ci-and-release` publishes beta tags to a
+separate `claudebar-beta` formula so `brew upgrade` on the stable formula never
+pulls a prerelease. The split is fail-open in CI.
 
-Failure semantics:
+## Version ordering
 
-- If `curl` cannot be spawned, exits non-zero, or times out, it returns
-  `UpdateError::Network`.
-- If the body is not a JSON list of releases, or contains no parseable CalVer tag,
-  it returns `UpdateError::Parse`.
+`update::Version` parses CalVer tags `YYYY.M.D` with an optional `-prerelease`
+suffix, e.g. `2026.8.15` or `2026.8.15-beta.1`. Ordering is semver-style:
 
-Each release entry only needs its `tag_name`. All parseable tags are collected
-into `Version`s, then `Latest` is derived:
+- `major.minor.patch` compared numerically;
+- within the same `major.minor.patch`, a **release beats any prerelease**;
+- prereleases compare field-by-field (`cmp_prerelease` handles the single
+  `-beta.<u32>` shape, so `beta.2` > `beta.1`; a missing suffix always sorts
+  higher).
 
-- `overall` — the newest release across all channels (stable and prerelease).
-- `stable` — the newest stable (non-prerelease) release, if any.
+`Version::parse` returns `None` for anything that isn't `N.N.N` with an optional
+prerelease suffix — three numeric components, no more. `is_prerelease` derives
+from the `-...` suffix.
 
-## CalVer version model and semver ordering
+## Fetching: curl, no HTTP dependency
 
-Versions are CalVer with an optional `-beta.N` prerelease suffix, e.g.
-`2026.8.15` or `2026.8.15-beta.1`. `Version::parse` accepts exactly `N.N.N` with
-an optional `-prerelease` suffix; anything with more than three numeric
-components, or garbage, parses to `None` (so `2026.8` and `a.b.c` fail).
+`fetch_latest_with_stable_status` shells out to `curl` (the same tool
+`install.sh` relies on) rather than pulling in an HTTP crate. `fetch_url` runs
+`curl --fail --silent --show-error --location --max-time 15 <url>` and enforces
+a 1 MiB body cap (`MAX_BODY_BYTES`): an oversized body is killed and rejected as
+a `Network` error. The stable channel queries `/releases/latest`; the beta
+channel queries `/releases?per_page=30` and, in parallel with the stable fetch,
+selects the newest release. Errors are `UpdateError::Network` (curl unavailable,
+non-zero exit, unreachable registry, oversized body) or `UpdateError::Parse`
+(malformed JSON, or no usable release for the channel). The stable endpoint is
+authoritative only when it succeeds; when it fails, the beta path falls back to
+the newest non-prerelease among the recent releases.
 
-Ordering follows **semver semantics**:
+## Caching and the background refresh
 
-- `major`, then `minor`, then `patch` are compared numerically.
-- Within the same `major.minor.patch`, a release beats any prerelease.
-- Prereleases compare field-by-field via their `beta.N` numeric level
-  (`beta.1` < `beta.2`).
+The cache is `update-check.json` beside the config file (resolved via
+`Config::default_path`, keeping XDG resolution in one place), with `checked_at`
+(epoch seconds) and `latest` (an optional stable `Version`). Writes are
+best-effort via the float readout's atomic writer — a torn read reads as "no
+cache", which simply spawns a redundant check later. Missing, unreadable, or
+malformed cache degrades to `None`, the same silently-degrade contract as
+`InputData::parse`.
 
-The prerelease comparator is deliberately simple: it only handles the
-`-beta.<u32>` shape claudebar uses. A release always sorts higher than a
-prerelease of the same version; a newer minor beats an older minor even when the
-older minor carries a beta (e.g. `2026.8.15-beta.1` > `2026.7.21`).
+`refresh_in_background` decides whether a check is due: no cache at all, or one
+older than `REFRESH_INTERVAL` (86 400 s = one day). When due, it:
 
-## Channel-aware recommendation
+1. resolves the current executable,
+2. re-stamps `checked_at` (preserving the known `latest`) before spawning, so
+   later renders back off. This is not a mutual-exclusion lock across
+   concurrent renders. An unwritable cache path means
+   nothing is spawned, since there would be no way to rate-limit,
+3. spawns a detached `claudebar update --check` with stdin/stdout/stderr
+   redirected to null.
 
-`recommend(current, latest, channel)` decides the outcome:
+The caller never waits on the child and never sees its output — the render
+returns immediately, and the cache is updated whenever the child finishes. A
+failed check still stamps the attempt so an offline machine retries daily rather
+than on every render.
 
-- On `Stable`, the target is `latest.stable`, falling back to `latest.overall` if
-  no stable release exists yet.
-- On `Beta`, the target is `latest.overall`.
+## The UpdateNotice segment
 
-If `current >= target`, the result is `UpToDate`; otherwise `Update` carries the
-target `version`, an `is_beta` flag, and the newest stable release as context.
+`UpdateNotice` renders `↑ <version>` in the theme's "ahead" color. It always
+uses `ctx.style.glyphs.ahead` as the marker even in icon-less styles (plain,
+ascii, minimal), so the badge never becomes a naked version number with nothing
+marking it as an update. It is composed last in the fixed layout (and filtered to
+the end in `render_fixed`), so it appears at the trailing edge of the line. The
+float readout omits the update badge entirely.
 
-Key behavioral tests pin this down:
+## Invariants and failure semantics
 
-- A Stable-channel user installed at the newest stable is told they are up to
-  date even when a newer prerelease exists.
-- A real newer stable release is still offered on the Stable channel.
-- The Stable channel falls back to the newest overall release when no stable
-  release exists.
-- On the Beta channel, an installed prerelease at the newest release is up to
-  date.
-
-## Output
-
-`run_update` prints the installed version and channel, then either "You are on
-the latest {channel} release." or "Update available: {version} (stable|prerelease)",
-plus the latest stable release as context and an installation link. For a
-prerelease it adds a note that staying on the stable channel avoids prereleases.
-The recommended install target is the GitHub installation page.
-
-## Background refresh: the update-notice cache
-
-So the statusline can show "a newer release exists" without ever blocking on the
-network, `claudebar update` writes a small JSON cache that the `update-notice`
-segment later reads. The cache lives at `update-check.json` beside the config
-file (so XDG resolution stays in one place) and is written atomically through the
-float readout's `write_atomic`; a torn read degrades to "no cache".
-
-`run_update` maintains the cache on both outcomes:
-
-- On success, the cache records `latest.stable` — **always the newest stable
-  release, independent of the channel this invocation reported on**. Caching
-  `overall` here would badge stable-channel users toward a prerelease; when no
-  stable release exists at all, nothing is recorded.
-- On a failed fetch, `run_update` still stamps the cache with the current time
-  and the already-cached newest version (`write_cache` with the known version).
-  That backoff means a background refresh retries a day later rather than on
-  every render — and dropping the cached version would blank the badge on every
-  machine that happens to be offline when the daily refresh fires.
-
-```mermaid
-flowchart TD
-    A["render_line"] --> B{"update-notice enabled?"}
-    B -- no --> C["no cache read, no network"]
-    B -- yes --> D["read cache"]
-    D --> E{"refresh due?"}
-    E -- no --> F["draw badge from cache, return"]
-    E -- yes --> G["stamp cache with known version"]
-    G --> H["spawn detached update --check"]
-    H --> I["return immediately, never blocks"]
-```
-
-Caption: how the `update-notice` segment stays offline — the render reads the
-cache and, when a daily refresh is due, spawns a detached child to do the network
-check, then returns without waiting.
-
-`render_line` drives this: when the `update-notice` segment is enabled it reads
-the cache once, calls `update::refresh_in_background`, and renders from the value
-it already has — a single cache read feeds both jobs, so the badge stays current
-without the render ever blocking on the network.
-
-`refresh_in_background` is the gate:
-
-- A check is due only when there is no cache, or the cache is older than a day
-  (`REFRESH_INTERVAL` = 86400 s). A stamp in the future yields a negative age
-  that never exceeds the interval, so clock skew suppresses checks until wall
-  time catches up.
-- Before spawning, it **claims the rate-limit slot** by re-stamping the cache
-  (keeping the already-known version), so the badge survives the claim and a
-  15-second `curl` doesn't let every later render spawn its own check. The child
-  is the current binary invoked as `update --check`, with stdin/stdout/stderr
-  nulled, and the caller never waits on it or sees its output.
-- If there is no usable cache path, or the cache cannot be written, nothing is
-  spawned at all — without a writable cache there is no way to rate-limit, so a
-  daily check is safer than a per-render one.
-
-The `update-notice` segment itself is a pure formatter: it shows `↑ {version}`
-when the cached newest release is strictly newer than the running binary, and
-renders nothing when `ctx.update` is `None`, so it does no I/O of its own.
-
-Because it is the one segment that spawns a daily network check, `update-notice`
-is **opt-in**: the `sync` command reports it instead of enabling it, keeping a
-network-touching segment out of anyone's config unless they explicitly ask.
+- The render hot path performs **no network I/O**; at most it spawns a detached
+  child and reads a small cache file.
+- Version fetch/compare/cache and the badge formatter are cleanly separated; the
+  segment is a pure function of `ctx.update`.
+- All cache I/O is best-effort and never breaks the render; failures either
+  degrade to `None` or are silently swallowed.
+- A stable-channel user is never told to install a prerelease; beta is strictly
+  opt-in.
+- The beta comparison falls back gracefully when the stable endpoint is down,
+  and a failed daily check preserves the last known version so the badge survives
+  an offline refresh.

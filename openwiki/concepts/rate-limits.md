@@ -4,13 +4,15 @@ title: "Rate limits: windows, thresholds, and cross-session sync"
 description: "How the rate-limits segment renders Claude Code's 5-hour and 7-day usage windows — percentage rounding and color thresholds, weekly-show gating, reset countdowns — and how limit_sync shares a high-water mark across sessions on a host."
 tags: [rate-limits, segment, thresholds, sync, cache, statusline]
 verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-29T00:17:43.706Z
+  - by: openwiki/0.9.0
+    at: 2026-12-13T18:04:31.708Z
 sources:
   - id: openwiki-source-c5edfb46b7c4acb766451a37
     resource: repo://src/model/config.rs
   - id: openwiki-source-5d4fb36fe9d34b6bc366e220
     resource: repo://src/model/input.rs
+  - id: openwiki-source-514af1f9d4353b80cbbf634c
+    resource: repo://src/paths.rs
   - id: openwiki-source-d977bd28254dbfcf5d7fe3bb
     resource: repo://src/render/writer.rs
   - id: openwiki-source-3a6ff89030cacfe8ee730edf
@@ -19,7 +21,7 @@ sources:
     resource: repo://src/segment/limit_sync.rs
   - id: openwiki-source-d4594996ae77710bcd28b71f
     resource: repo://src/segment/rate_limits.rs
-generated: {by: "openwiki/0.4.0", at: "2026-08-26T22:48:34.063Z"}
+generated: { by: "opencode", at: "2026-12-13T18:04:31.708Z" }
 ---
 
 # Rate limits: windows, thresholds, and cross-session sync
@@ -80,6 +82,7 @@ The bar color follows the `warn` / `crit` thresholds in `Thresholds`
 The weekly window is only surfaced once its rounded percentage is at or above
 `th.weekly_show_at` (default `75`, `src/model/config.rs`). Below that threshold
 the weekly gauge renders nothing, so the segment shows only the 5-hour window.
+A valid future 5-hour reset can appear without a percentage.
 
 ### Reset countdown
 
@@ -114,21 +117,12 @@ The store lives under the cache dir resolved by `cache_dir()`:
 `$XDG_CACHE_HOME/claudebar`, falling back to `~/.cache/claudebar`. Returns
 `None` when neither override nor `$HOME` is set — callers then no-op.
 
-Per window there is a directory `limit-5h.d` / `limit-7d.d` (via `window_dir`).
-Each record is itself a directory (atomic `mkdir`) named
-`<reset:%010d>_<pct:%07.3f>` (`entry_name`). The fixed-width fields make lexical
-sort match `(reset, pct)` ordering, so the last entry is the highest reset then
-the highest pct for that reset. `mkdir` is atomic: concurrent records from
-different sessions create distinct names and identical values are idempotent.
-`parse_entry` reads names back defensively, returning `None` for anything not
-shaped like one of the module's own entries.
-
-### Reading and GC
-
-`latest()` lists the window dir, takes the highest `(reset, pct)` entry, and
-`rmdir`s the rest — keeping the store to a single entry per window so the file
-count stays bounded across sessions and renders. Read and GC errors are
-swallowed: a missing dir yields `None` and a failed `rmdir` is ignored.
+`limit-5h` and `limit-7d` each hold one tab-separated `reset<TAB>pct`
+line. A write compares `(reset, pct)` with the stored pair and replaces it only
+when the incoming pair is higher. The atomic rename prevents torn reads; the
+read-modify-write is not locked, so concurrent writes can temporarily lose a
+higher mark until a later render records it again. Malformed or unreadable
+files are ignored. Sample rendering bypasses both reads and writes for sync.
 
 ### Plausibility guards
 
@@ -172,5 +166,4 @@ is best-effort and never breaks rendering.
   another session's shared 80% high-water mark).
 - `src/segment/limit_sync.rs::tests`: record→read round-trip, keeps highest pct for
   a window, empty store returns `None`, far-future resets rejected (both windows),
-  GC leaves exactly one entry, identical records collapse to one via `mkdir`
-  idempotency, and fixed-width entry names round-trip through `parse_entry`.
+  and storage remains one file per window, even for repeated records.
