@@ -36,7 +36,17 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           if [ -z "${OPENROUTER_API_KEY}" ]; then
-            echo "OPENROUTER_API_KEY is not set - skipping the OpenWiki update." >> "${GITHUB_STEP_SUMMARY}"
+            # A green run that silently does nothing is how the wiki went stale for
+            # months: leave the run green (no key is a valid state) but make the skip
+            # an annotation on the run itself and a line in the job summary.
+            echo "::warning title=OpenWiki update skipped::OPENROUTER_API_KEY is not set, so openwiki/ was not refreshed."
+            {
+              echo "### OpenWiki update skipped"
+              echo
+              echo "The scheduled wiki refresh did not run: OPENROUTER_API_KEY is not configured."
+              echo "Add the repository secret to re-enable it. Until then openwiki/ only reflects the last run that had a key."
+              echo "The run stays green because a fork or a fresh clone has no key either."
+            } >> "${GITHUB_STEP_SUMMARY}"
             echo "enabled=false" >> "${GITHUB_OUTPUT}"
           else
             echo "enabled=true" >> "${GITHUB_OUTPUT}"
