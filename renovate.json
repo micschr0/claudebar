@@ -9,6 +9,17 @@
   },
   "platformAutomerge": true,
   "timezone": "Europe/Berlin",
+  "customManagers": [
+    {
+      "description": "npm pins in the OpenWiki update workflow's `npm install --global` line; Renovate's built-in managers do not read workflow run: lines",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/openwiki-update\\.yml$/"],
+      "matchStrings": [
+        "\\b(?<depName>openwiki|mermaid|jsdom)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\\b"
+      ],
+      "datasourceTemplate": "npm"
+    }
+  ],
   "cargo": {
     "rangeStrategy": "update-lockfile"
   },
@@ -52,6 +63,12 @@
       "groupName": "github-actions",
       "minimumReleaseAge": "3 days",
       "automerge": false
+    },
+    {
+      "description": "Keep jsdom inside openwiki's optional peer range (^29.1.1 || ^30.0.0 in openwiki 0.9.0); widen this together with openwiki",
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["jsdom"],
+      "allowedVersions": "<31"
     },
     {
       "description": "Major updates require manual review",
