@@ -166,7 +166,9 @@ jobs:
   build-matrix:
     name: build (${{ matrix.target }})
     needs: paths
-    if: ${{ !cancelled() && (needs.paths.result != 'success' || needs.paths.outputs.docs_only != 'true') }}
+    # Runs for docs-only PRs too: the four build contexts are required checks,
+    # so the matrix must start and report success even when there is no build work.
+    if: ${{ !cancelled() }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -181,25 +183,31 @@ jobs:
             target: aarch64-apple-darwin
           - os: macos-15-intel
             target: x86_64-apple-darwin
+    env:
+      BUILD_NEEDED: ${{ needs.paths.result != 'success' || needs.paths.outputs.docs_only != 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.BUILD_NEEDED == 'true'
         with:
           persist-credentials: false
       - name: Install Rust toolchain
+        if: env.BUILD_NEEDED == 'true'
         uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
           # Mirrors rust-toolchain.toml; the notices check needs this exact std.
           toolchain: "1.100.1"
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: env.BUILD_NEEDED == 'true'
         with:
           key: ${{ matrix.target }}
       - name: Check release profile
+        if: env.BUILD_NEEDED == 'true'
         env:
           TARGET: ${{ matrix.target }}
         run: cargo check --release --locked --target $TARGET
       - name: Test settings backup ACL inheritance on APFS
-        if: matrix.target == 'aarch64-apple-darwin'
+        if: matrix.target == 'aarch64-apple-darwin' && env.BUILD_NEEDED == 'true'
         shell: bash
         run: |
           set -euo pipefail
