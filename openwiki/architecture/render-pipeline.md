@@ -45,7 +45,7 @@ sources:
     resource: repo://src/update.rs
   - id: openwiki-source-d6e43e19ed4d1ddc97fba7dc
     resource: repo://tests/render_golden.rs
-generated: { by: "opencode", at: "2026-12-13T18:04:31.708Z" }
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # Render pipeline (hot path)
@@ -64,7 +64,7 @@ wrapping, width) live.
 know their neighbors, never emit a separator, and never embed a raw color; the
 composer owns ordering, separators, layout, and width. The TUI configurator
 builds on the same composition (`render_sample`/`render_with`), so a live
-preview cannot diverge from what the hook emits ([`src/render/mod.rs`](repo://src/render/mod.rs#L1-L14)).
+preview cannot diverge from what the hook emits ([`src/render/mod.rs`](../../src/render/mod.rs#L1-L14)).
 
 ### render_line vs render_sample vs render_with
 
@@ -83,7 +83,7 @@ whether live side effects run:
 Both `render_line` and `render_sample` funnel through `render_configured`,
 which resolves the theme/style, reads `$HOME` and the timezone offset, and — in
 live mode only — reads the update cache, kicks off a background refresh, and
-emits the float ([`src/render/mod.rs`](repo://src/render/mod.rs#L17-L67)).
+emits the float ([`src/render/mod.rs`](../../src/render/mod.rs#L17-L67)).
 `render_with` skips all of that and calls `render_resolved` directly.
 
 ### RenderCtx: injecting determinism
@@ -94,19 +94,19 @@ resolved theme and style, thresholds, `now` (epoch seconds, injected), `$HOME`
 version. **`now`, `home`, and `tz_offset` are injected, never read from the
 environment inside a segment**, so rendering is deterministic and testable —
 segments can't depend on ambient clock/`$HOME` state that would change between
-the live hook and the TUI preview ([`src/segment/mod.rs`](repo://src/segment/mod.rs#L20-L47)).
+the live hook and the TUI preview ([`src/segment/mod.rs`](../../src/segment/mod.rs#L20-L47)).
 
 ## Entry: from stdin to one line
 
 The hook binary reads all of stdin, parses it, resolves config, and prints one
 line. `run_render` reads stdin to a string, calls `InputData::parse`, resolves
 config (applying `--theme`/`--style`/`--segments` overrides), computes `now`
-from the system clock, and prints `render_line` output ([`src/main.rs`](repo://src/main.rs#L93-L110)).
+from the system clock, and prints `render_line` output ([`src/main.rs`](../../src/main.rs#L93-L110)).
 
 `resolve_config` loads the user TOML (or defaults), warns on stderr when the
 config file exists but is malformed, and applies theme/style/segment overrides;
 unknown theme/style names fall back to `tokyo-night`/`powerline` with a warning,
-and unknown segment names are dropped with a warning ([`src/main.rs`](repo://src/main.rs#L25-L68)).
+and unknown segment names are dropped with a warning ([`src/main.rs`](../../src/main.rs#L25-L68)).
 
 ### Infallible input parsing
 
@@ -116,7 +116,7 @@ Every numeric field is wrapped in `Coerce`, a forgiving deserializer that
 degrades *that one field* to `None` when the JSON value is wrong-typed or
 unparseable, mirroring jq's `tonumber? // <default>`. A malformed *token* (e.g.
 `1e400`) is still a hard serde error and falls back to empty input; only
-well-formed-but-wrong-typed values degrade per-field ([`src/model/input.rs`](repo://src/model/input.rs#L1-L18), [`src/model/input.rs`](repo://src/model/input.rs#L224-L233)).
+well-formed-but-wrong-typed values degrade per-field ([`src/model/input.rs`](../../src/model/input.rs#L1-L18), [`src/model/input.rs`](../../src/model/input.rs#L224-L233)).
 
 ```mermaid
 sequenceDiagram
@@ -156,19 +156,19 @@ Both iterate the configured segment list with `UpdateNotice` appended
 automatically at the end (and filtered out if the user configured it, so a
 legacy entry never duplicates the automatic notice). Each segment renders into
 its own `SegmentWriter`; a segment that emits nothing is dropped and never costs
-a line or a separator ([`src/render/mod.rs`](repo://src/render/mod.rs#L115-L211)).
+a line or a separator ([`src/render/mod.rs`](../../src/render/mod.rs#L115-L211)).
 
 `render_segment` has a special `live` branch: `Burn` and `RateLimits` render in
 "mode" mode so that a sample/`render_with` call skips their recording side
 effects while still rendering, while every other kind goes through
-`kind.as_segment().render(...)` ([`src/render/mod.rs`](repo://src/render/mod.rs#L108-L114)).
+`kind.as_segment().render(...)` ([`src/render/mod.rs`](../../src/render/mod.rs#L108-L114)).
 
 ### The separator rule
 
 A separator is inserted **only between two adjacent segments that both emitted
 something** — an empty/absent segment takes its separator with it. The separator
 is `" " + glyph (painted in theme.separator) + " "` for non-empty styles, and a
-single space for the lean style's empty glyph ([`src/render/mod.rs`](repo://src/render/mod.rs#L277-L294)). In the auto
+single space for the lean style's empty glyph ([`src/render/mod.rs`](../../src/render/mod.rs#L277-L294)). In the auto
 layout the width math accounts for a separator only when a segment is *not*
 first on a line, so a wrapped line never leads with a stray separator.
 
@@ -178,7 +178,7 @@ first on a line, so a wrapped line never leads with a stray separator.
 Centralizing emission means **a segment never embeds a raw ANSI code, never
 hardcodes a theme color, and never decides whether icons render** — it calls
 these methods and the active theme × style does the rest
-([`src/render/writer.rs`](repo://src/render/writer.rs#L1-L8)).
+([`src/render/writer.rs`](../../src/render/writer.rs#L1-L8)).
 
 Emission methods:
 
@@ -208,10 +208,10 @@ Emission methods:
 filled run in `fill`, an empty track in `track`, and a reset. `pct` may exceed
 100 (over-limit) and the filled run clamps to `width`; a non-zero `pct` always
 shows at least one filled cell so it stays visually distinct from an empty bar
-([`src/render/bar.rs`](repo://src/render/bar.rs#L1-L56)). `write_bar_dots` is the
+([`src/render/bar.rs`](../../src/render/bar.rs#L1-L56)). `write_bar_dots` is the
 quarter-resolution variant (`levels[0]` = empty cell, `levels[4]` = full cell),
 rounding half up with integer-only arithmetic and the same non-zero-visibility
-and clamping contract ([`src/render/bar.rs`](repo://src/render/bar.rs#L58-L119)).
+and clamping contract ([`src/render/bar.rs`](../../src/render/bar.rs#L58-L119)).
 
 ## Visible-width computation
 
@@ -219,7 +219,7 @@ and clamping contract ([`src/render/bar.rs`](repo://src/render/bar.rs#L58-L119))
 readout uses, so the two cannot disagree about what counts as visible) and then
 counts terminal columns with the `unicode-width` crate, which is generated from
 the UCD and covers CJK Extension C/D/E, the East-Asian Ambiguous class, and ZWJ
-emoji sequences ([`src/render/width.rs`](repo://src/render/width.rs#L1-L19)).
+emoji sequences ([`src/render/width.rs`](../../src/render/width.rs#L1-L19)).
 
 The width used to come from a hand-maintained range table that drifted out of
 date. The legacy table is kept verbatim and a differential test sweeps the whole
@@ -228,7 +228,7 @@ claudebar actually emits measures the same under both — with exactly one
 intentional fix: `⚡` (U+26A1) is `Emoji_Presentation=Yes` and takes two columns,
 which the old table under-measured. Tests also pin CJK/kana/hangul/emoji at two
 columns, combining marks and variation selectors at zero, and that ASCII is one
-column ([`src/render/width.rs`](repo://src/render/width.rs#L74-L284)).
+column ([`src/render/width.rs`](../../src/render/width.rs#L74-L284)).
 
 Terminal width for the auto layout comes from `$COLUMNS` first, then `stty
 size`, else 0 (unknown, disabling wrapping) ([`src/render/mod.rs`](repo://src/render/mod.rs#L247-L271)).
@@ -243,24 +243,24 @@ segment renders trigger side effects:
   `claudebar update --check` when the cache is missing or older than the
   refresh interval. The caller never waits and never sees the child's output;
   the same cache read also feeds the `UpdateNotice` badge, so the file is never
-  read twice per render ([`src/render/mod.rs`](repo://src/render/mod.rs#L28-L40), [`src/update.rs`](repo://src/update.rs#L374-L413)).
+  read twice per render ([`src/render/mod.rs`](../../src/render/mod.rs#L28-L40), [`src/update.rs`](../../src/update.rs#L374-L413)).
 - **Burn sampling** — on each live render with `burn` in the segment list, a
   `(now, pct, resets_at)` sample is appended to a TSV cache file
   (`$XDG_CACHE_HOME/claudebar/burn-5h.tsv`, fallback `~/.cache/claudebar`,
   trimmed to ~1500 rows). Samples from previous five-hour windows are excluded.
   In non-live mode (`render_mode(ctx, out, false)`) the segment still computes
   the projection from existing samples but does **not** record a new one
-  ([`src/segment/burn.rs`](repo://src/segment/burn.rs#L1-L20), [`src/segment/burn.rs`](repo://src/segment/burn.rs#L38-L59)).
+  ([`src/segment/burn.rs`](../../src/segment/burn.rs#L1-L20), [`src/segment/burn.rs`](../../src/segment/burn.rs#L38-L59)).
 - **Cross-session rate-limit sync** — with `thresholds.limit_sync` on, the live
   `RateLimits` render records its session's `(reset, pct)` high-water mark for
   each window into a single-line cache file (`limit-5h`, `limit-7d`) and
   displays the highest value any session has seen for the *current* window.
   Writes go through the atomic writer (temp file + rename) and reject
   implausibly-far-future resets. In non-live mode recording is skipped and only
-  existing synced values are read ([`src/segment/rate_limits.rs`](repo://src/segment/rate_limits.rs#L106-L148), [`src/segment/limit_sync.rs`](repo://src/segment/limit_sync.rs#L1-L38)).
+  existing synced values are read ([`src/segment/rate_limits.rs`](../../src/segment/rate_limits.rs#L106-L148), [`src/segment/limit_sync.rs`](../../src/segment/limit_sync.rs#L1-L38)).
 - **Float readout** — after building the status line, live mode calls
   `float::emit_float` when `cfg.thresholds.float` is enabled
-  ([`src/render/mod.rs`](repo://src/render/mod.rs#L59-L65)).
+  ([`src/render/mod.rs`](../../src/render/mod.rs#L59-L65)).
 
 ## The float readout
 
@@ -271,13 +271,13 @@ names) using the **ASCII style** (`icons: false`, ASCII-only glyphs) and then
 strips ANSI color, so the result is stable regardless of the user's configured
 theme/style, and it **reuses the exact same `Segment` implementations** as the
 colored path — there is no second render code path
-([`src/render/float.rs`](repo://src/render/float.rs#L1-L18)).
+([`src/render/float.rs`](../../src/render/float.rs#L1-L18)).
 
 Unknown segment names in `float_segments` are silently dropped (parsed by
 deserializing a JSON string through `SegmentKind`'s kebab-case rename mapping,
 reusing the config name table). Segments that emit nothing are dropped so no
 dangling separator remains, and the remaining parts are joined by `float_sep`
-([`src/render/float.rs`](repo://src/render/float.rs#L29-L83)).
+([`src/render/float.rs`](../../src/render/float.rs#L29-L83)).
 
 `emit_float` resolves the `float_file` path (expanding a leading `~` via
 `$HOME`; a `~` with no `$HOME` skips the write) and writes **atomically**:
@@ -285,12 +285,12 @@ staging file in the same directory with `create_new` (a pid+counter loop keeps
 concurrent writers from clobbering each other), `sync_all`, then `rename`,
 following valid symlinks and preserving permissions. It is best-effort — **any
 I/O error is silently swallowed** so a float failure can never break the status
-render ([`src/render/float.rs`](repo://src/render/float.rs#L112-L200)).
+render ([`src/render/float.rs`](../../src/render/float.rs#L112-L200)).
 
 `strip_ansi` removes any CSI sequence (ESC `[` then parameter bytes 0x30–0x3F,
 intermediate bytes 0x20–0x2F, up to and including the final byte 0x40–0x7E), so
 it does not terminate only at `m`. A lone ESC not followed by `[` drops only
-itself and its single follower ([`src/render/float.rs`](repo://src/render/float.rs#L90-L110)).
+itself and its single follower ([`src/render/float.rs`](../../src/render/float.rs#L90-L110)).
 
 ## Failure handling summary
 

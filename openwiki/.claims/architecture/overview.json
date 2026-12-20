@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ce3ecb9026e7f834c91ecefc30a80569cff140236c1881259288f2acad84bca9",
+  "pageVersion": "sha256:3e1282baef43d36d76e4fbaafbd903b49b948c55838ca926b0a757a4cf4a8c66",
   "claims": [
     {
       "id": "claim_9e93b7d42b394b26b43e7b69e9c47b0e",
@@ -175,12 +175,12 @@
       "statement": "The default tui feature selects the optional configurator dependencies; the render-only build can omit them.",
       "evidence": [
         {
-          "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "resource": "repo://Cargo.toml#L18-L22",
+          "version": "repo-lines-v1:sha256:a5070158f35a5139346ba39ba164d3fb4ef0907698f0161b4d457a254c7eafa5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZmNmMxYzczZTQ2ODViNmY1NTc5MmFlNTM5MjU1M2ZmNzlkM2NjMDY3YjBiNzRlMDY4Njk4ZjZiMmM3NmI4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODk0ZDdiMTk2MjVmNWUwNGM3NmYzZGFmOThjOTVjNTc4ZjdiZWRjMTFhNzdiN2QzZmIzNGZjYzhkOTJhNzhjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThlMWVmZWI4MDMyMmNmNDA2MTY4NDdmYmNlMDJiZGM5MDg5NGEzNjBjYmMwMjVkYzMxNmFkZmUwODU5NzBkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY3MmNlYWE0NDA5NWEyNzczNmFkOGQ5N2FiMDlkNTdmMDE1OTNlMGI2NGU0Mjc4NzU3YTg2ZTVjZTkyODdmNiJ9"
         },
         {
-          "resource": "repo://src/lib.rs",
-          "version": "repo-file-v1:sha256:8542b0ba16ad3d49cfe983d86532083a52df44d69e5443abfc21dcdba07dc62d"
+          "resource": "repo://src/lib.rs#L102-L103",
+          "version": "repo-lines-v1:sha256:e7799876f6ba4c732a704ac825a94ac80509b97e8678e637c75c5dffed550f35:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjllN2MyNTRkNGU1YzVjYjYxZjVjNmExZTM2NGM5OTczMzQwMjJiNDZjYmIxYTI4ZTEyMzU4ODIzNzVlMDJjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5ODU4NWU3ZjBiZTBkNzcyMjZhYTc5NzgyNWIyMGY2MzQxMThhZTYwODdiZmEzMWUwMzI4NWYzMGY4YmI1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTllYTg0NmQxZTg0OTViYWRjZTJmZDM2OWZjODRjMzE3NDQxYmY1ODdlZTQyOGJkMzlkZjI1ZDk3NGRiNDNjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUwMjYwMTgxYzQ2ODkzMjZmYWM3Mzg4YWQ4ZTg4M2Y0M2E1YjM5MDgxMmRmNmUwZWE2N2M4NmNmNmIxYmEzMyJ9"
         },
         {
           "resource": "repo://src/main.rs#L111-L134",
@@ -207,18 +207,18 @@
       "statement": "CI exercises the render-only and default-feature configurations.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/rust.yml#L78-L117",
-          "version": "repo-lines-v1:sha256:887fc1eb8ed6a6c100ca81f298e28fee04c94328a41271470e828de70dd2b211:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZjIzMjJkNmY0OTY4YjNjNzNmMzA1ZmMwMjc3NzQxNDdhNGFlMWRiMWMzZjU5M2M5NmYwMjRlMzFiODU2ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhYjYxNDViNjlkNDRmZmZlMzE2ZDM0NmZmMzE1YzdiNzhkZGY1ZDIxN2NhZjY0YmU3OTZjNmFlNjczYjFmYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0OTIyYzU0NzMxODc0ZTYzMjYwNDE1NTVmMGU4ZGRhNWQyZWIzMTFlZDZmY2FmMGQ5NTM1ZDc0YTc1ODIzNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjNzUxOTI2NmMzZTc2ZDNlNDFjNTJlYzE3OGY0ZGMwMmI2OGMxNWEyYTNkZTUzZjVmZWJjMTA4MjU1MzRkZTUifQ"
+          "resource": "repo://.github/workflows/rust.yml#L96-L115",
+          "version": "repo-lines-v1:sha256:c0be084370bfaecec84a736b5a4a8395c9515b54b6cd53c37e91f8a9154b871b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwOTFiZTIyMTdhMDQzZjE2MDMyZDVkOGI4Yzk0YzdmYjZmM2VhNzIyNDUyZjRjMDU0NmU5ZmY2MzU2NjJjMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YWEwM2MyMDI3ZmUyZjYxNjQxYWQ0YTliNmM4M2NiMmYyZjA3OTc2ZWYwZWVhZjZlNWMxMDM2MjU3MzE1ZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMjYwN2EwY2U1ODRjYWE0NjNlZTUzOTdmZWU2MzRmYTFjMTZjMDBhZTYxZTFmODMwODdhNDg0ZTQ1MDg2MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3M2E0N2M1MDM3M2M0MGQ1NmVhMTYxYjYxMWY5ODk4MjMyMzU4Y2Q5ZjUyYTk1NTlkOGJhNjFmODA1OTJhNDcifQ"
         },
         {
-          "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "resource": "repo://Cargo.toml#L18-L22",
+          "version": "repo-lines-v1:sha256:a5070158f35a5139346ba39ba164d3fb4ef0907698f0161b4d457a254c7eafa5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZmNmMxYzczZTQ2ODViNmY1NTc5MmFlNTM5MjU1M2ZmNzlkM2NjMDY3YjBiNzRlMDY4Njk4ZjZiMmM3NmI4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODk0ZDdiMTk2MjVmNWUwNGM3NmYzZGFmOThjOTVjNTc4ZjdiZWRjMTFhNzdiN2QzZmIzNGZjYzhkOTJhNzhjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThlMWVmZWI4MDMyMmNmNDA2MTY4NDdmYmNlMDJiZGM5MDg5NGEzNjBjYmMwMjVkYzMxNmFkZmUwODU5NzBkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY3MmNlYWE0NDA5NWEyNzczNmFkOGQ5N2FiMDlkNTdmMDE1OTNlMGI2NGU0Mjc4NzU3YTg2ZTVjZTkyODdmNiJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:19:34.701Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T09:05:46.383Z"
   }
 }

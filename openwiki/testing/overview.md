@@ -4,15 +4,19 @@ title: Test strategy and determinism
 description: The layered claudebar test suite — unit tests, golden snapshots, the 544-row byte-exact render matrix, CLI process tests, and bats scripts — plus the determinism preconditions every byte-exact test pins, and how to regenerate goldens to prove a refactor is behavior-preserving.
 tags: [testing, determinism, golden-snapshots, render-matrix, bats, claudebar]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:19:34.701Z
+  - by: openwiki/0.10.1
+    at: 2026-12-20T09:05:46.383Z
 sources:
+  - id: openwiki-source-b7aa8518c713a86013b034d8
+    resource: repo://.github/workflows/docs-links.yml
   - id: openwiki-source-886fbb2336c3635ef8adb3c3
     resource: repo://.github/workflows/rust.yml
   - id: openwiki-source-f511aae758ec5d25a9f8719a
     resource: repo://.github/workflows/security.yml
   - id: openwiki-source-3d0eac6530e4fcc66810652b
     resource: repo://.github/workflows/verify-install.yml
+  - id: openwiki-source-727b56653fd0103b1858eee2
+    resource: repo://.gitleaks.toml
   - id: openwiki-source-651d1fb6c9e49916a916ab51
     resource: repo://Cargo.toml
   - id: openwiki-source-5c39d26440648d6fcf80937e
@@ -21,6 +25,8 @@ sources:
     resource: repo://install.sh
   - id: openwiki-source-72b5d686f860ea86c8592080
     resource: repo://mise.toml
+  - id: openwiki-source-b7793decf9d7c9ba48e57e0f
+    resource: repo://rust-toolchain.toml
   - id: openwiki-source-c38906bbfa9e9c69417b11b5
     resource: repo://src/cli.rs
   - id: openwiki-source-ed8bf05e307c6278442542c2
@@ -65,7 +71,7 @@ sources:
     resource: repo://tests/scripts.bats
   - id: openwiki-source-df8b50c1eec1716fb6947370
     resource: repo://tests/snapshots/render_golden__golden_dots_style.snap
-generated: { by: "opencode", at: "2026-12-13T18:19:34.701Z" }
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # Test strategy and determinism
@@ -109,7 +115,7 @@ flowchart TD
 
 The renderer's invariants that do not need a full pipeline are tested at the
 module level. The most structural is the `registry!` macro in
-[`src/lib.rs`](repo://src/lib.rs#L40-L78), which declares a name → value
+[`src/lib.rs`](../../src/lib.rs#L40-L78), which declares a name → value
 registry from one list and generates a `NAMES` slice plus a `get()` with a
 fallback. Each generated `registry_tests` module asserts two contracts:
 
@@ -117,30 +123,30 @@ fallback. Each generated `registry_tests` module asserts two contracts:
   its own value. A missing match arm falls through to the default and collides
   with it, which is exactly how the `rounded` style silently resolved to
   Powerline for its entire life while the tests of the day could not see it
-  ([`src/lib.rs`](repo://src/lib.rs#L61-L75)).
+  ([`src/lib.rs`](../../src/lib.rs#L61-L75)).
 - **`an_unknown_name_falls_back`** — unknown names resolve to the configured
   fallback.
 
-This macro backs both [`themes::NAMES`](repo://src/themes/mod.rs#L422-L437)
-(16 themes) and [`styles::NAMES`](repo://src/styles/mod.rs#L173-L181) (8
+This macro backs both [`themes::NAMES`](../../src/themes/mod.rs#L422-L437)
+(16 themes) and [`styles::NAMES`](../../src/styles/mod.rs#L173-L181) (8
 styles). A theme-only test adds `bar_thresholds_distinct`, asserting the three
 bar-threshold colors differ in every theme
-([`src/themes/mod.rs`](repo://src/themes/mod.rs#L440-L453)).
+([`src/themes/mod.rs`](../../src/themes/mod.rs#L440-L453)).
 
 Other focused unit suites cover pure functions that feed the pipeline:
 `paths::tests` pins the XDG-or-HOME resolution rules — an exported-but-empty
 `XDG_CACHE_HOME=` counts as unset rather than resolving to `./claudebar`, and
 an empty `$HOME` is *not* emptiness-checked
-([`src/paths.rs`](repo://src/paths.rs#L52-L105)). `sanitize::tests` pins
+([`src/paths.rs`](../../src/paths.rs#L52-L105)). `sanitize::tests` pins
 `strip_control` (strips ESC/BEL/CR/LF, keeps Unicode, leaves the `[` after an
 ESC) and `abbreviate_path`'s `~` shortening
-([`src/sanitize.rs`](repo://src/sanitize.rs#L171-L195)). These module tests are
+([`src/sanitize.rs`](../../src/sanitize.rs#L171-L195)). These module tests are
 the bottom of the ladder: fast, hermetic, and the first to fail when a
 leaf-level helper drifts.
 
 ### `render_golden.rs` — full-line snapshots
 
-The middle layer is [`tests/render_golden.rs`](repo://tests/render_golden.rs#L1-L247),
+The middle layer is [`tests/render_golden.rs`](../../tests/render_golden.rs#L1-L247),
 which renders every fixture under the default config (Tokyo Night + Powerline)
 with a fixed clock and a fixed `$HOME`, and byte-compares the full line against
 committed `insta` snapshots. ESC bytes are replaced with the literal `\e`
@@ -168,11 +174,11 @@ These snapshots use `insta`, so they regenerate with
 
 ### `render_matrix.rs` — the byte-exact regression net
 
-The strongest layer is [`tests/render_matrix.rs`](repo://tests/render_matrix.rs#L1-L372),
+The strongest layer is [`tests/render_matrix.rs`](../../tests/render_matrix.rs#L1-L372),
 a single test (`render_matrix_is_byte_identical`) that renders every fixture
 under every theme × style × layout variant with all twelve segments enabled and
 byte-compares the whole table against a committed golden
-([`tests/golden/render_matrix.txt`](repo://tests/golden/render_matrix.txt)).
+([`tests/golden/render_matrix.txt`](../../tests/golden/render_matrix.txt)).
 The header documents why it is deliberately broader than `render_golden.rs`,
 which covers only the eight default segments under one style pair — the gaps
 `burn`, `clock`, `dev-context`, `update-notice`, the `auto` wrap path, and five
@@ -209,7 +215,7 @@ silently skip the palette sweep and still produce a green, smaller golden.
 The next layer spawns the actual binary via
 `env!("CARGO_BIN_EXE_claudebar")` and asserts real process behavior — exit
 codes and expected stdout/stderr — rather than calling library functions
-([`tests/cli_main_dispatch.rs`](repo://tests/cli_main_dispatch.rs#L1-L26)). It
+([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L1-L26)). It
 covers the full command surface: `render` exit-0 with and without stdin,
 `init --print`/`--force`, `list` themes and `list --list-segments`, `sync`
 round-trip (including that it does *not* add an automatic update-notice
@@ -218,15 +224,15 @@ segment, and that a write failure preserves the original config), `doctor`,
 non-interactive flows, and `update --check` including the offline-failure cache
 behavior and the many-betas/missing-stable channel handling. Unknown theme,
 style, and segment names produce a `claudebar: warning:` on stderr and fall
-back rather than erroring ([`src/main.rs`](repo://src/main.rs#L66-L95)).
+back rather than erroring ([`src/main.rs`](../../src/main.rs#L66-L95)).
 
-[`tests/cli_smoke.rs`](repo://tests/cli_smoke.rs#L1-L62) is the smallest slice:
+[`tests/cli_smoke.rs`](../../tests/cli_smoke.rs#L1-L62) is the smallest slice:
 spawn the binary with a known fixture on stdin and assert exit-0 plus non-empty
 stdout, plus the `smoke` subcommand.
 
 ### `cli_config_commands.rs` — setup/edit shell handling and file safety
 
-[`tests/cli_config_commands.rs`](repo://tests/cli_config_commands.rs#L1-L651)
+[`tests/cli_config_commands.rs`](../../tests/cli_config_commands.rs#L1-L651)
 is a deep regression suite for `setup` and `edit` — the two commands that
 spawn a shell and write a user's settings. Its themes are safety and
 preservation:
@@ -264,7 +270,7 @@ preservation:
 Shell-level behavior is covered by bats suites, run in CI as
 `bats tests/*.bats`:
 
-- **`install.bats`** ([`tests/install.bats`](repo://tests/install.bats#L1-L369))
+- **`install.bats`** ([`tests/install.bats`](../../tests/install.bats#L1-L455))
   sources `install.sh` directly (the script guards its entry point so sourcing
   does not run the installer) and exercises `detect_target` (CLAUDEBAR_TARGET
   override, uname → musl/apple triples, unsupported-arch silence), release JSON
@@ -272,25 +278,45 @@ Shell-level behavior is covered by bats suites, run in CI as
   trust (`require_github_host` rejects non-GitHub, plain-http, and lookalike
   domains), and `verify_checksum`. A pinned install that cannot find its exact
   checkout version fails rather than silently building a different version.
-  The networked happy path is covered separately by
-  `.github/workflows/verify-install.yml`.
-- **`demo_repos.bats`** ([`tests/demo_repos.bats`](repo://tests/demo_repos.bats#L1-L71))
+  It also covers the transactional third-party notices handling: `install_binary`
+  keeps archive notices, clears stale notices for legacy archives, refuses a
+  non-regular destination, and restores previous notices when notices or binary
+  replacement fails; `install_from_source` installs `docs/THIRD_PARTY_NOTICES.txt`
+  and leaves the existing binary untouched on a notices failure. The networked
+  happy path is covered separately by `.github/workflows/verify-install.yml`.
+- **`demo_repos.bats`** ([`tests/demo_repos.bats`](../../tests/demo_repos.bats#L1-L71))
   runs `scripts/make_demo_repos.sh` once and asserts the deterministic git-state
   contract the README screenshots depend on: per-repo branch name, ahead/behind
   counts, and modified/untracked tallies (e.g. `demo-busy` is
   `feature/render-cache ↑3 ↓1 M4 ?2`), plus that re-running is idempotent.
-- **`scripts.bats`** ([`tests/scripts.bats`](repo://tests/scripts.bats#L1-L36))
+- **`scripts.bats`** ([`tests/scripts.bats`](../../tests/scripts.bats#L1-L36))
   syntax-checks the `scripts/` tooling and pins the fail-fast guards of
   `gen-gallery.sh` (refuses a missing binary, fails when no themes parse).
   Runtime behavior of `gen_terminal_gifs.sh` (needs asciinema/agg/tmux/Nerd
   Fonts) is intentionally not exercised.
+
+## CI gates
+
+- **`rust.yml`** pins Rust 1.100.1 to match `rust-toolchain.toml` and runs
+  `cargo fmt --all --check`, `cargo clippy --locked --all-targets --all-features`
+  and `--no-default-features`, docs, and `cargo test --locked` for both feature
+  configurations with `INSTA_UPDATE=no`, then an auditable release build,
+  all-feature LCOV coverage with a `covrs` PR comment, and `dist generate --check`.
+  Its four-target release-profile build matrix still starts on docs-only pull
+  requests but skips its steps so the required build contexts report success.
+- **`security.yml`** runs shellcheck, ruff, actionlint (1.7.12 container),
+  bats, Semgrep (trailofbits config), `cargo audit` with the pinned-toolchain
+  third-party notices and font-license checks, gitleaks (configuration supplied
+  via `GITLEAKS_CONFIG`), and zizmor.
+- **`docs-links.yml`** runs the Markdown link and inline-code repo-path check on
+  pushes and pull requests to `main`.
 
 ## The fixtures
 
 `fixtures/*.json` are the canonical inputs shared by every layer. They are the
 same files the TUI uses for its built-in samples. The preview shares the
 compositor, with its own clock and no live state writes
-([`src/tui/sample.rs`](repo://src/tui/sample.rs#L1-L57)). Each is a realistic
+([`src/tui/sample.rs`](../../src/tui/sample.rs#L1-L57)). Each is a realistic
 Claude Code hook JSON document:
 
 - `typical.json` — cwd + context + rate-limits + model + effort; the baseline
@@ -322,7 +348,7 @@ The byte-exact tests pass `now`, `home`, and timezone directly into
 `render_with` rather than reading them, so those three are pinned by
 construction. The remaining ambient inputs are pinned per-test or per-variant,
 because each silently varies per machine or per run otherwise
-([`tests/render_matrix.rs`](repo://tests/render_matrix.rs#L18-L39)):
+([`tests/render_matrix.rs`](../../tests/render_matrix.rs#L18-L39)):
 
 - **`FIXED_NOW`** = `1_899_990_000`, "just before the fixtures' far-future
   `resets_at` epochs", so every countdown is positive and stable. `FIXED_HOME` =
@@ -345,7 +371,7 @@ because each silently varies per machine or per run otherwise
   by default but a stray real one must not leak in.
 
 Two preconditions cannot be pinned from inside the test, only **asserted** by
-`check_preconditions` ([`tests/render_matrix.rs`](repo://tests/render_matrix.rs#L300-L335)):
+`check_preconditions` ([`tests/render_matrix.rs`](../../tests/render_matrix.rs#L300-L335)):
 
 1. **`/tmp` is not inside a git repository.** `no_git.json` points `cwd` at
    `/tmp`, which exists, so the git segment really shells out there; the golden
@@ -380,7 +406,7 @@ fails the build rather than silently updating.
 ## The stability release gate
 
 The manual gate before any release is
-[`tests/STABLE-RELEASE-TESTPLAN.md`](repo://tests/STABLE-RELEASE-TESTPLAN.md#L1-L159) —
+[`tests/STABLE-RELEASE-TESTPLAN.md`](../../tests/STABLE-RELEASE-TESTPLAN.md#L1-L159) —
 a stable release test catalog, to be run against the exact release candidate
 (not an older build), recording version, commit, artifact digest, platform,
 date, and result for each run. A failed required check blocks release until it

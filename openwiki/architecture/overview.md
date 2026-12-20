@@ -4,8 +4,8 @@ title: "Architecture overview"
 description: "Layered module graph and invariants of the claudebar binary: model → render → segment → themes/styles, the single-render-path invariant, render-composition sub-layers (writer/bar/width/float), auto-layout, and tui feature gating."
 tags: [architecture, render, segments, themes, feature-gating]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:19:34.701Z
+  - by: openwiki/0.10.1
+    at: 2026-12-20T09:05:46.383Z
 sources:
   - id: openwiki-source-886fbb2336c3635ef8adb3c3
     resource: repo://.github/workflows/rust.yml
@@ -35,7 +35,7 @@ sources:
     resource: repo://src/tui/preview.rs
   - id: openwiki-source-0ecba5538b5fd9860f10332f
     resource: repo://src/update.rs
-generated: { by: "opencode", at: "2026-12-13T18:19:34.701Z" }
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # Architecture overview
@@ -73,7 +73,7 @@ state writes. Sample input and live state can differ.
 
 `render/mod.rs` declares four composition helpers that segments build on:
 
-- **`writer.rs`** — [`SegmentWriter`](repo://src/render/writer.rs) is the single
+- **`writer.rs`** — [`SegmentWriter`](../../src/render/writer.rs) is the single
   place a segment emits colored, glyph-decorated text. A segment never embeds a
   raw ANSI code, never hardcodes a theme color, and never decides whether icons
   render; the active theme × style does the rest. Nested `colored_with` spans
@@ -96,7 +96,7 @@ state writes. Sample input and live state can differ.
 It resolves the configured theme/style/`$HOME`, reads any cached update
 version, builds a `RenderCtx`, and delegates to `render_resolved`, which
 dispatches to one of two compositors. The TUI preview
-([`src/tui/preview.rs`](repo://src/tui/preview.rs)) calls `render_with` directly
+([`src/tui/preview.rs`](../../src/tui/preview.rs)) calls `render_with` directly
 with already-resolved theme/style and fixed `now` (`FIXED_NOW`) and home
 (`PREVIEW_HOME`). `render_sample` also uses the shared compositor, resolving
 theme and style from the config for CLI sample output.

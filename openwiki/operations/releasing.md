@@ -4,11 +4,13 @@ title: CI and release pipeline
 description: How claudebar gets from a merged PR to a published release — the Cargo.toml-as-source-of-truth CalVer ritual, the GitHub Actions that build, gate, tag, build-with-cargo-dist, repackage to npm, and verify installs, and the deny-by-default security posture behind tags, releases, and tokens.
 tags: [ci, release, cargo-dist, github-actions, calver, install, security]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:19:34.701Z
+  - by: openwiki/0.10.1
+    at: 2026-12-20T09:05:46.383Z
 sources:
   - id: openwiki-source-0b963cd19683902146103d64
     resource: repo://.github/workflows/commits.yml
+  - id: openwiki-source-b7aa8518c713a86013b034d8
+    resource: repo://.github/workflows/docs-links.yml
   - id: openwiki-source-3b8ad14d6e1db1f7ce90ccce
     resource: repo://.github/workflows/npm-release.yml
   - id: openwiki-source-38ae47e015bb73f99e03fba8
@@ -23,6 +25,8 @@ sources:
     resource: repo://.github/workflows/security.yml
   - id: openwiki-source-3d0eac6530e4fcc66810652b
     resource: repo://.github/workflows/verify-install.yml
+  - id: openwiki-source-727b56653fd0103b1858eee2
+    resource: repo://.gitleaks.toml
   - id: openwiki-source-651d1fb6c9e49916a916ab51
     resource: repo://Cargo.toml
   - id: openwiki-source-407c9a6e527149f6896feb52
@@ -31,7 +35,9 @@ sources:
     resource: repo://npm/publish.js
   - id: openwiki-source-a040dd20ede532da30b5abc0
     resource: repo://RELEASING.md
-generated: { by: "opencode", at: "2026-12-13T18:19:34.701Z" }
+  - id: openwiki-source-b7793decf9d7c9ba48e57e0f
+    resource: repo://rust-toolchain.toml
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # CI and release pipeline
@@ -55,7 +61,8 @@ flowchart TD
     subgraph pr["Pull request to main"]
         w_rust["rust.yml<br/>(fmt, clippy, test, docs, llvm-cov, dist drift)"]
         w_commits["commits.yml<br/>(conventional subjects)"]
-        w_sec["security.yml<br/>(shellcheck, actionlint, semgrep, cargo audit, zizmor)"]
+        w_sec["security.yml<br/>(shellcheck, actionlint, semgrep, cargo audit, notices, zizmor)"]
+        w_links["docs-links.yml<br/>(Markdown links and repo paths)"]
         w_npmtest["npm-test.yml<br/>(npm/pnpm packaging regressions)"]
     end
 
@@ -79,6 +86,7 @@ flowchart TD
     w_rust --> check2["merge gate"]
     w_commits --> check2
     w_sec --> check2
+    w_links --> check2
     w_npmtest --> check2
 
     check2 -->|"merge"| bump
@@ -89,20 +97,21 @@ flowchart TD
     relhost --> v
 
     renovate["renovate.yml<br/>nightly dependency PRs"] -->|"PRs"| pr
-    openwiki["openwiki-update.yml<br/>daily doc regeneration PR"] -->|"PR"| check2
 ```
+
+The wiki is maintained locally and intentionally has no CI workflow.
 
 | Workflow | Files/trigger | What it does |
 | --- | --- | --- |
-| `rust.yml` | push to `main`, PRs to `main` | CI gate: fmt, clippy (all + no-default-features), docs, tests (all + render-only), `cargo auditable build --release`, llvm-cov with a `covrs` PR comment, plus a four-target release-profile build matrix. Also runs `dist generate --check` to stop release.yml drift. |
+| `rust.yml` | push to `main`, PRs to `main` | CI gate: fmt, clippy (all + no-default-features), docs, tests (all + render-only), `cargo auditable build --release`, llvm-cov with a `covrs` PR comment, plus a four-target release-profile build matrix. Pins Rust 1.100.1 to match `rust-toolchain.toml`; the build matrix still starts on docs-only PRs but skips its steps so required checks report success. Also runs `dist generate --check` to stop release.yml drift. |
 | `commits.yml` | PRs to `main` | Rejects non-conventional commit subjects (`feat/fix/docs/...!?: `). |
-| `security.yml` | push/PR to `main`, dispatch | shellcheck, ruff, actionlint (1.7.12 container, warnings severity), bats, semgrep (trailofbits config), `cargo audit`, gitleaks, zizmor (pedantic persona, online audits). |
+| `docs-links.yml` | push/PR to `main` | Runs `python3 scripts/check_docs_links.py` with read-only contents permission to verify relative Markdown links and inline-code repo paths. |
+| `security.yml` | push/PR to `main`, dispatch | shellcheck, ruff, actionlint (1.7.12 container, warnings severity), bats, semgrep (trailofbits config), `cargo audit`, pinned-toolchain third-party notices and font-license checks, gitleaks (config via `GITLEAKS_CONFIG`), zizmor (pedantic persona, online audits). |
 | `npm-test.yml` | PRs, push touching `npm/**` | Packages the npm templates with a checksum-pinned pnpm 12.26.0 and runs `node --test npm/platform.test.js npm/publish.test.js` on Linux/glibc. |
 | `release-prep.yml` | manual dispatch with a version input; push to `main` touching `Cargo.toml` | Two jobs. `prepare` bumps Cargo.toml, syncs Cargo.lock via `cargo metadata`, generates the git-cliff changelog section and opens `chore(release): <version>`. `tag` reads the version from Cargo.toml and pushes the tag via the GitHub App token. |
 | `release.yml` | push of a tag matching `**[0-9]+.[0-9]+.[0-9]+*` (no `v` prefix), PRs, dispatch with `dry_run` | cargo-dist: plans, builds four target archives plus `sha256.sum`, hosts the GitHub Release with SLSA attestations and a rewritten Install section, publishes the Homebrew formula, prunes superseded prereleases, announces. |
 | `npm-release.yml` | `release: published`, dispatch with a tag input | Repackages the exact attested archives into `@micschr0/claudebar` + four platform optionalDependency packages and publishes to npm under `latest`/`beta`. |
 | `verify-install.yml` | `release: published`, dispatch with tag input | End-to-end `install.sh` runs against published assets in a clean HOME with cargo stripped from PATH, on Linux musl x86_64/ARM64 and macOS Intel/ARM. |
-| `openwiki-update.yml` | cron `0 8 * * *`, dispatch | Regenerates this wiki with `openwiki code --update` (OpenRouter, deepseek model) and opens `docs: update OpenWiki` PRs from a `openwiki/update` branch; skips cleanly without an API key. |
 | `renovate.yml` | cron `0 3 * * *`, dispatch | Runs Renovate (pin `ghcr.io/renovatebot/renovate:45.4.0`) against `renovate.json` with a GitHub App token. |
 | `pages.yml` (misc) | push to `main` touching `docs/**`, dispatch | Deploys the docs site to GitHub Pages (unrelated to CI gating). |
 
@@ -174,9 +183,10 @@ The dist config in Cargo.toml pins the four targets (Linux and macOS ×
 x86_64/aarch64, explicitly including the two musl targets Github's default
 does not), `unix-archive = ".tar.gz"` to preserve the install.sh URL contract,
 `checksum = "sha256"`, `cargo-auditable = true` (dependency info embedded for
-`cargo audit` binary scanning), Homebrew as the only dist-built installer, and
-`publish-prereleases = true` so beta tags drive the same Homebrew job into the
-`-beta` branch.
+`cargo audit` binary scanning), Homebrew as the only dist-built installer,
+`auto-includes = true` plus `include = ["docs/THIRD_PARTY_NOTICES.txt"]` so
+release archives bundle the notices, and `publish-prereleases = true` so beta
+tags drive the same Homebrew job into the `-beta` branch.
 
 Job flow: `plan` (installs dist 0.32.0 from the installer script, runs
 `host --steps=create --tag=<tag>` on push or `plan` on PRs so fork PRs avoid
@@ -209,6 +219,14 @@ publish time instead of at user install time. Stable and beta are never
 committed in the same commit, so `brew upgrade` cannot bounce stable users
 onto the beta channel.
 
+### Third-party notices
+
+`rust-toolchain.toml` pins the release toolchain to 1.100.1. After any
+`Cargo.lock` or toolchain change, `RELEASING.md` requires regenerating and
+committing the third-party notices and bundled font licenses; the Security
+workflow runs both checks and fails CI if they are stale. Release archives and
+npm packages ship `THIRD_PARTY_NOTICES.txt`.
+
 ### Prerelease pruning
 
 After the Release is created, `scripts/prune-prereleases.sh` is run
@@ -224,8 +242,10 @@ it repackages the exact, already-attested binaries. It resolves the tag
 (validating the CalVer regex — recovery dispatches pass the original tag,
 e.g. `-f tag=2026.11.29-beta.1`), downloads `claudebar-*.tar.gz` assets,
 checks out only the `npm/` templates at the tag, extracts each tarball's
-nested binary into `npm-publish/<platform>/claudebar`, and runs
-`node npm/publish.js` against the real registry. `publish.js`:
+nested binary into `npm-publish/<platform>/claudebar`, and copies `LICENSE` and
+`THIRD_PARTY_NOTICES.txt` from the archive when the tagged package manifest
+lists the notices file (so retries of older releases stay byte-identical). It
+then runs `node npm/publish.js` against the real registry. `publish.js`:
 
 - publishes the four platform packages (`@micschr0/claudebar-<os>-<arch>`,
   libc deliberately absent from names — pnpm can infer libc from the name when
@@ -306,7 +326,11 @@ zizmor.yml) on push/PR. Notable specifics:
 - **cargo audit runs on the dependency tree; `cargo auditable` embeds
   dependency info in release binaries** so `rust-audit-info` can audit them
   post-release (part of the pre-release checklist in
-  `tests/STABLE-RELEASE-TESTPLAN.md`).
+  `tests/STABLE-RELEASE-TESTPLAN.md`). The same job installs the pinned Rust
+  toolchain and verifies the generated third-party notices and font licenses.
+- **gitleaks never receives the config through a `with:` input**: the workflow
+  passes `GITLEAKS_CONFIG: .gitleaks.toml` in the step environment, while
+  `.gitleaks.toml` extends the default ruleset.
 
 ## Failure semantics worth knowing
 

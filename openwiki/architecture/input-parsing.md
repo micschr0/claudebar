@@ -37,7 +37,7 @@ sources:
     resource: repo://src/tui/sample.rs
   - id: openwiki-source-d6e43e19ed4d1ddc97fba7dc
     resource: repo://tests/render_golden.rs
-generated: { by: "opencode", at: "2026-12-13T18:19:34.701Z" }
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # Input parsing: forgiving Claude Code session JSON
@@ -56,7 +56,7 @@ module-level doc comment defines the core contract: every numeric field is
 wrapped in `Coerce`, a forgiving deserializer mirroring jq's
 `tonumber? // <default>`; combined with `#[serde(default)]` everywhere and a
 top-level `unwrap_or_default()`, the render path always produces a line
-([`src/model/input.rs` L1-L16](repo://src/model/input.rs#L1-L16)).
+([`src/model/input.rs` L1-L16](../../src/model/input.rs#L1-L16)).
 
 The single parse entrypoint is `InputData::parse(s: &str) -> Self`. It runs
 `serde_json::from_str(s).unwrap_or_default()`, so even a fully invalid
@@ -64,15 +64,15 @@ JSON document (not just a bad field) returns `InputData::default()` rather than
 erroring out of the hook logic ([`src/model/input.rs`
 L147-L153](repo://src/model/input.rs#L147-L153)). `main.rs` reads stdin into a
 `String` and calls this exactly once before rendering
-([`src/main.rs` L94-L107](repo://src/main.rs#L94-L107)).
+([`src/main.rs` L94-L107](../../src/main.rs#L94-L107)).
 
 `InputData` is a flat aggregate of optional subgroups — `cwd`, `context_window`,
 `rate_limits`, `model`, `effort`, `pr`, `worktree`, `workspace`, `agent`,
 `cost`, and `output_style` — every field `#[serde(default)]` and independently
-absent ([`src/model/input.rs` L22-L47](repo://src/model/input.rs#L22-L47)). The
+absent ([`src/model/input.rs` L22-L47](../../src/model/input.rs#L22-L47)). The
 module re-exports `InputData` as the shared crate contract that every segment,
 theme, style, and render path is written against, with no I/O or rendering of
-its own ([`src/model/mod.rs` L1-L12](repo://src/model/mod.rs#L1-L12)).
+its own ([`src/model/mod.rs` L1-L12](../../src/model/mod.rs#L1-L12)).
 
 ### The full parsed-input shape
 
@@ -81,23 +81,23 @@ The complete shape of the session object, from `src/model/input.rs`:
 | Subgroup | Fields | Notes |
 | --- | --- | --- |
 | `cwd` | `Option<String>` | Current working directory; feeds the directory and git segments. |
-| `context_window` | `total_input_tokens: Coerce<u64>`, `total_output_tokens: Coerce<u64>`, `used_percentage: Coerce<f64>` | Percentages **can exceed 100** ([`src/model/input.rs` L49-L58](repo://src/model/input.rs#L49-L58)). |
-| `rate_limits` | `five_hour: Option<Window>`, `seven_day: Option<Window>` ([`src/model/input.rs` L60-L66](repo://src/model/input.rs#L60-L66)) | Each `Window` holds `used_percentage: Coerce<f64>` (**can exceed 100**, over the limit) and `resets_at: Coerce<i64>` (Unix epoch **seconds**) ([`src/model/input.rs` L68-L76](repo://src/model/input.rs#L68-L76)). |
+| `context_window` | `total_input_tokens: Coerce<u64>`, `total_output_tokens: Coerce<u64>`, `used_percentage: Coerce<f64>` | Percentages **can exceed 100** ([`src/model/input.rs` L49-L58](../../src/model/input.rs#L49-L58)). |
+| `rate_limits` | `five_hour: Option<Window>`, `seven_day: Option<Window>` ([`src/model/input.rs` L60-L66](../../src/model/input.rs#L60-L66)) | Each `Window` holds `used_percentage: Coerce<f64>` (**can exceed 100**, over the limit) and `resets_at: Coerce<i64>` (Unix epoch **seconds**) ([`src/model/input.rs` L68-L76](../../src/model/input.rs#L68-L76)). |
 | `model` | `display_name: Option<String>` | Host-provided string; sanitized at render. |
-| `effort` | `level: Option<String>` | `low|medium|high|xhigh|max`; **absent** for models without an effort parameter ([`src/model/input.rs` L84-L89](repo://src/model/input.rs#L84-L89)). |
-| `pr` | `number: Coerce<u64>`, `review_state: Option<String>` | `approved | changes_requested | commented | pending` ([`src/model/input.rs` L91-L100](repo://src/model/input.rs#L91-L100)). |
+| `effort` | `level: Option<String>` | `low|medium|high|xhigh|max`; **absent** for models without an effort parameter ([`src/model/input.rs` L84-L89](../../src/model/input.rs#L84-L89)). |
+| `pr` | `number: Coerce<u64>`, `review_state: Option<String>` | `approved | changes_requested | commented | pending` ([`src/model/input.rs` L91-L100](../../src/model/input.rs#L91-L100)). |
 | `worktree` | `name: Option<String>` | Consumed via `worktree_name()` below. |
 | `workspace` | `git_worktree: Option<String>` | Fallback when `worktree` is absent. |
 | `agent` | `name: Option<String>` | Active sub-agent name. |
-| `cost` | `total_cost_usd: Coerce<f64>`, `total_lines_added: Coerce<u64>`, `total_lines_removed: Coerce<u64>`, `total_duration_ms: Coerce<u64>` | Session billing, diff stats, and wall-clock duration ([`src/model/input.rs` L123-L138](repo://src/model/input.rs#L123-L138)). |
-| `output_style` | `name: Option<String>` | The active output style name ([`src/model/input.rs` L140-L145](repo://src/model/input.rs#L140-L145)). |
+| `cost` | `total_cost_usd: Coerce<f64>`, `total_lines_added: Coerce<u64>`, `total_lines_removed: Coerce<u64>`, `total_duration_ms: Coerce<u64>` | Session billing, diff stats, and wall-clock duration ([`src/model/input.rs` L123-L138](../../src/model/input.rs#L123-L138)). |
+| `output_style` | `name: Option<String>` | The active output style name ([`src/model/input.rs` L140-L145](../../src/model/input.rs#L140-L145)). |
 
 Within `CostInfo`, alongside the USD total and lines-added/removed counters,
 sits the session wall-clock duration:
 
 - `CostInfo.total_duration_ms: Coerce<u64>` — the parsed, forgivable session
   wall-clock duration in milliseconds
-  ([`src/model/input.rs` L135-L137](repo://src/model/input.rs#L135-L137)).
+  ([`src/model/input.rs` L135-L137](../../src/model/input.rs#L135-L137)).
   Because it is `Coerce<u64>`, a missing or wrong-typed `total_duration_ms`
   degrades to `None` under the identical forgiving contract as every other
   numeric field — it never aborts the parse.
@@ -105,17 +105,17 @@ sits the session wall-clock duration:
 It is consumed by the `Duration` segment in `src/segment/duration.rs`, which
 reads `ctx.input.cost.total_duration_ms.0` and returns `false` (emitting
 nothing) when the value is absent **or zero**
-([`src/segment/duration.rs` L27-L43](repo://src/segment/duration.rs#L27-L43)).
+([`src/segment/duration.rs` L27-L43](../../src/segment/duration.rs#L27-L43)).
 When present, it formats the milliseconds as `⧖ 47m`, `⧖ 1h02m`, or `⧖ 42s`
 (and `0s` for sub-second values), using the duration glyph from the active style
-([`src/segment/duration.rs` L10-L24](repo://src/segment/duration.rs#L10-L24)).
+([`src/segment/duration.rs` L10-L24](../../src/segment/duration.rs#L10-L24)).
 
 ## The `Coerce<T>` forgiving deserializer
 
 `Coerce<T>` holds an `Option<T>`. Its custom `Deserialize` implementation
 accepts a JSON number, a numeric string, or `null`, and turns any *other* type
 (bool, array, object, unparseable string) into `None` rather than erroring
-([`src/model/input.rs`](repo://src/model/input.rs#L341-L377)). It reads a
+([`src/model/input.rs`](../../src/model/input.rs#L341-L377)). It reads a
 `serde_json::Value` and routes numbers and numeric strings through
 `FromJsonNumber`. Invalid JSON tokens, such as an out-of-range literal
 `1e400`, can still cause the whole payload to fall back to defaults.
@@ -124,30 +124,30 @@ sibling fields survive.
 
 Two accessors expose the value: `or_default()` returns `T::default()` when the
 field was absent or coerced, and `get()` returns the raw `Option<T>`
-([`src/model/input.rs`](repo://src/model/input.rs#L246-L260)).
+([`src/model/input.rs`](../../src/model/input.rs#L246-L260)).
 The context segment uses `get()` for percentage and both token counts. It
 saturating-adds two valid counts, labels a single count `in` or `out`, and
 omits the count when both are absent
-([`src/segment/context.rs`](repo://src/segment/context.rs#L24-L65)).
+([`src/segment/context.rs`](../../src/segment/context.rs#L24-L65)).
 
 ### Range-checked numeric conversion
 
 `FromJsonNumber` is implemented only for the types actually parsed (`u64`,
 `i64`, `f64`) and does deliberate, range-checked f64→integer conversions
-([`src/model/input.rs` L197-L204](repo://src/model/input.rs#L197-L204)). For
+([`src/model/input.rs` L197-L204](../../src/model/input.rs#L197-L204)). For
 `u64` and `i64`, the float path uses strict inequalities against `2^64` and
 `2^63` respectively, because `u64::MAX as f64` and `i64::MAX as f64` round up to
 exactly those powers of two; a non-strict bound would wrongly admit the whole
 rounding gap above the true max. The sign, truncation, and precision Clippy
 lints are suppressed module-wide with an explanation of these range guards
-([`src/model/input.rs` L206-L259](repo://src/model/input.rs#L206-L259)). `f64`
+([`src/model/input.rs` L206-L259](../../src/model/input.rs#L206-L259)). `f64`
 simply rejects non-finite values ([`src/model/input.rs`
 L261-L275](repo://src/model/input.rs#L261-L275)).
 
 These boundaries are exercised by dedicated unit tests: out-of-range strings,
 `null`, wrong types, negative `i64`→`u64` conversion, `2^64`/`2^63` rejection,
 and the largest f64 below `2^64` still being accepted
-([`src/model/input.rs` L341-L477](repo://src/model/input.rs#L341-L477)).
+([`src/model/input.rs` L341-L477](../../src/model/input.rs#L341-L477)).
 
 ## Control flow
 
@@ -167,7 +167,7 @@ flowchart TD
 
 The live hook calls `render_line`; samples and the TUI preview use sample
 entrypoints that share its composition without writing live render state
-([`src/render/mod.rs`](repo://src/render/mod.rs#L18-L105)). Every segment receives the parsed
+([`src/render/mod.rs`](../../src/render/mod.rs#L18-L105)). Every segment receives the parsed
 `InputData` through a `RenderCtx` and decides from `Option`/`Coerce` presence
 whether to emit anything ([`src/segment/mod.rs`
 L25-L52](repo://src/segment/mod.rs#L25-L52)).
@@ -178,7 +178,7 @@ Percentages are *not* clamped to 100 on purpose: a rate-limit window or the
 context window can legitimately exceed 100 when you are over the limit. The
 `used_percentage` fields on `ContextWindow` and both `Window` types are plain
 `Coerce<f64>` with no upper-bound coercion, and the docs flag "can exceed 100"
-([`src/model/input.rs` L49-L76](repo://src/model/input.rs#L49-L76)). The render
+([`src/model/input.rs` L49-L76](../../src/model/input.rs#L49-L76)). The render
 side rounds the percentage and rejects values outside `0..=999` instead of
 capping them at the boundary, and the context segment colors anything
 above 100 as critical ([`src/segment/context.rs`
@@ -188,17 +188,17 @@ real value; display logic decides how to render it.
 
 The `Window` type also treats `resets_at` as Unix epoch **seconds**, parsed
 through `Coerce<i64>`, which the reset-countdown logic consumes against the
-injected `now` ([`src/model/input.rs` L68-L76](repo://src/model/input.rs#L69-L77)).
+injected `now` ([`src/model/input.rs` L68-L76](../../src/model/input.rs#L69-L77)).
 The weekly (7-day) window is only surfaced once its rounded `used_percentage`
 reaches the `thresholds.weekly_show_at` show threshold (default 75), colored by
 `crit` only when it also crosses the critical threshold
-([`src/segment/rate_limits.rs` L62-L93](repo://src/segment/rate_limits.rs#L62-L93)).
+([`src/segment/rate_limits.rs` L62-L93](../../src/segment/rate_limits.rs#L62-L93)).
 
 ## Derived accessor: worktree name
 
 The `worktree_name()` convenience method on `InputData` tries `worktree.name`
 first and falls back to `workspace.git_worktree` when the primary worktree
-object is absent ([`src/model/input.rs` L155-L166](repo://src/model/input.rs#L155-L166)).
+object is absent ([`src/model/input.rs` L155-L166](../../src/model/input.rs#L155-L166)).
 The dev-context segment is the sole consumer, using it to decorate output with
 the current worktree/PR context ([`src/segment/dev_context.rs`
 L27-L30](repo://src/segment/dev_context.rs#L27-L30)).
@@ -212,10 +212,10 @@ process. Each segment that consumes a host string — `cwd`, the git branch,
 `pr.review_state` / `agent.name` — routes it through
 `crate::sanitize::strip_control`, which removes ESC (`\x1b`), BEL (`\x07`), CR
 (`\r`), and LF (`\n`) to block ANSI/OSC escape injection
-([`src/sanitize.rs` L4-L12](repo://src/sanitize.rs#L4-L12)). Segments never
+([`src/sanitize.rs` L4-L12](../../src/sanitize.rs#L4-L12)). Segments never
 reach a raw color code into the buffer — `SegmentWriter::colored` emits the text
 verbatim and its contract requires callers to pre-sanitize such strings
-([`src/render/writer.rs` L43-L50](repo://src/render/writer.rs#L43-L50)). This is
+([`src/render/writer.rs` L43-L50](../../src/render/writer.rs#L43-L50)). This is
 why the forgiving parser and the sanitizer are complementary: `Coerce` decides
 *presence*, `strip_control` decides *safety*.
 
@@ -226,14 +226,14 @@ why the forgiving parser and the sanitizer are complementary: `Coerce` decides
 TUI preview. The golden suite iterates **every** `*.json` fixture under the
 default config with a fixed clock and `$HOME`, asserting deterministic
 snapshots and proving no raw ESC from host strings leaks through
-([`tests/render_golden.rs` L1-L36](repo://tests/render_golden.rs#L1-L36)). The
+([`tests/render_golden.rs` L1-L36](../../tests/render_golden.rs#L1-L36)). The
 TUI preview cycles representative samples using the shared compositor with
-sample-mode side effects disabled ([`src/tui/sample.rs`](repo://src/tui/sample.rs)).
+sample-mode side effects disabled ([`src/tui/sample.rs`](../../src/tui/sample.rs)).
 
 | Fixture | What it exercises |
 | --- | --- |
-| `typical.json` | A representative well-formed session: `cwd`, context tokens at 67%, a 5-hour window at 48%, model `Opus 4.8`, effort `high`. Used by `golden_matrix`'s 16-theme × 2-style matrix and the `smoke`/`setup` preview ([`tests/render_golden.rs` L59-L73](repo://tests/render_golden.rs#L59-L73)). |
-| `injection.json` | Host-controlled strings (`cwd`, `model.display_name`) carrying ESC/BEL/CR/LF. Proves no raw control byte reaches the output ([`tests/render_golden.rs` L75-L118](repo://tests/render_golden.rs#L75-L118)). |
+| `typical.json` | A representative well-formed session: `cwd`, context tokens at 67%, a 5-hour window at 48%, model `Opus 4.8`, effort `high`. Used by `golden_matrix`'s 16-theme × 2-style matrix and the `smoke`/`setup` preview ([`tests/render_golden.rs` L59-L73](../../tests/render_golden.rs#L59-L73)). |
+| `injection.json` | Host-controlled strings (`cwd`, `model.display_name`) carrying ESC/BEL/CR/LF. Proves no raw control byte reaches the output ([`tests/render_golden.rs` L75-L118](../../tests/render_golden.rs#L75-L118)). |
 | `bad_types.json` | Wrong-typed numerics (`"35000"` string that must coerce, `true` that degrades, `"abc"` percentage that degrades) — proves each bad field degrades independently while the rest of the line still renders. |
 | `over_100_context.json` | Context `used_percentage` of 142 — validates that over-100 values in the displayable range are kept and colored critical. |
 | `over_limit_5h.json` | 5-hour window `used_percentage` of 105 with a future `resets_at` — the over-limit rate-limit display and a TUI sample named "over-limit 5h". |
@@ -260,7 +260,7 @@ L132-L182](repo://tests/render_golden.rs#L132-L182)).
   L147-L153](repo://src/model/input.rs#L147-L153)).
 - **Field failures are contained.** `Coerce` degrades only the offending
   numeric field; sibling fields survive the parse
-  ([`src/model/input.rs` L355-L361](repo://src/model/input.rs#L355-L361)).
+  ([`src/model/input.rs` L355-L361](../../src/model/input.rs#L355-L361)).
 - **Percentage over 100 is data, not an error.** The parser preserves it and
   the renderer checks whether it is in range for display.
 - **Values outside numeric range are rejected, not wrapped.** The strict
@@ -269,5 +269,5 @@ L132-L182](repo://tests/render_golden.rs#L132-L182)).
 - **Host-provided strings are sanitized at render, not at parse.** Control
   bytes in `cwd`, model names, branch names, and worktree names are stripped by
   `sanitize::strip_control` when segments consume them
-  ([`src/segment/dev_context.rs` L25-L39](repo://src/segment/dev_context.rs#L25-L39)),
+  ([`src/segment/dev_context.rs` L25-L39](../../src/segment/dev_context.rs#L25-L39)),
   which the `injection.json` golden test pins end-to-end.

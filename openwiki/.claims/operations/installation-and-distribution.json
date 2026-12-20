@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4ecb1924bd57571babe58e655d55cb6cfed75c9e9e4c74d3ab8478111e7d83cf",
+  "pageVersion": "sha256:bc35d97b1e60c79d8be2a1039352eeaa41f1c7c182db4a0d8fee384221e7667a",
   "claims": [
     {
       "id": "claim_f1174c62139a4146a3533c8e3f416333",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         }
       ]
     },
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         }
       ]
     },
@@ -32,15 +32,15 @@
       "evidence": [
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:77512f070b5e017ac870f7bc28d148706d73078721d5cf476259025c417e4846"
+          "version": "repo-file-v1:sha256:9765bf08105c2962c4556dea313c162ad7840cdc25dfb60b9934e559645cbd5c"
         },
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         }
       ]
     },
@@ -50,11 +50,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         }
       ]
     },
@@ -64,10 +64,10 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
-          "resource": "repo://Cargo.toml#L93-L97",
+          "resource": "repo://Cargo.toml#L94-L98",
           "version": "repo-lines-v1:sha256:f84d1de2230cd0bef84a3d76c538f719fa45ec7e7cb114b3a0dc5f5848d30b96:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA4ZDU3NTYwYTgwMzU5NzlhMzgxYjdiYzY5YmViNzMzN2Q2NTU4MmJlZTBhOGIxYjliNWM0ZDgzMTE1NTAwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk2NzU3ZjQ3ZDYxMDgwN2E0ZTg4ZTFkMjY2NzkxMWQ4OWMxNDU5OGUyMGUzZmM1NzE3NWQwYWNjNTY2YmQxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTRjOTgwN2ZkYzViY2IzYTk4YzFmMzAzYmFjNTY5Njk4Y2NmZjZjMTBjYmU2YmM5MjJiZDg5YzQxYzY1NDBmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -78,11 +78,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -92,11 +92,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -106,11 +106,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -120,7 +120,7 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         }
       ]
     },
@@ -130,7 +130,7 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         }
       ]
     },
@@ -140,11 +140,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -154,11 +154,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -172,7 +172,7 @@
         },
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         }
       ]
     },
@@ -182,11 +182,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -196,11 +196,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -210,11 +210,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -224,7 +224,7 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         }
       ]
     },
@@ -238,7 +238,7 @@
         },
         {
           "resource": "repo://npm/main/package.json",
-          "version": "repo-file-v1:sha256:6cf0929da37ce1271082186d7adfb9a85829cdcb9e8513c5bfa72ee1e0d81c22"
+          "version": "repo-file-v1:sha256:2777826d0db00b0d6ab0ab6c31a48344a2ab3e7be3b4cb604f957af2ce40048a"
         }
       ]
     },
@@ -252,11 +252,11 @@
         },
         {
           "resource": "repo://npm/platform.test.js",
-          "version": "repo-file-v1:sha256:200ab7b1349879926564fcce1bb2160de50abee35ff0bad344fdf4abec579854"
+          "version": "repo-file-v1:sha256:74956ab9e98bcc8e050e0d0e3f90b5fbfe544e2f73947ca31130ad2af3e1e8d7"
         },
         {
           "resource": "repo://npm/platforms/linux-x64-musl/package.json",
-          "version": "repo-file-v1:sha256:d87465ab43b71c412fa8cd86f81c2d1d25a774425ad06a1672c3f8d6f59f329e"
+          "version": "repo-file-v1:sha256:ceb7d70b580b614854ca3948e69cf564f22b8d31157e3f21df575bd3bdd53898"
         }
       ]
     },
@@ -266,7 +266,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/npm-release.yml",
-          "version": "repo-file-v1:sha256:2ae89cabea33628dc9003dbd6742e436228f7e80b7786240a18b778945b1c811"
+          "version": "repo-file-v1:sha256:35c182b205409cc54d626b9fb7ca17c797128c541d10342291fbfee3d2219226"
         },
         {
           "resource": "repo://npm/publish.js",
@@ -280,11 +280,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/npm-release.yml",
-          "version": "repo-file-v1:sha256:2ae89cabea33628dc9003dbd6742e436228f7e80b7786240a18b778945b1c811"
+          "version": "repo-file-v1:sha256:35c182b205409cc54d626b9fb7ca17c797128c541d10342291fbfee3d2219226"
         },
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://SECURITY.md",
@@ -298,7 +298,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         }
       ]
     },
@@ -308,11 +308,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:77512f070b5e017ac870f7bc28d148706d73078721d5cf476259025c417e4846"
+          "version": "repo-file-v1:sha256:9765bf08105c2962c4556dea313c162ad7840cdc25dfb60b9934e559645cbd5c"
         }
       ]
     },
@@ -322,15 +322,15 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/npm-release.yml",
-          "version": "repo-file-v1:sha256:2ae89cabea33628dc9003dbd6742e436228f7e80b7786240a18b778945b1c811"
+          "version": "repo-file-v1:sha256:35c182b205409cc54d626b9fb7ca17c797128c541d10342291fbfee3d2219226"
         },
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         }
       ]
     },
@@ -340,7 +340,7 @@
       "evidence": [
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -360,11 +360,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -384,17 +384,63 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:77512f070b5e017ac870f7bc28d148706d73078721d5cf476259025c417e4846"
+          "version": "repo-file-v1:sha256:9765bf08105c2962c4556dea313c162ad7840cdc25dfb60b9934e559645cbd5c"
         },
         {
           "resource": "repo://SECURITY.md",
           "version": "repo-file-v1:sha256:919d36d925745363d3a9a5400eb0c7a283819c791adf2f4dbda838b4d80f2beb"
         }
       ]
+    },
+    {
+      "id": "claim_2c7fc1e094c54cacb9644389084ae189",
+      "statement": "Release archives ship docs/THIRD_PARTY_NOTICES.txt alongside the binary, README, and LICENSE because the cargo-dist metadata sets auto-includes = true and explicitly includes that notices file.",
+      "evidence": [
+        {
+          "resource": "repo://Cargo.toml#L73-L75",
+          "version": "repo-lines-v1:sha256:5f48fe702569262192dbe18904132c4a4728defefb0bcc1bbefbbe5408f7ca2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y1ZGU2YThhYmNmZjVmZjhmNzE3Yzk1OTU0NDU2MDNhOTUyYjdiYTk3YzFjMDgzZGNmZDBlNGZjY2YxYjY4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdiOWEzOThjMzhjMjU1ZDlmMWE2MDA2MjIxNTAzM2FhOTY4OTI1Y2UyZmRkMDVhZGUwYjE1NTRiODhhZDE1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRiYjEwNzRjMzZjOTFkMmE0NDgzYTU0MzdiZDFlNTJhNDQ0ZWI5YTIxNTQ2NWY3NGNlYjI1OThkZGJiMDhhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNiMDI4NzY1NDJhNWEwMzVjNmYzZWNmOWE0M2Q4ZDBiNmNjN2UxZTQ1YmQ4YWY2YjkyZDEwN2UyNzg5ZjIyYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d21646b436c24d7693a655ab0f114cf7",
+      "statement": "install.sh installs claudebar-THIRD_PARTY_NOTICES.txt transactionally before replacing the binary: it refuses non-regular or symlink destinations, backs up an existing notices file and restores it when the notices or binary step fails, removes stale notices for archives that lack them, and source builds run cargo build --locked --release and install docs/THIRD_PARTY_NOTICES.txt.",
+      "evidence": [
+        {
+          "resource": "repo://install.sh#L214-L275",
+          "version": "repo-lines-v1:sha256:734a3919bf4138b6d7be6c4e5b69803343e08cbe98a7e96734ce384990237b6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NDIzZjJlYzJiOTY5NGU3YmQ0ODY4MTA2NzFjMDNjOWJjNTI3ODVmNzZjODRhMjdkNjUzNTU1MDczZDYwOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZmNmYmMwOTAzMDIyZWZlNDQwNDIzNWVmM2Q1ZGRmOTIyOGNjMmQ5ZjM4OWMzZWRkM2FjNzE3MDk0ZWY2YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4NTFmNDllOGI2ZDkxODE3YTNiZGZjZWQ4NDM0MzA4MGNkY2VjMDlhNzhjNjExZjk1MGRlMjEwYjUzN2I5ZmEifQ"
+        },
+        {
+          "resource": "repo://install.sh#L332-L349",
+          "version": "repo-lines-v1:sha256:6ae14912cfd1309f9678e2628c636ba097a8e94d8795aee1ee0807fe5b01afca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMjY4Y2Q4NGZkMmY5YmEwNmFiNjE3NWFmODRhZmYzNjk0NmFkZDJlMjZmZjdlMGEyNzM3YmU0YWY1NDY1NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1N2U3MDZiYjk2MTZlNDQ3MThlYTdhZjVlNDdlMDA1MDU2NGVjZTczMWM5NjQ0M2RkNTFhYzA1YWY3OTIyZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1OGVhY2NhN2UxZGFkMzJlZTNiN2RkOWUwN2Q0MWQ3YjgzNWZiN2IzM2Y0OTU3MDNiZjc2YWEyMWUxZTA2NzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cb7cc4440cf44d78fefaa18c467408b",
+      "statement": "All five npm packages declare THIRD_PARTY_NOTICES.txt in their files list; npm-release.yml copies LICENSE and THIRD_PARTY_NOTICES.txt from the release archive only when the tagged package manifest lists the notices file, and npm/platform.test.js asserts the inclusion across the wrapper and four platform packages.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/npm-release.yml#L94-L101",
+          "version": "repo-lines-v1:sha256:f5af4b5762815f4c9a32b1b1364f787a0eaf2e0e917aaab8e00aa3325370da6d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNlZmRkOTA1Mzg0ZDVhZWZlMGQ0ODU1ZTBhN2JjZDk1OGFjNjYzMTk1ZTA0ZTE3ZTFlMDE0MTdlYmI2ODg5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY1NTk3OWNlNzMwMjAzM2U2YjJmZDdkODhmNTM3YTNiOGUwOTFlYTMwNWM4MTFmZmExMjc0YmY1NzY0ZWE1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU1ZGQ5NjVkZWM5ZmVkZDQzZGYzN2QyMmU5MzM3YjYwNGY5MDU3MGRjZmI3Mjg0MDgzMTM4MDM2MDQ1YjkwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQzZDI3MmFhYWU2NmRkYTdkYTFlOGU2ODRmNmViZGY2Njk4ZmIzOGQwNDc1NTQ1MjY1YjAxZDM2ZGQwZjk2MSJ9"
+        },
+        {
+          "resource": "repo://npm/main/package.json#L14-L17",
+          "version": "repo-lines-v1:sha256:322bee7695216a99a74271d00842bc6acd6a931df72ece5a9498c80f462c86f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0NmMwYmYwMzk1MjgxYzBjZGI2YjhhZThiZTVjNGYwNjhlN2Q5NTk3MDlkMDhmNjRlZTA4NTgwZjA5OGRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZlOThkNTQ1NDUzMjMxMTNlZTA5Y2MzYTkxMzZkYjBmMWYxYzc3YTcyMTAyZGNiNWQ3YTcwZjYwZjZkMjM1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTdlOTNmNGZmY2MwZTcxYzUxODkzOTg5ZDU4ZTY4Mzk2MWMyYjU5ZTM2ZmU5MGU2OGYzMGFhZWZkZTlmNzIyMCJ9"
+        },
+        {
+          "resource": "repo://npm/platform.test.js#L8-L15",
+          "version": "repo-lines-v1:sha256:3ce9c75b04c000967a06e027d780c87294dfdfd9bf2de61550404fd668a60b4c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRlYjk1ZmRmMjlhMjM1OGVlM2RhMzUxMTk1NWYzZDRkYjE3YWQyNzNlNGZhNmJhYWVkOTI3NGQyMWNjOGMxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGM4NWU1OTQwOTU2NTY4YjczOGI5NzcxNzY0Mjg2ZTUwODdlYmY2MjI1ZTBjMTE3MzYzZGM4MjY2OGQyZTU4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDNiMGQ1OTI4ZmZhNjNkMTI2YzVlNGZmNDMyN2E4YjIzMTA4MTU1OWY4NjViMTE0NmRkMWY0MDY2NDE2ZDIwNyJ9"
+        },
+        {
+          "resource": "repo://npm/platforms/linux-x64-musl/package.json#L5-L8",
+          "version": "repo-lines-v1:sha256:02a7d108792659f1496d91e2bf0e7a6db3e86355d33c02813d030c0e1593e614:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0NmMwYmYwMzk1MjgxYzBjZGI2YjhhZThiZTVjNGYwNjhlN2Q5NTk3MDlkMDhmNjRlZTA4NTgwZjA5OGRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjI2OWEzZGEwMDgzMWRlYWQzNzZkM2I0YjFkNmVmY2RjY2Y0NDQ2MDg2ODQ4MjdkYTg5NDAxZDE0YmE3NDVlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhmOGIyM2Q2MmNmNjI3NjljOGExZTA1OWVjZmZkZjFiOWJjYTMzZWVkOGJhMmJkZWNmODg0MDEwYjhmOGQ4MCJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:21:10.561Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T09:05:46.383Z"
   }
 }

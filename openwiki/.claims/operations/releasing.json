@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e1435f4528e6092ace7f815d74fcdfbf9db9f150eff4bebff157672cc679fb0c",
+  "pageVersion": "sha256:ab74a03162e15799e873379b26fb8cf3691045fecefa0b1e93a190ca08221c1c",
   "claims": [
     {
       "id": "claim_470ab8ae59d04c059b04e09fbc0acbb5",
@@ -8,15 +8,15 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:82553c7f234f045b4824cdf57b7a2eff68f782690a16861187d4983f5050b21f"
+          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
         },
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         },
         {
           "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:deeb4d6f9949428060941babc17831f4dc86d2dd848f07de1189ff136881f996"
+          "version": "repo-file-v1:sha256:f4fa16d7677c61b0f71e5091de65d7dece8c8cdae9747743290103d7928c1328"
         }
       ]
     },
@@ -26,11 +26,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:82553c7f234f045b4824cdf57b7a2eff68f782690a16861187d4983f5050b21f"
+          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
         },
         {
           "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:deeb4d6f9949428060941babc17831f4dc86d2dd848f07de1189ff136881f996"
+          "version": "repo-file-v1:sha256:f4fa16d7677c61b0f71e5091de65d7dece8c8cdae9747743290103d7928c1328"
         }
       ]
     },
@@ -40,7 +40,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         }
       ]
     },
@@ -50,7 +50,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:82553c7f234f045b4824cdf57b7a2eff68f782690a16861187d4983f5050b21f"
+          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
         }
       ]
     },
@@ -60,7 +60,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:82553c7f234f045b4824cdf57b7a2eff68f782690a16861187d4983f5050b21f"
+          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
         }
       ]
     },
@@ -70,11 +70,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:82553c7f234f045b4824cdf57b7a2eff68f782690a16861187d4983f5050b21f"
+          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
         },
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://cliff.toml",
@@ -88,11 +88,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:82553c7f234f045b4824cdf57b7a2eff68f782690a16861187d4983f5050b21f"
+          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
         },
         {
           "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:deeb4d6f9949428060941babc17831f4dc86d2dd848f07de1189ff136881f996"
+          "version": "repo-file-v1:sha256:f4fa16d7677c61b0f71e5091de65d7dece8c8cdae9747743290103d7928c1328"
         }
       ]
     },
@@ -102,11 +102,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:82553c7f234f045b4824cdf57b7a2eff68f782690a16861187d4983f5050b21f"
+          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
         },
         {
           "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:deeb4d6f9949428060941babc17831f4dc86d2dd848f07de1189ff136881f996"
+          "version": "repo-file-v1:sha256:f4fa16d7677c61b0f71e5091de65d7dece8c8cdae9747743290103d7928c1328"
         }
       ]
     },
@@ -116,11 +116,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:5bb8eb5b56c633e1784e984fabe67d550ff4670c8b508e14d6b031bba945f958"
+          "version": "repo-file-v1:sha256:bfa38931fc0c76e3fadb61a253ab212cd85472809af0b8e92da654f557fe02aa"
         },
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         }
       ]
     },
@@ -130,11 +130,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         }
       ]
     },
@@ -144,11 +144,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:deeb4d6f9949428060941babc17831f4dc86d2dd848f07de1189ff136881f996"
+          "version": "repo-file-v1:sha256:f4fa16d7677c61b0f71e5091de65d7dece8c8cdae9747743290103d7928c1328"
         }
       ]
     },
@@ -158,11 +158,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:deeb4d6f9949428060941babc17831f4dc86d2dd848f07de1189ff136881f996"
+          "version": "repo-file-v1:sha256:f4fa16d7677c61b0f71e5091de65d7dece8c8cdae9747743290103d7928c1328"
         }
       ]
     },
@@ -172,7 +172,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         }
       ]
     },
@@ -182,7 +182,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/npm-release.yml",
-          "version": "repo-file-v1:sha256:2ae89cabea33628dc9003dbd6742e436228f7e80b7786240a18b778945b1c811"
+          "version": "repo-file-v1:sha256:35c182b205409cc54d626b9fb7ca17c797128c541d10342291fbfee3d2219226"
         },
         {
           "resource": "repo://npm/publish.js",
@@ -196,7 +196,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/npm-release.yml",
-          "version": "repo-file-v1:sha256:2ae89cabea33628dc9003dbd6742e436228f7e80b7786240a18b778945b1c811"
+          "version": "repo-file-v1:sha256:35c182b205409cc54d626b9fb7ca17c797128c541d10342291fbfee3d2219226"
         }
       ]
     },
@@ -224,11 +224,11 @@
         },
         {
           "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:5bb8eb5b56c633e1784e984fabe67d550ff4670c8b508e14d6b031bba945f958"
+          "version": "repo-file-v1:sha256:bfa38931fc0c76e3fadb61a253ab212cd85472809af0b8e92da654f557fe02aa"
         },
         {
           "resource": "repo://.github/workflows/security.yml",
-          "version": "repo-file-v1:sha256:8a77c8ccbb3f43c824a9dc63ac47db78bd0c85dcc92117dacf02c65e6e0aa880"
+          "version": "repo-file-v1:sha256:90d3b6b0247dc5a95740d70a2120b9f6166afb16ef4cc680ae124a9ce03c81de"
         }
       ]
     },
@@ -238,17 +238,91 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:59fd4e894bb416fbde2209fd6eb11c498c10acab2b5e316adbdf94eab2ff2562"
+          "version": "repo-file-v1:sha256:fc69c05b7c625a844d05519c2396dc7cc01a63b3b41640f66d29e0d3cae40af4"
         },
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
+        }
+      ]
+    },
+    {
+      "id": "claim_7290e17932f74fd89ad0643c92390f62",
+      "statement": ".github/workflows/docs-links.yml runs on pushes and pull requests to main with contents:read and executes python3 scripts/check_docs_links.py to verify relative Markdown links and inline-code repo paths.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/docs-links.yml#L1-L26",
+          "version": "repo-lines-v1:sha256:20b657ec35e2af0be06304be3ce6b3a190f173b11fbe5661aece834a5c3d43f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNGZhNWRjMWQ3YjQ2ODY3NzA0OWVhNGNkN2FmOTM3ZThkNjZmNzQwODQ5YzUyZDFjZjU0MmIyOGVkZGMxOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMTgzNmUyZmE1OGYwOGQ1MWM2ZGNhOGM4MTg4NTU4ZjI0NTA3YThiMmNkNzYwNzgwNDBjZmJkN2U2ODUyNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_50cd92e847da41f9a4464061de4a8be0",
+      "statement": "security.yml's cargo-audit job installs Rust 1.100.1 with the x86_64-unknown-linux-musl target and runs the third-party notices and font-license checks with --check.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security.yml#L102-L109",
+          "version": "repo-lines-v1:sha256:55b23ab78db40b3772fbb902ba3ad4725bcc543e742c9b833679200696ae86c5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YwMmYzYTk3YjdjNTZkZWFmZTRmYzc1OTk3MTkzYjYxNDVhNDBkMWI3ZDQ5ZjAzY2Y5MDY5NWRjNzk4NTkwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlNGZkNTBmNjlmNGUyOGU1MWI4MmM2YTRhNDEwOTM0ZDIyNGNiM2U2ZDRiNTlhMTNiNGY1YTFkNzZjZjMxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FjNWM4NGY5YmIxODg3NmFiODVjNjBjMWJkN2RiOGExOTMwZWIwNTRmM2ZhNTJlMzIyMWE4NzRhNmFjYjBlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2NlNjZjZTdmYjkzZmFkM2M5MGJjNTUzN2YyZTM4MWUwYmRlMTc3YzBjMzIwZWQwNjdlY2ExOGNmZTA3NWMzMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa0fe37bd68e43768d25b784f94b4db7",
+      "statement": "The gitleaks job reads .gitleaks.toml through the GITLEAKS_CONFIG environment variable, and .gitleaks.toml extends the default rule set.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security.yml#L122-L125",
+          "version": "repo-lines-v1:sha256:1ad9ffb88c7b285e17e5d647074e9b1b7ac206d27aedbc411ea90bd194706251:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E3NjFhOTc5MTMzOTk4Njg1MGM1ZTk5MmEzMzM4ODJmZGI5Y2YyNTUxMjg4MzhhMjVkOTkzNDBmOWVlNzk4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJkNjFlZDA3ODczNGUzMzZkYjJhZTliMjJhNjhmM2Y5NmU0ZTExNDcwMTdiZDFkNmU3ODk0MDA5NjBjNzc5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZmNTNjYjAyZDViNWQ4NGExOTg4ZDZiNmIxZGM2YmQwMmRkMGI4NTk4NzY0MzRmODg2ODFlYzFiOTYyMWU1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDM0ZTMyZTYwMzRmOTAzYWY0OTJlOTcyMzNhN2MxZTU2ZmQwMzVjZDYxMzkyNDFlMGVjOWRjMGNjZmJmMGI0ZSJ9"
+        },
+        {
+          "resource": "repo://.gitleaks.toml#L1-L4",
+          "version": "repo-lines-v1:sha256:4481e5cb113f738e167b5f1964b5ae647b588a09ca2f52094dc2d06fd9c57eda:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIxNDMwMGVkMjIxNWU1ZTFkZmZjZjI0NTIyY2IwNzU0OGY2MzdkMjJmNWQ0YjVmMDQ1ODlmNjQyYjExZTMxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI4YTY0MjVmNGZmYTc4MTkyOWNhMjhlODFmYWZlYjQ3ZjEwNmExYWI4NDY2ZWUzNzg3MzA5MDUxOTZiMjA2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2FmYTk5YTY5MDAyY2ZlYjEwNGMwNWM0YjExNThkYTA4ZjU2ZWVkYzc1NjdiM2UwOTU5YWI1NWYwZTc2MTZjNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_549ae743278948f2b0d260fca7b7753a",
+      "statement": "rust.yml pins Rust 1.100.1 in both the verification job and the build matrix to match rust-toolchain.toml, and the build matrix still starts on docs-only pull requests with its steps skipped so the required build checks report success.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/rust.yml#L166-L210",
+          "version": "repo-lines-v1:sha256:b927983584a9a64c1e7b4f5961b75e775320e2134c27c65ac2711bedc80431ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNzgwZGQ4N2Q3ZjQwNDU3MjM5OWY5ZDlhNWQwZDMzYWUyYmI0MDc5M2YyNjJmYjIxYTI1MDI5ZDRiNzMwYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNTJjZGVhNmRlMTQ0YjYzNjVmMWYwNDRhZjYzOThhYmNhM2M4MjBlMmUyOWVkYzdiNjFlYTc5N2I3OGI2NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZGQ2MDMwOTYxYzY2ZWRhNmQ0NjE5MzJiOGFmNjEyNTZhZTI4M2ViNDNlZjZiOTkyZDQ1YWY4NDc5MmEwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZWQ4YmU5ODYxZDc3Mzk3NDQ3NThmODIwYzk1MmM1MGMxNGI4YWNjNmY4OWE0Mjg2ZDZlYjIyNzBhNTRiYjIifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/rust.yml#L77-L82",
+          "version": "repo-lines-v1:sha256:55f05980c7ac6c38fdb965a7b327b55c3166ebc438ccd6db29b95d953d7c9a96:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM5ZWNhZDBmOTY1NmY4YjY3NGM2NTU3Mjk0YmNiMGQ3OGUwMjRkZjEyYTdiNTU1OGUwODg5ZDJkOGM4YWE1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRkM2UxMDMyYjI4ZDQzZWI2NjIyMmE0ZDc3NzFmOTBmOGVjNjJkMmEyMjA4ODY3ZTZkMTZiOTlmNTVlMWJmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODVjMTA2MWM4MjA1Yjc0NjI0ZDljN2Y0OTZiMmYyZDVlNmE0ODE1NjFiYWMzNDlhYTc2ZWNhN2QwNGQ4ZjFjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGJmOTljYzVkNTI1OTQ0OWIzYjZlZjIxMDMxOTc3MzUzYTdkOWM5NmY1MjA5ZDE5YzhhMjNmZjQ3MTNlZWViYyJ9"
+        },
+        {
+          "resource": "repo://rust-toolchain.toml#L1-L7",
+          "version": "repo-lines-v1:sha256:436877a3e383c641bb9c557328686cb80d6537e46976be4f67b18bc792bb44b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1ZWJjMjk2OWM4MzcxZjAxOWIxZjgwYjk3ZWVhODQxMmQxYzQxMGY5YWEzZmVlYTQ4MWNjN2UyZmRhODhhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcwZjRmYjViZjkzYzY3Y2ViZTkwMzEyYjBjOTYxNzM0YmEyZjM0ZDMxYmY4OWQxNWFkNDUyZTM2MDQxM2EzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ff97db67bb947778b251bc1bd50d872",
+      "statement": "RELEASING.md requires regenerating third-party notices after Cargo.lock or toolchain changes and records that the Security workflow runs the notices and font-license checks with --check; release archives and npm packages ship THIRD_PARTY_NOTICES.txt.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/npm-release.yml#L94-L101",
+          "version": "repo-lines-v1:sha256:f5af4b5762815f4c9a32b1b1364f787a0eaf2e0e917aaab8e00aa3325370da6d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNlZmRkOTA1Mzg0ZDVhZWZlMGQ0ODU1ZTBhN2JjZDk1OGFjNjYzMTk1ZTA0ZTE3ZTFlMDE0MTdlYmI2ODg5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY1NTk3OWNlNzMwMjAzM2U2YjJmZDdkODhmNTM3YTNiOGUwOTFlYTMwNWM4MTFmZmExMjc0YmY1NzY0ZWE1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU1ZGQ5NjVkZWM5ZmVkZDQzZGYzN2QyMmU5MzM3YjYwNGY5MDU3MGRjZmI3Mjg0MDgzMTM4MDM2MDQ1YjkwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQzZDI3MmFhYWU2NmRkYTdkYTFlOGU2ODRmNmViZGY2Njk4ZmIzOGQwNDc1NTQ1MjY1YjAxZDM2ZGQwZjk2MSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/security.yml#L102-L109",
+          "version": "repo-lines-v1:sha256:55b23ab78db40b3772fbb902ba3ad4725bcc543e742c9b833679200696ae86c5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YwMmYzYTk3YjdjNTZkZWFmZTRmYzc1OTk3MTkzYjYxNDVhNDBkMWI3ZDQ5ZjAzY2Y5MDY5NWRjNzk4NTkwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlNGZkNTBmNjlmNGUyOGU1MWI4MmM2YTRhNDEwOTM0ZDIyNGNiM2U2ZDRiNTlhMTNiNGY1YTFkNzZjZjMxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FjNWM4NGY5YmIxODg3NmFiODVjNjBjMWJkN2RiOGExOTMwZWIwNTRmM2ZhNTJlMzIyMWE4NzRhNmFjYjBlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2NlNjZjZTdmYjkzZmFkM2M5MGJjNTUzN2YyZTM4MWUwYmRlMTc3YzBjMzIwZWQwNjdlY2ExOGNmZTA3NWMzMSJ9"
+        },
+        {
+          "resource": "repo://Cargo.toml#L73-L75",
+          "version": "repo-lines-v1:sha256:5f48fe702569262192dbe18904132c4a4728defefb0bcc1bbefbbe5408f7ca2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y1ZGU2YThhYmNmZjVmZjhmNzE3Yzk1OTU0NDU2MDNhOTUyYjdiYTk3YzFjMDgzZGNmZDBlNGZjY2YxYjY4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdiOWEzOThjMzhjMjU1ZDlmMWE2MDA2MjIxNTAzM2FhOTY4OTI1Y2UyZmRkMDVhZGUwYjE1NTRiODhhZDE1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRiYjEwNzRjMzZjOTFkMmE0NDgzYTU0MzdiZDFlNTJhNDQ0ZWI5YTIxNTQ2NWY3NGNlYjI1OThkZGJiMDhhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNiMDI4NzY1NDJhNWEwMzVjNmYzZWNmOWE0M2Q4ZDBiNmNjN2UxZTQ1YmQ4YWY2YjkyZDEwN2UyNzg5ZjIyYiJ9"
+        },
+        {
+          "resource": "repo://RELEASING.md#L75-L87",
+          "version": "repo-lines-v1:sha256:5cebbfb8fab4e78c4e27295adfd6970c3db53f3432c218629c19892ddb4ec1d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNmYwNTVjNTUyMGU0NTg3N2U2YjljOWZlYWMyOTE3ZDg2NWFkNGQ2Yjc0YmIyNTZhOGM4ZDUzYTMwODJlZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNmQyODIzMzg0MGRiZWQwNTQ5MmMyZTA0MDAzNTAzNmM5OGJjY2Q3MzBiZTY2Y2YwMzZhZDkzOWNiOTUxOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YTYwYzg3ZTY0MzVlZjljYjcwMmFhYjBkM2NiNmExNjgxMzk0MDk1NjIzNGU1ZDMzYTczNmQ4MGZlOTM0ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NmZhYjhhYTBlODljNzJhYzU1NDhhOTZhYjlmMTM0NmU1YzgzMmZlYzMyMjRkOWZiOTQ0MDkxYzQxYWQwOTcifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:19:34.701Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T09:05:46.383Z"
   }
 }

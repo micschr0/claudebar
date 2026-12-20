@@ -4,8 +4,8 @@ title: Claude Code hook integration (statusLine)
 description: How claudebar plugs into Claude Code as a statusLine hook — the settings.json wiring produced by setup, the stdin session-JSON contract with its forgiving Coerce parse, and the runtime constraints of the per-turn render hot path.
 tags: [integration, claude-code, statusline, hook, stdin-json, hot-path]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:21:10.561Z
+  - by: openwiki/0.10.1
+    at: 2026-12-20T09:05:46.383Z
 sources:
   - id: openwiki-source-03ffc32a0ca502ab67c54b25
     resource: repo://install.sh
@@ -23,7 +23,7 @@ sources:
     resource: repo://tests/cli_config_commands.rs
   - id: openwiki-source-794a8a61d981f5bedfb57b2d
     resource: repo://tests/cli_main_dispatch.rs
-generated: { by: "opencode", at: "2026-12-13T18:21:10.561Z" }
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # Claude Code hook integration (statusLine)
@@ -72,14 +72,14 @@ rate-limiting (see [the hot-path runtime contract](#hot-path-runtime-contract)).
 `claudebar setup` wires the hook into Claude Code's settings file. It resolves
 the settings path from `--settings-path`, a non-empty `$SETTINGS`, or
 `$HOME/.claude/settings.json`, and fails when neither is resolvable
-([`src/setup.rs`](repo://src/setup.rs#L118-L126)). The command value it writes
+([`src/setup.rs`](../../src/setup.rs#L118-L126)). The command value it writes
 is a fixed constant, `claudebar render` (`STATUSLINE_COMMAND`), never built by
 formatting external input; a custom `--binary-path` produces
 `'<path>' render` with the path single-quoted and embedded single quotes
-escaped ([`src/setup.rs`](repo://src/setup.rs#L21), [`src/setup.rs`](repo://src/setup.rs#L130-L139)).
+escaped ([`src/setup.rs`](../../src/setup.rs#L21), [`src/setup.rs`](../../src/setup.rs#L130-L139)).
 
 The write is guarded by a three-way classification of the current value
-([`src/setup.rs`](repo://src/setup.rs#L158-L167)):
+([`src/setup.rs`](../../src/setup.rs#L158-L167)):
 
 - `AlreadyConfigured` — `statusLine` already equals the desired value; no-op.
 - `Conflict` — `statusLine` is set to something different and `--force` was
@@ -89,30 +89,30 @@ The write is guarded by a three-way classification of the current value
 Setup intentionally does **not** follow the render path's infallible-parse
 philosophy: `settings.json` is a foreign, user-owned file, so invalid JSON or a
 non-object root surfaces as a typed `SetupError` instead of degrading
-([`src/setup.rs`](repo://src/setup.rs#L1-L10)). Before writing it captures a
+([`src/setup.rs`](../../src/setup.rs#L1-L10)). Before writing it captures a
 `SettingsSnapshot` — destination path, original bytes, and file identity (dev,
 inode, ctime, nlink) — writes a `settings.json.bak-{now}` backup, and refuses
 to write when the file changed since the snapshot, has hard links, or cannot
-be replaced atomically ([`src/setup.rs`](repo://src/setup.rs#L222-L240),
-[`src/setup.rs`](repo://src/setup.rs#L295-L379)). Every other key in the
-settings file is left untouched ([`src/setup.rs`](repo://src/setup.rs#L178-L184)).
+be replaced atomically ([`src/setup.rs`](../../src/setup.rs#L222-L240),
+[`src/setup.rs`](../../src/setup.rs#L295-L379)). Every other key in the
+settings file is left untouched ([`src/setup.rs`](../../src/setup.rs#L178-L184)).
 
 Setup prints the `statusLine` diff before writing. After saving, or when the
 hook is already configured, ordinary setup previews a built-in fixture with
-the user's rendering config. `--print` does not run that preview ([`src/main.rs`](repo://src/main.rs#L354-L364)).
+the user's rendering config. `--print` does not run that preview ([`src/main.rs`](../../src/main.rs#L354-L364)).
 After a successful write it prints `Restart Claude Code — claudebar appears on
 the next turn.` — Claude Code reads `statusLine` when a session starts.
 
 `run_setup` runs the whole flow in `src/main.rs`: resolve path, snapshot,
-parse, classify, back up, apply, save ([`src/main.rs`](repo://src/main.rs#L221-L352)).
+parse, classify, back up, apply, save ([`src/main.rs`](../../src/main.rs#L221-L352)).
 `claudebar doctor` cross-checks the wiring by loading the settings and checking
 that the `statusLine` command contains `claudebar`
-([`src/main.rs`](repo://src/main.rs#L524-L537)).
+([`src/main.rs`](../../src/main.rs#L524-L537)).
 
 ## The hook contract: stdin → one line
 
 `claudebar render` (also the default command when no subcommand is given
-([`src/main.rs`](repo://src/main.rs#L20))) is the hook executable:
+([`src/main.rs`](../../src/main.rs#L20))) is the hook executable:
 
 1. Read **all** of stdin into a string (`read_to_string`).
 2. `InputData::parse(&buf)` — parse the session JSON.
@@ -123,12 +123,12 @@ that the `statusLine` command contains `claudebar`
 
 A TTY stdin is tolerated (a hint goes to stderr), and the process always exits
 `0`; there is no failure mode in which the hook prints nothing
-([`src/main.rs`](repo://src/main.rs#L95-L111)).
+([`src/main.rs`](../../src/main.rs#L95-L111)).
 
 ### The stdin JSON shape
 
 The input models the fields Claude Code's hook JSON provides
-([`src/model/input.rs`](repo://src/model/input.rs#L25-L47)). Every field is
+([`src/model/input.rs`](../../src/model/input.rs#L25-L47)). Every field is
 optional and independently absent:
 
 | Top-level key | Shape | Purpose |
@@ -145,39 +145,39 @@ optional and independently absent:
 | `output_style` | object | `name` |
 
 See `fixtures/typical.json` for the canonical sample
-([`fixtures/typical.json`](repo://fixtures/typical.json#L1-L13)).
+([`fixtures/typical.json`](../../fixtures/typical.json#L1-L13)).
 
 ### Forgiving parse: `Coerce`
 
 The render path is display-only best effort, so parsing is **infallible**:
 `InputData::parse` falls back to `InputData::default()` on any failure — even
 invalid JSON — so the hook always renders a (possibly empty) line
-([`src/model/input.rs`](repo://src/model/input.rs#L215-L219)).
+([`src/model/input.rs`](../../src/model/input.rs#L215-L219)).
 
 Every numeric field is wrapped in `Coerce<T>`, a forgiving deserializer that
 mirrors jq's `tonumber? // <default>`: it accepts a number, a numeric string,
 or null, and turns any other shape (bool, array, object, unparseable string)
 into `None` for *that one field* while the rest of the object keeps parsing
-([`src/model/input.rs`](repo://src/model/input.rs#L237-L245),
-[`src/model/input.rs`](repo://src/model/input.rs#L341-L347)). Conversion goes
+([`src/model/input.rs`](../../src/model/input.rs#L237-L245),
+[`src/model/input.rs`](../../src/model/input.rs#L341-L347)). Conversion goes
 through `FromJsonNumber` implementations for `u64`, `i64`, and `f64` with
 deliberate range checks: an f64 that rounds to exactly `2^64` (or `2^63` for
 `i64`) is rejected before the cast, so a huge float can never silently wrap
-([`src/model/input.rs`](repo://src/model/input.rs#L270-L339)).
+([`src/model/input.rs`](../../src/model/input.rs#L270-L339)).
 
 There is one deliberate asymmetry: a malformed *token* (`1e400`, a JSON syntax
 error) is still a hard serde error that aborts the whole object parse and falls
 back to default input — only well-formed-but-wrong-typed values degrade
-per-field ([`src/model/input.rs`](repo://src/model/input.rs#L353-L362)).
+per-field ([`src/model/input.rs`](../../src/model/input.rs#L353-L362)).
 Optional strings and blocks use the same philosophy at their own granularity:
 `optional_string` accepts only strings, and `optional_block` treats any
-non-object as absent ([`src/model/input.rs`](repo://src/model/input.rs#L148-L212)).
+non-object as absent ([`src/model/input.rs`](../../src/model/input.rs#L148-L212)).
 
 The test `malformed_optional_hook_data_does_not_discard_valid_fields` pins the
 per-field degradation contract directly against hook-shaped JSON
-([`src/model/input.rs`](repo://src/model/input.rs#L384-L414)), and a generated
+([`src/model/input.rs`](../../src/model/input.rs#L384-L414)), and a generated
 coercion corpus pins `Coerce`'s behavior at the trust boundary
-([`src/model/input.rs`](repo://src/model/input.rs#L544-L610)).
+([`src/model/input.rs`](../../src/model/input.rs#L544-L610)).
 
 ```mermaid
 sequenceDiagram
@@ -208,14 +208,14 @@ status line** to a file — the seam for piping the status into tmux, a
 terminal status bar, or a menu-bar app. When `thresholds.float` is enabled,
 `emit_float` renders the segments named in `float_segments` with the ASCII
 style, strips ANSI color, joins them with `float_sep`, and atomically replaces
-the float file ([`src/render/float.rs`](repo://src/render/float.rs#L31-L47)).
+the float file ([`src/render/float.rs`](../../src/render/float.rs#L31-L47)).
 The default path is `~/.claude/claudebar-float.txt` (leading `~` expands via
 `$HOME`; an unresolvable `~` skips the write)
-([`src/model/config.rs`](repo://src/model/config.rs#L138),
-[`src/render/float.rs`](repo://src/render/float.rs#L129-L142)). It reuses the
+([`src/model/config.rs`](../../src/model/config.rs#L138),
+[`src/render/float.rs`](../../src/render/float.rs#L129-L142)). It reuses the
 exact same `Segment` implementations as the colored path — no second code path
 — and is best-effort: any I/O error is silently swallowed
-([`src/render/float.rs`](repo://src/render/float.rs#L1-L18)). See
+([`src/render/float.rs`](../../src/render/float.rs#L1-L18)). See
 [float readout](../systems/cross-session-state.md#float-readout-file) for the full contract.
 
 ## Hot-path runtime contract
@@ -228,18 +228,18 @@ constraints:
   command; on live renders the update machinery only reads the local cache and
   may spawn a **detached** background `claudebar update --check` (once per 24 h
   when one is due), which the hook never waits on and whose output it never
-  sees ([`src/update.rs`](repo://src/update.rs#L1-L8),
-  [`src/render/mod.rs`](repo://src/render/mod.rs#L32-L47),
-  [`src/update.rs`](repo://src/update.rs#L374-L404)). The badge shown by the
+  sees ([`src/update.rs`](../../src/update.rs#L1-L8),
+  [`src/render/mod.rs`](../../src/render/mod.rs#L32-L47),
+  [`src/update.rs`](../../src/update.rs#L374-L404)). The badge shown by the
   `update-notice` segment comes solely from that cache
-  ([`src/update.rs`](repo://src/update.rs#L331-L346)).
+  ([`src/update.rs`](../../src/update.rs#L331-L346)).
 - **Deterministic via injection.** `now` (epoch seconds), `$HOME`, and the
   local timezone offset are computed once in `render_configured` and injected
   through `RenderCtx`; locale, Git and optional cache behavior can still
   depend on the local environment.
   Timezone detection is cached per process, and segments only use the injected
-  values ([`src/segment/mod.rs`](repo://src/segment/mod.rs#L20-L47),
-  [`src/segment/clock.rs`](repo://src/segment/clock.rs#L99-L110)). Tests can
+  values ([`src/segment/mod.rs`](../../src/segment/mod.rs#L20-L47),
+  [`src/segment/clock.rs`](../../src/segment/clock.rs#L99-L110)). Tests can
   hold these inputs fixed. The TUI supplies its own sample context and does
   not write live render state.
 - **Side effects are best-effort and must never break rendering.** Every
@@ -247,33 +247,33 @@ constraints:
   float write, the update-cache read/refresh — swallows its own failures:
   - Burn sampling appends `(now, pct, resets_at)` to the TSV cache only on a
     live render and only for plausible resets; all I/O errors are dropped
-    ([`src/segment/burn.rs`](repo://src/segment/burn.rs#L48-L70),
-    [`src/segment/burn.rs`](repo://src/segment/burn.rs#L312-L341)).
+    ([`src/segment/burn.rs`](../../src/segment/burn.rs#L48-L70),
+    [`src/segment/burn.rs`](../../src/segment/burn.rs#L312-L341)).
   - Rate-limit sync records this session's snapshots and prefers the shared
     cross-session high-water mark, but only when `limit_sync` is enabled and
     only on live renders; reads and writes reject implausibly-far-future
     resets and swallow filesystem errors — a render that cannot write simply
     does not contribute to the store
-    ([`src/segment/rate_limits.rs`](repo://src/segment/rate_limits.rs#L107-L156),
-    [`src/segment/limit_sync.rs`](repo://src/segment/limit_sync.rs#L119-L134),
-    [`src/segment/limit_sync.rs`](repo://src/segment/limit_sync.rs#L1-L24)).
-  - The float write is a silent no-op on any failure ([`src/render/float.rs`](repo://src/render/float.rs#L41-L47)).
+    ([`src/segment/rate_limits.rs`](../../src/segment/rate_limits.rs#L107-L156),
+    [`src/segment/limit_sync.rs`](../../src/segment/limit_sync.rs#L119-L134),
+    [`src/segment/limit_sync.rs`](../../src/segment/limit_sync.rs#L1-L24)).
+  - The float write is a silent no-op on any failure ([`src/render/float.rs`](../../src/render/float.rs#L41-L47)).
 - **Rendering always succeeds.** Infallible input parsing plus best-effort side
   effects mean `render` exits `0` with a line even for garbage or empty stdin —
   pinned by the CLI-contract tests
-  ([`tests/cli_main_dispatch.rs`](repo://tests/cli_main_dispatch.rs#L48-L100))
+  ([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L48-L100))
   and by the empty-input segment sweep in
-  [`src/segment/mod.rs`](repo://src/segment/mod.rs#L75-L103).
+  [`src/segment/mod.rs`](../../src/segment/mod.rs#L75-L103).
 
 ## Invariants worth preserving
 
 - `STATUSLINE_COMMAND` is a fixed constant; the `statusLine` command field is
-  never derived from user config text ([`src/setup.rs`](repo://src/setup.rs#L21)).
+  never derived from user config text ([`src/setup.rs`](../../src/setup.rs#L21)).
 - Setup writes atomically, backs up first, refuses to break hard links, and
-  revalidates the file before commit ([`src/setup.rs`](repo://src/setup.rs#L295-L379)).
+  revalidates the file before commit ([`src/setup.rs`](../../src/setup.rs#L295-L379)).
 - `InputData` stays all-optional: absent or wrong-typed hook fields degrade
-  per-field, and the whole parse can never fail ([`src/model/input.rs`](repo://src/model/input.rs#L215-L219)).
+  per-field, and the whole parse can never fail ([`src/model/input.rs`](../../src/model/input.rs#L215-L219)).
 - The float readout reuses the same `Segment` implementations and the same
   atomic writer as every other owned file
-  ([`src/render/float.rs`](repo://src/render/float.rs#L146-L200)),
+  ([`src/render/float.rs`](../../src/render/float.rs#L146-L200)),
   so a change to a segment's text is reflected everywhere at once.

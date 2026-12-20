@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:34190a0b90070293585e179e8fa61fbb425001872675a0c85e7f81b684252313",
+  "pageVersion": "sha256:1d0d7fa78273f95a20ed0e33a10ad4b03d797fc6e8864b8e0fb92824a9ca0852",
   "claims": [
     {
       "id": "claim_0e85c2042ed948e48afb23ed198e6b31",
@@ -102,7 +102,7 @@
       "evidence": [
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         },
         {
           "resource": "repo://src/lib.rs",
@@ -210,7 +210,7 @@
       "evidence": [
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         },
         {
           "resource": "repo://src/lib.rs",
@@ -224,7 +224,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:19:34.701Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T09:05:46.383Z"
   }
 }
