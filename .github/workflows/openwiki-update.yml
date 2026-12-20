@@ -72,7 +72,7 @@ jobs:
         if: steps.guard.outputs.enabled == 'true'
         # mermaid + jsdom are optional; they add high-fidelity validation of Mermaid diagrams. Remove if your wiki has none.
         # The pins below are extracted by the customManagers entry in renovate.json; keep the package@version shape or Renovate stops seeing them.
-        run: npm install --global openwiki@0.9.0 mermaid@12.4.1 jsdom@29.1.1
+        run: npm install --global openwiki@0.9.0 mermaid@13.0.0 jsdom@29.1.1
 
       - name: Run OpenWiki
         if: steps.guard.outputs.enabled == 'true'
