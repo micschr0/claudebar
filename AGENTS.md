@@ -28,3 +28,7 @@ Five canonical triage roles map 1:1 to tracker labels (`needs-triage`, `needs-in
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` at the repo root, ADRs under `docs/adr/`. See `docs/agents/domain.md`.
+
+## Local-only project notes
+
+If `.claude/project-notes.local.md` exists in this checkout, read it for local project architecture, commands, and gotchas; if `.claude/CLAUDE.md` exists, read it for local project rules. Both files are intentionally gitignored local context and are not published.
