@@ -37,7 +37,7 @@ sources:
     resource: repo://src/tui/app.rs
   - id: openwiki-source-f1010f412e64365e722e378c
     resource: repo://src/tui/preview.rs
-generated: { by: "opencode", at: "2026-12-13T18:04:31.708Z" }
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # Themes and styles
@@ -57,7 +57,7 @@ the theme registry nor the style registry is aware of the other.
 
 ## Style — pure data, no branching
 
-A [`Style`](repo://src/model/style.rs#L35-L85) is a plain `Copy` struct of
+A [`Style`](../../src/model/style.rs#L35-L85) is a plain `Copy` struct of
 `&'static str` and `char` fields:
 
 - **`separator`** — glyph placed between adjacent non-empty segments, painted
@@ -67,7 +67,7 @@ A [`Style`](repo://src/model/style.rs#L35-L85) is a plain `Copy` struct of
   theme's `dim` color — deliberately lighter than `separator`.
 - **`icons`** — when `false`, icons are suppressed entirely (minimal /
   pure-text styles).
-- **`glyphs`** — the [`GlyphSet`](repo://src/model/style.rs#L8-L34), a
+- **`glyphs`** — the [`GlyphSet`](../../src/model/style.rs#L8-L34), a
   fixed struct of 23 semantic glyph slots (`branch`, `ahead`, `behind`,
   `modified`, `untracked`, `context`, `token`, `clock`, `weekly`, `reset`,
   `model`, `effort`, `worktree`, `pull_request`, `review_ok`, `review_fail`,
@@ -86,7 +86,7 @@ name resolves to a distinct style.
 ### Built-in styles
 
 All styles live as `pub const` values in
-[`src/styles/mod.rs`](repo://src/styles/mod.rs), with no per-style module (and
+[`src/styles/mod.rs`](../../src/styles/mod.rs), with no per-style module (and
 therefore no merge-conflict surface). The built-ins are:
 
 | name | separator | icons | notes |
@@ -109,10 +109,10 @@ style.
 
 ## Theme — a fixed struct of color slots
 
-A [`Theme`](repo://src/model/palette.rs#L49-L90) is deliberately a **fixed
+A [`Theme`](../../src/model/palette.rs#L49-L90) is deliberately a **fixed
 struct, not a map**: adding a slot is a compile error in every theme that omits
 it, so a theme can never silently miss a color. Every slot is a
-[`Color(u8)`](repo://src/model/palette.rs#L8-L9) — a 256-color ANSI index
+[`Color(u8)`](../../src/model/palette.rs#L8-L9) — a 256-color ANSI index
 rendered as `\e[38;5;<n>m`. `Color::write_fg` appends the SGR sequence into an
 existing buffer (the render hot path avoids allocating); a test-only
 `Color::fg` builds an owned escape string for assertions. The shared
@@ -127,7 +127,7 @@ warn/crit/track gradient used by progress bars.
 ### Built-in themes
 
 All themes live as `pub const` values in
-[`src/themes/mod.rs`](repo://src/themes/mod.rs), again with no per-theme
+[`src/themes/mod.rs`](../../src/themes/mod.rs), again with no per-theme
 module. The built-ins are `tokyo-night` (the default), `ayu-mirage`,
 `catppuccin`, `cobalt2`, `everforest-dark`, `github-dark`, `gruvbox`,
 `kanagawa-wave`, `moonfly`, `night-owl`, `nord`, `one-dark`, `dracula`,
@@ -140,7 +140,7 @@ pairwise distinct, so a palette can never produce an invisible bar gradient.
 ## The `registry!` macro keeps names and arms in sync
 
 Both registries are declared by the same
-[`macro_rules! registry`](repo://src/lib.rs#L46-L92) in `src/lib.rs`, invoked
+[`macro_rules! registry`](../../src/lib.rs#L46-L92) in `src/lib.rs`, invoked
 as `crate::registry! { Style, POWERLINE, "powerline" => POWERLINE, … }`. From
 one list of entries it generates:
 
@@ -161,7 +161,7 @@ cannot silently collapse onto its fallback.
 
 ## Adding a theme or style
 
-Follow [`CONTRIBUTING-themes.md`](repo://CONTRIBUTING-themes.md) for a theme:
+Follow [`CONTRIBUTING-themes.md`](../../CONTRIBUTING-themes.md) for a theme:
 copy a `pub const` in `src/themes/mod.rs`, fill every color slot, add one
 `registry!` arm, then preview across the eight styles and update the render
 matrix. For a style, add a `Style` constant (and a `GlyphSet` if needed) in
@@ -171,7 +171,7 @@ and lookup from that single registration.
 ## Theme × style resolution and the render path
 
 Resolution happens at the top of the render path in
-[`render_configured`](repo://src/render/mod.rs#L32-L62):
+[`render_configured`](../../src/render/mod.rs#L32-L62):
 
 ```rust
 let theme = themes::get(&cfg.theme);
@@ -180,9 +180,9 @@ let style = styles::get(&cfg.style);
 
 Both are pulled from the active `Config` (which defaults to
 `theme: "tokyo-night"` and `style: "powerline"` in
-[`Config::default`](repo://src/model/config.rs#L156-L164)). The resolved pair
+[`Config::default`](../../src/model/config.rs#L156-L164)). The resolved pair
 is stored in a `RenderCtx` and handed to
-[`SegmentWriter`](repo://src/render/writer.rs#L10-L24), the single place
+[`SegmentWriter`](../../src/render/writer.rs#L10-L24), the single place
 segments emit colored, glyph-decorated text. Centralizing emission there means
 a segment never embeds a raw ANSI code, never hardcodes a theme color, and
 never decides whether icons render — it just calls `SegmentWriter` methods
@@ -198,7 +198,7 @@ measurement (`src/render/width.rs`), and the float emitter.
 
 When claudebar cannot detect a Nerd Font it falls back to the `unicode` style,
 which needs no PUA glyphs. Both `run_init` and `run_edit` share
-[`default_config_with_font_check`](repo://src/main.rs#L184-L196): it builds a
+[`default_config_with_font_check`](../../src/main.rs#L184-L196): it builds a
 default `Config`, calls `claudebar::setup::check_nerd_font()`, and — if no
 Nerd Font is found — overrides `cfg.style = "unicode"` and returns that a
 fallback was applied so the caller can print the "install a Nerd Font" hint

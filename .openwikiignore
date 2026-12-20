@@ -1,8 +1,23 @@
-# OpenWiki corpus scope — keep the doc agent on the Rust core.
-# These paths are excluded from exploration to keep token usage low.
+# OpenWiki corpus scope — keep the doc agent on the Rust core and its
+# install/distribution/release surfaces while excluding site/media/scripts and
+# local build/cache state. Matching paths are hidden from discovery and may not
+# be cited as Claim evidence.
 docs/
 video/
 screenshots/
 assets/
 tmp/
 scripts/
+
+# Local build/cache/runtime state and agent scratch files (not documented source)
+target/
+.target/
+.cargo-home/
+.ruff_cache/
+.agents/
+.claude/
+.codegraph/
+.openchamber/
+tasks/
+skills-lock.json
+CLAUDE.md

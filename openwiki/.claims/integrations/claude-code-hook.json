@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:64340235852e07bf03f418d643b73909859b30534158932184630a87a088a5e0",
+  "pageVersion": "sha256:e3571e795fa262674070d3259bee07aa93eb24270a1b8c779dc9b71621572b63",
   "claims": [
     {
       "id": "claim_26b703167494443096772554d21d3b33",
@@ -45,12 +45,12 @@
       "statement": "An optional `--binary-path PATH` substitutes an absolute install location in the statusLine command instead of assuming `claudebar` is on `$PATH`; install.sh invokes `\"$BIN_DEST\" setup --yes --force --binary-path \"$BIN_DEST\"`.",
       "evidence": [
         {
-          "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "resource": "repo://install.sh#L448-L455",
+          "version": "repo-lines-v1:sha256:8c0f371059d18c6f5242db54ee0ebb9605442fbe244b75c746765937bd353e86:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmYzkwZmY4YTQ0MTRjNTQ0MWQwZjY3N2M1Y2JmZGEzOGI0NzRlNTFiZmQ1NTlhNTU1OWRlMGY4NzcwNTUyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJmMWI1OTE4ZGE0YWQ3Y2ExZThkZDRmMWM1MDYxYjA5YjVmYjNiNzYzM2VmMWQ0YzgxMDZmYzQ4Mjc3MWRhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNjZWViODZmNDg3MjViMzI4MWIwMDZlYmM4OTgzNWQ1NTlhNDRmMDZmN2ZiM2JkYzMyY2FmNTU4OGU1NWZhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTkzNmI3MzBhMzJmYmExZmM5ZjBlNjYwMmJkMDEyOTI2NTE4NTVmNGYzMThhYjk2ZDI5ODM3M2YyZDhlYWQ3MiJ9"
         },
         {
-          "resource": "repo://src/setup.rs#L130-L150",
-          "version": "repo-lines-v1:sha256:1f73c66eef9a6f59e34b0419cbc584d4e8598641c54c5e0299fa03969c49d38f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmRmNGQxYzBmY2Q1Y2FjYjcwNjY3MjdlOTVhMDdlZjRlMTIzYjM5YmU5YWRiMGY0OTdlYzE2NGUwOTRmZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NzhkNTM4M2RkMGUyM2E2MzU3YmM4ZjEzM2Y3YWZjMGRjYzAxODhmMzAwY2QwNmYwOTYzZWE4ZGUxYmRiMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMWY1ODQwYzk5NjY1ZTQ0ZTg1MTI2NzZjNDI3MmEzMTk4MjFmZjVmMzdhZDllMmYwMDA5NzFlMmNkMjExYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NDE4ODdmNmNhNDVkZWYzYTc0NWZjYjZlYmFkMThmZjI4OThmMTg2NGU2OWUzY2U0YWVkNTA3NzA1ZTRkMTIifQ"
+          "resource": "repo://src/setup.rs#L130-L139",
+          "version": "repo-lines-v1:sha256:9793d9d50a3e0e336a0d1522711a57d5ad6ba1dffc6015809f508b45008ed149:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZmRmNGQxYzBmY2Q1Y2FjYjcwNjY3MjdlOTVhMDdlZjRlMTIzYjM5YmU5YWRiMGY0OTdlYzE2NGUwOTRmZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMWY1ODQwYzk5NjY1ZTQ0ZTg1MTI2NzZjNDI3MmEzMTk4MjFmZjVmMzdhZDllMmYwMDA5NzFlMmNkMjExYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNTAwNGIxOTc2NGE1YjA0NzU2ZWRlMzJkOGQ1YzBkOTExNjQzZTQ3MjYyYTFlYjRhZTk2Mjc3Y2UwNjk1NmYifQ"
         }
       ]
     },
@@ -242,7 +242,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:21:10.561Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T09:05:46.383Z"
   }
 }

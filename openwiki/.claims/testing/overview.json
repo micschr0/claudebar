@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fbbd5000243f704490dfd6cbf96f05e7c798c52f2656676346f7ebdb4c704854",
+  "pageVersion": "sha256:96508e830b41bbc2a0e46b2a66314bd9ec8c8517d3a5b61fbd35a44d39165047",
   "claims": [
     {
       "id": "claim_1b1c742efda3469cbb815b33d71def93",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:5bb8eb5b56c633e1784e984fabe67d550ff4670c8b508e14d6b031bba945f958"
+          "version": "repo-file-v1:sha256:bfa38931fc0c76e3fadb61a253ab212cd85472809af0b8e92da654f557fe02aa"
         },
         {
           "resource": "repo://tests/cli_main_dispatch.rs",
@@ -16,7 +16,7 @@
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         },
         {
           "resource": "repo://tests/render_golden.rs",
@@ -157,7 +157,7 @@
       "statement": "Fixture snapshots live in tests/snapshots; the snapshot task enables updates locally, while CI disables updates and fails on a diff.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/rust.yml#L104-L116",
+          "resource": "repo://.github/workflows/rust.yml#L105-L117",
           "version": "repo-lines-v1:sha256:5fe670addbcc3e2017ec9fc74e65bce5e374cc0ffe3e86d2ef4cdce1f06a5230:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ODczMGUyOTA5YjcxNDM4OWY1NDA0MTk5M2ZmNDMzYTFhNGI3MTkxNGZiMzAwYWY0YjM3MGVkNGRiOWZhYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjMzU4ZTYzOTA0YmVmYzRmZjdmNGM4Y2U5MGQyYmZhZTg2NzQ1ZTM3MGNkNTk4ZGYzNTgxYjc5ZGM0NGFhZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmZDhlMjVkMzQyNThjMTcyZWE1ZWZlOGI5OWZmYjdhMTA2MGUyZDdiZTEzZGZiZTY3ZmU2ZDBhNmFhZjI3Y2EifQ"
         },
         {
@@ -176,11 +176,11 @@
         },
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -190,7 +190,7 @@
       "evidence": [
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -200,11 +200,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:dcdae7ce362631a845087754cf282ca00824fbbcf3d11334c51c4dff271c305b"
+          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ad9687a5f8b10c48c78374d099b3cbc91889c545ef169f9c10099accd51ac299"
+          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
         }
       ]
     },
@@ -240,11 +240,23 @@
     },
     {
       "id": "claim_cc0dbeefd3054ae7ab661ad51dc6d4c9",
-      "statement": "rust.yml (Ubuntu, stable, mold) enforces with --locked: cargo fmt --check, clippy -D warnings for both --all-features and --no-default-features (render-only), and cargo test for both feature configurations.",
+      "statement": "rust.yml (Ubuntu, pinned Rust 1.100.1 matching rust-toolchain.toml, mold) enforces with --locked: cargo fmt --check, clippy -D warnings for both --all-features and --no-default-features (render-only), and cargo test for both feature configurations.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:5bb8eb5b56c633e1784e984fabe67d550ff4670c8b508e14d6b031bba945f958"
+          "resource": "repo://.github/workflows/rust.yml#L63-L68",
+          "version": "repo-lines-v1:sha256:fdc04e1929f918afba363dd01e06862918417309c73d13a53e005df46ece9d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwMDU3Nzc3NmM2NjhiNzAxZDcxNjVhOTcyY2JhYmI2ZWRlZDEyOGJiODVmYTcwYzMyNjBiNThlMGU5YjA0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFmNGZmNWZkZmY4MDA4MjU0YTg5ZTdjMzk1ZjFhNDU2OTAwYjA3ZTQ3ZDAxNjkzMjE0NTVhMzViZDk2MzA1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRmOTlhNzQ3ZjdkMzI1OGRiM2FmZDFkYjU1NjQxYzdkYWZiMTJlOGYyYzA5MjgwOTg4ZTcwYTNlYjc1NGQ0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjczYjcwOWRhOWQwYTcxMmE4ZWJlMmI5OWJiN2M4NjlkOTEyNGM5Y2Q2YTY0OWI2MWI3MTYxZWIzYzBhODhmMyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/rust.yml#L77-L85",
+          "version": "repo-lines-v1:sha256:ac1be61aa8d4b66b25bfe97946272c1b6a21fd314ce099c871fdeca0721d5f90:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM5ZWNhZDBmOTY1NmY4YjY3NGM2NTU3Mjk0YmNiMGQ3OGUwMjRkZjEyYTdiNTU1OGUwODg5ZDJkOGM4YWE1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ0MmJhZTFjOGEwM2M2M2YxMDQxNmNkYzQzOGQ2MmIyYTEwMGY2N2Y0YWYzMTkzOGE4YmRjY2M3ZDM3NTBkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODVjMTA2MWM4MjA1Yjc0NjI0ZDljN2Y0OTZiMmYyZDVlNmE0ODE1NjFiYWMzNDlhYTc2ZWNhN2QwNGQ4ZjFjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2ZhOTQwYzJlNGU2ZWYzMjg1MGM0NDE4NGVlZDM5MWI2ODgzYzYzNzZhOTQxMTI3OWU3NDgwMmE4MmViNDc0ZiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/rust.yml#L93-L115",
+          "version": "repo-lines-v1:sha256:186f9f2d9c55d365306869b599d6aeb96226b90048efbfc898b4a99f85b84aed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMDc2NGRlNWNjYTUxNzk0NmUyNjZmMDViYWEzYmE1YmM3NjEwNTY4ZGFhMjk4ZTlhNmI2Y2IyMzA1MzIyZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YWEwM2MyMDI3ZmUyZjYxNjQxYWQ0YTliNmM4M2NiMmYyZjA3OTc2ZWYwZWVhZjZlNWMxMDM2MjU3MzE1ZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNzZiMmJiNGRiYjJjOTlkMDBiODQzMDE5Yjg4NzViMTllZWZkZjgyMzUxZTAyYTc5NWVjMTNjYjA5YThiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3M2E0N2M1MDM3M2M0MGQ1NmVhMTYxYjYxMWY5ODk4MjMyMzU4Y2Q5ZjUyYTk1NTlkOGJhNjFmODA1OTJhNDcifQ"
+        },
+        {
+          "resource": "repo://rust-toolchain.toml#L1-L7",
+          "version": "repo-lines-v1:sha256:436877a3e383c641bb9c557328686cb80d6537e46976be4f67b18bc792bb44b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1ZWJjMjk2OWM4MzcxZjAxOWIxZjgwYjk3ZWVhODQxMmQxYzQxMGY5YWEzZmVlYTQ4MWNjN2UyZmRhODhhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcwZjRmYjViZjkzYzY3Y2ViZTkwMzEyYjBjOTYxNzM0YmEyZjM0ZDMxYmY4OWQxNWFkNDUyZTM2MDQxM2EzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -254,11 +266,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:5bb8eb5b56c633e1784e984fabe67d550ff4670c8b508e14d6b031bba945f958"
+          "version": "repo-file-v1:sha256:bfa38931fc0c76e3fadb61a253ab212cd85472809af0b8e92da654f557fe02aa"
         },
         {
           "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
         },
         {
           "resource": "repo://src/lib.rs",
@@ -272,7 +284,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:5bb8eb5b56c633e1784e984fabe67d550ff4670c8b508e14d6b031bba945f958"
+          "version": "repo-file-v1:sha256:bfa38931fc0c76e3fadb61a253ab212cd85472809af0b8e92da654f557fe02aa"
         }
       ]
     },
@@ -282,7 +294,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/security.yml",
-          "version": "repo-file-v1:sha256:8a77c8ccbb3f43c824a9dc63ac47db78bd0c85dcc92117dacf02c65e6e0aa880"
+          "version": "repo-file-v1:sha256:90d3b6b0247dc5a95740d70a2120b9f6166afb16ef4cc680ae124a9ce03c81de"
         }
       ]
     },
@@ -373,10 +385,52 @@
           "version": "repo-file-v1:sha256:b9926858a66fb8b7e0c00b47cc27052e2b28cd9088b40e5fb79204fc894e872c"
         }
       ]
+    },
+    {
+      "id": "claim_179943a7fd214887b82b5c7b05c7b2b5",
+      "statement": "tests/install.bats covers transactional third-party notices handling: install_binary keeps archive notices, clears stale notices for legacy archives, refuses a non-regular destination, and restores previous notices when notices or binary replacement fails; install_from_source installs docs/THIRD_PARTY_NOTICES.txt and leaves the binary untouched on a notices failure.",
+      "evidence": [
+        {
+          "resource": "repo://tests/install.bats#L322-L385",
+          "version": "repo-lines-v1:sha256:51ba57afd16dc49d6984ad5da2c38ccae921ded7799e80a51e6d754675944ae5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDY2MTk1NDkxOTYzMmU0YzA5NDZmOTAyZTFhNWEyOWYxMmE0NWVhOTllNGQwNzI1ZGYyNGJhZmI3Mjc1ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMzM2ZGIxNGEzZGE4ZjRkZTA5ZDFmMjRkYmE4MWM0MWEzYzQyN2Q0OTZmM2Y5NDI1YTI5YmRjN2EyNmUyY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5OWU3MmNhNjc0MTgwMWVjMjgyNmI4ZGNmNDM4NGZjZDc5ZDRiMjNkMTM4ZjliYjZkZTlmMTg2MzU0ODM0OGQifQ"
+        },
+        {
+          "resource": "repo://tests/install.bats#L420-L455",
+          "version": "repo-lines-v1:sha256:353a5966948575d8445fde65189f82727f2f915a337bd7639202592dee43dcd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMjIyNTA3MTc3OTUyZGMzNWMyNzg3MDhjMjgyMDhmY2EyOTE3YzUwZDJiZmNiMzZmMDI5YmU0ODdkM2YzMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZTU1ODU1ZDRkMThmYzI0ZmFiNDJiOTkyZDBiMDllYjBlYTE3NDI5MTExMmEyMjYxNTA2YTcxNmViYTgyYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b1cb02426304c81a68e64d47aef4674",
+      "statement": "security.yml's cargo-audit job also runs third-party notices and font-license checks with Rust 1.100.1, and the gitleaks job passes .gitleaks.toml through the GITLEAKS_CONFIG environment variable.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security.yml#L102-L109",
+          "version": "repo-lines-v1:sha256:55b23ab78db40b3772fbb902ba3ad4725bcc543e742c9b833679200696ae86c5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YwMmYzYTk3YjdjNTZkZWFmZTRmYzc1OTk3MTkzYjYxNDVhNDBkMWI3ZDQ5ZjAzY2Y5MDY5NWRjNzk4NTkwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlNGZkNTBmNjlmNGUyOGU1MWI4MmM2YTRhNDEwOTM0ZDIyNGNiM2U2ZDRiNTlhMTNiNGY1YTFkNzZjZjMxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FjNWM4NGY5YmIxODg3NmFiODVjNjBjMWJkN2RiOGExOTMwZWIwNTRmM2ZhNTJlMzIyMWE4NzRhNmFjYjBlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2NlNjZjZTdmYjkzZmFkM2M5MGJjNTUzN2YyZTM4MWUwYmRlMTc3YzBjMzIwZWQwNjdlY2ExOGNmZTA3NWMzMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/security.yml#L122-L125",
+          "version": "repo-lines-v1:sha256:1ad9ffb88c7b285e17e5d647074e9b1b7ac206d27aedbc411ea90bd194706251:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E3NjFhOTc5MTMzOTk4Njg1MGM1ZTk5MmEzMzM4ODJmZGI5Y2YyNTUxMjg4MzhhMjVkOTkzNDBmOWVlNzk4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJkNjFlZDA3ODczNGUzMzZkYjJhZTliMjJhNjhmM2Y5NmU0ZTExNDcwMTdiZDFkNmU3ODk0MDA5NjBjNzc5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZmNTNjYjAyZDViNWQ4NGExOTg4ZDZiNmIxZGM2YmQwMmRkMGI4NTk4NzY0MzRmODg2ODFlYzFiOTYyMWU1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDM0ZTMyZTYwMzRmOTAzYWY0OTJlOTcyMzNhN2MxZTU2ZmQwMzVjZDYxMzkyNDFlMGVjOWRjMGNjZmJmMGI0ZSJ9"
+        },
+        {
+          "resource": "repo://.gitleaks.toml#L1-L4",
+          "version": "repo-lines-v1:sha256:4481e5cb113f738e167b5f1964b5ae647b588a09ca2f52094dc2d06fd9c57eda:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIxNDMwMGVkMjIxNWU1ZTFkZmZjZjI0NTIyY2IwNzU0OGY2MzdkMjJmNWQ0YjVmMDQ1ODlmNjQyYjExZTMxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI4YTY0MjVmNGZmYTc4MTkyOWNhMjhlODFmYWZlYjQ3ZjEwNmExYWI4NDY2ZWUzNzg3MzA5MDUxOTZiMjA2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2FmYTk5YTY5MDAyY2ZlYjEwNGMwNWM0YjExNThkYTA4ZjU2ZWVkYzc1NjdiM2UwOTU5YWI1NWYwZTc2MTZjNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b88e9b619dcf4fce85bbb4d0f2c4afc3",
+      "statement": "docs-links.yml runs the Markdown link and inline-code repo-path check on pushes and pull requests to main.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/docs-links.yml#L1-L26",
+          "version": "repo-lines-v1:sha256:20b657ec35e2af0be06304be3ce6b3a190f173b11fbe5661aece834a5c3d43f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNGZhNWRjMWQ3YjQ2ODY3NzA0OWVhNGNkN2FmOTM3ZThkNjZmNzQwODQ5YzUyZDFjZjU0MmIyOGVkZGMxOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMTgzNmUyZmE1OGYwOGQ1MWM2ZGNhOGM4MTg4NTU4ZjI0NTA3YThiMmNkNzYwNzgwNDBjZmJkN2U2ODUyNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:19:34.701Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T09:05:46.383Z"
   }
 }

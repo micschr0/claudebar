@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:61c6652eb6937155a1ccbd0ee17b020cb432c71cbcb0e16d1a0c1bb6b0097687",
+  "pageVersion": "sha256:a6f316afb4070be499c9cbb1d71efb564e2c5be3e6ecb22be6124570014bab1f",
   "claims": [
     {
       "id": "claim_3827ce00321c48dcaad19bfd300ff383",
       "statement": "The TUI configurator is feature-gated behind the optional `tui` Cargo feature, which depends on optional ratatui, crossterm, and ansi-to-tui crates and is enabled by default; `pub mod tui` is gated by `#[cfg(feature = \"tui\")]` in lib.rs, and building with `--no-default-features` yields a minimal render-only hook that never links the TUI dependencies.",
       "evidence": [
         {
-          "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "resource": "repo://Cargo.toml#L18-L22",
+          "version": "repo-lines-v1:sha256:a5070158f35a5139346ba39ba164d3fb4ef0907698f0161b4d457a254c7eafa5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZmNmMxYzczZTQ2ODViNmY1NTc5MmFlNTM5MjU1M2ZmNzlkM2NjMDY3YjBiNzRlMDY4Njk4ZjZiMmM3NmI4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODk0ZDdiMTk2MjVmNWUwNGM3NmYzZGFmOThjOTVjNTc4ZjdiZWRjMTFhNzdiN2QzZmIzNGZjYzhkOTJhNzhjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThlMWVmZWI4MDMyMmNmNDA2MTY4NDdmYmNlMDJiZGM5MDg5NGEzNjBjYmMwMjVkYzMxNmFkZmUwODU5NzBkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY3MmNlYWE0NDA5NWEyNzczNmFkOGQ5N2FiMDlkNTdmMDE1OTNlMGI2NGU0Mjc4NzU3YTg2ZTVjZTkyODdmNiJ9"
         },
         {
-          "resource": "repo://src/lib.rs",
-          "version": "repo-file-v1:sha256:8542b0ba16ad3d49cfe983d86532083a52df44d69e5443abfc21dcdba07dc62d"
+          "resource": "repo://src/lib.rs#L102-L103",
+          "version": "repo-lines-v1:sha256:e7799876f6ba4c732a704ac825a94ac80509b97e8678e637c75c5dffed550f35:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjllN2MyNTRkNGU1YzVjYjYxZjVjNmExZTM2NGM5OTczMzQwMjJiNDZjYmIxYTI4ZTEyMzU4ODIzNzVlMDJjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5ODU4NWU3ZjBiZTBkNzcyMjZhYTc5NzgyNWIyMGY2MzQxMThhZTYwODdiZmEzMWUwMzI4NWYzMGY4YmI1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTllYTg0NmQxZTg0OTViYWRjZTJmZDM2OWZjODRjMzE3NDQxYmY1ODdlZTQyOGJkMzlkZjI1ZDk3NGRiNDNjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUwMjYwMTgxYzQ2ODkzMjZmYWM3Mzg4YWQ4ZTg4M2Y0M2E1YjM5MDgxMmRmNmUwZWE2N2M4NmNmNmIxYmEzMyJ9"
         },
         {
           "resource": "repo://src/main.rs#L111-L134",
@@ -25,12 +25,12 @@
       "statement": "The default tui feature selects the optional configurator dependencies; --no-default-features omits them.",
       "evidence": [
         {
-          "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:bf65330e59d32a3c74e2384d7666dd959ec11f1c016f122e3c99455f013d8055"
+          "resource": "repo://Cargo.toml#L18-L22",
+          "version": "repo-lines-v1:sha256:a5070158f35a5139346ba39ba164d3fb4ef0907698f0161b4d457a254c7eafa5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZmNmMxYzczZTQ2ODViNmY1NTc5MmFlNTM5MjU1M2ZmNzlkM2NjMDY3YjBiNzRlMDY4Njk4ZjZiMmM3NmI4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODk0ZDdiMTk2MjVmNWUwNGM3NmYzZGFmOThjOTVjNTc4ZjdiZWRjMTFhNzdiN2QzZmIzNGZjYzhkOTJhNzhjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThlMWVmZWI4MDMyMmNmNDA2MTY4NDdmYmNlMDJiZGM5MDg5NGEzNjBjYmMwMjVkYzMxNmFkZmUwODU5NzBkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY3MmNlYWE0NDA5NWEyNzczNmFkOGQ5N2FiMDlkNTdmMDE1OTNlMGI2NGU0Mjc4NzU3YTg2ZTVjZTkyODdmNiJ9"
         },
         {
-          "resource": "repo://src/lib.rs",
-          "version": "repo-file-v1:sha256:8542b0ba16ad3d49cfe983d86532083a52df44d69e5443abfc21dcdba07dc62d"
+          "resource": "repo://src/lib.rs#L102-L103",
+          "version": "repo-lines-v1:sha256:e7799876f6ba4c732a704ac825a94ac80509b97e8678e637c75c5dffed550f35:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjllN2MyNTRkNGU1YzVjYjYxZjVjNmExZTM2NGM5OTczMzQwMjJiNDZjYmIxYTI4ZTEyMzU4ODIzNzVlMDJjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5ODU4NWU3ZjBiZTBkNzcyMjZhYTc5NzgyNWIyMGY2MzQxMThhZTYwODdiZmEzMWUwMzI4NWYzMGY4YmI1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTllYTg0NmQxZTg0OTViYWRjZTJmZDM2OWZjODRjMzE3NDQxYmY1ODdlZTQyOGJkMzlkZjI1ZDk3NGRiNDNjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUwMjYwMTgxYzQ2ODkzMjZmYWM3Mzg4YWQ4ZTg4M2Y0M2E1YjM5MDgxMmRmNmUwZWE2N2M4NmNmNmIxYmEzMyJ9"
         }
       ]
     },
@@ -202,7 +202,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:19:34.701Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T09:05:46.383Z"
   }
 }

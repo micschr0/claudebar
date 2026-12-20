@@ -47,7 +47,7 @@ sources:
     resource: repo://src/segment/update_notice.rs
   - id: openwiki-source-d6e43e19ed4d1ddc97fba7dc
     resource: repo://tests/render_golden.rs
-generated: { by: "opencode", at: "2026-12-13T18:04:31.708Z" }
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # Segment catalog and per-segment contracts
@@ -67,7 +67,7 @@ The composer interprets the bool together with `!writer.is_empty()` and places
 an inter-segment separator only *between two adjacent segments that both
 emitted something* — an empty or absent segment returns `false` and takes its
 separator with it
-([`src/render/mod.rs`](repo://src/render/mod.rs#L129-L211)). Segments never emit
+([`src/render/mod.rs`](../../src/render/mod.rs#L129-L211)). Segments never emit
 their own inter-segment separator or embed raw ANSI colors. `RenderCtx`
 supplies `now`, home, timezone offset and any update version; Git and the
 stateful segments also consult local process or filesystem state.
@@ -75,7 +75,7 @@ stateful segments also consult local process or filesystem state.
 Two segments — `Burn` and `RateLimits` — implement `render_mode(ctx, out, live)`
 and are dispatched specially in `render_segment` so the preview/TUI path
 skips their live recording side effects while still rendering
-([`src/render/mod.rs`](repo://src/render/mod.rs#L99-L107)). All other segments
+([`src/render/mod.rs`](../../src/render/mod.rs#L99-L107)). All other segments
 use the same implementation in both modes.
 
 ## Thresholds and theme/style vocabulary used below
@@ -87,7 +87,7 @@ The numeric knobs referenced throughout (from `Thresholds`) are:
 2) formats the cost; `clock_mode` (`auto`/`12h`/`24h`/`off`) controls the clock;
 `burn_lookback` (default 600s) is the burn regression window; `limit_sync`
 (default off) enables the cross-session rate-limit store
-([`src/model/config.rs`](repo://src/model/config.rs#L82-L150)).
+([`src/model/config.rs`](../../src/model/config.rs#L82-L150)).
 
 The default `SegmentKind::DEFAULT` layout is `Directory, Git, Model, Context,
 Lines, RateLimits, Cost, Duration`. `SegmentKind::ALL` lists 11 selectable
@@ -95,7 +95,7 @@ segments, adding `DevContext`, `Burn`, and `Clock`; the TUI and
 `claudebar list --list-segments` use that canonical order.
 `UpdateNotice` is automatic; legacy entries are accepted but filtered out
 before composition
-([`src/model/config.rs`](repo://src/model/config.rs#L29-L61)).
+([`src/model/config.rs`](../../src/model/config.rs#L29-L61)).
 
 ---
 ---
@@ -122,11 +122,11 @@ let path = abbreviate_path(cwd, ctx.home);
 out.colored_fmt(ctx.theme.dir, format_args!(" {path}"));
 true
 ```
-([`src/segment/directory.rs`](repo://src/segment/directory.rs#L17-L31))
+([`src/segment/directory.rs`](../../src/segment/directory.rs#L17-L31))
 
 The `strips_injection_bytes` test asserts an ESC embedded in `cwd` never leaks:
 only the segment's own two SGR codes (dir color + reset) may carry an ESC byte
-([`src/segment/directory.rs`](repo://src/segment/directory.rs#L57-L62)).
+([`src/segment/directory.rs`](../../src/segment/directory.rs#L57-L62)).
 
 ---
 ---
@@ -162,13 +162,13 @@ The heaviest segment: it shells out to git twice, both scoped to `cwd`.
 Remaining porcelain lines are counted: `?? ` prefixes are untracked (`n_new`);
 any other non-`## ` non-empty line is modified (`n_mod`). The branch name is
 control-stripped (host-provided) before emission
-([`src/segment/git.rs`](repo://src/segment/git.rs#L39-L100)).
+([`src/segment/git.rs`](../../src/segment/git.rs#L39-L100)).
 
 Emission: branch icon then branch in `theme.git_branch`; a stash flag
 immediately after the branch when the stash count > 0; then ` ↑N`, ` ↓M`, ` MN`,
 and ` ?N` runs, each colored, for ahead/behind/modified/untracked when greater
 than zero; returns `true` once a branch was emitted
-([`src/segment/git.rs`](repo://src/segment/git.rs#L135-L176)).
+([`src/segment/git.rs`](../../src/segment/git.rs#L135-L176)).
 
 ---
 ---
@@ -190,7 +190,7 @@ Strip control bytes from both host-provided strings, then render:
 
 Effort is **absent for models without the param** — gate on presence, never on a
 specific value, and never fabricate one. Returns `true` if anything was emitted
-([`src/segment/model.rs`](repo://src/segment/model.rs#L31-L66)).
+([`src/segment/model.rs`](../../src/segment/model.rs#L31-L66)).
 
 ---
 ---
@@ -216,7 +216,7 @@ The "session tokens + context bar" block:
   in the chosen color + " " + token glyph + count in theme.token`.
 
 Returns `true` if either a bar or a count (or both) rendered
-([`src/segment/context.rs`](repo://src/segment/context.rs#L31-L69)).
+([`src/segment/context.rs`](../../src/segment/context.rs#L31-L69)).
 
 ---
 ---
@@ -249,7 +249,7 @@ shown after the 5h window, join them with `window_gap()`.
 
 The percent range guard is shared: `pct_in_range(p)` rounds and accepts only
 `0..=999`, rejecting a leaked epoch timestamp while still rendering over-limit
-values (over 100% renders) ([`src/segment/rate_limits.rs`](repo://src/segment/rate_limits.rs#L44-L98)).
+values (over 100% renders) ([`src/segment/rate_limits.rs`](../../src/segment/rate_limits.rs#L44-L98)).
 
 ### limit_sync side effect
 
@@ -260,7 +260,7 @@ for display when it still describes a live window (reset in the future);
 otherwise the session's own values are shown. The 7-day window only contributes
 to the store when its own usage crosses the show threshold. This lets an idle
 session reflect another session's heavier usage
-([`src/segment/rate_limits.rs`](repo://src/segment/rate_limits.rs#L102-L146)).
+([`src/segment/rate_limits.rs`](../../src/segment/rate_limits.rs#L102-L146)).
 The store itself is documented in [limit_sync](#limit_sync-the-cross-session-store)
 below and in [cross-session state](../systems/cross-session-state.md). The
 `limit_sync_affects_live_renders_only` test pins that a preview/render (`live =
@@ -280,7 +280,7 @@ false`) must never seed the store.
 
 Reads `worktree.name`, falling back to
 `workspace.git_worktree` via `input.worktree_name()`
-([`src/model/input.rs`](repo://src/model/input.rs#L220-L229)), plus the PR
+([`src/model/input.rs`](../../src/model/input.rs#L220-L229)), plus the PR
 number/review state and agent name from the hook JSON. Returns `false` when all
 three sub-elements are absent. Emits sub-elements separated by a single space:
 
@@ -292,7 +292,7 @@ three sub-elements are absent. Emits sub-elements separated by a single space:
 3. Agent: agent glyph + name in `theme.effort_max`.
 
 All host-provided strings are control-stripped
-([`src/segment/dev_context.rs`](repo://src/segment/dev_context.rs#L29-L81)).
+([`src/segment/dev_context.rs`](../../src/segment/dev_context.rs#L29-L81)).
 
 ---
 ---
@@ -305,7 +305,7 @@ All host-provided strings are control-stripped
 **Thresholds:** `cost_decimals` (clamped to 0–4).
 
 Renders `$<value>` with the configured number of decimal places. Hides for zero
-or absent cost ([`src/segment/cost.rs`](repo://src/segment/cost.rs#L12-L27)).
+or absent cost ([`src/segment/cost.rs`](../../src/segment/cost.rs#L12-L27)).
 
 ---
 ---
@@ -321,7 +321,7 @@ Renders `+<added> −<removed>` (U+2212 minus), using a **single color slot**
 (`lines`) — the `+`/`−` signs give visual distinction without borrowing
 `modified` (semantically for modified files) or requiring a new theme slot. The
 trailing and leading spaces are padding around the run
-([`src/segment/lines.rs`](repo://src/segment/lines.rs#L14-L31)).
+([`src/segment/lines.rs`](../../src/segment/lines.rs#L14-L31)).
 
 ---
 ---
@@ -336,7 +336,7 @@ trailing and leading spaces are padding around the run
 Renders `⧖ 47m`, `⧖ 1h02m`, or `⧖ 42s` via `crate::sanitize::fmt_span`.
 **Hours are never folded into days** — a 25-hour session renders `25h00m`, the
 reason `fmt_span` takes a fold flag; sub-second sessions render `0s` as the
-minimum granularity ([`src/segment/duration.rs`](repo://src/segment/duration.rs#L12-L25)).
+minimum granularity ([`src/segment/duration.rs`](../../src/segment/duration.rs#L12-L25)).
 
 ---
 ---
@@ -358,7 +358,7 @@ current five-hour reset yields a slope (pct/sec). The ETA is
 `(100 − current_pct) / slope`. Samples from **previous five-hour windows are
 excluded** even when their timestamps fall inside the lookback. The file is
 trimmed to ~1500 rows on write
-([`src/segment/burn.rs`](repo://src/segment/burn.rs#L1-L59)).
+([`src/segment/burn.rs`](../../src/segment/burn.rs#L1-L59)).
 
 `linear_slope` uses **centered timestamps** so epoch-sized values do not erase
 small differences in the least-squares denominator, and returns 0 for fewer than
@@ -381,7 +381,7 @@ two samples. Computing an estimate:
 A far-future reset (> 6h ahead) is rejected before sampling — that is a
 corrupt/sentinel snapshot, not real state. Sampling is also **appended, not
 atomic**: the burn file uses `OpenOptions::append`, unlike the atomic writer used
-by limit_sync ([`src/segment/burn.rs`](repo://src/segment/burn.rs#L340-L420)).
+by limit_sync ([`src/segment/burn.rs`](../../src/segment/burn.rs#L340-L420)).
 `CLAUDEBAR_BURN_FILE` overrides the path for testing.
 
 ---
@@ -401,7 +401,7 @@ if unavailable) and injected as `ctx.tz_offset_seconds`. The TUI supplies
 zero offset for its fixed-time preview. **12h/24h preference** is detected from `LC_TIME` →
 `LC_ALL` → `LANG` against a static country-code table (`TWELVE_H_COUNTRIES`,
 with a `fr_CA` override to 24h; unknown locales and `C`/`POSIX` default to 24h)
-([`src/segment/clock.rs`](repo://src/segment/clock.rs#L61-L142)).
+([`src/segment/clock.rs`](../../src/segment/clock.rs#L61-L142)).
 
 `effective_clock_mode` resolves `auto` to the detected preference and passes
 `12h`/`24h`/`off` through; an unknown value defaults to `12h`. `off` and negative
@@ -425,11 +425,11 @@ segment. Because `icon()` is a no-op in icon-less styles (which would leave a
 bare version number with nothing marking it as an update), the glyph is written
 as a raw run — the same ungated approach the Git segment uses for its
 ahead/behind glyphs
-([`src/segment/update_notice.rs`](repo://src/segment/update_notice.rs#L13-L25)).
+([`src/segment/update_notice.rs`](../../src/segment/update_notice.rs#L13-L25)).
 
 The composer **filters `UpdateNotice` out of the configured list** and appends it
 automatically at the end, so a legacy config entry never produces a
-duplicate notice ([`src/render/mod.rs`](repo://src/render/mod.rs#L152-L155)).
+duplicate notice ([`src/render/mod.rs`](../../src/render/mod.rs#L152-L155)).
 
 ---
 ---
@@ -464,4 +464,4 @@ of a listing, a lexical-sort encoding, and a GC sweep on every read.
 **Plausibility:** both reads and writes reject implausibly-far-future resets —
 the 5-hour window at most 6 hours ahead, the 7-day window at most 8 days ahead.
 All filesystem errors are swallowed; the cache is best-effort and never breaks
-rendering ([`src/segment/limit_sync.rs`](repo://src/segment/limit_sync.rs#L1-L46)).
+rendering ([`src/segment/limit_sync.rs`](../../src/segment/limit_sync.rs#L1-L46)).

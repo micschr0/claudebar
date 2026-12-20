@@ -4,8 +4,8 @@ title: "Quickstart: navigating the claudebar wiki"
 description: "Entry point for the claudebar wiki: the native Claude Code statusline, TUI configurator, render pipeline and task routing."
 tags: [quickstart, index, claudebar, routing, statusline]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:19:34.701Z
+  - by: openwiki/0.10.1
+    at: 2026-12-20T09:05:46.383Z
 sources:
   - id: openwiki-source-651d1fb6c9e49916a916ab51
     resource: repo://Cargo.toml
@@ -33,7 +33,7 @@ sources:
     resource: repo://src/update.rs
   - id: openwiki-source-d6e43e19ed4d1ddc97fba7dc
     resource: repo://tests/render_golden.rs
-generated: { by: "opencode", at: "2026-12-13T18:19:34.701Z" }
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # Quickstart: navigating the claudebar wiki
@@ -86,9 +86,9 @@ Use these pages for the part of the tool you are working on:
 | Concepts | [TUI configurator](concepts/tui-configurator.md) | the feature-gated interactive configurator and its live preview |
 | Integrations | [Claude Code hook](integrations/claude-code-hook.md) | `setup` patching `settings.json`'s `statusLine` key |
 | Operations | [CLI and config](operations/cli-and-config.md) | every subcommand (incl. `sync`), the shared render overrides, and the `config.toml` schema |
-| Operations | [install and distribution](operations/installation-and-distribution.md) | install.sh, npm, Homebrew, mise, release channels, SHA256/provenance model |
+| Operations | [install and distribution](operations/installation-and-distribution.md) | install.sh, npm, Homebrew, mise, release channels, SHA256/provenance model, third-party notices packaging |
 | Operations | [update command](operations/update-command.md) | `claudebar update`, channel-aware version comparison, exit codes, and the background cache |
-| Operations | [releasing](operations/releasing.md) | CalVer version model, cargo-dist CI pipeline, npm publish |
+| Operations | [releasing](operations/releasing.md) | CalVer version model, CI workflow inventory, cargo-dist pipeline, npm publish, notices checks |
 | Systems | [cross-session state](systems/cross-session-state.md) | best-effort rate-limit sync, burn history, float output and update cache |
 | Testing | [testing overview](testing/overview.md) | Rust unit/golden tests, bats shell tests, CI end-to-end verification |
 

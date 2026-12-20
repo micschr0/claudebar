@@ -4,8 +4,8 @@ title: Install methods and distribution
 description: Every way claudebar gets onto a machine — install.sh (curl | bash), Homebrew tap, mise, and the npm/pnpm wrapper plus per-platform packages — and what SHA256 + build-provenance verification each performs, plus the cargo-dist assets they all consume.
 tags: [install, distribution, install.sh, homebrew, mise, npm, cargo-dist, sha256, provenance]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:21:10.561Z
+  - by: openwiki/0.10.1
+    at: 2026-12-20T09:05:46.383Z
 sources:
   - id: openwiki-source-3b8ad14d6e1db1f7ce90ccce
     resource: repo://.github/workflows/npm-release.yml
@@ -33,7 +33,7 @@ sources:
     resource: repo://SECURITY.md
   - id: openwiki-source-cd66c9379c5d094a08541b0b
     resource: repo://tests/install.bats
-generated: { by: "opencode", at: "2026-12-13T18:21:10.561Z" }
+generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
 ---
 
 # Install methods and distribution
@@ -65,6 +65,9 @@ what a user actually runs and what each path verifies.
 - **`installers = ["homebrew"]`** — dist builds only the Homebrew formula.
   `install.sh` at the repo root is the documented `curl | bash` path and is
   **not** built by dist.
+- **`auto-includes = true` plus `include = ["docs/THIRD_PARTY_NOTICES.txt"]`**
+  bundles the README, LICENSE, and generated dependency notices into each
+  release archive alongside the binary.
 - `publish-prereleases = true` lets the same Homebrew job publish beta tags to
   the `-beta` branch; on ARM macOS the build is pinned to `macos-15`.
 
@@ -130,10 +133,17 @@ Its mechanics:
   `..` or absolute paths before extraction; `extract_archive` uses
   `tar --no-same-owner --strip-components=1` (and the plain `tar -tf` probe
   sidesteps a gVisor ENOSYS on `tar -tf` on some runners).
+- **Third-party notices:** both install paths stage
+  `${BIN_DEST}-THIRD_PARTY_NOTICES.txt` before replacing the binary. The
+  installer refuses a destination that is a symlink or non-regular file, moves
+  an existing regular notices file aside, restores it if the binary or notices
+  step fails, and removes the backup on success. Archives that predate the
+  notices file remove any stale notices copy instead of pairing old texts with
+  a new binary.
 - **Source fallback (Tier 2):** if no prebuilt binary exists for the platform
   (e.g. an unsupported arch) and no pinned `CLAUDEBAR_VERSION` was requested,
-  it falls back to `cargo build --release` from a detected local checkout and
-  `install -m 0755`s the result.
+  it falls back to `cargo build --locked --release` from a detected local
+  checkout and installs the binary plus `docs/THIRD_PARTY_NOTICES.txt`.
 - **Post-install setup:** unless `CLAUDEBAR_SKIP_SETUP` is set, it runs
   `$BIN_DEST setup --yes --force --binary-path "$BIN_DEST"` — the script
   **automatically** writes a `statusLine` into Claude Code's settings without
@@ -204,7 +214,12 @@ There are five packages, all versioned to mirror the git tag:
   with inherited stdio. Unsupported platforms exit with a reinstall hint.
 - Four per-platform optionalDependency packages declare `os`/`cpu` so npm
   installs only the matching one: `darwin-x64`, `darwin-arm64`,
-  `linux-x64`, `linux-arm64`. Each bundles one native binary (`files: ["claudebar"]`).
+  `linux-x64`, `linux-arm64`. Each bundles one native binary and the notices
+  file (`files: ["claudebar", "THIRD_PARTY_NOTICES.txt"]`); the main wrapper
+  also ships `THIRD_PARTY_NOTICES.txt`. `npm-release.yml` copies `LICENSE` and
+  `THIRD_PARTY_NOTICES.txt` from the release archive only when the tagged
+  package manifest lists the notices file, keeping retries of older releases
+  byte-identical; `npm/platform.test.js` asserts all five packages include it.
   The Linux packages keep **libc out of the package name** — pnpm can infer a libc
   requirement from the name when the registry omits the field, and the static
   musl binaries run on both glibc and musl.
@@ -240,12 +255,12 @@ Uninstall differs by method:
 
 ```bash
 brew uninstall claudebar                            # Homebrew
-rm ~/.claude/claudebar                              # script install
+rm -f ~/.claude/claudebar ~/.claude/claudebar-THIRD_PARTY_NOTICES.txt   # script install
 pnpm remove -g @micschr0/claudebar                  # npm / pnpm
 ```
 
 Then remove the `statusLine` entry from `~/.claude/settings.json` (and
 `~/.config/claudebar/` if desired).
 
-[shellchecked in CI]: ../operations/ci-and-release.md
+[shellchecked in CI]: releasing.md
 [RELEASING.md]: ../../RELEASING.md
