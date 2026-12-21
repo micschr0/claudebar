@@ -2,8 +2,9 @@
 # Generate the theme×style gallery for the promo page straight from the binary.
 # Output: inline HTML cards injected into docs/index.html between GALLERY markers.
 # Re-running is deterministic: themes/styles come from `claudebar list`, the
-# render uses default config and isolated cache/home state, and the sample has no
-# absolute reset timestamps.
+# render uses a fixed isolated config (default segments in default order,
+# without Git) plus isolated cache/home state, and the sample has no absolute
+# reset timestamps. Local git state cannot affect the output.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,7 +27,11 @@ export XDG_CONFIG_HOME="$ISOLATED/not-a-dir"
 export XDG_CACHE_HOME="$ISOLATED/not-a-dir"
 export CLAUDEBAR_LIMIT_SYNC_DIR="$ISOLATED/not-a-dir"
 export TZ=UTC
-CONFIG="$ISOLATED/missing-config.toml"
+CONFIG="$ISOLATED/gallery-config.toml"
+cat > "$CONFIG" <<'TOML'
+# Default segment order without Git, so the host checkout cannot leak in.
+segments = ["directory", "model", "context", "lines", "rate-limits", "cost", "duration"]
+TOML
 
 mapfile -t THEMES < <("$BIN" list | awk '/^Themes:/{f=1;next} /^Styles:/{f=0} f && NF {gsub(/^ +/,"");print}')
 mapfile -t STYLES < <("$BIN" list | awk '/^Styles:/{f=1;next} f && NF {gsub(/^ +/,"");print}')

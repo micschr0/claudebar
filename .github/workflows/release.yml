@@ -5,7 +5,9 @@
 name: Release
 permissions: {}
 concurrency:
-  group: release-${{ github.ref }}
+  # Keep dry-run dispatches out of the real-release group so they cannot
+  # cancel a tag-triggered release running for the same ref.
+  group: release-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true' && '-dry-run' || '' }}
   cancel-in-progress: true
 
 # Triggered by tags matching Cargo SemVer (e.g. v1.0.0, v0.1.0-prerelease.1).
@@ -356,8 +358,10 @@ jobs:
           ## Install
 
           > [!NOTE]
-          > Prerelease build. Both methods install **this** release; mise and
-          > npm track the latest stable — [README → Install](https://github.com/micschr0/claudebar#install).
+          > Prerelease build. The script below installs **this** release.
+          > Homebrew's `claudebar-beta` formula tracks the latest beta channel and
+          > may not install this exact release; mise and npm track the latest
+          > stable — [README → Install](https://github.com/micschr0/claudebar#install).
 
           > [!WARNING]
           > The script runs setup automatically and replaces a different `statusLine`
@@ -367,10 +371,10 @@ jobs:
           Script — verifies SHA256, plus provenance when `gh` is available:
 
           ```bash
-          curl -fsSL https://raw.githubusercontent.com/micschr0/claudebar/main/install.sh | CLAUDEBAR_CHANNEL=beta bash
+          curl -fsSL https://raw.githubusercontent.com/micschr0/claudebar/main/install.sh | CLAUDEBAR_VERSION=@RELEASE_TAG@ CLAUDEBAR_CHANNEL=beta bash
           ```
 
-          Homebrew — verifies SHA256:
+          Homebrew — verifies SHA256; follows the latest beta channel, not necessarily this release:
 
           ```bash
           brew install micschr0/tap/claudebar-beta
@@ -378,6 +382,19 @@ jobs:
 
           Next: `claudebar setup`
           EOF
+            python3 - "$RUNNER_TEMP/block.md" <<'PY'
+          import os
+          import sys
+          from pathlib import Path
+
+          block = Path(sys.argv[1])
+          block.write_text(
+              block.read_text(encoding="utf-8").replace(
+                  "@RELEASE_TAG@", os.environ["RELEASE_TAG"]
+              ),
+              encoding="utf-8",
+          )
+          PY
           fi
           awk -v dl="$RUNNER_TEMP/download.md" '
             /^## Download / {dlpart=1}

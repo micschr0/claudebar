@@ -163,27 +163,62 @@ as `2026.8.27` (or `2026.8.20-beta.1`) and use it consistently below.
    Use only the beta or the stable `git-cliff` command, not both: the second
    overwrites `/tmp/section.md`.
 
-4. **Tag the exact version.** The tag string must equal the new `Cargo.toml` version, byte-for-byte (no `v` prefix, no leading zeros):
+4. **Push the release branch and merge it through a PR.** Do not push the
+   release commit directly to `main`; open a PR so required checks run and
+   branch protection is respected.
 
    ```bash
    version=2026.8.27   # same value as above
-   git tag "$version"
+   set -euo pipefail
+   git switch -c "release/$version"
+   git push -u origin "release/$version"
+   gh pr create --base main --head "release/$version" \
+     --title "chore(release): $version" \
+     --body "Release prep for $version."
+   gh pr checks --watch   # fails if a required check fails
+   gh pr merge --squash --delete-branch
    ```
 
-5. **Push the commit and the tag:**
+   If the branch already exists remotely, `git push` fails without overwriting
+   it. `gh pr merge` refuses to merge while required checks are failing or
+   pending. Merging the version bump to `main` triggers the `tag` job in
+   `release-prep.yml`, which may create and push the tag before you reach step
+   5.
+
+5. **Tag the verified merged commit only if the remote tag does not exist yet.**
+   Fetch `origin/main`, confirm it contains the intended `Cargo.toml` version,
+   and tag that exact commit — never a local branch commit that may not have
+   landed on `main`. The tag string must equal the new `Cargo.toml` version,
+   byte-for-byte (no `v` prefix, no leading zeros). Check the remote first
+   because the `tag` job may already have pushed the tag:
 
    ```bash
    version=2026.8.27   # same value as above
-   git push origin main
-   git push origin "refs/tags/$version"
+   set -euo pipefail
+   git fetch origin main
+   test "$(git show origin/main:Cargo.toml | awk -F'"' '/^version = / {print $2; exit}')" = "$version"
+   if git ls-remote --exit-code --tags origin "refs/tags/$version" >/dev/null 2>&1; then
+     echo "Tag $version already exists on origin; release-prep pushed it."
+   else
+     git tag "$version" origin/main
+     git push origin "refs/tags/$version"
+   fi
    ```
 
-   Pushing the tag triggers `release.yml`, which builds the four archives and publishes the GitHub Release.
+   The `test` aborts before creating a tag if `origin/main` does not have the
+   expected version, and `git tag` refuses if a stale local tag already exists
+   (delete it manually only after checking it is not the merged commit). If the
+   tag job and the manual push race, the duplicate tag push is rejected or the
+   tag job sees the existing tag; neither moves the tag. Pushing the tag
+   triggers `release.yml`, which builds the four archives and publishes the
+   GitHub Release.
 
-`git push origin main` may also trigger the `tag` job in `release-prep.yml`, which pushes the same
-tag if it does not exist yet. Whichever lands first wins; the other is a no-op. That also means a
-bare push of a version bump to `main` is enough to cut a release — deliberate (`Cargo.toml` is the
-source of truth, §1), so do not bump the manifest on `main` unless you mean to release.
+Merging the release PR to `main` also triggers the `tag` job in
+`release-prep.yml`, which pushes the same tag if it does not exist yet.
+Whichever lands first wins; the other is a no-op. That also means merging a
+version bump to `main` is enough to cut a release — deliberate (`Cargo.toml` is
+the source of truth, §1), so do not bump the manifest on `main` unless you mean
+to release.
 
 ## 3. Local pre-flight checks
 
@@ -226,6 +261,9 @@ version as the tag:
 gh workflow run release.yml --ref <release-branch> -f dry_run=true
 ```
 
+Dry-run dispatches use a separate concurrency group from real releases, so
+triggering one cannot cancel an in-progress release run.
+
 Inspect the completed workflow run's artifacts: the four
 `claudebar-<target>.tar.gz` archives, their `.sha256` files, and the unified
 `sha256.sum`. Confirm archive contents and that the binary reports the version in
@@ -239,9 +277,12 @@ on `release: published`; re-run or trigger it for a specific tag with:
 gh workflow run verify-install.yml --ref main -f tag=2026.8.27
 ```
 
-It installs with `install.sh` in a clean `HOME` on Linux and macOS, verifies the
-archive SHA256 and provenance, runs the installed binary, and exercises
-rendering. You can also download an archive and verify it directly as described
-in [SECURITY.md](SECURITY.md#verifying-a-release). Use an isolated tap or local
+It installs with `install.sh` in a clean `HOME` on Linux and macOS, runs the
+installed binary, and exercises rendering. `install.sh` always verifies the
+archive SHA256 (fatal on mismatch); its build-provenance check is best-effort
+and only runs when `gh` is installed and authenticated, so the workflow asserts
+installation success rather than provenance. You can also download an archive
+and verify provenance directly as described in
+[SECURITY.md](SECURITY.md#verifying-a-release). Use an isolated tap or local
 registry if you need to test Homebrew/npm publication without touching the real
 channels.
