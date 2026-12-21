@@ -25,14 +25,19 @@ local discipline we run before reviewers get involved.
 - Pre-PR gate (must pass locally before opening a PR):
 
   ```bash
-  cargo fmt --check
-  cargo clippy --all-features -- -D warnings
+  cargo fmt --all --check
+  cargo clippy --locked --all-targets --all-features -- -D warnings
+  cargo clippy --locked --no-default-features -- -D warnings
   mise run test
+  mise run lint
+  mise run check-scripts
+  mise run check-docs
   ```
 
-`mise run lint` also requires ShellCheck, Ruff, actionlint, zizmor, and
-Gitleaks. To match the CI severity threshold for actionlint's ShellCheck
-integration, run `SHELLCHECK_OPTS="-S warning" mise run lint`.
+`mise run lint` requires ShellCheck, Ruff, actionlint, zizmor, and
+Gitleaks and applies the same ShellCheck severity and actionlint config as CI.
+`mise run check-scripts` requires Bats; `mise run check-docs` requires Lychee
+0.24.2. `mise run` does not install tools automatically.
 
 For an optimized build, run `cargo build --release`; for a render-only build,
 run `cargo build --release --no-default-features`. To install claudebar into
