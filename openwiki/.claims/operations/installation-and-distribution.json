@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:70b6ec5cdecaf16b5f100fc7a7cd5644edacd36c04794158ecf4c138ce82bb0f",
+  "pageVersion": "sha256:e663e66296f98f931032be3df0081788e96a3e18458d9f0942719dd6436ff0e8",
   "claims": [
     {
       "id": "claim_f1174c62139a4146a3533c8e3f416333",
@@ -43,8 +43,8 @@
           "version": "repo-lines-v1:sha256:4050318a1044489d73f112292402615bc7016750d24e254f98b0d8e327ca47f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZTJmNTMyOGVlNmU4MDUwZThhYWZkOGRjODY5YTA2OWNkOTU4NGVkYWFmNTRmZTU4OWQ3M2MzYjdkY2Q3OTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZmE4YzUzMGFhNGM5OGQ0MDdjODJmN2QwMjNjOWU5YTI4MGJmNDU2ZTQyYzM0YjBhMjJlZDhlMjdiNjI3OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZWJjZWFkZWU3YTNiMzEzMTljZWI2OTA0NzQ4MTVjYzRmMjY4NzFiZDNkODAxNzYwNmY5YjM1Mjk0NDM5ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmNDZkNmRhZGQzOTY3OGYwODNiMzg0ZTdjZjcwYjIxMjljZWFkNjI2MjM3M2FiMjMwMDZmMDc4NGY0Mzg3MDYifQ"
         },
         {
-          "resource": "repo://install.sh#L1-L11",
-          "version": "repo-lines-v1:sha256:0e42d1fb096971ce64bf6fa0fff21218a4bfd84764dd2981c51b85ad2c11b9b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhODUwY2ZkM2NmMzRkNWY0YjAxYzY3MDY4ODBjNTFjNTA4MmVjN2JkNjUyYzJjYWM1MGMxNGY4ZWY0OWI5ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNGU1NjAxMzM5MDA2YTQwNjdlOWUzZWMyNzM1MTFlZGEzNmUyZTU5NTllM2ZiMWU0MjEyYmNmZGU2ZDlkNzQifQ"
+          "resource": "repo://install.sh#L1-L12",
+          "version": "repo-lines-v1:sha256:9c99c82ae7a25622b66703c9be22cf24396d23f66e8bf65dc22a2cb14f518608:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhODUwY2ZkM2NmMzRkNWY0YjAxYzY3MDY4ODBjNTFjNTA4MmVjN2JkNjUyYzJjYWM1MGMxNGY4ZWY0OWI5ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNGU1NjAxMzM5MDA2YTQwNjdlOWUzZWMyNzM1MTFlZGEzNmUyZTU5NTllM2ZiMWU0MjEyYmNmZGU2ZDlkNzQifQ"
         }
       ]
     },
@@ -86,11 +86,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
         }
       ]
     },
@@ -100,11 +100,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
         }
       ]
     },
@@ -114,11 +114,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
         }
       ]
     },
@@ -128,7 +128,7 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         }
       ]
     },
@@ -138,7 +138,7 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         }
       ]
     },
@@ -148,11 +148,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
         }
       ]
     },
@@ -162,11 +162,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
         }
       ]
     },
@@ -179,7 +179,7 @@
           "version": "repo-lines-v1:sha256:78cefd8ea6a0b230d31ae065f45938f85d7cd551759cea79e49f7eee2f47528f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMGI4YTVmNDU0ZjFmM2E1YzE2OTA2YzAzNjI3ZTMyNmY5NDMwZWM0N2M1OWE0M2M2MTJlY2RhN2NjMzQxMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMjg4NzhlNDYwMTg1ODIyMWU0NTNhM2VhNDlhZDc1ZWE3MDkzMzk1MzgwNDE0NTM4NzBkZDQwYWQ4Zjg4YmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwOWMwZmE4MTFmNDVkMzM3YmU2MzE2ZWI3ZDRhMDQ0OWRmYmEwMzVmMzBjYmFhZGJhNWRiZjU4MTFmM2JkN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3MzBiMGViMGY4NTVjNWY2MGVhYjEzYzhkOWJiODU2NmIxNWQxOWIxOTE1Mjc0OTcxZmRlN2EwNzVlYzZmZjcifQ"
         },
         {
-          "resource": "repo://install.sh#L170-L198",
+          "resource": "repo://install.sh#L171-L199",
           "version": "repo-lines-v1:sha256:051543945874ee84a8c192815ea25815078d52bcc8752ccbc5e25ed303835df2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNzQ0OTg5ODE2NjRiNTk3NjY5YTliM2E1Mjk4NWY4MTFhOTQ5NWU0MmRlNDVjYzFjYzRmNmQzZjEwM2U5MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMTE5MjRkYTIyNzBmZjcwN2YxYTcwOGQwZTQ0OTk5NTQxOTg4YzFjYmIyZjIxOTQ2MDBjYThmMzY4Y2Q2OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwODMzMTAyYTdmMTA1Yzk3YmRjM2IxMmJmMDNhMmJjOGNkMmEzNjc1Y2IyYzMyN2QyNGY2MTFlMDRmNWFjOWQifQ"
         }
       ]
@@ -190,11 +190,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
         }
       ]
     },
@@ -204,11 +204,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
         }
       ]
     },
@@ -218,11 +218,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
         }
       ]
     },
@@ -232,7 +232,7 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         }
       ]
     },
@@ -352,11 +352,15 @@
     },
     {
       "id": "claim_e6fbecbe558d475480b82bbfe803aaa7",
-      "statement": "tests/install.bats sources install.sh and unit-tests the pure functions: detect_target (override and uname mapping), release JSON parsing, require_github_host, verify_checksum, verify_attestation (asserting every skip/fail branch always returns 0 because it is non-fatal by design), archive safety, and install_from_source guards.",
+      "statement": "tests/install.bats sources install.sh and unit-tests the pure functions: detect_target (override and uname mapping), release JSON parsing, require_github_host, verify_checksum, verify_attestation (asserting every skip/fail branch always returns 0 because it is non-fatal by design), archive safety, install_from_source guards, and uninstall_claudebar/main --uninstall behavior including preserving unrelated symlinks.",
       "evidence": [
         {
-          "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "resource": "repo://tests/install.bats#L1-L455",
+          "version": "repo-lines-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDU1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3YzAyM2NiYzkxMWNmNzc0MTFiNzliMzk0NDQzOGYyZTExMTQ1YjI2NjFiOTQ3MjQ4MWQ5YjdhYThiZGRkZGQ0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmYzk1YzYwMTg1MGEwODY1NTljNjY1ZTFkYmRhODc4MjM1ZTM1M2FhN2FiMTYzNWEzZWFmY2I5NGI4ZGUwN2ZmIn0"
+        },
+        {
+          "resource": "repo://tests/install.bats#L457-L485",
+          "version": "repo-lines-v1:sha256:83de4c84b93e4c96074ffc1b6d2b3f7c7b64ce54c7226f2c1ddf8ca93d512841:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMmUzNTVjOTQxOWVjMDhkNDFkOTAwYmI0YzZhYzU4NWRkY2M5NmFkZTM0MDQ0MDJiYzRkODJhNDIxYzYyZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3Y2ZmYTRmYWFhZWZmNGIxNjg5MDBkOGMzYmYzODY3NGU2YmQ1ZDJiODYxYjdiZDBkNzFhMTJiMmZiZGMzMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -376,11 +380,11 @@
       "evidence": [
         {
           "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:9523db185ad17d86b0b3a6fbc6535a7e7a9547f528c34d5ac03620e073c4896c"
+          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
         },
         {
           "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd"
+          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
         }
       ]
     },
@@ -423,11 +427,11 @@
       "statement": "install.sh installs claudebar-THIRD_PARTY_NOTICES.txt transactionally before replacing the binary: it refuses non-regular or symlink destinations, backs up an existing notices file and restores it when the notices or binary step fails, removes stale notices for archives that lack them, and source builds run cargo build --locked --release and install docs/THIRD_PARTY_NOTICES.txt.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L214-L275",
+          "resource": "repo://install.sh#L217-L278",
           "version": "repo-lines-v1:sha256:734a3919bf4138b6d7be6c4e5b69803343e08cbe98a7e96734ce384990237b6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NDIzZjJlYzJiOTY5NGU3YmQ0ODY4MTA2NzFjMDNjOWJjNTI3ODVmNzZjODRhMjdkNjUzNTU1MDczZDYwOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZmNmYmMwOTAzMDIyZWZlNDQwNDIzNWVmM2Q1ZGRmOTIyOGNjMmQ5ZjM4OWMzZWRkM2FjNzE3MDk0ZWY2YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4NTFmNDllOGI2ZDkxODE3YTNiZGZjZWQ4NDM0MzA4MGNkY2VjMDlhNzhjNjExZjk1MGRlMjEwYjUzN2I5ZmEifQ"
         },
         {
-          "resource": "repo://install.sh#L332-L349",
+          "resource": "repo://install.sh#L335-L352",
           "version": "repo-lines-v1:sha256:6ae14912cfd1309f9678e2628c636ba097a8e94d8795aee1ee0807fe5b01afca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMjY4Y2Q4NGZkMmY5YmEwNmFiNjE3NWFmODRhZmYzNjk0NmFkZDJlMjZmZjdlMGEyNzM3YmU0YWY1NDY1NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1N2U3MDZiYjk2MTZlNDQ3MThlYTdhZjVlNDdlMDA1MDU2NGVjZTczMWM5NjQ0M2RkNTFhYzA1YWY3OTIyZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1OGVhY2NhN2UxZGFkMzJlZTNiN2RkOWUwN2Q0MWQ3YjgzNWZiN2IzM2Y0OTU3MDNiZjc2YWEyMWUxZTA2NzIifQ"
         }
       ]
@@ -470,21 +474,43 @@
     },
     {
       "id": "claim_c8d38f56be964426a6736cc274be27b9",
-      "statement": "Uninstall covers Homebrew, mise unuse, npm/pnpm removal, and a script-install cleanup that removes only a PATH symlink pointing at ~/.claude/claudebar; config lives under $XDG_CONFIG_HOME/claudebar with ~/.config/claudebar as fallback.",
+      "statement": "Uninstall covers Homebrew (brew uninstall), mise (mise unuse -g github:micschr0/claudebar), npm/pnpm (pnpm remove -g @micschr0/claudebar), and script installs via bash install.sh --uninstall (or piped with bash -s -- --uninstall), which removes the binary, notices, and only PATH symlinks pointing at the installed binary; config lives under $XDG_CONFIG_HOME/claudebar with ~/.config/claudebar as fallback.",
       "evidence": [
         {
-          "resource": "repo://README.md#L243-L265",
-          "version": "repo-lines-v1:sha256:282581b188ae633ca2abdc217325bb501785e5606a722391ace6a9f2b9fbc19c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MzY4NDA3MjE2OTU5MTFhMGYyMmE3YThlOWE5MzhkNTQwNDU3MGRkNGMwY2I5ZmQ1NDZlMjBjYzU4NDM3M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNWU2Mjk5ZWQ4OTMxNWUyZjg4ZDE0OGE3ZTQ3ZjY4YTE0NjI4NGJjZTA5MDFlMjY0ZDE2MjU1MDNhMzczYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZmE1OGFlMjY1NjRjM2NmMjU5ZmFmOGVjYzJmMGFhMzYwMDMxOGI2ZTgzYjhlN2M0NmYxNTg1YjMwZjM5ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+          "resource": "repo://README.md#L243-L262",
+          "version": "repo-lines-v1:sha256:c513d5568b719d28f6b1b891d19f24b6406cd5cc5c137cfa17a7d80ce60accc8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MzY4NDA3MjE2OTU5MTFhMGYyMmE3YThlOWE5MzhkNTQwNDU3MGRkNGMwY2I5ZmQ1NDZlMjBjYzU4NDM3M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNWU2Mjk5ZWQ4OTMxNWUyZjg4ZDE0OGE3ZTQ3ZjY4YTE0NjI4NGJjZTA5MDFlMjY0ZDE2MjU1MDNhMzczYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZmE1OGFlMjY1NjRjM2NmMjU5ZmFmOGVjYzJmMGFhMzYwMDMxOGI2ZTgzYjhlN2M0NmYxNTg1YjMwZjM5ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://install.sh#L384-L402",
+          "version": "repo-lines-v1:sha256:125c71fab9c4c350908022650ea58a05e2cc68a3e7169958de2b4f3754ead4a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NmI3NzUzMTdlMTBiYzA4YzQxOTM0ZDVjY2M3NTE1MDZkMTE5ZjA1MjUwNGI2NDJmMGQ0YjBmYTBhZGE4NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwOTg0YzdlNmQ0MGFjN2M4NTc4OTZlNDI4Y2ZmMzA5ZmNjNjc4NjA4NmFkYjMzNGMzZWQ5MjI5ZmQ1MzI5YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2YWZjOTJmOTA1NWM0OWM4YTczMzgzZDY4NmNhODkwYzJhMDBjZThlMWVkYzU1MmYyYTM4YzA0ODFkOGE1ZGEifQ"
         },
         {
           "resource": "repo://src/paths.rs#L20-L30",
           "version": "repo-lines-v1:sha256:0328d32451affc40bccda792a3f7e748521c7a932af2d3c5b1cc7ded87445f84:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMjcxZTZhYzM4NGY1MTUwYmFkN2Y0M2IwNzgyNjk3NTlhZjZmNDMzOGI1YmFlOWFkYjdiNzI3OTUwNWEzZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2M2Q2NDI2MjhmOGM5YzlmMmU4NmRjYzBkMjkzYjVhYWM4NDI5OGJkMGZkNjJmN2IwNGRmYWMzNGRlMmU1ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ZWE3N2Q1MzUwNzFiYmYyMzQzMzQ4NDQ0NGUxZWI2MWE4YjM0ZDI4ZDMxYzM1YjJhODNhY2QxNzlhZmU3MDQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_dea076c2a5884f61a10334eddea8db93",
+      "statement": "install.sh dispatches --uninstall before dependency checks or downloads, and uninstall_claudebar removes $BIN_DEST and its notices file plus only symlinks in /usr/local/bin, ~/.local/bin, or ~/bin whose readlink target equals $BIN_DEST.",
+      "evidence": [
+        {
+          "resource": "repo://install.sh#L384-L402",
+          "version": "repo-lines-v1:sha256:125c71fab9c4c350908022650ea58a05e2cc68a3e7169958de2b4f3754ead4a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NmI3NzUzMTdlMTBiYzA4YzQxOTM0ZDVjY2M3NTE1MDZkMTE5ZjA1MjUwNGI2NDJmMGQ0YjBmYTBhZGE4NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwOTg0YzdlNmQ0MGFjN2M4NTc4OTZlNDI4Y2ZmMzA5ZmNjNjc4NjA4NmFkYjMzNGMzZWQ5MjI5ZmQ1MzI5YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2YWZjOTJmOTA1NWM0OWM4YTczMzgzZDY4NmNhODkwYzJhMDBjZThlMWVkYzU1MmYyYTM4YzA0ODFkOGE1ZGEifQ"
+        },
+        {
+          "resource": "repo://install.sh#L433-L439",
+          "version": "repo-lines-v1:sha256:fa11fa9c8abc52b13cf581eaf80ffad50b6f8e96a13ea06b28b8301c7649b6d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JmMmI2YzFhYWFhMjQ4ZTM4N2MxYmNjYWNhYzk1NTk0ZjllNTQ0MGU1YWNhN2FiZTAzZjI4ZjljNDZiMzQ1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmYzkwZmY4YTQ0MTRjNTQ0MWQwZjY3N2M1Y2JmZGEzOGI0NzRlNTFiZmQ1NTlhNTU1OWRlMGY4NzcwNTUyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJiNDc5YjllYzAwMDRkOTZkZjNlNWY2OTYzYzVmNjkxNmE0MDc1YzQ4ZTliOThjYTQzNWFlYjVkNTM0Y2VhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk1N2M5OTk3Yjk1ZjkwNDExNTJjNTEwOWQzNDA0ZjEzM2Q1ZmZjMjYyZTExODJhNDZlMzgyN2NmY2I5ODBmYSJ9"
+        },
+        {
+          "resource": "repo://tests/install.bats#L457-L485",
+          "version": "repo-lines-v1:sha256:83de4c84b93e4c96074ffc1b6d2b3f7c7b64ce54c7226f2c1ddf8ca93d512841:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMmUzNTVjOTQxOWVjMDhkNDFkOTAwYmI0YzZhYzU4NWRkY2M5NmFkZTM0MDQ0MDJiYzRkODJhNDIxYzYyZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3Y2ZmYTRmYWFhZWZmNGIxNjg5MDBkOGMzYmYzODY3NGU2YmQ1ZDJiODYxYjdiZDBkNzFhMTJiMmZiZGMzMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.10.1",
-    "at": "2026-12-21T03:31:23.086Z"
+    "at": "2026-12-21T03:42:02.292Z"
   }
 }
