@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:32505ced8a2ba8c882ad537d1451f39ac8109a6463636eaa7d7b66ab3dd43e9c",
+  "pageVersion": "sha256:7db8b5e5b4aa34f37fbae63e876565f01acebbccc0132428efa372ab581c9e8e",
   "claims": [
     {
       "id": "claim_2b42fb02c62248c390ef63aa4105e04d",
@@ -48,7 +48,7 @@
         },
         {
           "resource": "repo://src/segment/git.rs",
-          "version": "repo-file-v1:sha256:8a6b3a097782d35f816bf93162ccc9dc72bc7400f0fe075600b4f20bfca96c51"
+          "version": "repo-file-v1:sha256:b66ec5ab66063865c8dab4e2baafaa3c28a0aa835529658eb235f776001ae6da"
         },
         {
           "resource": "repo://src/segment/mod.rs",
@@ -138,7 +138,7 @@
       "evidence": [
         {
           "resource": "repo://src/segment/git.rs",
-          "version": "repo-file-v1:sha256:8a6b3a097782d35f816bf93162ccc9dc72bc7400f0fe075600b4f20bfca96c51"
+          "version": "repo-file-v1:sha256:b66ec5ab66063865c8dab4e2baafaa3c28a0aa835529658eb235f776001ae6da"
         }
       ]
     },
@@ -312,7 +312,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:04:31.708Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-21T20:39:36.919Z"
   }
 }

@@ -4,8 +4,8 @@ title: Render pipeline (hot path)
 description: The end-to-end flow that turns Claude Code hook JSON on stdin into an ANSI status line and an optional plain-text float file — render_line vs render_sample vs render_with, fixed vs auto layout, SegmentWriter emission, width computation, and where live side effects happen.
 tags: [architecture, rendering, hot-path, claudebar]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:04:31.708Z
+  - by: openwiki/0.10.1
+    at: 2026-12-21T20:39:36.919Z
 sources:
   - id: openwiki-source-6676bf05b7330b243f0ed91f
     resource: repo://src/model/palette.rs

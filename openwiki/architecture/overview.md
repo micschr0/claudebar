@@ -5,7 +5,7 @@ description: "Layered module graph and invariants of the claudebar binary: model
 tags: [architecture, render, segments, themes, feature-gating]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-20T09:05:46.383Z
+    at: 2026-12-21T20:39:36.919Z
 sources:
   - id: openwiki-source-886fbb2336c3635ef8adb3c3
     resource: repo://.github/workflows/rust.yml

@@ -4,8 +4,8 @@ title: Sanitization and formatting helpers
 description: The pure string transforms shared by every status segment — strip_control terminal-injection hardening, fish-style path abbreviation, and the number/time formatters (tokens, reset countdown, compact spans) — plus the locale-driven 12h/24h clock detection, all living in src/sanitize.rs and src/segment/clock.rs.
 tags: [sanitization, formatting, security, terminal-injection, segments, claudebar]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:19:34.701Z
+  - by: openwiki/0.10.1
+    at: 2026-12-21T20:39:36.919Z
 sources:
   - id: openwiki-source-5c39d26440648d6fcf80937e
     resource: repo://fixtures/injection.json

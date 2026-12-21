@@ -5,7 +5,7 @@ description: The full clap command surface of the claudebar binary — render (d
 tags: [cli, clap, commands, dispatch, exit-codes, overrides, claudebar]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-21T03:31:23.086Z
+    at: 2026-12-21T20:39:36.919Z
 sources:
   - id: openwiki-source-c38906bbfa9e9c69417b11b5
     resource: repo://src/cli.rs
@@ -23,7 +23,7 @@ sources:
     resource: repo://src/tui/mod.rs
   - id: openwiki-source-0ecba5538b5fd9860f10332f
     resource: repo://src/update.rs
-generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
+generated: { by: "opencode", at: "2026-12-21T20:39:36.919Z" }
 ---
 
 # CLI command surface
@@ -193,7 +193,7 @@ resolution exits `1` with guidance to run `init`; a config that is already
 complete prints "no segments added" and exits `0`
 ([`src/main.rs`](../../src/main.rs#L390-L472)). Write failures preserve the
 original file (atomic save) and exit `1`
-([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L300-L338)).
+([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L344-L382)).
 
 ### `smoke` — render the built-in fixture
 
@@ -224,7 +224,7 @@ shell metacharacters in the filename cannot inject commands. Exit `0` when the
 editor exits successfully, `1` on a non-zero editor exit, a launch failure, or
 a missing path ([`src/main.rs`](../../src/main.rs#L547-L603)); the shell
 safety and exit propagation are pinned by tests
-([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L458-L554)).
+([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L502-L598)).
 
 ### `update` — manual release check
 
@@ -245,7 +245,7 @@ which still prints the result but exits `0` so `set -e` shells and `&&`-chains
 do not treat "update available" as an error ([`src/update.rs`](../../src/update.rs#L1-L28),
 [`src/main.rs`](../../src/main.rs#L615-L626)). Beta-channel cache fallback
 semantics are pinned by tests
-([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L626-L777)).
+([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L670-L821)).
 
 ### `completions` — generate shell completions
 
@@ -253,7 +253,7 @@ Takes one `clap_complete::Shell` value (`bash`, `zsh`, `fish`, …), rebuilds
 the clap command, and writes the completion script to stdout. Always exits
 `0`, no stderr ([`src/main.rs`](../../src/main.rs#L481-L486)). The bash output
 starts with `_claudebar()` and is asserted byte-for-byte at the line level by
-the dispatch tests ([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L370-L396)).
+the dispatch tests ([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L414-L440)).
 
 ### `setup` — wire `statusLine` into Claude Code's settings.json
 
@@ -284,7 +284,7 @@ on the next turn." See
 
 `setup --print` must be side-effect-free for the whole file set (settings,
 config, float, caches) — pinned by tests
-([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L815-L857)).
+([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L859-L901)).
 
 ## Exit codes at a glance
 

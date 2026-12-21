@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:12006eac6fac0225599600ea3f377a31f4b1742cf04acdc942136875e57d0010",
+  "pageVersion": "sha256:ca1b28fa5eabff1ad719220125f111077db2394d4ea36391366dde02212ce5d6",
   "claims": [
     {
       "id": "claim_26b703167494443096772554d21d3b33",
@@ -45,7 +45,7 @@
       "statement": "An optional `--binary-path PATH` substitutes an absolute install location in the statusLine command instead of assuming `claudebar` is on `$PATH`; install.sh invokes `\"$BIN_DEST\" setup --yes --force --binary-path \"$BIN_DEST\"`.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L448-L455",
+          "resource": "repo://install.sh#L516-L523",
           "version": "repo-lines-v1:sha256:8c0f371059d18c6f5242db54ee0ebb9605442fbe244b75c746765937bd353e86:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmYzkwZmY4YTQ0MTRjNTQ0MWQwZjY3N2M1Y2JmZGEzOGI0NzRlNTFiZmQ1NTlhNTU1OWRlMGY4NzcwNTUyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJmMWI1OTE4ZGE0YWQ3Y2ExZThkZDRmMWM1MDYxYjA5YjVmYjNiNzYzM2VmMWQ0YzgxMDZmYzQ4Mjc3MWRhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNjZWViODZmNDg3MjViMzI4MWIwMDZlYmM4OTgzNWQ1NTlhNDRmMDZmN2ZiM2JkYzMyY2FmNTU4OGU1NWZhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTkzNmI3MzBhMzJmYmExZmM5ZjBlNjYwMmJkMDEyOTI2NTE4NTVmNGYzMThhYjk2ZDI5ODM3M2YyZDhlYWQ3MiJ9"
         },
         {
@@ -84,7 +84,7 @@
         },
         {
           "resource": "repo://tests/cli_main_dispatch.rs",
-          "version": "repo-file-v1:sha256:fc890561faf6a863065b186afff580d05580fb7a4ffe0cae98800f28a468664c"
+          "version": "repo-file-v1:sha256:9d37f5589bc4d5d9b1aa9d3a14d1e719e0aa4bc31d17498265675ab72534cff4"
         }
       ]
     },
@@ -247,6 +247,6 @@
   ],
   "verification": {
     "by": "openwiki/0.10.1",
-    "at": "2026-12-21T03:31:23.086Z"
+    "at": "2026-12-21T20:39:36.919Z"
   }
 }
