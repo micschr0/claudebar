@@ -1,3 +1,9 @@
+# claudebar agent guide
+
+claudebar is a Rust statusline renderer for Claude Code. Follow `CONTRIBUTING.md`
+for development, validation, and commit rules; security reports go through
+`SECURITY.md`, not public issues.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki
@@ -15,20 +21,13 @@ Use the repository's documented maintenance process to refresh generated pages a
 
 <!-- OPENWIKI:END -->
 
-## Agent skills
+OpenWiki is maintained locally only; there is no CI refresh workflow. See
+`OPENWIKI.md` for the setup and `openwiki/INSTRUCTIONS.md` for the repo brief;
+check `openwiki/.last-update.json` before trusting the wiki's freshness.
 
-### Issue tracker
+## Agent conventions
 
-Issues and specs live as GitHub issues in this repo, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Five canonical triage roles map 1:1 to tracker labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context: one `GLOSSARY.md` at the repo root, ADRs under `docs/adr/`. See `docs/agents/domain.md`.
-
-## Local-only project notes
-
-If `.claude/project-notes.local.md` exists in this checkout, read it for local project architecture, commands, and gotchas; if `.claude/CLAUDE.md` exists, read it for local project rules. Both files are intentionally gitignored local context and are not published.
+- Issues and specs: GitHub via `gh`; see `docs/agents/issue-tracker.md`.
+- Triage labels: see `docs/agents/triage-labels.md`.
+- Domain docs: `GLOSSARY.md` and `docs/adr/` are optional/lazy and currently
+  absent; see `docs/agents/domain.md` when present.
