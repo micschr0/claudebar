@@ -95,7 +95,7 @@ ar_archive_writer 0.5.5
   Release build targets: x86_64-apple-darwin, aarch64-apple-darwin
   LICENSE.txt: b3ab415c17131cf0
 
-autocfg 1.5.1
+autocfg 1.5.2
   Source: registry+https://github.com/rust-lang/crates.io-index
   License: Apache-2.0 OR MIT
   Release build targets: x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin
@@ -172,7 +172,7 @@ castaway 0.2.4
   Release build targets: x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin
   LICENSE: 936b4d7e9de4afbd
 
-cc 1.14.0
+cc 1.15.0
   Source: registry+https://github.com/rust-lang/crates.io-index
   License: MIT OR Apache-2.0
   Release build targets: x86_64-apple-darwin, aarch64-apple-darwin
@@ -528,7 +528,7 @@ indexmap 2.15.0
   LICENSE-APACHE: 954f335b8baf5e1a
   LICENSE-MIT: 4f2ac128e429d964
 
-indoc 2.0.8
+indoc 2.0.9
   Source: registry+https://github.com/rust-lang/crates.io-index
   License: MIT OR Apache-2.0
   Release build targets: x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin
@@ -595,7 +595,7 @@ lazy_static 1.5.1
   LICENSE-APACHE: 954f335b8baf5e1a
   LICENSE-MIT: 30fefc3a7d6a0041
 
-libc 0.2.191
+libc 0.2.192
   Source: registry+https://github.com/rust-lang/crates.io-index
   License: MIT OR Apache-2.0
   Release build targets: x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin
@@ -1167,7 +1167,7 @@ slab 0.4.12
   Release build targets: none
   LICENSE: 12c7116c4425c559
 
-smallvec 1.16.6
+smallvec 1.16.7
   Source: registry+https://github.com/rust-lang/crates.io-index
   License: MIT OR Apache-2.0
   Release build targets: x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin
