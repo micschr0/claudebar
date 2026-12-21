@@ -10,7 +10,12 @@ see `RELEASING.md` for the release ritual.
 
 ## [Unreleased]
 
+## [2026.12.22-beta.1](https://github.com/micschr0/claudebar/compare/2026.12.4...2026.12.22-beta.1)
+
 ### Fixed
+- Add symlink-safe uninstall mode
+- Harden release workflow and gallery determinism
+- Harden uninstall provenance and changelog splice
 - Restore tty on failed TUI start and harden input handling (#243)
 - Ship third-party license notices and enable secret scanning (#247)
 
@@ -23,11 +28,16 @@ see `RELEASING.md` for the release ritual.
 - Record OpenWiki operations and limits (#251)
 - Refresh local wiki against source
 - Refresh wiki against current source (#254)
+- Refresh wiki for installer uninstall mode
+- Refresh wiki for review fixes
+- Restore audited Unreleased changelog section
 - Route local guides via AGENTS.md
 - Separate release evidence from test catalog
 - Trim agent guide to repo pointers
+- Validate freshness metadata (#272)
 
 ### CI
+- Align local checks with CI (#273)
 - Check markdown links and repo paths (#262)
 - Check pull request commit subjects (#244)
 - Harden workflows, fix npm publish race, gate npm tests (#246)
