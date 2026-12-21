@@ -12,8 +12,8 @@ rules:
   # ${{ }} expressions into `env:` blocks. Two remain unfixable
   # without upstream cargo-dist changes:
   #
-  #   release.yml:99  – matrix.install_dist.run as entire run command
-  #   release.yml:114 – matrix.packages_install in run block
+  #   release.yml:121 – matrix.install_dist.run as entire run command
+  #   release.yml:136 – matrix.packages_install in run block
   #
   # Both inject matrix values built by cargo-dist from the tag name.
   # cargo-dist owns the matrix schema; we cannot safely refactor these.
@@ -21,15 +21,15 @@ rules:
   # ignore is reviewed again instead of being inherited silently.
   template-injection:
     ignore:
-      - release.yml:99
-      - release.yml:114
+      - release.yml:121
+      - release.yml:136
 
   # container: ${{ matrix.container && matrix.container.image || null }}
   # The `null` fallback triggers unpinned-images. The actual images are
   # pinned by cargo-dist inside the matrix; `null` just means "no container."
   unpinned-images:
     ignore:
-      - release.yml:80
+      - release.yml:102
 
   # ---------- rust.yml ----------
   #
