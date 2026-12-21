@@ -12,8 +12,10 @@ setup() {
 }
 
 @test "pinned install fails rather than building a different checkout version" {
-  CLAUDEBAR_VERSION=2026.10.24-beta.1 source "$INSTALL"
+  export CLAUDEBAR_VERSION=2026.10.24-beta.1
   HOME="$BATS_TEST_TMPDIR/home"
+  BIN_DEST="$HOME/.claude/claudebar"
+  LINK_STATE="$HOME/.claude/.claudebar-installed-links"
   CLAUDEBAR_SKIP_SETUP=1
   check_dependencies() { :; }
   detect_source_dir() { printf '%s' "$REPO_ROOT"; }
@@ -71,6 +73,7 @@ setup() {
 @test "CLAUDEBAR_VERSION pins beta metadata instead of selecting the channel latest" {
   run env CLAUDEBAR_CHANNEL=beta CLAUDEBAR_VERSION=2026.10.24-beta.1 bash -c '
     source "$1"
+    configure_release
     api_get() {
       [ "$1" = "https://api.github.com/repos/micschr0/claudebar/releases/tags/2026.10.24-beta.1" ] || return 1
       printf "%s" "{\"tag_name\":\"2026.10.24-beta.1\"}"
@@ -82,8 +85,21 @@ setup() {
 }
 
 @test "CLAUDEBAR_VERSION rejects malformed tags" {
-  run env CLAUDEBAR_VERSION='../latest' bash -c "source '$INSTALL'"
+  run env CLAUDEBAR_VERSION='../latest' bash -c '
+    source "$1"
+    configure_release
+  ' bash "$INSTALL"
   [ "$status" -ne 0 ]
+  [[ "$output" == *"Invalid CLAUDEBAR_VERSION"* ]]
+}
+
+@test "CLAUDEBAR_CHANNEL rejects unknown channels" {
+  run env CLAUDEBAR_CHANNEL='nightly' bash -c '
+    source "$1"
+    configure_release
+  ' bash "$INSTALL"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Unknown CLAUDEBAR_CHANNEL"* ]]
 }
 
 @test "release_tag extracts the tag" {
@@ -454,27 +470,88 @@ setup() {
   [ "$(cat destination/claudebar-THIRD_PARTY_NOTICES.txt)" = "old notices" ]
 }
 
-@test "uninstall_claudebar removes the binary, notices and only matching symlinks" {
+@test "uninstall_claudebar removes the binary, notices and only installer-recorded symlinks" {
   mkdir -p "$BATS_TEST_TMPDIR/home/.claude" "$BATS_TEST_TMPDIR/home/.local/bin" "$BATS_TEST_TMPDIR/home/bin"
   HOME="$BATS_TEST_TMPDIR/home"
   BIN_DEST="$HOME/.claude/claudebar"
+  LINK_STATE="$HOME/.claude/.claudebar-installed-links"
   printf 'binary' > "$BIN_DEST"
   printf 'notices' > "${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
   ln -s "$BIN_DEST" "$HOME/.local/bin/claudebar"
-  ln -s "/elsewhere/claudebar" "$HOME/bin/claudebar"
+  record_installed_link "$HOME/.local/bin/claudebar"
+  # manual symlink to the same target, never recorded by the installer
+  ln -s "$BIN_DEST" "$HOME/bin/claudebar"
   run uninstall_claudebar
   [ "$status" -eq 0 ]
   [ ! -e "$BIN_DEST" ]
   [ ! -e "${BIN_DEST}-THIRD_PARTY_NOTICES.txt" ]
   [ ! -L "$HOME/.local/bin/claudebar" ]
   [ -L "$HOME/bin/claudebar" ]
-  [ "$(readlink "$HOME/bin/claudebar")" = "/elsewhere/claudebar" ]
+  [ "$(readlink "$HOME/bin/claudebar")" = "$BIN_DEST" ]
+  [ ! -e "$LINK_STATE" ]
+  [[ "$output" == *"Removed symlink $HOME/.local/bin/claudebar"* ]]
+  [[ "$output" == *"Left manual/legacy symlink in place: $HOME/bin/claudebar"* ]]
+  [[ "$output" == *"remove it manually"* ]]
+}
+
+@test "record_installed_link stores an absolute path once" {
+  HOME="$BATS_TEST_TMPDIR/home"
+  LINK_STATE="$HOME/.claude/.claudebar-installed-links"
+  mkdir -p "$HOME/.claude"
+  record_installed_link "$HOME/.local/bin/claudebar"
+  record_installed_link "$HOME/.local/bin/claudebar"
+  [ "$(wc -l < "$LINK_STATE" | tr -d ' ')" -eq 1 ]
+  [ "$(cat "$LINK_STATE")" = "$HOME/.local/bin/claudebar" ]
+}
+
+@test "link_onto_path records the link and uninstall removes it with the state file" {
+  home="$BATS_TEST_TMPDIR/home"
+  mkdir -p "$home/.claude" "$home/.local/bin"
+  printf 'binary' > "$home/.claude/claudebar"
+  printf 'notices' > "$home/.claude/claudebar-THIRD_PARTY_NOTICES.txt"
+  link_path="$home/.local/bin/claudebar"
+  state="$home/.claude/.claudebar-installed-links"
+  minimal_path="$home/.local/bin:/usr/bin:/bin"
+
+  run env HOME="$home" PATH="$minimal_path" bash -c '
+    source "$1"
+    link_onto_path
+  ' _ "$INSTALL"
+  [ "$status" -eq 0 ]
+  [ -L "$link_path" ]
+  [ "$(readlink "$link_path")" = "$home/.claude/claudebar" ]
+  [ "$(cat "$state")" = "$link_path" ]
+
+  run env HOME="$home" PATH="$minimal_path" bash -c '
+    source "$1"
+    uninstall_claudebar
+  ' _ "$INSTALL"
+  [ "$status" -eq 0 ]
+  [ ! -L "$link_path" ]
+  [ ! -e "$home/.claude/claudebar" ]
+  [ ! -e "$home/.claude/claudebar-THIRD_PARTY_NOTICES.txt" ]
+  [ ! -e "$state" ]
+}
+
+@test "bash install.sh --uninstall ignores invalid release env and removes binary" {
+  home="$BATS_TEST_TMPDIR/home"
+  mkdir -p "$home/.claude"
+  printf 'binary' > "$home/.claude/claudebar"
+  printf 'notices' > "$home/.claude/claudebar-THIRD_PARTY_NOTICES.txt"
+  run env HOME="$home" CLAUDEBAR_VERSION='../bad' CLAUDEBAR_CHANNEL='bogus' \
+    bash "$INSTALL" --uninstall
+  [ "$status" -eq 0 ]
+  [ ! -e "$home/.claude/claudebar" ]
+  [ ! -e "$home/.claude/claudebar-THIRD_PARTY_NOTICES.txt" ]
+  [[ "$output" != *"Invalid CLAUDEBAR_VERSION"* ]]
+  [[ "$output" != *"Unknown CLAUDEBAR_CHANNEL"* ]]
 }
 
 @test "main --uninstall runs uninstall without installing" {
   mkdir -p "$BATS_TEST_TMPDIR/home/.claude"
   HOME="$BATS_TEST_TMPDIR/home"
   BIN_DEST="$HOME/.claude/claudebar"
+  LINK_STATE="$HOME/.claude/.claudebar-installed-links"
   printf 'binary' > "$BIN_DEST"
   check_dependencies() { touch unexpected; }
   detect_target() { touch unexpected; }

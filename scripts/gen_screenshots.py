@@ -15,7 +15,8 @@ Prerequisites for PNG:
     Playwright image (DOCKER_HOST defaults to unix:///var/run/docker.sock)
   - Hack Nerd Font: NF_FONT_DIR/HackNerdFontMono-Regular.ttf (default
     /tmp/fonts)
-      curl -L https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/Hack.tar.xz | tar -xf - -C /tmp/fonts
+      mkdir -p "${NF_FONT_DIR:-/tmp/fonts}"
+      curl -L https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/Hack.tar.xz | tar -xf - -C "${NF_FONT_DIR:-/tmp/fonts}"
   - playwright-core in PW_MODULES (default /tmp/pw/node_modules)
       mkdir -p /tmp/pw && cd /tmp/pw && npm install --prefix . playwright
   - Demo git repos: run `bash scripts/make_demo_repos.sh` first — it creates

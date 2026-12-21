@@ -42,11 +42,15 @@ Use `mise run render` for the `typical` fixture, `mise run render -- over_limit_
 for an explicit fixture, and `mise run render-all` for every fixture. `render-all`
 stops if a fixture cannot be read or rendering fails.
 
-To regenerate the README screenshots, build the release binary first. PNG
-rendering needs Node with `playwright-core`, the Hack Nerd Font TTF in
-`NF_FONT_DIR` (default `/tmp/fonts`), and either a host Chrome/Chromium
-(`CLAUDEBAR_CHROME`) or Docker with the Playwright image (`DOCKER_HOST`
-defaults to `unix:///var/run/docker.sock`). See
+To regenerate the README screenshots, build the release binary first, then
+install `playwright-core` into `PW_MODULES` (default `/tmp/pw/node_modules`,
+for example with host `npm install --prefix /tmp/pw playwright`). PNG
+rendering also needs the Hack Nerd Font TTF in `NF_FONT_DIR` (default
+`/tmp/fonts`) and either a host Chrome/Chromium (`CLAUDEBAR_CHROME`), which
+runs host Node.js against `PW_MODULES/playwright-core`, or Docker with the
+Playwright image (`DOCKER_HOST` defaults to `unix:///var/run/docker.sock`); the
+image runs Node.js and Chromium but still bind-mounts `PW_MODULES` at
+`/node_modules`, so `playwright-core` must be installed there too. See
 [`scripts/gen_screenshots.py`](scripts/gen_screenshots.py) for the setup
 commands and defaults, then run:
 

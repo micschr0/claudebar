@@ -118,23 +118,12 @@ jobs:
           fi
           grep -q '^### ' "$section" \
             || { echo "::error::git-cliff produced no entries — nothing to release"; exit 1; }
-          grep -q '<!-- next-release -->' CHANGELOG.md
-          sed -i "/<!-- next-release -->/r $section" CHANGELOG.md
-          # Defensive: if the range base is ever wrong, git-cliff re-emits
-          # sections for stable tags inside the range; the stale repeats
-          # would make parse-changelog (used by cargo-dist for the release
-          # body) abort on duplicate version headings — silently dropping
-          # the release notes. Keep the first (newest) copy, drop the rest.
-          # Only version-shaped headings key the dedup, so prose, the
-          # compound `## [x] / [y]` heading, and fenced blocks never match.
-          awk '
-            /^## \[[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z]+\.[0-9]+)?\]/ {
-              ver = $0; sub(/\].*/, "", ver)
-              dup = (ver in seen)
-              seen[ver] = 1
-            }
-            !dup { print }
-          ' CHANGELOG.md > CHANGELOG.md.next && mv CHANGELOG.md.next CHANGELOG.md
+          # Splice after Unreleased (keeping it at the top), drop released
+          # bullets from Unreleased, and dedupe version headings. If the range
+          # base is ever wrong, git-cliff can re-emit stable tags inside the
+          # range; duplicate headings make parse-changelog (used by cargo-dist
+          # for the release body) abort and silently drop the release notes.
+          python3 scripts/splice_changelog.py "$section"
 
       - name: Commit and open PR
         env:
