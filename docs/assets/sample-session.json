@@ -6,7 +6,7 @@
     "used_percentage": 67.0
   },
   "rate_limits": {
-    "five_hour": { "used_percentage": 48.0, "resets_at": 1900000000 }
+    "five_hour": { "used_percentage": 48.0 }
   },
   "model": { "display_name": "Opus 4.8" },
   "effort": { "level": "high" }

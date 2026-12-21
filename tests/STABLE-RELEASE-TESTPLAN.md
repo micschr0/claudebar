@@ -44,7 +44,9 @@ is explicitly accepted. Never run setup tests against a real user's settings.
   the status line, and configured segments remain usable. Check `sync` adds
   expected new segments without discarding custom settings.
 - [ ] **Channels:** Confirm stable update checks ignore newer beta releases and
-  beta checks see them. Verify update checks do not run on the render path.
+  beta checks see them. Verify rendering never waits on the network: a missing or
+  stale cache may start a detached `update --check`, while a fresh cache
+  suppresses another spawn.
 - [ ] **Install paths:** Exercise clean installation and upgrade through the
   supported script, Homebrew, npm/pnpm and mise paths on applicable platforms.
   Until a stable release exists, test the candidate's available beta paths and

@@ -5,7 +5,8 @@ Recreates the wordmark from assets/logo.svg (so it stays font-independent),
 adds the tagline, and composites a real statusline strip beneath it so the
 card shows the product in action.
 
-Writes assets/social-preview-product.png. Requires Pillow.
+Writes assets/social-preview-product.png and docs/assets/social-preview-product.png
+(the Open Graph copy published on the website). Requires Pillow.
 """
 import os
 
@@ -95,8 +96,11 @@ def main():
     bg.paste(strip, ((W - sw) // 2, 412), strip)
 
     out = os.path.join(ASSETS, "social-preview-product.png")
+    docs_out = os.path.join(REPO, "docs", "assets", "social-preview-product.png")
     bg.save(out)
+    bg.save(docs_out)
     print("saved", out, bg.size)
+    print("saved", docs_out, bg.size)
 
 
 if __name__ == "__main__":

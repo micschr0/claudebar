@@ -63,6 +63,8 @@ h2 { font-size: clamp(32px, 5vw, 56px); font-weight: 600; letter-spacing: -1.5px
 }
 .install code { color: var(--text); white-space: nowrap; overflow-x: auto; }
 .install .prompt { color: var(--green); font-weight: 700; }
+.install-note { max-width: 720px; margin: 16px auto 0; color: var(--muted-2); font-size: 14px; line-height: 1.5; }
+.install-note code { color: var(--text); }
 .copy-btn {
   flex: none; cursor: pointer; font-family: var(--sans); font-size: 14px; font-weight: 600;
   color: var(--bg); background: var(--blue); border: 0; border-radius: 8px; padding: 8px 16px;

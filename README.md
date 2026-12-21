@@ -57,26 +57,36 @@ claudebar setup
 
 <details><summary>What each install method verifies</summary>
 
-Every method checks the SHA256 of the downloaded archive. Only some also verify [build provenance](https://docs.github.com/en/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds), which proves that this repo's `release.yml` built the binary. A matching hash on its own does not.
+Native-archive methods check the SHA256 of the downloaded archive; npm/pnpm rely
+on npm registry integrity for their published package tarballs. Only some
+methods also verify
+[build provenance](https://docs.github.com/en/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds),
+which proves that this repo's `release.yml` built the binary. A matching hash on
+its own does not.
 
-| Method | SHA256 | Build provenance |
+| Method | Archive SHA256 | Build provenance |
 |---|---|---|
-| `install.sh` | ✓ fatal on mismatch | ~ needs `gh`, authenticated |
+| `install.sh` | ✓ fatal on mismatch | ~ needs `gh`, authenticated (best effort) |
 | Homebrew | ✓ | ✗ |
 | `mise` | ✓ | ✓ automatic |
-| npm / pnpm | ✓ (ships verified binary) | ✗ |
+| npm / pnpm | — (npm registry integrity) | ✗ |
 | `claudebar-installer.sh` (hosted) | ✓ | ✗ |
 
 <sub>✓ verified, ~ conditional, ✗ not checked</sub>
 
 > [!NOTE]
-> The npm/pnpm packages ship the **already-attested** release binaries (built and
-> provenance-signed by `release.yml`, then repackaged unchanged). The package itself
-> carries no [npm registry provenance](https://docs.npmjs.com/generating-provenance-statements/),
-> since that would attest the repackaging workflow rather than the build. What
-> `install.sh` checks is the `release.yml` provenance on the binaries themselves.
+> `release.yml` requests artifact attestations for the release archives, but
+> attestation generation is non-fatal: a release can exist without one. The
+> npm/pnpm packages are assembled by `npm-release.yml` from those GitHub Release
+> archives and repackaged unchanged; that workflow downloads them over HTTPS but
+> does not re-verify their `sha256.sum` or attestations. npm registry integrity
+> covers the published package tarballs instead, and the package carries no
+> [npm registry provenance](https://docs.npmjs.com/generating-provenance-statements/)
+> (which would attest the repackaging workflow rather than the build).
 
-`install.sh` treats a checksum mismatch as fatal; a provenance error only warns. It scopes trust to `release.yml` via `gh attestation verify --signer-workflow`. To verify a download by hand:
+`install.sh` treats a checksum mismatch as fatal; a provenance check only warns
+when `gh` is unavailable or verification fails. It scopes trust to `release.yml`
+via `gh attestation verify --signer-workflow`. To verify a download by hand:
 
 ```bash
 gh attestation verify claudebar-x86_64-unknown-linux-musl.tar.gz \
@@ -183,7 +193,7 @@ quoting are supported, for example `EDITOR='code --wait' claudebar edit`.
 | `claudebar setup` | Wire claudebar into Claude Code's `settings.json` |
 | `claudebar list` | List built-in themes and styles |
 | `claudebar doctor` | Diagnose font, git, config, and PATH issues |
-| `claudebar update` | Check for a newer claudebar release (manual; never runs during rendering) |
+| `claudebar update` | Check for a newer claudebar release (manual; render only reads the cache) |
 
 More commands and flags: `claudebar --help`.
 
@@ -199,8 +209,9 @@ Backups are readable and writable only by their owner.
 ### Checking for updates
 
 `claudebar update` compares your installed version against the newest GitHub
-release. You run it yourself, and the render path never blocks on the network,
-so the statusline cannot stall on it.
+release in the foreground. Rendering never waits on the network, so the
+statusline cannot stall on it; it may only start the detached background check
+described below.
 
 It compares against GitHub’s latest **stable** release, matching `install.sh`.
 If no stable release can be fetched, the check fails instead of recommending a
@@ -240,7 +251,7 @@ Then remove the `statusLine` entry from `~/.claude/settings.json`, and `~/.confi
 
 ---
 
-**More:** [documentation & live demo](https://micschr0.github.io/claudebar/) · [build from source](https://micschr0.github.io/claudebar/#build) · [contributing](CONTRIBUTING.md) · [contributing a theme](CONTRIBUTING-themes.md) · [internals wiki](openwiki/index.md) · [changelog](CHANGELOG.md) · [verifying releases](SECURITY.md#verifying-a-release) · [report an issue](https://github.com/micschr0/claudebar/issues)
+**More:** [documentation & live demo](https://micschr0.github.io/claudebar/) · [build from source](CONTRIBUTING.md#development-setup) · [contributing](CONTRIBUTING.md) · [contributing a theme](CONTRIBUTING-themes.md) · [internals wiki](openwiki/index.md) · [changelog](CHANGELOG.md) · [verifying releases](SECURITY.md#verifying-a-release) · [report an issue](https://github.com/micschr0/claudebar/issues)
 
 ## License
 
