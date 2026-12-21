@@ -5,10 +5,11 @@
 #   beta:              git-cliff --unreleased --tag <calver> --strip all > section.md
 #   stable after beta: git-cliff -c <cfg, tag_pattern stable-only> <last-stable>.. --tag <calver> ...
 #
-#   sed -i '/<!-- next-release -->/r section.md' CHANGELOG.md
+#   python3 scripts/splice_changelog.py section.md CHANGELOG.md
 #
-# to splice one new section into CHANGELOG.md below the `<!-- next-release -->`
-# marker. Historical, hand-written entries are never regenerated. cargo-dist then
+# to splice one new section into CHANGELOG.md after the `## [Unreleased]` block
+# (below the `<!-- next-release -->` marker), keeping Unreleased at the top.
+# Historical, hand-written entries are never regenerated. cargo-dist then
 # picks the `## [<version>]` section out of CHANGELOG.md for the GitHub Release
 # body (dist autodetects the file — do NOT set a `changelog` key in
 # [workspace.metadata.dist]; that key takes a path, not a generator name).

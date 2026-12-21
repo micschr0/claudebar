@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
-# Bats coverage for the scripts/ tooling: syntax checks for every script plus
-# the fail-fast guard contracts of gen-gallery.sh. Runtime behavior of
-# gen_terminal_gifs.sh (needs asciinema/agg/tmux/Nerd Fonts) is intentionally
+# Bats coverage for the scripts/ tooling: shell syntax checks, the fail-fast
+# guard contracts of gen-gallery.sh, and changelog splicing. Runtime behavior
+# of gen_terminal_gifs.sh (needs asciinema/agg/tmux/Nerd Fonts) is intentionally
 # not exercised here.
 
 setup() {
@@ -33,4 +33,156 @@ setup() {
   rm -f "$fake_bin"
   [ "$status" -eq 1 ]
   [[ "$output" == *"no themes parsed"* ]]
+}
+
+@test "splice_changelog inserts release after Unreleased and cleans Unreleased bullets" {
+  tmp="$BATS_TEST_TMPDIR"
+  cat > "$tmp/changelog.md" <<'EOF'
+# Changelog
+
+<!-- next-release -->
+
+## [Unreleased]
+
+### Fixed
+- Keep unreleased fix
+- Ship fix (#1)
+
+### Removed
+- Ship removed item (#2)
+
+### Documentation
+- Keep unreleased doc
+
+## [2026.10.1](https://example.test/compare/2026.9.1...2026.10.1)
+
+### Fixed
+- Older fix
+EOF
+  cat > "$tmp/section.md" <<'EOF'
+## [2026.11.1](https://example.test/compare/2026.10.1...2026.11.1)
+
+### Fixed
+- Ship fix (#1)
+
+### Removed
+- Ship removed item (#2)
+
+### Added
+- New item (#3)
+EOF
+  cat > "$tmp/expected.md" <<'EOF'
+# Changelog
+
+<!-- next-release -->
+
+## [Unreleased]
+
+### Fixed
+- Keep unreleased fix
+
+### Documentation
+- Keep unreleased doc
+
+## [2026.11.1](https://example.test/compare/2026.10.1...2026.11.1)
+
+### Fixed
+- Ship fix (#1)
+
+### Removed
+- Ship removed item (#2)
+
+### Added
+- New item (#3)
+
+## [2026.10.1](https://example.test/compare/2026.9.1...2026.10.1)
+
+### Fixed
+- Older fix
+EOF
+  run python3 "$SCRIPTS/splice_changelog.py" "$tmp/section.md" "$tmp/changelog.md"
+  [ "$status" -eq 0 ]
+  diff -u "$tmp/expected.md" "$tmp/changelog.md"
+}
+
+@test "splice_changelog falls back to the marker when Unreleased is absent" {
+  tmp="$BATS_TEST_TMPDIR"
+  cat > "$tmp/changelog.md" <<'EOF'
+# Changelog
+
+<!-- next-release -->
+
+## [2026.10.1](https://example.test/compare/2026.9.1...2026.10.1)
+
+### Fixed
+- Older fix
+EOF
+  cat > "$tmp/section.md" <<'EOF'
+## [2026.11.1](https://example.test/compare/2026.10.1...2026.11.1)
+
+### Added
+- New item (#3)
+EOF
+  run python3 "$SCRIPTS/splice_changelog.py" "$tmp/section.md" "$tmp/changelog.md"
+  [ "$status" -eq 0 ]
+  marker_line="$(grep -n '^<!-- next-release -->$' "$tmp/changelog.md" | cut -d: -f1)"
+  new_line="$(grep -n '^## \[2026\.11\.1\]' "$tmp/changelog.md" | cut -d: -f1)"
+  old_line="$(grep -n '^## \[2026\.10\.1\]' "$tmp/changelog.md" | cut -d: -f1)"
+  [ "$marker_line" -lt "$new_line" ]
+  [ "$new_line" -lt "$old_line" ]
+}
+
+@test "splice_changelog keeps the first duplicate version heading and drops its body" {
+  tmp="$BATS_TEST_TMPDIR"
+  cat > "$tmp/changelog.md" <<'EOF'
+# Changelog
+
+<!-- next-release -->
+
+## [Unreleased]
+
+## [2026.10.1](https://example.test/first)
+
+### Fixed
+- Older fix
+
+## [2026.10.1](https://example.test/duplicate)
+
+### Fixed
+- Duplicate body
+
+## [2026.9.1](https://example.test/older)
+
+### Fixed
+- Oldest body
+EOF
+  cat > "$tmp/section.md" <<'EOF'
+## [2026.11.1](https://example.test/compare/2026.10.1...2026.11.1)
+
+### Added
+- New item (#3)
+EOF
+  run python3 "$SCRIPTS/splice_changelog.py" "$tmp/section.md" "$tmp/changelog.md"
+  [ "$status" -eq 0 ]
+  [ "$(grep -c '^## \[2026\.10\.1\]' "$tmp/changelog.md")" -eq 1 ]
+  grep -q '^## \[2026\.10\.1\](https://example.test/first)$' "$tmp/changelog.md"
+  ! grep -q 'example.test/duplicate' "$tmp/changelog.md"
+  ! grep -q 'Duplicate body' "$tmp/changelog.md"
+  grep -q '^## \[2026\.9\.1\](https://example.test/older)$' "$tmp/changelog.md"
+  grep -q '^- Oldest body$' "$tmp/changelog.md"
+}
+
+@test "splice_changelog fails clearly on missing marker or malformed section" {
+  tmp="$BATS_TEST_TMPDIR"
+  printf '## [2026.10.1]\n- old\n' > "$tmp/changelog.md"
+  printf '## [2026.11.1]\n### Fixed\n- new\n' > "$tmp/section.md"
+  run python3 "$SCRIPTS/splice_changelog.py" "$tmp/section.md" "$tmp/changelog.md"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"next-release"* ]]
+
+  printf '# Changelog\n\n<!-- next-release -->\n' > "$tmp/changelog.md"
+  printf '### Fixed\n- new\n' > "$tmp/section.md"
+  run python3 "$SCRIPTS/splice_changelog.py" "$tmp/section.md" "$tmp/changelog.md"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"heading"* ]]
 }

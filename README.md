@@ -248,8 +248,8 @@ brew uninstall claudebar
 # or: pnpm remove -g @micschr0/claudebar        # npm / pnpm install
 ```
 
-For a script install, remove the binary, notices, and only a PATH symlink
-pointing at the installed binary:
+For a script install, remove the binary, notices, and only the PATH symlinks
+the installer created (manual links are left in place and reported):
 
 ```bash
 bash install.sh --uninstall

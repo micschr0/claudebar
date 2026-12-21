@@ -8,24 +8,31 @@
 set -euo pipefail
 
 BIN_DEST="$HOME/.claude/claudebar"
-RELEASE_CHANNEL="${CLAUDEBAR_CHANNEL:-stable}"
-RELEASE_VERSION="${CLAUDEBAR_VERSION:-}"
-if [ -n "$RELEASE_VERSION" ]; then
-  [[ "$RELEASE_VERSION" =~ ^[0-9]{4}\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]] || {
-    printf '\033[31mInvalid CLAUDEBAR_VERSION: %s\n' "$RELEASE_VERSION" >&2
-    exit 1
-  }
-  RELEASE_API="https://api.github.com/repos/micschr0/claudebar/releases/tags/${RELEASE_VERSION}"
-else
-  case "$RELEASE_CHANNEL" in
-    stable) RELEASE_API="https://api.github.com/repos/micschr0/claudebar/releases/latest" ;;
-    beta)   RELEASE_API="https://api.github.com/repos/micschr0/claudebar/releases" ;;
-    *)
-      printf '\033[31mUnknown CLAUDEBAR_CHANNEL: %s (expected: stable, beta)\033[0m\n' "$RELEASE_CHANNEL" >&2
+LINK_STATE="$HOME/.claude/.claudebar-installed-links"
+RELEASE_CHANNEL=""
+RELEASE_VERSION=""
+RELEASE_API=""
+
+configure_release() {
+  RELEASE_CHANNEL="${CLAUDEBAR_CHANNEL:-stable}"
+  RELEASE_VERSION="${CLAUDEBAR_VERSION:-}"
+  if [ -n "$RELEASE_VERSION" ]; then
+    [[ "$RELEASE_VERSION" =~ ^[0-9]{4}\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]] || {
+      printf '\033[31mInvalid CLAUDEBAR_VERSION: %s\n' "$RELEASE_VERSION" >&2
       exit 1
-      ;;
-  esac
-fi
+    }
+    RELEASE_API="https://api.github.com/repos/micschr0/claudebar/releases/tags/${RELEASE_VERSION}"
+  else
+    case "$RELEASE_CHANNEL" in
+      stable) RELEASE_API="https://api.github.com/repos/micschr0/claudebar/releases/latest" ;;
+      beta)   RELEASE_API="https://api.github.com/repos/micschr0/claudebar/releases" ;;
+      *)
+        printf '\033[31mUnknown CLAUDEBAR_CHANNEL: %s (expected: stable, beta)\033[0m\n' "$RELEASE_CHANNEL" >&2
+        exit 1
+        ;;
+    esac
+  fi
+}
 
 red()   { printf '\033[31m%s\033[0m\n' "$*"; }
 green() { printf '\033[32m%s\033[0m\n' "$*"; }
@@ -351,6 +358,25 @@ install_from_source() {
   green "claudebar built and installed to ${BIN_DEST}"
 }
 
+# Tracks only symlinks this installer created, so uninstall does not delete
+# manually created links that happen to share the same target.
+record_installed_link() {
+  local link="$1"
+  case "$link" in
+    /*) ;;
+    *) link="$PWD/$link" ;;
+  esac
+  mkdir -p "$(dirname "$LINK_STATE")"
+  if [ ! -f "$LINK_STATE" ] || ! grep -Fxq -- "$link" "$LINK_STATE"; then
+    printf '%s\n' "$link" >> "$LINK_STATE"
+  fi
+}
+
+is_recorded_link() {
+  local link="$1"
+  [ -f "$LINK_STATE" ] && grep -Fxq -- "$link" "$LINK_STATE"
+}
+
 # Makes `claudebar` runnable from any shell. Skips if it already resolves
 # (e.g. a Homebrew install) so we never shadow it.
 link_onto_path() {
@@ -369,6 +395,7 @@ link_onto_path() {
 
   if [ -n "$target" ]; then
     ln -sf "$BIN_DEST" "$target/claudebar"
+    record_installed_link "$target/claudebar"
     green "Linked claudebar onto PATH: ${target}/claudebar"
     return 0
   fi
@@ -376,6 +403,7 @@ link_onto_path() {
   target="$HOME/.local/bin"
   mkdir -p "$target"
   ln -sf "$BIN_DEST" "$target/claudebar"
+  record_installed_link "$target/claudebar"
   green "Linked claudebar → ${target}/claudebar"
   red "  ${target} is not on your PATH — the 'claudebar' command won't resolve yet."
   echo "  Add it:  echo 'export PATH=\"${target}:\$PATH\"' >> ~/.zshrc   # or ~/.bashrc, then restart your shell"
@@ -388,13 +416,23 @@ uninstall_claudebar() {
     green "Removed ${BIN_DEST} and its third-party notices."
     removed=1
   fi
+  if [ -f "$LINK_STATE" ]; then
+    while IFS= read -r link || [ -n "$link" ]; do
+      [ -n "$link" ] || continue
+      if [ -L "$link" ] && [ "$(readlink "$link")" = "$BIN_DEST" ]; then
+        rm -f "$link"
+        green "Removed symlink ${link}"
+        removed=1
+      fi
+    done < "$LINK_STATE"
+  fi
   for link in /usr/local/bin/claudebar "$HOME/.local/bin/claudebar" "$HOME/bin/claudebar"; do
-    if [ -L "$link" ] && [ "$(readlink "$link")" = "$BIN_DEST" ]; then
-      rm -f "$link"
-      green "Removed symlink ${link}"
-      removed=1
+    if [ -L "$link" ] && [ "$(readlink "$link")" = "$BIN_DEST" ] && ! is_recorded_link "$link"; then
+      bold "Left manual/legacy symlink in place: ${link}"
+      echo "  It was not created by the installer; remove it manually if desired: rm '${link}'"
     fi
   done
+  rm -f "$LINK_STATE" 2>/dev/null || :
   if [ "$removed" -eq 0 ]; then
     bold "No claudebar installation found at ${BIN_DEST}."
   fi
@@ -437,6 +475,8 @@ main() {
     uninstall_claudebar
     return
   fi
+
+  configure_release
 
   if [ "$RELEASE_CHANNEL" = "beta" ]; then
     bold "⚠ Beta channel — installing the latest prerelease, which may be unstable."
