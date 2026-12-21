@@ -8,6 +8,35 @@ see `RELEASING.md` for the release ritual.
 
 <!-- next-release -->
 
+## [Unreleased]
+
+### Fixed
+- Restore tty on failed TUI start and harden input handling (#243)
+- Ship third-party license notices and enable secret scanning (#247)
+
+### Documentation
+- Add agent skill conventions (#257)
+- Clean up stale docs and use lychee
+- Correct feature claims and setup guides
+- Fix release and verification guidance
+- Keep OpenWiki local and refresh wiki (#269)
+- Record OpenWiki operations and limits (#251)
+- Refresh local wiki against source
+- Refresh wiki against current source (#254)
+- Route local guides via AGENTS.md
+- Separate release evidence from test catalog
+- Trim agent guide to repo pointers
+
+### CI
+- Check markdown links and repo paths (#262)
+- Check pull request commit subjects (#244)
+- Harden workflows, fix npm publish race, gate npm tests (#246)
+- Keep required build checks reporting for docs-only PRs (#258)
+- Let Renovate track the OpenWiki npm pins (#250)
+- Refresh zizmor line suppressions
+- Scope zizmor ignores to single lines (#259)
+- Warn when the OpenWiki update is skipped (#249)
+
 ## [2026.12.4](https://github.com/micschr0/claudebar/compare/2026.8.27...2026.12.4)
 
 ### Added
