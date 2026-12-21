@@ -15,9 +15,11 @@ local discipline we run before reviewers get involved.
   mise run test
   ```
 
-- `mise run` does not automatically install tools before starting tasks. Use
-  your existing tool setup with stable Rust and Cargo; Linux x86_64 builds
-  also use the `mold` linker.
+- `mise run` does not automatically install tools before starting tasks. The
+  repository pins Rust 1.100.1 with `rustfmt`, `clippy`, and the
+  `x86_64-unknown-linux-musl` target in `rust-toolchain.toml` (the notices
+  check needs that standard library). Use that toolchain; Linux x86_64 GNU
+  builds also use the `mold` linker configured in `.cargo/config.toml`.
 - Snapshots live in `tests/snapshots/`. Use `cargo insta review` to accept
   intentional changes or `mise run test-update` to regenerate snapshots.
 - Pre-PR gate (must pass locally before opening a PR):
@@ -40,12 +42,23 @@ Use `mise run render` for the `typical` fixture, `mise run render -- over_limit_
 for an explicit fixture, and `mise run render-all` for every fixture. `render-all`
 stops if a fixture cannot be read or rendering fails.
 
-To regenerate the README screenshots, see the
-[generator prerequisites](scripts/gen_screenshots.py#L11-L25), then run:
+To regenerate the README screenshots, build the release binary first. PNG
+rendering needs Node with `playwright-core`, the Hack Nerd Font TTF in
+`NF_FONT_DIR` (default `/tmp/fonts`), and either a host Chrome/Chromium
+(`CLAUDEBAR_CHROME`) or Docker with the Playwright image (`DOCKER_HOST`
+defaults to `unix:///var/run/docker.sock`). See
+[`scripts/gen_screenshots.py`](scripts/gen_screenshots.py) for the setup
+commands and defaults, then run:
 
 ```bash
-cargo build --release && mise run demo-repos && mise run screenshots
+cargo build --release && mise run demo-repos
+CLAUDEBAR_CHROME=/path/to/chrome mise run screenshots
 ```
+
+Without `CLAUDEBAR_CHROME`, rendering goes through the Playwright Docker image.
+`mise run screenshots-svg` regenerates only the animated SVG and needs no
+browser. The TUI screenshot generator (`scripts/gen_tui_screenshot.py`) also
+requires `tmux` and a host Chrome.
 
 The tasks run in order and stop on the first failure. A second task name without
 a separator is passed as an argument; `:::` can run the tasks in parallel.
@@ -90,19 +103,16 @@ Do **not** regress the project total by more than 1 percentage point without a
 note in the PR description. Coverage is a leading indicator, not the goal — a
 small deliberate drop is fine when the alternative is an un-testable design.
 
-## Intentionally low-coverage areas
+## Testing patterns
 
-- `src/tui/mod.rs`, `src/tui/ui.rs`, `src/tui/preview.rs` are at 0%. They use
-  ratatui's terminal primitives that need a `TestBackend` harness. Tests for
-  these belong in a **separate** follow-up project, not mixed into existing
-  changes.
-- Adding unit tests against `App` state (`src/tui/app.rs`) will be flaky until
-  that refactor lands. Skip rather than fight it.
-
-If your PR touches one of the segments in `src/segment/`, the render layer in
-`src/render/`, or anything in `src/model/`, expect a reviewer to ask whether
-new branches gained tests. The harness for each is in the matching
-`#[cfg(test)] mod tests` block — match the existing patterns there.
+- TUI code is covered by `TestBackend` frame snapshots (`draw_snapshots` in
+  `src/tui/ui.rs`), key-dispatch tests (`src/tui/mod.rs`), and state tests
+  (`src/tui/app.rs`). Add new cases in the matching `#[cfg(test)]` block and
+  review intentional snapshot changes with `cargo insta review`.
+- If your PR touches one of the segments in `src/segment/`, the render layer in
+  `src/render/`, or anything in `src/model/`, expect a reviewer to ask whether
+  new branches gained tests. The harness for each is in the matching
+  `#[cfg(test)] mod tests` block — match the existing patterns there.
 
 ## Conventions
 

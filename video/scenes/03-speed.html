@@ -3,11 +3,11 @@
     <div class="stack">
       <h2 id="title" class="title">One compiled binary. No shell chain.</h2>
 
-      <!-- claudebar: one process, everything in-memory -->
+      <!-- claudebar: one compiled binary; git runs directly when enabled -->
       <div id="row-cb" class="row">
         <span id="cb-in" class="io">stdin</span>
         <span id="cb-arrow" class="pipe">→</span>
-        <div id="cb-block" class="monolith"><span class="label">1 FORK</span><span class="sublabel">(git, when enabled)</span></div>
+        <div id="cb-block" class="monolith"><span class="label">GIT ONLY</span><span class="sublabel">(up to 2 calls, when enabled)</span></div>
         <span id="cb-arrow2" class="pipe">→</span>
         <span id="cb-out" class="io">stdout</span>
       </div>
@@ -30,7 +30,7 @@
       </div>
       <p id="bash-note" class="bash-note">how most bash statuslines are built</p>
 
-      <p id="tag" class="tag">&lt;20 ms — no shell startup overhead.</p>
+      <p id="tag" class="tag">No shell startup overhead.</p>
 
     <style>
       [data-composition-id="scene-03-speed"] {

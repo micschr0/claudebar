@@ -9,14 +9,19 @@ Usage:
   python3 scripts/gen_screenshots.py --pills   # segment-pill gallery only
 
 Prerequisites for PNG:
-  - Docker socket at /run/user/1002/docker.sock
-  - Hack Nerd Font: /tmp/fonts/HackNerdFontMono-Regular.ttf
+  - Release binary built first: cargo build --release
+  - Browser: set CLAUDEBAR_CHROME to a host Chrome/Chromium binary (Node.js
+    and playwright-core in PW_MODULES are required), or use Docker with the
+    Playwright image (DOCKER_HOST defaults to unix:///var/run/docker.sock)
+  - Hack Nerd Font: NF_FONT_DIR/HackNerdFontMono-Regular.ttf (default
+    /tmp/fonts)
       curl -L https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/Hack.tar.xz | tar -xf - -C /tmp/fonts
-  - playwright-core: /tmp/pw/node_modules
+  - playwright-core in PW_MODULES (default /tmp/pw/node_modules)
       mkdir -p /tmp/pw && cd /tmp/pw && npm install --prefix . playwright
   - Demo git repos: run `bash scripts/make_demo_repos.sh` first — it creates
-    /tmp/demo-{clean,app,busy,release,behind} in distinct git states so the
-    screenshots show varied git segments instead of an identical one.
+    /tmp/demo-{clean,app,busy,release,behind,git-a,git-b} in distinct git
+    states so the screenshots show varied git segments instead of an
+    identical one.
 """
 import subprocess, re, time, os, sys, base64
 
