@@ -3,9 +3,9 @@
 //! `claudebar render`, without disturbing any other key.
 //!
 //! Unlike [`crate::model::Config`] (and `InputData::parse`), this module
-//! intentionally does **not** follow the "infallible parse" philosophy:
-//! malformed input here must surface as a typed error, per CLAUDE.md's Error
-//! Handling conventions, rather than silently degrading to a default.
+//! deliberately does **not** follow the "infallible parse" philosophy:
+//! malformed input here must surface as a typed error rather than silently
+//! degrading to a default.
 
 mod permissions;
 
