@@ -295,47 +295,6 @@ mod tests {
         assert_eq!(parse_stash_count("garbage"), 0);
     }
     #[test]
-    fn git_unavailable_returns_false() {
-        // Mock an environment where git is not available.
-        let original_path = std::env::var("PATH").ok();
-        // SAFETY: using raw env manipulation is the only way to mock PATH in tests.
-        unsafe { std::env::set_var("PATH", "") };
-        // Also unset which(1) lookup which might short-circuit.
-        unsafe { std::env::set_var("PATH", "") };
-
-        let input = InputData {
-            cwd: Some("/tmp".to_string()),
-            ..Default::default()
-        };
-        let config = Config::default();
-        let theme = themes::get(&config.theme);
-        let style = styles::get(&config.style);
-        let th = Thresholds::default();
-        let ctx = RenderCtx {
-            input: &input,
-            theme: &theme,
-            style: &style,
-            th: &th,
-            now: 0,
-            home: None,
-            tz_offset_seconds: 0,
-            update: None,
-        };
-        let mut out = SegmentWriter::new(&theme, &style);
-
-        // Git should be unavailable in the mocked environment.
-        // render() should return false (safe fallback, no panic).
-        assert!(!Git.render(&ctx, &mut out));
-
-        // Restore PATH.
-        if let Some(p) = original_path {
-            unsafe { std::env::set_var("PATH", p) };
-        } else {
-            unsafe { std::env::remove_var("PATH") };
-        }
-    }
-
-    #[test]
     fn git_no_cwd_returns_false() {
         let input = InputData::default();
         let config = Config::default();
@@ -388,8 +347,7 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("README.md"), "# test").unwrap();
 
-        // Use full /usr/bin/git path to avoid PATH-related concurrency issues.
-        let git = "/usr/bin/git";
+        let git = "git";
         let output = std::process::Command::new(git)
             .arg("init")
             .arg(&dir)

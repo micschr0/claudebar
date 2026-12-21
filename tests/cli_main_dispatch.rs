@@ -103,6 +103,50 @@ fn main_render_exit_zero_without_input() {
     );
 }
 
+#[test]
+fn main_render_omits_git_segment_when_git_is_unavailable() {
+    let dir = unique_temp_dir("render_git");
+    let init = Command::new("git")
+        .args(["init", "--quiet", "--initial-branch=render-test-branch"])
+        .arg(&dir)
+        .output()
+        .expect("failed to run git init");
+    assert!(init.status.success(), "git init failed: {init:?}");
+    let fixture = serde_json::json!({ "cwd": &dir }).to_string();
+
+    let render = |mut command: Command| {
+        let mut child = command
+            .args(["render", "--segments", "git"])
+            .env_remove("HOME")
+            .env_remove("XDG_CONFIG_HOME")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("failed to spawn claudebar render");
+        child
+            .stdin
+            .take()
+            .unwrap()
+            .write_all(fixture.as_bytes())
+            .expect("failed to write stdin");
+        child.wait_with_output().expect("failed to wait on child")
+    };
+
+    let with_git = render(bin());
+    // Hide Git from this child only; parallel tests still need it.
+    let mut command = bin();
+    command.env("PATH", dir.join("no-tools"));
+    let without_git = render(command);
+    fs::remove_dir_all(&dir).expect("failed to remove test repo");
+
+    assert!(with_git.status.success(), "{with_git:?}");
+    let stdout = String::from_utf8_lossy(&with_git.stdout);
+    assert!(stdout.contains("render-test-branch"), "{stdout:?}");
+    assert!(without_git.status.success(), "{without_git:?}");
+    assert_eq!(without_git.stdout, b"\n");
+}
+
 // -- init tests -------------------------------------------------------------
 
 #[test]
