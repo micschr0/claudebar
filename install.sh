@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # install.sh — one-command installer for claudebar
 # Usage: curl -fsSL https://raw.githubusercontent.com/micschr0/claudebar/main/install.sh | bash
+# Uninstall: bash install.sh --uninstall (or curl ... | bash -s -- --uninstall)
 # Beta channel (latest prerelease, may be unstable) — the env var must sit on
 # the bash side of the pipe: `CLAUDEBAR_CHANNEL=beta curl … | bash` never reaches bash.
 #   curl -fsSL https://raw.githubusercontent.com/micschr0/claudebar/main/install.sh | CLAUDEBAR_CHANNEL=beta bash
@@ -198,7 +199,9 @@ verify_attestation() {
 }
 
 archive_has_unsafe_paths() {
-  tar -tf "$1" | grep -qE '(^|/)\.\.(/|$)|^/'
+  local paths
+  paths=$(tar -tf "$1") || return 1
+  grep -qE '(^|/)\.\.(/|$)|^/' <<< "$paths"
 }
 
 extract_archive() {
@@ -378,15 +381,35 @@ link_onto_path() {
   echo "  Add it:  echo 'export PATH=\"${target}:\$PATH\"' >> ~/.zshrc   # or ~/.bashrc, then restart your shell"
 }
 
+uninstall_claudebar() {
+  local removed=0 link
+  if [ -L "$BIN_DEST" ] || [ -f "$BIN_DEST" ] || [ -f "${BIN_DEST}-THIRD_PARTY_NOTICES.txt" ]; then
+    rm -f "$BIN_DEST" "${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+    green "Removed ${BIN_DEST} and its third-party notices."
+    removed=1
+  fi
+  for link in /usr/local/bin/claudebar "$HOME/.local/bin/claudebar" "$HOME/bin/claudebar"; do
+    if [ -L "$link" ] && [ "$(readlink "$link")" = "$BIN_DEST" ]; then
+      rm -f "$link"
+      green "Removed symlink ${link}"
+      removed=1
+    fi
+  done
+  if [ "$removed" -eq 0 ]; then
+    bold "No claudebar installation found at ${BIN_DEST}."
+  fi
+  echo "Remove the Claude Code statusLine entry and config directory separately if desired."
+}
+
 check_nerd_font() {
   if command -v fc-list >/dev/null 2>&1; then
-    if fc-list :family 2>/dev/null | grep -qi 'nerd'; then
+    if fc-list :family 2>/dev/null | grep -i 'nerd' >/dev/null; then
       return 0
     fi
   fi
   local dir
   for dir in "/usr/share/fonts" "/usr/local/share/fonts" "$HOME/.local/share/fonts" "$HOME/.fonts"; do
-    if [ -d "$dir" ] && find "$dir" -maxdepth 1 \( -name '*Nerd*' -o -name '*nerd*' \) \( -name '*.ttf' -o -name '*.otf' \) -print -quit 2>/dev/null | grep -q .; then
+    if [ -d "$dir" ] && find "$dir" -maxdepth 1 \( -name '*Nerd*' -o -name '*nerd*' \) \( -name '*.ttf' -o -name '*.otf' \) -print -quit 2>/dev/null | grep . >/dev/null; then
       return 0
     fi
   done
@@ -409,6 +432,11 @@ workdir=""
 
 main() {
   local src_dir target installed=1
+
+  if [ "${1:-}" = "--uninstall" ]; then
+    uninstall_claudebar
+    return
+  fi
 
   if [ "$RELEASE_CHANNEL" = "beta" ]; then
     bold "⚠ Beta channel — installing the latest prerelease, which may be unstable."
