@@ -197,8 +197,10 @@ def render():
         "Runtime components in the release binaries",
         "",
         f"Rust standard library {toolchain['release']} ({toolchain['commit-hash'][:9]}, {toolchain['commit-date']})",
-        f"  Source: rustc {toolchain['release']} ({toolchain['commit-hash']}), "
-        f"{MUSL_TARGET} std from the pinned toolchain; linked into every release binary",
+        f"  Source: rustc {toolchain['release']} ({toolchain['commit-hash']}); "
+        f"{MUSL_TARGET} std from the pinned toolchain is the reference platform "
+        "for this notice (macOS and Linux ARM release binaries link their own "
+        "target std from the same toolchain)",
         "  License: Apache-2.0 OR MIT",
         f"  Copyright notice: {remember('Rust standard library', rust_notice)}",
         "",

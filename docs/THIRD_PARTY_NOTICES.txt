@@ -11,7 +11,7 @@ Copies of identical texts are shared by reference.
 Runtime components in the release binaries
 
 Rust standard library 1.100.1 (20ddd0171, 2026-11-25)
-  Source: rustc 1.100.1 (20ddd01716a87c0fcf06ae4752d85a4abc15bcdf), x86_64-unknown-linux-musl std from the pinned toolchain; linked into every release binary
+  Source: rustc 1.100.1 (20ddd01716a87c0fcf06ae4752d85a4abc15bcdf); x86_64-unknown-linux-musl std from the pinned toolchain is the reference platform for this notice (macOS and Linux ARM release binaries link their own target std from the same toolchain)
   License: Apache-2.0 OR MIT
   Copyright notice: 62efc84d9b2e4493
 

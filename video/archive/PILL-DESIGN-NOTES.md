@@ -2,14 +2,14 @@
 
 Findings from the 2026-07-02 session on cropping real claudebar screenshots into
 per-segment "pill" cards (scene 1 style) for use across scenes. Read this before
-re-running `scripts/crop_segments.py` / `scripts/crop_segments_states.py` or
+re-running `video/scripts/crop_segments.py` / `video/scripts/crop_segments_states.py` or
 designing new pill-based scenes.
 
 ## Crop boundary detection (the hard part)
 
 Don't eyeball crop boxes from zoomed screenshots — it's slow and produces
 systematic errors (text cut off on one edge, chevron `>` bleeding in on the
-other). `scripts/crop_segments_states.py` detects boundaries programmatically:
+other). `video/scripts/crop_segments_states.py` detects boundaries programmatically:
 
 1. Scan a horizontal band (`y=50..151`, deliberately inside the pill's own
    top/bottom border-highlight lines at y≈44-45 and y≈152-153 — including
@@ -64,7 +64,7 @@ state's signal: `context` for green/normal (calm/normal usage), `rate-limits`
 for critical/overlimit (the segment that actually visualizes urgency).
 Differentiate critical vs. overlimit via *motion* (the existing GSAP scale-pop
 at the overlimit beat), not via a second color or layout — both are already
-red by design (see `docs/model/config.rs` thresholds).
+red by design (see `src/model/config.rs` thresholds).
 
 ## rate-limits segment semantics (for caption/copy accuracy)
 

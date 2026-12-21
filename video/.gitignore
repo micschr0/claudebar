@@ -1,4 +1,5 @@
-# Generated screenshots — copy from ../../screenshots/ before rendering
+# Generated or copied video assets — copy from ../screenshots/ before rendering;
+# baseline files already in this directory are force-added to git
 public/screenshots/
 public/logo.svg
 # Render output — only docs/assets/claudebar-demo.mp4 is committed (copied manually)
