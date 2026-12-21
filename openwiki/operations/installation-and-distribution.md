@@ -5,7 +5,7 @@ description: Every way claudebar gets onto a machine — install.sh (curl | bash
 tags: [install, distribution, install.sh, homebrew, mise, npm, cargo-dist, sha256, provenance]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-21T03:42:02.292Z
+    at: 2026-12-21T12:33:41.919Z
 sources:
   - id: openwiki-source-3b8ad14d6e1db1f7ce90ccce
     resource: repo://.github/workflows/npm-release.yml
@@ -35,7 +35,7 @@ sources:
     resource: repo://src/paths.rs
   - id: openwiki-source-cd66c9379c5d094a08541b0b
     resource: repo://tests/install.bats
-generated: { by: "opencode", at: "2026-12-21T03:42:02.292Z" }
+generated: { by: "opencode", at: "2026-12-21T12:33:41.919Z" }
 ---
 
 # Install methods and distribution
@@ -106,13 +106,18 @@ Its mechanics:
   and then links it onto `PATH` — into the first writable dir on `PATH` among
   `/usr/local/bin`, `$HOME/.local/bin`, `$HOME/bin`, else `$HOME/.local/bin`.
   `link_onto_path` skips if `claudebar` already resolves (so it never shadows a
-  Homebrew install).
+  Homebrew install). Each link it creates is recorded as an absolute path in
+  `LINK_STATE="$HOME/.claude/.claudebar-installed-links"` (deduplicated by
+  `record_installed_link`) so uninstall can distinguish installer-created links
+  from manual ones.
 - **Channel/version selection:** `RELEASE_CHANNEL` defaults to `stable`
   (hits `/releases/latest`); `beta` hits the `/releases` list and takes the
   newest object (which includes prereleases). `CLAUDEBAR_VERSION` pins an exact
   tag and must match `^[0-9]{4}\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$` (a CalVer
   match without leading zeros); a pinned install **disables** the source
-  fallback. The env var must sit on the bash side of the pipe —
+  fallback. `configure_release` reads and validates these variables, and `main`
+  calls it only after handling `--uninstall`, so invalid values cannot block an
+  uninstall. The env var must sit on the bash side of the pipe —
   `CLAUDEBAR_CHANNEL=beta curl … | bash` never reaches bash.
 - **API rate limiting:** `api_get` sends `Authorization: Bearer $GH_TOKEN` when
   present, because GitHub's 60/hour unauthenticated limit is exhausted by
@@ -161,9 +166,15 @@ Its mechanics:
   target, else source build (only when no version was pinned), else exit 1 with
   help to install Rust / wait for a prebuilt release.
 
-The same script supports `--uninstall`: it removes `$BIN_DEST` and the
-third-party notices file, and deletes a PATH symlink only when its target is
-exactly `$BIN_DEST` (other links and files are left untouched).
+The same script supports `--uninstall`: `main` dispatches it before
+`configure_release`, dependency checks, or downloads. `uninstall_claudebar`
+removes `$BIN_DEST` and the third-party notices file, removes only symlinks
+listed in `LINK_STATE` that still point at `$BIN_DEST`, and deletes the state
+file. A standard-path symlink pointing at `$BIN_DEST` that was not recorded
+(manual or legacy) is left in place and reported for manual removal.
+`tests/install.bats` covers recorded versus manual same-target links, record
+deduplication, the link/uninstall roundtrip, and `--uninstall` with invalid
+release variables.
 
 `verify-install.yml` (in CI) exercises the real script end-to-end in a clean
 `HOME` with `cargo` stripped from `PATH` so a silently broken prebuilt cannot
@@ -270,8 +281,9 @@ pnpm remove -g @micschr0/claudebar                  # npm / pnpm
 ```
 
 For a script install, run `bash install.sh --uninstall` (or pipe the script to
-`bash -s -- --uninstall`); it removes the binary, notices, and only PATH
-symlinks whose target is the installed binary.
+`bash -s -- --uninstall`); it removes the binary, notices, and only the PATH
+symlinks recorded as created by the installer. Manual or legacy links are left
+in place and reported, even when they target the installed binary.
 
 Then remove the `statusLine` entry from `~/.claude/settings.json`, and the
 config directory (`$XDG_CONFIG_HOME/claudebar`, default

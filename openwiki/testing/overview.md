@@ -5,7 +5,7 @@ description: The layered claudebar test suite — unit tests, golden snapshots, 
 tags: [testing, determinism, golden-snapshots, render-matrix, bats, claudebar]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-21T03:42:02.292Z
+    at: 2026-12-21T12:33:41.919Z
 sources:
   - id: openwiki-source-b7aa8518c713a86013b034d8
     resource: repo://.github/workflows/docs-links.yml
@@ -75,7 +75,7 @@ sources:
     resource: repo://tests/STABLE-RELEASE-EVIDENCE.md
   - id: openwiki-source-85075f394bbb0adb7aeaa677
     resource: repo://tests/STABLE-RELEASE-TESTPLAN.md
-generated: { by: "opencode", at: "2026-12-21T03:42:02.292Z" }
+generated: { by: "opencode", at: "2026-12-21T12:33:41.919Z" }
 ---
 
 # Test strategy and determinism
@@ -274,33 +274,43 @@ preservation:
 Shell-level behavior is covered by bats suites, run in CI as
 `bats tests/*.bats`:
 
-- **`install.bats`** ([`tests/install.bats`](../../tests/install.bats#L1-L455))
+- **`install.bats`** ([`tests/install.bats`](../../tests/install.bats#L1-L562))
   sources `install.sh` directly (the script guards its entry point so sourcing
   does not run the installer) and exercises `detect_target` (CLAUDEBAR_TARGET
   override, uname → musl/apple triples, unsupported-arch silence), release JSON
-  parsing (`release_tag`, `find_asset_url`, pinned-version metadata), host
-  trust (`require_github_host` rejects non-GitHub, plain-http, and lookalike
-  domains), and `verify_checksum`. A pinned install that cannot find its exact
-  checkout version fails rather than silently building a different version.
-  It also covers the transactional third-party notices handling: `install_binary`
-  keeps archive notices, clears stale notices for legacy archives, refuses a
+  parsing (`release_tag`, `find_asset_url`, pinned-version metadata),
+  `configure_release` validation (malformed `CLAUDEBAR_VERSION`, unknown
+  `CLAUDEBAR_CHANNEL`, pinned beta metadata), host trust
+  (`require_github_host` rejects non-GitHub, plain-http, and lookalike domains),
+  and `verify_checksum`. A pinned install that cannot find its exact checkout
+  version fails rather than silently building a different version. It also
+  covers the transactional third-party notices handling: `install_binary` keeps
+  archive notices, clears stale notices for legacy archives, refuses a
   non-regular destination, and restores previous notices when notices or binary
   replacement fails; `install_from_source` installs `docs/THIRD_PARTY_NOTICES.txt`
-  and leaves the existing binary untouched on a notices failure. It also covers
-  `uninstall_claudebar` removing the binary, notices, and only symlinks that
-  point at it while preserving unrelated links, plus `main --uninstall`
-  skipping dependency checks and installation. The networked happy path is
-  covered separately by `.github/workflows/verify-install.yml`.
+  and leaves the existing binary untouched on a notices failure.
+  For uninstall provenance it verifies that `record_installed_link` stores
+  absolute paths once, `link_onto_path` records the created link and uninstall
+  removes it with the state file, `uninstall_claudebar` removes the binary,
+  notices, and only installer-recorded symlinks while preserving and reporting a
+  manual symlink with the same target, and a real `bash install.sh --uninstall`
+  ignores invalid release env variables; `main --uninstall` skips dependency
+  checks and installation. The networked happy path is covered separately by
+  `.github/workflows/verify-install.yml`.
 - **`demo_repos.bats`** ([`tests/demo_repos.bats`](../../tests/demo_repos.bats#L1-L71))
   runs `scripts/make_demo_repos.sh` once and asserts the deterministic git-state
   contract the README screenshots depend on: per-repo branch name, ahead/behind
   counts, and modified/untracked tallies (e.g. `demo-busy` is
   `feature/render-cache ↑3 ↓1 M4 ?2`), plus that re-running is idempotent.
-- **`scripts.bats`** ([`tests/scripts.bats`](../../tests/scripts.bats#L1-L36))
-  syntax-checks the `scripts/` tooling and pins the fail-fast guards of
-  `gen-gallery.sh` (refuses a missing binary, fails when no themes parse).
-  Runtime behavior of `gen_terminal_gifs.sh` (needs asciinema/agg/tmux/Nerd
-  Fonts) is intentionally not exercised.
+- **`scripts.bats`** ([`tests/scripts.bats`](../../tests/scripts.bats#L1-L188))
+  syntax-checks the `scripts/` tooling, pins the fail-fast guards of
+  `gen-gallery.sh` (refuses a missing binary, fails when no themes parse), and
+  tests `splice_changelog.py`: inserting a release after Unreleased while
+  removing released bullets and empty subsections, falling back to the
+  next-release marker when Unreleased is absent, dropping a duplicate version
+  heading together with its body, and failing clearly on a missing marker or a
+  malformed section. Runtime behavior of `gen_terminal_gifs.sh` (needs
+  asciinema/agg/tmux/Nerd Fonts) is intentionally not exercised.
 
 ## CI gates
 

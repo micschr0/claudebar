@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:dcd3117ea52f89a2463090d20f17b61611e179e152f06550faeff306f81f2e50",
+  "pageVersion": "sha256:03e1e25d0defb5f235e0fe79507b48261e8ceeb0ce4b07e932fa9e223ed910df",
   "claims": [
     {
       "id": "claim_1b1c742efda3469cbb815b33d71def93",
       "statement": "Tests include module unit tests, CLI integration tests, fixture snapshots, the byte-exact matrix, and Bash tests for the installer and scripts.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:bfa38931fc0c76e3fadb61a253ab212cd85472809af0b8e92da654f557fe02aa"
+          "resource": "repo://.github/workflows/rust.yml#L107-L115",
+          "version": "repo-lines-v1:sha256:b3c5e203263c2801ea262c63799f3711a18c06aaaa9c5022f16fe0795088b1dc:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM4NjJlY2JhMjYzZjUzODNlOWQ0NzA0NGIwMjQyZDljY2JjMTVmOGYzZjhlMTJmY2JkMTEwYTlkYzY5NzRkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlhYTAzYzIwMjdmZTJmNjE2NDFhZDRhOWI2YzgzY2IyZjJmMDc5NzZlZjBlZWFmNmU1YzEwMzYyNTczMTVmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzIxOTllZDdmOGExYWQxZTU2YjhjZTY0NjllZGUyMjVlYTQ1YWY0ZTYxYmZjMmM4MjQxZjYzZjk0OTgzNzg0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODczYTQ3YzUwMzczYzQwZDU2ZWExNjFiNjExZjk4OTgyMzIzNThjZDlmNTJhOTU1OWQ4YmE2MWY4MDU5MmE0NyJ9"
         },
         {
-          "resource": "repo://tests/cli_main_dispatch.rs",
-          "version": "repo-file-v1:sha256:fc890561faf6a863065b186afff580d05580fb7a4ffe0cae98800f28a468664c"
+          "resource": "repo://tests/cli_main_dispatch.rs#L1-L5",
+          "version": "repo-lines-v1:sha256:f17628a1d62f56b5fa44e469f2fb74508edf45a78778e083184644e8260d4c33:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVlZWM1NzVhYzU3MTgyZTY0NDY5MDJjNTlmMzA4YmM2NzNhMDQ1NGRjMTEwZmU1Mzg4NGUzZGEwNTQ3MjA5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA2NTczN2UwNzFmOWZiY2RmNTRiOGFkMzhlNjZlNGI2ZjFmOWZhMWMwMWVkNmFmOWQ5NjY0ZDIyMmE5NjQwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjBhYmJjMmMyYWRmZDYxNGU2YTU0YTFlZmIzM2M4MWM5ZGRhZDRlZGZlNjNjNWY0ZjI1YTNlYzE3ODZjZTE4OSJ9"
         },
         {
-          "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
+          "resource": "repo://tests/install.bats#L1-L12",
+          "version": "repo-lines-v1:sha256:fd883ef27058c0ea226b53ce705f18330d59893accdc8f8d06a7bea2d20801b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDIzY2JjOTExY2Y3NzQxMWI3OWIzOTQ0NDM4ZjJlMTExNDViMjY2MWI5NDcyNDgxZDliN2FhOGJkZGRkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3OTU0ODBjZDcxMzYwMTgxNzI3ZWE4OGMzOWZkYzI1ZjU3Y2FjOTNiZDVmMGVjYmFhOWQzOGQwNjdkOTMyYTUifQ"
         },
         {
-          "resource": "repo://tests/render_golden.rs",
-          "version": "repo-file-v1:sha256:ea334ddea26592feef0472ad86f21a090bcb8dc7b46812e0ab43bb8533066f2a"
+          "resource": "repo://tests/render_golden.rs#L1-L5",
+          "version": "repo-lines-v1:sha256:906fd5412daff6ee67f5ec5127ca7861643187a0cd1b3d97e4cc8b9f5f686369:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjkwZTRmMzRiNDQ0ZDE0MjVmOTk3ZDY2Y2Y3ODIzODM5OWViYmRjYTc4OGYyYzA0YmNkOWQ4NDI5NjhkZTMxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM1OWNjMTQ2YjQwNjAwNjljYzE5ZGE4NDg0NWViYzQ4YjEzOTczMjIwOTUxMDFkNDM0Y2QwMWVkNmQ0MGVlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2QyODdlYzQyMjUxZmQ2ZWZmZmRlY2M2MzI3MGIyMmFjMDE1MzhjYzIxNDQ4MDk1M2QxODUzNWEzZTllMTgyOCJ9"
         },
         {
-          "resource": "repo://tests/render_matrix.rs",
-          "version": "repo-file-v1:sha256:4eee8fa682b3ab31aea1cef97cdeec3f2bca0ab2d1ecc53754fd41e7096676ba"
+          "resource": "repo://tests/render_matrix.rs#L1-L5",
+          "version": "repo-lines-v1:sha256:74b8901bc9f87e3d10d6dd89dd7f0e4279299035e023d433c93e793a64473dca:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgxNWU5NjhkNDAyOTk3YzExMTJlYzdkZDE4MWQxNjhkNjIwYzAxYzlmMTg4MTRiYzBmOWUzZTRlMjBhZmQ1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM4Y2I1YTFkMTMzMjZjMjkxMjQzMWQ0NWRlZGQxZWI5ZDg0YWMxOTUxYjU4NDliNjA5OGYxYTQ5YWU5M2NiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTNiYTNmNzU2MGYzYmRiNGViOGU2NDQ1MWM2MzgzZDZhNDAzOTE2YWU3ZDViMDFhOTU3NzcyMjQzZmQ1Y2ExYSJ9"
         },
         {
-          "resource": "repo://tests/scripts.bats",
-          "version": "repo-file-v1:sha256:c002fe4f15c11d88c2fa297885287f911f2b7221345048a365cb1e7e06da3951"
+          "resource": "repo://tests/scripts.bats#L1-L5",
+          "version": "repo-lines-v1:sha256:f81857e561df99778972e320a323d5d294ac7cbd026a7dbd1857f7d5ebc3b238:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MwMjNjYmM5MTFjZjc3NDExYjc5YjM5NDQ0MzhmMmUxMTE0NWIyNjYxYjk0NzI0ODFkOWI3YWE4YmRkZGRkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA2YzA0ZGQwZjkyZjJkOWU1MmY0M2Y4MDFkMzIxMTZkM2M5ZTk1YzcyY2U2ZTMwMWFlZDA3MjVlYTMxZWNmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIxMGZkZjQwYmIzYjdlOTQ5NTY4NmNmZjUzNTVjODM0MmU4ODMxOGFmNzIwMWU0MGY3Mjk1NTM2ZmU0ZTE0NiJ9"
         }
       ]
     },
@@ -171,30 +171,46 @@
       "statement": "install.sh guards its entry point (main runs only when executed, not sourced, via the BASH_SOURCE check), so tests/install.bats sources it directly and exercises individual functions side-effect free; the networked happy path is covered by verify-install.yml.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/verify-install.yml",
-          "version": "repo-file-v1:sha256:1ee1b69152cd229d23221e8f53b5b3d32af9592c3c664a83319d75e1a2ef9504"
+          "resource": "repo://.github/workflows/verify-install.yml#L58-L80",
+          "version": "repo-lines-v1:sha256:7c630e92e78eb91a008305fe47803df602cfdca9ff712e5bb378a3dbbb7e314d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZTljZThlNjNkNjE5ZDYwY2FlZGY5OGNhMzMwNTNiZDJhMDUxNmZkNmZjYmQ5NDEzMDk0ZDEyZGRhZTIxOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZTllNDNhZmZjODlkMTMyYzVmMGZiM2RlYjc0MmMzNGZiYjU5YzMzMThlMGM2M2NkZmQ4ZGFiMDRjNGJhMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3N2ZjZWQxMjlmZmVhNWE0OWRkNzFmNjVjZjhlMmY2MjJlYWM1MmZmODZjMTY5MGZlYjhmNGJiYjcxMGVlOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmNTg1ZjMzNGEwODc0MDUyYzE0MDNkOGM2ZGJiOGZlZmI2Y2Q3ZDFiOTMyMzAzMmE3YjJlYTM4ZWMxYTk3MzkifQ"
         },
         {
-          "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
+          "resource": "repo://install.sh#L534-L536",
+          "version": "repo-lines-v1:sha256:cfd837745304b585f33d603074e9be7ff67521ade816349b3082f2d8f119f543:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM0NGJiODA2ZmNkODMxZDQxMTI0NTA4MTdhYWM3NTcxZDNkOTYzN2M4Mjg1NzE2NTI5Mjg5NDIxODZiOTc0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjI2ZGIxNTljMDcwZTFjZTgwMTQ1OWRlYzBmMjBmYWMyYmFjYWQ4ZGIyNTljYmFkMzRiNDg0YzkyZjkwYmIyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
+          "resource": "repo://tests/install.bats#L1-L12",
+          "version": "repo-lines-v1:sha256:fd883ef27058c0ea226b53ce705f18330d59893accdc8f8d06a7bea2d20801b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDIzY2JjOTExY2Y3NzQxMWI3OWIzOTQ0NDM4ZjJlMTExNDViMjY2MWI5NDcyNDgxZDliN2FhOGJkZGRkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3OTU0ODBjZDcxMzYwMTgxNzI3ZWE4OGMzOWZkYzI1ZjU3Y2FjOTNiZDVmMGVjYmFhOWQzOGQwNjdkOTMyYTUifQ"
         }
       ]
     },
     {
       "id": "claim_0bf3f25ac23f4ef1b56c7d4a62ca2271",
-      "statement": "tests/install.bats exercises detect_target (override and OS→triple mapping), release-JSON parsing (release_tag, find_asset_url), require_github_host (rejecting non-GitHub/plain-http/lookalike), verify_checksum (text/binary modes, tampered, missing entry), verify_attestation (always non-fatal), archive safety (traversal rejection), install_from_source guards, and uninstall_claudebar/main --uninstall coverage including preserving unrelated symlinks.",
+      "statement": "tests/install.bats exercises detect_target (override and OS→triple mapping), release-JSON parsing (release_tag, find_asset_url), configure_release validation (malformed CLAUDEBAR_VERSION, unknown CLAUDEBAR_CHANNEL, pinned beta metadata), require_github_host (rejecting non-GitHub/plain-http/lookalike), verify_checksum (text/binary modes, tampered, missing entry), verify_attestation (always non-fatal), archive safety (traversal rejection), install_from_source/install_binary guards and notices rollback, and uninstall provenance: record_installed_link dedup, link_onto_path roundtrip, recorded versus manual same-target symlinks, real bash install.sh --uninstall with invalid release env, and main --uninstall.",
       "evidence": [
         {
-          "resource": "repo://tests/install.bats#L1-L455",
-          "version": "repo-lines-v1:sha256:cb975f26cd938b85092212bb7433a74bbcb1dd115ce2deabc50e117f23e570fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDU1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3YzAyM2NiYzkxMWNmNzc0MTFiNzliMzk0NDQzOGYyZTExMTQ1YjI2NjFiOTQ3MjQ4MWQ5YjdhYThiZGRkZGQ0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmYzk1YzYwMTg1MGEwODY1NTljNjY1ZTFkYmRhODc4MjM1ZTM1M2FhN2FiMTYzNWEzZWFmY2I5NGI4ZGUwN2ZmIn0"
+          "resource": "repo://tests/install.bats#L1-L42",
+          "version": "repo-lines-v1:sha256:acbd84c5198f939c75588996cb09c9f6250710c211317b418bddb97ac8e01d59:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDIzY2JjOTExY2Y3NzQxMWI3OWIzOTQ0NDM4ZjJlMTExNDViMjY2MWI5NDcyNDgxZDliN2FhOGJkZGRkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmOTAwYjVmM2FjM2Q5MDgyYTM5ODVlZmI4ZTAzZTg0ZmMyYWYyY2Q0NmFiMjI3NTkxN2I3Y2Q5NWYwY2E1YmYifQ"
         },
         {
-          "resource": "repo://tests/install.bats#L457-L485",
-          "version": "repo-lines-v1:sha256:83de4c84b93e4c96074ffc1b6d2b3f7c7b64ce54c7226f2c1ddf8ca93d512841:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMmUzNTVjOTQxOWVjMDhkNDFkOTAwYmI0YzZhYzU4NWRkY2M5NmFkZTM0MDQ0MDJiYzRkODJhNDIxYzYyZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3Y2ZmYTRmYWFhZWZmNGIxNjg5MDBkOGMzYmYzODY3NGU2YmQ1ZDJiODYxYjdiZDBkNzFhMTJiMmZiZGMzMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://tests/install.bats#L105-L147",
+          "version": "repo-lines-v1:sha256:3c620d657df37bd79054d6bee9ac6fae90cb98d0ed2108d3b03434aab9d6ea38:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxODg3ODRlMTVjN2RlZjdmNDA3OWM3M2I5ZTM1ZThjYzY3ZDcyY2EyMDhmNmM2ZDI0NWIxNjA3OWQzMjA1ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZWNlYTY3ZWE1ZGI4MjU4NDBkN2Q0ZjQ1ODRiZTc3ZmJiZTZhNTkzOTFmNDQ5NmYzOTFjMzQ1ZDBhNWEzZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1Yzg4OWE2NGI0YmNkYzFkMmYwMWIzMWRlZmY4YzE1NjM0YWUyMmI1Nzc5ZDZhOWI3ZjRjZjQzOGQzZDRiNDMifQ"
+        },
+        {
+          "resource": "repo://tests/install.bats#L151-L244",
+          "version": "repo-lines-v1:sha256:e53c9657d997b4cca3db0e4604a32ad0f23218898ab2f92e9f7b5f9b7b20d319:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNWEwOGU5ZjcyODA0ZDVkYjBkOWM1NjEzY2IwN2EzOTlmNmEyMzkwZWJlYTYxNDAxOGFkYjU1NTY0YWJlN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1Yzg4OWE2NGI0YmNkYzFkMmYwMWIzMWRlZmY4YzE1NjM0YWUyMmI1Nzc5ZDZhOWI3ZjRjZjQzOGQzZDRiNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZDRjODRlOTE5YWU5ZDU5OGIzMWIwNjJiZjM5MGE4NDJhNDA0MDYxMzJlYjhmZWViYjZhN2MwYzA3Nzg3ZmUifQ"
+        },
+        {
+          "resource": "repo://tests/install.bats#L248-L400",
+          "version": "repo-lines-v1:sha256:a5faa1cf931a80eae634bccc3b9dda663e10f143b5593e737c6420b15ed36277:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyYzUzYmJhYWRkZDI2MzYxZTMwZmQ4N2VkMzI4MGFjYjcxM2MwODMyZWRkZTAzMDU0MDAwOTczYzU3NTkzNzg3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjNWQ0Yzg0ZTkxOWFlOWQ1OThiMzFiMDYyYmYzOTBhODQyYTQwNDA2MTMyZWI4ZmVlYmI2YTdjMGMwNzc4N2ZlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjZDk2MzcyN2NiNTUxNGY2MzE5NTFkNGJjYzBlN2U1OTUzZmVlMGU5OWQyZTk3MzYxY2ViZTJhMGZkOTM1ZmEwIn0"
+        },
+        {
+          "resource": "repo://tests/install.bats#L45-L103",
+          "version": "repo-lines-v1:sha256:88deff0909f56e5b653c9be529d5127912f1332d2774fcb9c61e3c9d56ed0bc6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZjllMjc1Njk0MmFlM2JmN2RjZmY3ODhiMzI1NGE0NWUwNzczNGVmM2ZiYWZjMDQ1ZGYzMGQxMDk2ZWVkNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5NjdiMWVkYzVkMzIwMDc2NTdjYzU2NzU3ODAzOTFkZmU5ZTE2ZjliZmQyODdlNWQxZDNiMzg1YTJkNWIzY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkMTMzZDBiZmRlZmMxMGE4NDY4YjQzMDc3OWNhZmRhYzc1Mjc1NmY2ODY2YjdmODNmNGQ4ZGYyODFkZmE4MTIifQ"
+        },
+        {
+          "resource": "repo://tests/install.bats#L473-L561",
+          "version": "repo-lines-v1:sha256:59f5177c153d9f8212e0561cb6c65304ae39e34df30db7e783b399f55afb9625:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NDQzZGI3NDYzYjlkZTUxNTU0NzViYmQ2NDdjMDRjNDRlM2U5MGM3NjNlMGY3MDcwNzNmZDgxY2JkZTQ1ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MmMyNjU1ZDZmNjE0NjJjNWE3OWMzY2JiNTY5N2M1NTc3Y2U5MzBiMzA4MTcwMmI5NDMyYzdjMjRiYmJkYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3Y2ZmYTRmYWFhZWZmNGIxNjg5MDBkOGMzYmYzODY3NGU2YmQ1ZDJiODYxYjdiZDBkNzFhMTJiMmZiZGMzMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -203,12 +219,12 @@
       "statement": "verify_attestation is always non-fatal by design (status 0 on every branch — gh missing, too old, unauthenticated, verification failed, or success), so a regression returning 1 cannot be masked by the SHA256 gate.",
       "evidence": [
         {
-          "resource": "repo://install.sh",
-          "version": "repo-file-v1:sha256:6773cb0a491f842c71097f83bd07a7f56a82c98d04af2fcfc1f5d9317ec066a3"
+          "resource": "repo://install.sh#L176-L205",
+          "version": "repo-lines-v1:sha256:53eada2f0ace46d7d92c5dd2ec04c0fdc129c4979c01a8722db4b0020e8cf023:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlOTNhMzI4ZDQ1MGU5NWE2MzI3MjRiOTI0ODg5MDkwZmIyMWE3NmJhMzJmNDE4NWQzYTcxMGJjZGJlOGZmOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZDcwZjI2MWNjYzFjOGZhYjEyYzZkOWE5MDQ1MmMyYmQyZjk4ZTkxNDBiNThhYTZhNTM2ZjY5Y2RhMzk5MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NWJmZTBhNzI0M2QxOWQ4NGViM2Y1NjY1YjI4Y2MxNzBlM2NiNDQ3YTJkNWM2YmZlNzFhYTE4OTFiODMxZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNzhhZjU0ODQ1OTVlOTIyZjRmOWEwZDQyOGNmNDc1ZWM0YmVhNTljYzllOGQwYTk1Y2JkYWUzNmJkNTljZTgifQ"
         },
         {
-          "resource": "repo://tests/install.bats",
-          "version": "repo-file-v1:sha256:ded6f9abd4939538238d674436b8057f7e2255d3d410f22f8b297e22781573af"
+          "resource": "repo://tests/install.bats#L182-L244",
+          "version": "repo-lines-v1:sha256:398afdba63eed74fc109826a1ca5de77c1f85169629dd87281a8bb1fecce8352:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMjUxNmJlNzExNmMyNzljZTIwNWZmOGM5YzRjZTc5MjhhNWViOGFkOTI0YjkwNDE0Y2U3OGViNTE1NmE3NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjM4NGJjMjkwZTM1NjNjZDQ2NDdmMzFhYmZiYjllZWI5ZDk4NTk0NTI2OTQ2ZDQwOWRlM2UwMDllZWNiM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZDRjODRlOTE5YWU5ZDU5OGIzMWIwNjJiZjM5MGE4NDJhNDA0MDYxMzJlYjhmZWViYjZhN2MwYzA3Nzg3ZmUifQ"
         }
       ]
     },
@@ -224,11 +240,31 @@
     },
     {
       "id": "claim_074a98bddc804b3d828795de18f835d2",
-      "statement": "scripts.bats covers script syntax and the gallery generator's failure guards.",
+      "statement": "tests/scripts.bats covers script syntax, gen-gallery failure guards, and splice_changelog.py behavior: inserting after Unreleased and cleaning released bullets/subsections, marker fallback when Unreleased is absent, duplicate version heading plus body removal, and clear errors for a missing marker or malformed section.",
       "evidence": [
         {
-          "resource": "repo://tests/scripts.bats",
-          "version": "repo-file-v1:sha256:c002fe4f15c11d88c2fa297885287f911f2b7221345048a365cb1e7e06da3951"
+          "resource": "repo://tests/scripts.bats#L1-L5",
+          "version": "repo-lines-v1:sha256:f81857e561df99778972e320a323d5d294ac7cbd026a7dbd1857f7d5ebc3b238:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MwMjNjYmM5MTFjZjc3NDExYjc5YjM5NDQ0MzhmMmUxMTE0NWIyNjYxYjk0NzI0ODFkOWI3YWE4YmRkZGRkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA2YzA0ZGQwZjkyZjJkOWU1MmY0M2Y4MDFkMzIxMTZkM2M5ZTk1YzcyY2U2ZTMwMWFlZDA3MjVlYTMxZWNmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIxMGZkZjQwYmIzYjdlOTQ5NTY4NmNmZjUzNTVjODM0MmU4ODMxOGFmNzIwMWU0MGY3Mjk1NTM2ZmU0ZTE0NiJ9"
+        },
+        {
+          "resource": "repo://tests/scripts.bats#L108-L133",
+          "version": "repo-lines-v1:sha256:2ac98eaa28509022adee5c6a4c9baf252bf99173c04dc403ecfbe61c22197e20:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxY2I4MTUxYzkyMjNjZjg5NDA3MzdhNTkzNmZkOTBhM2RiYmU1YTAyYWZlYzAzZGQ5YWIzNmVlNWM4ZGVhZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViYmJhNzhhMjhhYmE3NTRiOTg3ZGVkNjAwMzk3YjQ3YTkzYjU4YTgyMGEwMTZkNWM2ZGI4OGM4MDc5MjdiNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzNTg0NDQ5MTI3Y2Y1NmU5ZDNhOGQyNjhhNDYwMDhkOTYyYWFhYWFmODZkMzU1M2UzZDFhMWE2MzUwZDY5NDkifQ"
+        },
+        {
+          "resource": "repo://tests/scripts.bats#L12-L36",
+          "version": "repo-lines-v1:sha256:5610ce6c510bef94494574b8e08e3180d741b98a2abe9dc34f9a07b848fb34c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NTA3MDcyMzVlMzBkNGJlZmY5YjU1OTM2M2Q1MDBmZDhmNTVhOWE2NGUyZjNhM2I5MzZkYzdmNjkxMWM3NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMGNmMzJmYjVhMjA0M2JiOGJhMTUxZTg4MzFiNjkxM2ZjOTQwODU1YTdjMjI4NGQ2NzRiOTZiZmJmMTYyZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwMjA1NWI5ZmY0YWYzNzA5MTczNTkwYmNhYjM1ZjA4YmNjNTQ5ZDNjYWM5YjFkOTJjOGJkMDk3NmM2YTAyNmQifQ"
+        },
+        {
+          "resource": "repo://tests/scripts.bats#L135-L173",
+          "version": "repo-lines-v1:sha256:776ee756c34ca0034d4299ac124f52b8290b68c7b8079af5a0d72e3e5fd7bcd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYmE3OTdiNTA3ZDE5ZGI3ZGMwMjVkNDJmYjNiN2NjYjY5NGMzZThjZmEwOGU4YmZiMzg3N2I4OGI1YWZhZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNGM5ZTI2Mzk4MzliNGJkZjRhMDcyMzc0YzJlMzFlNTY0OTQxOWVjMjUzYzZmNGQ4Njk1NmEwN2UwNGVkM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYjAxNWNjM2RjNmYwZjMzMTNiYTcxMGYyODZkY2M3ZTk0MmVhMjcwYmRhYTU3ZjZiYjAzZWRhZmNiY2YzOWQifQ"
+        },
+        {
+          "resource": "repo://tests/scripts.bats#L175-L188",
+          "version": "repo-lines-v1:sha256:948420affa9a62f7160799d0c2f56dad563e21ffb467ef39f5ee7f06095ab19a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOWRmNGNhMGI1ZTYxZjgxMGY3ZjBiNGE3OTkwYWRiMzY5MzBmOWRkN2QyZjlmMzE1ZWFmZDFhMTI0Y2EyN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkYWI3NWE1MzlmOTgwYzExZjQ1Y2ZmNTlhMmI2ZWQyNzFjZjg2YjUxM2I2MzNlMjc0YjIyNTcxMzJhNGY3NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/scripts.bats#L38-L106",
+          "version": "repo-lines-v1:sha256:fca6547536d43498d3c8868c119288563be8debdfa0f7c3e160d24aa76c187ca:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NTE2NzAyYmFiZmQxYzg4ZTRhYjlkYjkyOTFjZmE0N2M5NmI4NjhhOTM3M2RmZmM1YzczYjNmYjZhOWM2NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNGYxYjIyMTlhNWY5ZmE5NDkzNzk1ZGUxYjkwNjJhZDgwMThjOWM3M2IzMGM5ZWM1ZjljOGQ1ZjJjN2VlOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhM2VmMzdjYjc4N2IyMjk5YTk5OWJjNDkxNjA4OTM1MTkwNTBiNWMzM2YxZjg0MjE0ZmM1M2I4MzlkNWQyNDUifQ"
         }
       ]
     },
@@ -395,11 +431,11 @@
       "statement": "tests/install.bats covers transactional third-party notices handling: install_binary keeps archive notices, clears stale notices for legacy archives, refuses a non-regular destination, and restores previous notices when notices or binary replacement fails; install_from_source installs docs/THIRD_PARTY_NOTICES.txt and leaves the binary untouched on a notices failure.",
       "evidence": [
         {
-          "resource": "repo://tests/install.bats#L322-L385",
+          "resource": "repo://tests/install.bats#L338-L401",
           "version": "repo-lines-v1:sha256:51ba57afd16dc49d6984ad5da2c38ccae921ded7799e80a51e6d754675944ae5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDY2MTk1NDkxOTYzMmU0YzA5NDZmOTAyZTFhNWEyOWYxMmE0NWVhOTllNGQwNzI1ZGYyNGJhZmI3Mjc1ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMzM2ZGIxNGEzZGE4ZjRkZTA5ZDFmMjRkYmE4MWM0MWEzYzQyN2Q0OTZmM2Y5NDI1YTI5YmRjN2EyNmUyY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5OWU3MmNhNjc0MTgwMWVjMjgyNmI4ZGNmNDM4NGZjZDc5ZDRiMjNkMTM4ZjliYjZkZTlmMTg2MzU0ODM0OGQifQ"
         },
         {
-          "resource": "repo://tests/install.bats#L420-L455",
+          "resource": "repo://tests/install.bats#L436-L471",
           "version": "repo-lines-v1:sha256:353a5966948575d8445fde65189f82727f2f915a337bd7639202592dee43dcd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMjIyNTA3MTc3OTUyZGMzNWMyNzg3MDhjMjgyMDhmY2EyOTE3YzUwZDJiZmNiMzZmMDI5YmU0ODdkM2YzMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZTU1ODU1ZDRkMThmYzI0ZmFiNDJiOTkyZDBiMDllYjBlYTE3NDI5MTExMmEyMjYxNTA2YTcxNmViYTgyYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -457,6 +493,6 @@
   ],
   "verification": {
     "by": "openwiki/0.10.1",
-    "at": "2026-12-21T03:42:02.292Z"
+    "at": "2026-12-21T12:33:41.919Z"
   }
 }
