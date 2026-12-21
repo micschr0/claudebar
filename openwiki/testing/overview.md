@@ -5,7 +5,7 @@ description: The layered claudebar test suite — unit tests, golden snapshots, 
 tags: [testing, determinism, golden-snapshots, render-matrix, bats, claudebar]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-20T09:05:46.383Z
+    at: 2026-12-21T03:31:23.086Z
 sources:
   - id: openwiki-source-b7aa8518c713a86013b034d8
     resource: repo://.github/workflows/docs-links.yml
@@ -71,7 +71,11 @@ sources:
     resource: repo://tests/scripts.bats
   - id: openwiki-source-df8b50c1eec1716fb6947370
     resource: repo://tests/snapshots/render_golden__golden_dots_style.snap
-generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
+  - id: openwiki-source-848e3d8a136631fb74fb1983
+    resource: repo://tests/STABLE-RELEASE-EVIDENCE.md
+  - id: openwiki-source-85075f394bbb0adb7aeaa677
+    resource: repo://tests/STABLE-RELEASE-TESTPLAN.md
+generated: { by: "opencode", at: "2026-12-21T03:31:23.086Z" }
 ---
 
 # Test strategy and determinism
@@ -154,7 +158,7 @@ before snapshotting — that both makes diffs readable and proves no raw ESC fro
 host strings leaks through the output (every ESC in the output is one the
 renderer emitted as a color code). Its main tests:
 
-- **`golden_lines`** — one snapshot per `fixtures/*.json` glob, 15 fixtures.
+- **`golden_lines`** — one snapshot per `fixtures/*.json` glob, 14 fixtures.
 - **`golden_matrix`** (CR-12) — every theme × `{ascii, powerline}` against
   `typical.json`, 16 × 2 = 32 snapshots under a distinct `{name}__{style}`
   suffix so none collide with the `golden_lines` glob outputs.
@@ -308,8 +312,10 @@ Shell-level behavior is covered by bats suites, run in CI as
   bats, Semgrep (trailofbits config), `cargo audit` with the pinned-toolchain
   third-party notices and font-license checks, gitleaks (configuration supplied
   via `GITLEAKS_CONFIG`), and zizmor.
-- **`docs-links.yml`** runs the Markdown link and inline-code repo-path check on
-  pushes and pull requests to `main`.
+- **`docs-links.yml`** installs checksum-verified lychee 0.24.2 and runs an
+  offline Markdown link check with anchor-only fragment checks over tracked
+  Markdown (excluding `openwiki/` and `video/archive/`) on pushes and pull
+  requests to `main`.
 
 ## The fixtures
 
@@ -406,8 +412,8 @@ fails the build rather than silently updating.
 ## The stability release gate
 
 The manual gate before any release is
-[`tests/STABLE-RELEASE-TESTPLAN.md`](../../tests/STABLE-RELEASE-TESTPLAN.md#L1-L159) —
-a stable release test catalog, to be run against the exact release candidate
+[`tests/STABLE-RELEASE-TESTPLAN.md`](../../tests/STABLE-RELEASE-TESTPLAN.md) —
+an active release test catalog, to be run against the exact release candidate
 (not an older build), recording version, commit, artifact digest, platform,
 date, and result for each run. A failed required check blocks release until it
 is fixed or its risk is explicitly accepted, and setup tests must never run
@@ -418,11 +424,12 @@ dependency audit (`rust-audit-info` on all four candidate archives), the CLI and
 render smoke checks on each native platform, configuration and setup safety
 (read-only previews, conflict rejection, byte-identical backups), interactive
 TUI use on a real terminal, upgrade from the previous stable, channel behavior,
-every install path, and the pnpm Linux/glibc packaging regression. The catalog
-also records evidence from the `2026.12.1-beta.1` candidate and the staged
-`2026.12.4` build, including the pnpm libc-inference blocker that drove the
-`linux-x64`/`linux-arm64` package rename — context for why the release matrix
-is tested so aggressively. Release CI details are in
+every install path, and the pnpm Linux/glibc packaging regression. Dated
+verification runs from past candidates, including the `2026.12.1-beta.1`
+candidate and the staged `2026.12.4` build with the pnpm libc-inference
+blocker, are preserved separately in
+[`tests/STABLE-RELEASE-EVIDENCE.md`](../../tests/STABLE-RELEASE-EVIDENCE.md) as
+historical snapshots rather than current blockers. Release CI details are in
 [CI and release pipeline](../operations/releasing.md).
 
 ## Related pages

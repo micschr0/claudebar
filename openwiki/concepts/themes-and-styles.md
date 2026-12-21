@@ -4,11 +4,13 @@ title: Themes and styles
 description: How claudebar separates color (Theme) from glyph/decoration (Style), the registry! macro that keeps name tables and match arms in sync, and the theme × style resolution that flows into SegmentWriter.
 tags: [theme, style, rendering, registry, config, glyphs, colors]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:04:31.708Z
+  - by: openwiki/0.10.1
+    at: 2026-12-21T03:31:23.086Z
 sources:
   - id: openwiki-source-058fc071169e55002128500a
     resource: repo://CONTRIBUTING-themes.md
+  - id: openwiki-source-f317ee207e1653d2033c81a4
+    resource: repo://CONTRIBUTING.md
   - id: openwiki-source-ed8bf05e307c6278442542c2
     resource: repo://src/lib.rs
   - id: openwiki-source-b55a21a31ede1b56cd31a6a6
@@ -37,7 +39,7 @@ sources:
     resource: repo://src/tui/app.rs
   - id: openwiki-source-f1010f412e64365e722e378c
     resource: repo://src/tui/preview.rs
-generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
+generated: { by: "opencode", at: "2026-12-21T03:31:23.086Z" }
 ---
 
 # Themes and styles
@@ -163,8 +165,12 @@ cannot silently collapse onto its fallback.
 
 Follow [`CONTRIBUTING-themes.md`](../../CONTRIBUTING-themes.md) for a theme:
 copy a `pub const` in `src/themes/mod.rs`, fill every color slot, add one
-`registry!` arm, then preview across the eight styles and update the render
-matrix. For a style, add a `Style` constant (and a `GlyphSet` if needed) in
+`registry!` arm, then preview across the eight styles. Regenerating the promo
+gallery needs Bash 4 or newer and Python 3; a new theme adds six rows to
+`tests/golden/render_matrix.txt`, regenerated with
+`UPDATE_MATRIX=1 cargo test --test render_matrix`. The general PR gate
+(formatting, all-feature Clippy, and tests) lives in `CONTRIBUTING.md`. For a
+style, add a `Style` constant (and a `GlyphSet` if needed) in
 `src/styles/mod.rs` and add one arm to its registry. Both derive their names
 and lookup from that single registration.
 

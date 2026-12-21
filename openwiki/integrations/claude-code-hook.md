@@ -5,7 +5,7 @@ description: How claudebar plugs into Claude Code as a statusLine hook — the s
 tags: [integration, claude-code, statusline, hook, stdin-json, hot-path]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-20T09:05:46.383Z
+    at: 2026-12-21T03:31:23.086Z
 sources:
   - id: openwiki-source-03ffc32a0ca502ab67c54b25
     resource: repo://install.sh

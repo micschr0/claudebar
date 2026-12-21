@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:96508e830b41bbc2a0e46b2a66314bd9ec8c8517d3a5b61fbd35a44d39165047",
+  "pageVersion": "sha256:825bd183fa7eebb4ea2257fae5a716b22e374ed443a51dad186b9197236e54b7",
   "claims": [
     {
       "id": "claim_1b1c742efda3469cbb815b33d71def93",
@@ -420,17 +420,39 @@
     },
     {
       "id": "claim_b88e9b619dcf4fce85bbb4d0f2c4afc3",
-      "statement": "docs-links.yml runs the Markdown link and inline-code repo-path check on pushes and pull requests to main.",
+      "statement": "docs-links.yml runs on pushes and pull requests to main, installs checksum-verified lychee 0.24.2, and runs an offline Markdown link check with anchor-only fragment checking over tracked Markdown excluding openwiki/ and video/archive/.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/docs-links.yml#L1-L26",
-          "version": "repo-lines-v1:sha256:20b657ec35e2af0be06304be3ce6b3a190f173b11fbe5661aece834a5c3d43f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNGZhNWRjMWQ3YjQ2ODY3NzA0OWVhNGNkN2FmOTM3ZThkNjZmNzQwODQ5YzUyZDFjZjU0MmIyOGVkZGMxOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMTgzNmUyZmE1OGYwOGQ1MWM2ZGNhOGM4MTg4NTU4ZjI0NTA3YThiMmNkNzYwNzgwNDBjZmJkN2U2ODUyNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/docs-links.yml#L1-L42",
+          "version": "repo-lines-v1:sha256:e789cf85bc7f6208c6127008a769e04519bf7ea14dbdf24b48bbac94729232a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNGZhNWRjMWQ3YjQ2ODY3NzA0OWVhNGNkN2FmOTM3ZThkNjZmNzQwODQ5YzUyZDFjZjU0MmIyOGVkZGMxOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNDk2ZGE4MTc5NzAwOTk0MzY0MzI2NTlhMzFkMmRiZjAzMjk0ZmM3ZTQ3MDIwZmIwYTMyNjgxYTMwOTYxNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26fcf8270fbc40768ea315a6b9dbc393",
+      "statement": "tests/STABLE-RELEASE-TESTPLAN.md is the active release test catalog, while dated verification records for the 2026.12.1-beta.1 candidate and the staged 2026.12.4 build are kept separately in tests/STABLE-RELEASE-EVIDENCE.md as historical snapshots rather than current blockers.",
+      "evidence": [
+        {
+          "resource": "repo://tests/STABLE-RELEASE-EVIDENCE.md#L1-L8",
+          "version": "repo-lines-v1:sha256:929178a75f2b0e928122031ac5a3cb0eb2c880296bc1cd60e1eeb395d1342d78:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTliZDUzZDAzYTlkNzgxOTE5MjllMDJkMzM0OTdlNzRjMzlhZmFiNTJhMWRlNGVhZjg3OGQ3MDFhMWIzYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZiOWU2MzZmNTRlMDA5OTMwM2I4NWE1MDQyNjNlZjFlZWEzOTQ3MmE2YWJhMjFmZTlkOTZmNWNhOWE4ZmMwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzc2ZDAxODZlMzdmMDY4MDQ4Y2JiN2Y2ZGQyZGM0MzVlZDFlYjRkNGU0MGIzYTE4YjhlODYyMzlkMDFmNDIxOCJ9"
+        },
+        {
+          "resource": "repo://tests/STABLE-RELEASE-EVIDENCE.md#L8-L15",
+          "version": "repo-lines-v1:sha256:a59491c906d5304bdfbf2a8ed5e57adc4d47e303c11a51c5b4a0c939c6303e36:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZiOWU2MzZmNTRlMDA5OTMwM2I4NWE1MDQyNjNlZjFlZWEzOTQ3MmE2YWJhMjFmZTlkOTZmNWNhOWE4ZmMwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTExN2JlNjAzNmE4MjU3YTEwOWIwZDA5NzFkMmNlYWRiZjQ0ZDJiMTM1NTZlZjMzYmU3OTU5MTJlYjM0N2IyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVhMzkzMzQ5YjNiMjNlZWU1NjM2NzU2MGRlZDBiODEwZmQ4ODc4YmZkZTZjZjg0MjNhYjMxYjc4Y2IyOTc2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VjOWRmYmVlZWYzZjE5NzUzYzA0YjljM2FiNTgyYjRjM2JkM2JkMzg0YjI2MmRmOGFiZjNkYWE2NGE4OWZlNiJ9"
+        },
+        {
+          "resource": "repo://tests/STABLE-RELEASE-TESTPLAN.md#L1-L8",
+          "version": "repo-lines-v1:sha256:0bffd33e01b98a86fa02a174460efa88c0e8370f1c93b965fdbb2d2f0ac395ab:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRlY2YwMjI0ZGU2NjU4NjI2Y2RkZWFlNmU2ZjI5ZDg4YmYwYjU0YTc4NzcyY2JkOTg0OWRhMTk0OTliYWEyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBjZmVhNzgzYTE0NTA4MzEwZWJhMzlmZTA0ZDMwYjdkODVlZTUwNmZmZDczNGVmZWQ5YTI2NzU3YTFiNjIwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjk5NDg4MWNlZjc1ZjY4MmIxY2MzZjBhMjc0YmFjNjgzY2VmMDE3N2Y2ZjM3ZTljNGQyZjc4MzY4YjU4YTRlZiJ9"
+        },
+        {
+          "resource": "repo://tests/STABLE-RELEASE-TESTPLAN.md#L80-L83",
+          "version": "repo-lines-v1:sha256:2d7df0c5048ff20a8e18b1b9624f1a4cd20e1dbbd668cb7b237a9b0b9c1941f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM4YmJlODVmOTc2YjA1ZWVkYTZkZGU2NGY4ZGE3MWQ4MDNkNDY5NWJlMjEwNWFjNDk2MzczYmM2ZDc2OGQwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDczZWZmMjFiNmRkMTlkZmU1ZWZjNTc3YWRmYzM1YTljYzZlOTk4ZjY2NzdjOGY1MTIwZDc3Mjc0YmQ2MWIxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjIzYjMxMzBmMmVlMGRlMjhjZWJmZGY4MmEzMGM4NDFmNjA0N2NhMWJjMWQ1N2ZjZjdlZjBmNzYxYWQyZmJjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.10.1",
-    "at": "2026-12-20T09:05:46.383Z"
+    "at": "2026-12-21T03:31:23.086Z"
   }
 }
