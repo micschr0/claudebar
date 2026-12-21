@@ -453,3 +453,33 @@ setup() {
   [ "$(cat destination/claudebar)" = "old binary" ]
   [ "$(cat destination/claudebar-THIRD_PARTY_NOTICES.txt)" = "old notices" ]
 }
+
+@test "uninstall_claudebar removes the binary, notices and only matching symlinks" {
+  mkdir -p "$BATS_TEST_TMPDIR/home/.claude" "$BATS_TEST_TMPDIR/home/.local/bin" "$BATS_TEST_TMPDIR/home/bin"
+  HOME="$BATS_TEST_TMPDIR/home"
+  BIN_DEST="$HOME/.claude/claudebar"
+  printf 'binary' > "$BIN_DEST"
+  printf 'notices' > "${BIN_DEST}-THIRD_PARTY_NOTICES.txt"
+  ln -s "$BIN_DEST" "$HOME/.local/bin/claudebar"
+  ln -s "/elsewhere/claudebar" "$HOME/bin/claudebar"
+  run uninstall_claudebar
+  [ "$status" -eq 0 ]
+  [ ! -e "$BIN_DEST" ]
+  [ ! -e "${BIN_DEST}-THIRD_PARTY_NOTICES.txt" ]
+  [ ! -L "$HOME/.local/bin/claudebar" ]
+  [ -L "$HOME/bin/claudebar" ]
+  [ "$(readlink "$HOME/bin/claudebar")" = "/elsewhere/claudebar" ]
+}
+
+@test "main --uninstall runs uninstall without installing" {
+  mkdir -p "$BATS_TEST_TMPDIR/home/.claude"
+  HOME="$BATS_TEST_TMPDIR/home"
+  BIN_DEST="$HOME/.claude/claudebar"
+  printf 'binary' > "$BIN_DEST"
+  check_dependencies() { touch unexpected; }
+  detect_target() { touch unexpected; }
+  run main --uninstall
+  [ "$status" -eq 0 ]
+  [ ! -e "$BIN_DEST" ]
+  [ ! -e unexpected ]
+}

@@ -248,16 +248,13 @@ brew uninstall claudebar
 # or: pnpm remove -g @micschr0/claudebar        # npm / pnpm install
 ```
 
-For a script install, remove the binary, the notices, and only a PATH symlink
-that points at the installed binary:
+For a script install, remove the binary, notices, and only a PATH symlink
+pointing at the installed binary:
 
 ```bash
-rm -f ~/.claude/claudebar ~/.claude/claudebar-THIRD_PARTY_NOTICES.txt
-for link in /usr/local/bin/claudebar ~/.local/bin/claudebar ~/bin/claudebar; do
-  if [ -L "$link" ] && [ "$(readlink "$link")" = "$HOME/.claude/claudebar" ]; then
-    rm -f "$link"
-  fi
-done
+bash install.sh --uninstall
+# or, without a checkout:
+curl -fsSL https://raw.githubusercontent.com/micschr0/claudebar/main/install.sh | bash -s -- --uninstall
 ```
 
 Then remove the `statusLine` entry from `~/.claude/settings.json`, and the config
