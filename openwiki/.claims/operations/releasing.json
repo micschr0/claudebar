@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:759fd4aec4816dfd940f2ac8cee57035a122c5162ca7fc39ffdcb67063aeffaf",
+  "pageVersion": "sha256:8b76c372ca631d7ba34ba78b8789f7c696b60e15e3c7a17ec1a738cc1611ea50",
   "claims": [
     {
       "id": "claim_470ab8ae59d04c059b04e09fbc0acbb5",
       "statement": "Cargo.toml [package] version is the single source of truth for the release version; cargo-dist requires the pushed git tag to equal it byte-for-byte and a mismatch fails the release, so the manifest is bumped before tagging.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
+          "resource": "repo://.github/workflows/release-prep.yml#L67-L79",
+          "version": "repo-lines-v1:sha256:e5132b57561598adb29673b709edddd01fa87334fc433095542df45e68a55d21:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMTU1YWNlZWJkMmFjY2Y5MzgwMDZmNmUyYmQ2ODc3NzcyYjg1YWQ1NGE4ZDI1ZmE4M2M0MGVlZTUyM2FiOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMGEyYTJjOWFlMjg1MjE2OGZjMjJhY2I4YzY5Mjg5NmFlNTAwM2RjM2E3NzA1YWUyMDc4M2NiMTQ3M2MxNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ZjFlZTI3ZjIzMGVhMmU0NWU3MzM5ZWI3NWY1ZmI2MzEyOThjM2FhNjU2YTMxM2ZmMWUwODFlZmVmMWE1ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3N2RkNGNjZmVjMzcwMTIyOGU3MzI5NDlmMTdjN2NmNDdlMDA1ZjFmMmFmZDAxZDBhNzkzYjA2ZWY0MWQ3MWEifQ"
         },
         {
-          "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
+          "resource": "repo://Cargo.toml#L1-L4",
+          "version": "repo-lines-v1:sha256:31f2d3276f4af38bc8293c619c6cb84c15ce0aeb47ae03bea1769443c04a30d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEzY2Q1YTgxYjNmOWE2MjFhYTQ5M2Q5MGM0NWY0MmFiNTcxZDRlNDJiOGFlNWFmZjM1MWNiMGEwMmQwNmQ4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjMyZDJmMDNiM2Y0YjFlMjk1Yzc5ZWQ0OWQ1NDNmMTIwNWM3ZGFjN2MzZGM3NGYwNWE1YTI3YWY0ZmVhMDU4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmVmZjhlZjNkNmQ2ZTJmNWI5OGViNGFiM2JmMGI0YzllNWYwNThhOWE4OTc0OTExMTk4ODIzMzA2YWM3NWI0NSJ9"
         },
         {
-          "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:57a1cfa189093528da398155ed28ecefbbd953181e0b605aaeb41aab930aa6ec"
+          "resource": "repo://RELEASING.md#L11-L19",
+          "version": "repo-lines-v1:sha256:9c58724f7c8951afee47129f5d49e4a1c401afbe97639071ab6d6e6627313cda:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRjNjA0ZmE1ZTcxYTk5MmVmOTYyOTc5M2QzNmFkMjdkNGNjNDQ0ZGMyMWJmZDg4ZmM3MjgwN2Y4ZDRlZTFiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdlZGFkNmZmMjc0NmVkYWRiYjg2MGMxMDZmMDk2YmM3MThiZDA4YmY2NWIzZDc1OWM5YzliNTM1YzRhZWI5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQxZDIzMTJmYmI2MTBlMGNhNTgzZGFlOGFiYTJjNzExZWU1MDI4N2ZhNDZhNDYwNjY5ZTc0MjI3MmQ1OTVmZiJ9"
         }
       ]
     },
@@ -25,12 +25,16 @@
       "statement": "claudebar uses digit-first CalVer YYYY.M.PATCH with no leading zeros and no 'v' tag prefix; leading zeros are invalid semver that break both Cargo's manifest parse and dist's tag/version match.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
+          "resource": "repo://.github/workflows/release-prep.yml#L73-L79",
+          "version": "repo-lines-v1:sha256:1cbb11ebb30c73dbdba0f6434cf3dab1cb4589c570929cc217c1f8c8d24dedbf:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFkOWNjODcwMDgzODAzYmI4ZWVmMjJmODEwZTI1Y2NjYWQ2NDgzZDMyYTk2NzZkYTJjNGJkYmU3NjgzNWZlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMwYTJhMmM5YWUyODUyMTY4ZmMyMmFjYjhjNjkyODk2YWU1MDAzZGMzYTc3MDVhZTIwNzgzY2IxNDczYzE2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjMDhkNGJlNTFmYzBhNWY4NzdhNzI5OTAzYWVkY2EwYWFiMDU3YjFjOGUyM2RlN2ZiMTE2NWY3MmI0ZTYwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzc3ZGQ0Y2NmZWMzNzAxMjI4ZTczMjk0OWYxN2M3Y2Y0N2UwMDVmMWYyYWZkMDFkMGE3OTNiMDZlZjQxZDcxYSJ9"
         },
         {
-          "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:57a1cfa189093528da398155ed28ecefbbd953181e0b605aaeb41aab930aa6ec"
+          "resource": "repo://.github/workflows/release.yml#L17-L21",
+          "version": "repo-lines-v1:sha256:2c6855e21fb7c06f1fc16507af26d5eec9b09ef94d98ea924fb218595f15ed43:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMyZWI1NTBkODMzMWY4Nzg4YjE5ZDkyNDRmMTk0MzU1MjU1MjA3ODAwYzc4NzJiNDBjYWIwN2VjMWVhY2EyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWMwNjg2NDg5NDI2MDBjNWJkYWJmZDk1ZTFmOGNhZGI0NTM5MDMwYjFlYjhiYjAxNmE2YTQxMGQ4NWIxMTQ3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzlkMGE4NjE3NWUzNDA4NGUwYmEzNmIwMDNhNGFmYTg4YjNjN2EyNDUzYmVhMjI2NDFiOTBiYTBiZDJkNWMzMiJ9"
+        },
+        {
+          "resource": "repo://RELEASING.md#L21-L28",
+          "version": "repo-lines-v1:sha256:840a1081e4dd9baa1b75847e31f41a1666fec345a2fd069b81707deae96c56d5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRkN2Q0OTljMzhlNDY5ZDJlZjNmODE4Y2E4ZjJjOTY4ZDk4NDBjM2M2YzhiMDIwZmJmZjRiMDhiMmE0ZDNkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg4ZmQxNDVjN2FjOTZiZGNjZDZkODI2ZGQ0MmRmYzIyMjYzYTVmMmMzYTMyZWIxOTE4ZWIyN2QwMmQxNDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VkNjNlMThmZmUyOTlmNTBjYzhmYjk4ZWUwOTZkYjU4MmM1ODk2MTdmZmJjOTI0M2E0YzQ4NDAwOTRjMWIyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc5OGI0MjJlNDgzNDJiZDhjOTExNDgwNDUwYmUxMjg1ZjU2NzM4YTBjOTQ0ZmI5NWUzZTczMjVjYmExYWRmZiJ9"
         }
       ]
     },
@@ -39,18 +43,30 @@
       "statement": "The release.yml tag trigger glob '**[0-9]+.[0-9]+.[0-9]+*' matches the digit-first, no-v-prefix CalVer tag.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:0adc08c398675d6c0147c0583f8aa5cf65c9130778197f5e482ad02d98d94f2f"
+          "resource": "repo://.github/workflows/release.yml#L17-L21",
+          "version": "repo-lines-v1:sha256:2c6855e21fb7c06f1fc16507af26d5eec9b09ef94d98ea924fb218595f15ed43:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMyZWI1NTBkODMzMWY4Nzg4YjE5ZDkyNDRmMTk0MzU1MjU1MjA3ODAwYzc4NzJiNDBjYWIwN2VjMWVhY2EyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWMwNjg2NDg5NDI2MDBjNWJkYWJmZDk1ZTFmOGNhZGI0NTM5MDMwYjFlYjhiYjAxNmE2YTQxMGQ4NWIxMTQ3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzlkMGE4NjE3NWUzNDA4NGUwYmEzNmIwMDNhNGFmYTg4YjNjN2EyNDUzYmVhMjI2NDFiOTBiYTBiZDJkNWMzMiJ9"
+        },
+        {
+          "resource": "repo://RELEASING.md#L21-L28",
+          "version": "repo-lines-v1:sha256:840a1081e4dd9baa1b75847e31f41a1666fec345a2fd069b81707deae96c56d5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRkN2Q0OTljMzhlNDY5ZDJlZjNmODE4Y2E4ZjJjOTY4ZDk4NDBjM2M2YzhiMDIwZmJmZjRiMDhiMmE0ZDNkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg4ZmQxNDVjN2FjOTZiZGNjZDZkODI2ZGQ0MmRmYzIyMjYzYTVmMmMzYTMyZWIxOTE4ZWIyN2QwMmQxNDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VkNjNlMThmZmUyOTlmNTBjYzhmYjk4ZWUwOTZkYjU4MmM1ODk2MTdmZmJjOTI0M2E0YzQ4NDAwOTRjMWIyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc5OGI0MjJlNDgzNDJiZDhjOTExNDgwNDUwYmUxMjg1ZjU2NzM4YTBjOTQ0ZmI5NWUzZTczMjVjYmExYWRmZiJ9"
         }
       ]
     },
     {
       "id": "claim_b8342a021a924b25806fff21dfb1ec7b",
-      "statement": "release-prep.yml's prepare job (manual dispatch, default version is today's CalVer) opens a chore(release): <version> PR containing exactly three files: the Cargo.toml version bump, the Cargo.lock synced via cargo metadata, and a git-cliff-generated CHANGELOG.md section spliced below the <!-- next-release --> marker, while validating the version against the CalVer regex and rejecting existing tags.",
+      "statement": "release-prep.yml's prepare job (manual dispatch, default version is today's CalVer) opens a chore(release): <version> PR containing exactly three files: the Cargo.toml version bump, the Cargo.lock synced via cargo metadata, and a git-cliff-generated CHANGELOG.md section spliced by scripts/splice_changelog.py after Unreleased (keeping Unreleased at top and removing released bullets), while validating CalVer and rejecting existing tags.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
+          "resource": "repo://.github/workflows/release-prep.yml#L67-L80",
+          "version": "repo-lines-v1:sha256:02ea2f5c644f1337608e7984f918d1633d2ad1319fc92203e6472952ab00c925:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMTU1YWNlZWJkMmFjY2Y5MzgwMDZmNmUyYmQ2ODc3NzcyYjg1YWQ1NGE4ZDI1ZmE4M2M0MGVlZTUyM2FiOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ZjFlZTI3ZjIzMGVhMmU0NWU3MzM5ZWI3NWY1ZmI2MzEyOThjM2FhNjU2YTMxM2ZmMWUwODFlZmVmMWE1ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2OTAwZWY1NTgwNjhkNjM2M2NlZjlmYWIxYmUyOTJjOTc2NGE3ZjBlOGY2Y2U1ZGEyMzQ5MmQ5OWI4NDQ5M2QifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/release-prep.yml#L81-L142",
+          "version": "repo-lines-v1:sha256:548c3c1bfeb074c894092cd3d35c510b0c260902f79423fec5e0bf75e7efb170:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMmZkMDZlMjIxYmJkOWZkNjYxYjViNzg2Mzc5M2ViYjAwMWVmNDcyMWE5OWZlNjA2ZGE5YWE0ZGZjNWU0MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYzQ4NDQ3OWJjZjRkZjg4OTVhMTIzMmJhODFhMmY4YzRmYmQ5ZWViYjdiYmVkZTQ3YTQ1NTJjMWYyN2QyMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkY2ZkMjlmNzVlYjE5YzQyNDNlOWUzZjY1MWZiMDA2YjJlNDY1NjY0MDk2OGMzOTJkZjEwMjliOWMyZGViZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMWJlN2U4MjBiNDFmZmRiNTc0Y2EwMjc4YzRkY2MxNjViYzQ0YjJjYzVmZTI1MTc2OTQ1MmYyZDAxZmQ5ZmUifQ"
+        },
+        {
+          "resource": "repo://RELEASING.md#L126-L156",
+          "version": "repo-lines-v1:sha256:16ac72a1c13c1b9c59ff2cfc7cd45ddb154c69cc552d37036c7390e8b8319a7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZTAzMmI4NDgxYTFiOWY0MmJmZTM2ZGNhNGQ4OTBlMzQ4YzI3MTE2NWNmOWFlOGFiZGRhNTk2NDkxM2E1YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNDY5MjZkZGE3MGU1NTg3ZWUyMjIwY2QzZTJmOTNjOTY3ZDVlZTA2N2ViYzBjNDk1ZTMwODJkMmE3ODVmODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzMDcxYjI0MDQwNmQxYzBjZGFlMjdlM2VmZWM3N2EzZWRiZDA2MDZiNzAzZTUwNjBjNzI1MjQ3NDU4NjgxOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYjI3OTljODJlZWE4ODk5ZWMzZTFkZTkyYTYwM2NjNDZhYzY1MGUyNjEyOThkN2YyODY2MzMyM2Y2MTYzNTgifQ"
         }
       ]
     },
@@ -59,26 +75,30 @@
       "statement": "release-prep.yml's tag job fires on any push to main touching Cargo.toml, reads the version from the manifest, and pushes the matching git tag with the GitHub App token because a tag created with GITHUB_TOKEN would not trigger release.yml; if the tag already exists it is a no-op.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
+          "resource": "repo://.github/workflows/release-prep.yml#L144-L182",
+          "version": "repo-lines-v1:sha256:7fcb73b8c165dd676c613aa9a9915ac17200317fdd41648160e9d0c30de36bd5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2Njc5ZWFmOWFlZmIxYTU1YWY0YTNlZmMxMWJmNzA0NTUwZjNmMjQxMmVmOTRiNTE5ZGI0NjIxOWFjOWZhOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YmExM2YzODIzNjQ5ZGI0NTJhMDQ5NmEyMjc3YWNiNTg3YmJiZjhlNzM3MGEyNWE4ZTgxZmYxZGY1ZDljMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMmJmODcwNjczYzMwNDg2Yzg1MWRjNDdjNzQ2M2I0ZGI2OGFhYjQxZGNiZmVmMTNmM2MyZjVhZGQzOGNiN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_5be93eb0cbd24069868ef43a6e9d7757",
-      "statement": "The release PR includes a git-cliff-generated CHANGELOG section, and release.yml runs dist which autodetects CHANGELOG.md and uses the '## [<version>]' section as the GitHub Release body; cliff.toml excludes 'chore' commits (mostly Renovate bumps) from the generated sections.",
+      "statement": "The release PR includes a git-cliff-generated CHANGELOG section spliced by scripts/splice_changelog.py after Unreleased, and release.yml runs dist which autodetects CHANGELOG.md and uses the first '## [<version>]' section as the GitHub Release body; cliff.toml excludes 'chore' commits (mostly Renovate bumps) from the generated sections.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release-prep.yml#L93-L153",
-          "version": "repo-lines-v1:sha256:73964c749d6b6a110fc047433c9acb27d50c111dc1fe37e28f23b8ae1d28c118:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODBhNmE3Y2ExZDU3NDM2ZjhmOTM0YmIwNDIwYzhiMGY4ZWQwZTRjNzUzODA2YmYyMGQwM2JiOGQ1ZDNhMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYzQ4NDQ3OWJjZjRkZjg4OTVhMTIzMmJhODFhMmY4YzRmYmQ5ZWViYjdiYmVkZTQ3YTQ1NTJjMWYyN2QyMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhZjdiYjk0ZDI4NDY2NmFjOTllMzkyNjhjYzY5ZWRkYjYyNzEzZTA5YmE2NTRhMTg0ZmEzODczMzA1MDk2N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMWJlN2U4MjBiNDFmZmRiNTc0Y2EwMjc4YzRkY2MxNjViYzQ0YjJjYzVmZTI1MTc2OTQ1MmYyZDAxZmQ5ZmUifQ"
+          "resource": "repo://.github/workflows/release-prep.yml#L93-L142",
+          "version": "repo-lines-v1:sha256:5395ae285cc00e76c27e30b34929954fd7a76d81375402c123fd6cc3f3daee2d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODBhNmE3Y2ExZDU3NDM2ZjhmOTM0YmIwNDIwYzhiMGY4ZWQwZTRjNzUzODA2YmYyMGQwM2JiOGQ1ZDNhMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYzQ4NDQ3OWJjZjRkZjg4OTVhMTIzMmJhODFhMmY4YzRmYmQ5ZWViYjdiYmVkZTQ3YTQ1NTJjMWYyN2QyMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhZjdiYjk0ZDI4NDY2NmFjOTllMzkyNjhjYzY5ZWRkYjYyNzEzZTA5YmE2NTRhMTg0ZmEzODczMzA1MDk2N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMWJlN2U4MjBiNDFmZmRiNTc0Y2EwMjc4YzRkY2MxNjViYzQ0YjJjYzVmZTI1MTc2OTQ1MmYyZDAxZmQ5ZmUifQ"
         },
         {
-          "resource": "repo://.github/workflows/release.yml#L296-L310",
-          "version": "repo-lines-v1:sha256:d7149a906f8a309d4f0c9795d332598986482700a6b4399fc073191ff358563b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0Yjk5N2ZlYzZjY2ExNDk0YTczYmM5N2QyYjI0YjQ1ODZlZmE4N2ZjZWNiNGE0NTMxNTVmMGJlYTY4YWZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NmYyZjM5OWYzNzQ5MjQ1N2ZlZTQ2NDRmYzdlZTFhYjhmMTI3YzkyZDNlODRlNjJlMmU4MTM3OWE0MzMwNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NGQ0MTY5MDJhNWJjNWE5Mzk3MThlMzA1ZTk4ZGQ5OGM3MzFjZDU4MGZiNjM5YmIzMjU1ZmNlNzEyYzAxYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4M2M1MjdkNzlhMmMxOWNmOGI1ZmZkMjA1MTY5ZTYwZWU1YmEzYjZiOWMwNDhhYzc2NDk0MTcxYWU3NThiMjAifQ"
+          "resource": "repo://.github/workflows/release.yml#L224-L264",
+          "version": "repo-lines-v1:sha256:8e7addfd3c46c0a4b5488920dce0e461636265828dfbe72139369c7d41652fa6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYjdlOThjNjc4OTVjNzRiNzY2MjRjMDM5ZWFkNzljODM0M2ZlZWU0NGY4ODc5ZGY5YzQxYzBmNDRmN2MyNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NmE5NDc2NzQ2YjZlZmFhNGQzNDcyY2M1MzczNTkxM2MzZTZmZTMwNjM5Y2NkYzEyNWI1OTRlNDZmMWM4MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhYjAyYzA4ODVkNWVmMDIwNTNkZDFmZTJkZGEwZjgxNzVjOTE2NmZkNTFhNWI3ZjIxOGRlMTBmYjg0MjU1NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZGFmZjE1NGE1NDg1MTkyMjcxYzNhMTFmYjY5YzhmODE0ZjJiMzYxYzkwNGVlOGE5MmQ3NTY0YWQ0NThhMTcifQ"
         },
         {
-          "resource": "repo://cliff.toml#L38-L71",
-          "version": "repo-lines-v1:sha256:1d3978b726551b88e37bbc41a46437080d8824ff1a3fa5ce364bbecc53307410:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNjM5YjkzOWUxMTdjYzMyNWVmYjc4ZDg0NWFkZGUwNDM2ZGVmZWJlMTZiY2U4N2Y4Njg0NjcyNmQxYTVlYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDY0ZTNkODMxYjliM2ZlMTAyMjU4YWE1NmZjYTRkN2E1MjNiZmFiZjE5ZWYwMTdmYzBmMmI0OWFiM2FmODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YWFjN2I3Y2ZlMDE0NDY4ZWUyZDQ2NTJhMWMyNTAyNjFlMGY3OTlhNWFhYzcyN2FjNDBkNzVhNzVhY2UwMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAifQ"
+          "resource": "repo://cliff.toml#L39-L52",
+          "version": "repo-lines-v1:sha256:add0dbf94510e5eeb12b8ebc6266b1ad1c51fc7d1fee813aadc0c4e33942ca27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNjM5YjkzOWUxMTdjYzMyNWVmYjc4ZDg0NWFkZGUwNDM2ZGVmZWJlMTZiY2U4N2Y4Njg0NjcyNmQxYTVlYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YWFjN2I3Y2ZlMDE0NDY4ZWUyZDQ2NTJhMWMyNTAyNjFlMGY3OTlhNWFhYzcyN2FjNDBkNzVhNzVhY2UwMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMmQzOTE5M2VjZTUyNzljMWMyMzM1MGE5NTA3YzhjOTlmNDI3Mzk2MWU3ZWM4ZDBjNmY3NTY0ODI4Y2UxM2UifQ"
+        },
+        {
+          "resource": "repo://cliff.toml#L61-L73",
+          "version": "repo-lines-v1:sha256:1dd25303120e41c4eed8cddd5909b4105737aa55ed1e6edcd8d0424d924bba12:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0NjhmM2M0NTc3ZmI2NzJlNTBkNmE5OWRmODk2NWUzNjZmYmYxYzgzYjI0MGVjMDdmYzhlMGI0MTg2YzUwMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlNjUyNjQ3NGFhMWI3YjY1MzQ5M2M3NjMzNDUwNzU3MjI3OGFiMGUwNTRiYWI3OTFjNDg3N2Y3OTZkZmQ4ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -87,26 +107,34 @@
       "statement": "A stable changelog rolls up changes since the last stable tag, spanning intermediate betas; the release-prep input accepts explicitly numbered beta versions.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
+          "resource": "repo://.github/workflows/release-prep.yml#L67-L75",
+          "version": "repo-lines-v1:sha256:e09b1adcff13fadf7561e0bea39db0378b714c4c42a4f600094366ddfe1f92c0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMxNTVhY2VlYmQyYWNjZjkzODAwNmY2ZTJiZDY4Nzc3NzJiODVhZDU0YThkMjVmYTgzYzQwZWVlNTIzYWI5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I2YzRlOTkxNThkOTQwNDFhNGExZDQzOTk5MzRmMDdjNjdhMDQ5ZDA4MTViYjg4YWM5ZGU5YzQxMGM4YTk2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZmMWVlMjdmMjMwZWEyZTQ1ZTczMzllYjc1ZjVmYjYzMTI5OGMzYWE2NTZhMzEzZmYxZTA4MWVmZWYxYTVlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI0ZGYzODRhNmRjMDAzMDlmNmZlYjk2NmNhZmM5MTA5ODUwN2M1MDA3YjM2NDBkNTFmYTg0N2M2NmZkNmE1ZiJ9"
         },
         {
-          "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:57a1cfa189093528da398155ed28ecefbbd953181e0b605aaeb41aab930aa6ec"
+          "resource": "repo://.github/workflows/release-prep.yml#L99-L118",
+          "version": "repo-lines-v1:sha256:c4ad2ee6795a03875962646438a0b5109e1f89e83b3760053910129859cc3992:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MDc4YjlmMzE3MGI4YjBkOTIyM2QxNmJkZDRhODI4YzEzODVhOTk0OWMyODUyYjJiMWNhYzY5NWQyMzIzZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMTE3ZDkxN2I4MWExYjJkNjUxMTc1MmU3MmIxMjgxMzY3Mjk1OTZiY2MyMmEwYmYwZmNlMzJlMzVlZTJmZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4YmRkNTU2NzZjOGZhZmIwYWFhOGFkMjQ2OGU2NTAxNTMyZTU4MGU3NGVkZGRjNWRjMjAyNTMwZTA3Y2JkNmMifQ"
+        },
+        {
+          "resource": "repo://RELEASING.md#L34-L45",
+          "version": "repo-lines-v1:sha256:8d2c3f9182c94394bbc0583989987921e0cd1c57cc80d7096474ff7f3192bc1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxN2ZjNzVjYWYyMmUxMDMwMWZlMDBjYTJkYjQ2YTM2YTY0MmI5OWYzNWE0OWVmMzM3MDMyYTc0OTdjZDA1ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwODk4MDQzNTU3YzAzYmVjMzRiZWQ5NjQ2NWM5YzgxOWJkZTcyNzkxY2E3ZTZhNmE0MTVmZTc4NzQwNWVhMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhZmM5YmU4NDI3ZjVkMDNhMjkyYjk4NTA0NjI4MmE5NzA0ZGZjZmM1ZDA5ODNkNzU0NmE3MWMwMjlhZGNjMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNWI4MzQ4NzY0ZjU5OGMyODU3YTYyOTBlZGE1YzIzZjdlZmVmYTcwMGJkNmZiYzNlMzQzOTRjN2FkZjFiNGMifQ"
         }
       ]
     },
     {
       "id": "claim_bbd95e35f74c4a849d8b55183fe05c06",
-      "statement": "A manual fallback is documented for cutting a release: bump Cargo.toml, sync Cargo.lock with a cargo command (a stale lockfile fails dist's locked build), splice a git-cliff --unreleased --tag <ver> --strip all section below the <!-- next-release --> marker, tag the byte-exact version, and push both commit and tag; a bare git push of the version bump to main is enough to cut a release because the tag job fires on it.",
+      "statement": "The manual fallback bumps Cargo.toml, syncs Cargo.lock (a stale lockfile fails dist's locked build), generates the section and splices it after Unreleased with scripts/splice_changelog.py, pushes a release branch and merges it through a PR (squash-only repository) rather than pushing to main directly; after merge it verifies origin/main:Cargo.toml carries the version and the remote tag is absent before tagging origin/main and pushing the tag, since merging a version bump triggers the tag job.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release-prep.yml",
-          "version": "repo-file-v1:sha256:825c9509c388a34b6c00bd5960a0dfe1757fb5b3ff4468a458226110f922c3b6"
+          "resource": "repo://.github/workflows/release-prep.yml#L144-L182",
+          "version": "repo-lines-v1:sha256:7fcb73b8c165dd676c613aa9a9915ac17200317fdd41648160e9d0c30de36bd5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2Njc5ZWFmOWFlZmIxYTU1YWY0YTNlZmMxMWJmNzA0NTUwZjNmMjQxMmVmOTRiNTE5ZGI0NjIxOWFjOWZhOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YmExM2YzODIzNjQ5ZGI0NTJhMDQ5NmEyMjc3YWNiNTg3YmJiZjhlNzM3MGEyNWE4ZTgxZmYxZGY1ZDljMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMmJmODcwNjczYzMwNDg2Yzg1MWRjNDdjNzQ2M2I0ZGI2OGFhYjQxZGNiZmVmMTNmM2MyZjVhZGQzOGNiN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:57a1cfa189093528da398155ed28ecefbbd953181e0b605aaeb41aab930aa6ec"
+          "resource": "repo://.github/workflows/release-prep.yml#L93-L142",
+          "version": "repo-lines-v1:sha256:5395ae285cc00e76c27e30b34929954fd7a76d81375402c123fd6cc3f3daee2d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODBhNmE3Y2ExZDU3NDM2ZjhmOTM0YmIwNDIwYzhiMGY4ZWQwZTRjNzUzODA2YmYyMGQwM2JiOGQ1ZDNhMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYzQ4NDQ3OWJjZjRkZjg4OTVhMTIzMmJhODFhMmY4YzRmYmQ5ZWViYjdiYmVkZTQ3YTQ1NTJjMWYyN2QyMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhZjdiYjk0ZDI4NDY2NmFjOTllMzkyNjhjYzY5ZWRkYjYyNzEzZTA5YmE2NTRhMTg0ZmEzODczMzA1MDk2N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMWJlN2U4MjBiNDFmZmRiNTc0Y2EwMjc4YzRkY2MxNjViYzQ0YjJjYzVmZTI1MTc2OTQ1MmYyZDAxZmQ5ZmUifQ"
+        },
+        {
+          "resource": "repo://RELEASING.md#L106-L213",
+          "version": "repo-lines-v1:sha256:3cab8106815d0d7052816dc0bffd11c7c994bde37191ce7f34e90f5f5a9661a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlOWYxNjc0Yzg4YTFlNmM3MjIxYWVlNWNjMzY1OGE3MTg0NDE2MDhmMmZlNDJiMDU3ZjE2MTllNmMzZjk2ZjVlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1MTAyYWYxNzcxN2U1ZmU1ZjMyOTJkMjdhYWZlMTYzYjg3NWFhZjFhNDhmZmFiYjVmMDIyOGQ0ZTZlOTgwODIzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4ODhmMzZmNTIzZGYxMTdmMzQzNDIxNDBmNzU0Y2I1MWEwZTMzOTVkYmQ0M2ZkNzIxNmViNWUzMGZjMDg4NzI5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkYzY2ODhhMWIzYjE0OGQxMWMxOWI2Njk5NDJhMjdjZWM0OTFlM2M2NzE3ZmYzNDQxNmJiMTY4MDU0NzY0MGVkIn0"
         }
       ]
     },
@@ -123,7 +151,7 @@
           "version": "repo-lines-v1:sha256:5c1d189f5a636ee9b0886d84b37d32b5e94aba32aa26abf01382bc54d5168f06:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NDFiNWJjMTI3NGYwZjY2NDJlZmNmNTMwMDUzMjdkZTk4MDJmZGUzM2RjOWY5MjE1MWQ2NjFmOWFmOTU1NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMGQzZWVhNGFjYTU0ZDY2ZDI2MDE0ZWYzOGRkN2RhMjM5NTBkYWMzYmRjYjQ1YzRiNjAzYWE0MGE1MDZjMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjYzhkN2QzMjU5Yjg4ODQ4MDNiMTliMjAwN2UxYjViNWU1MzBiNGRiYTk5NWI2ZDVlYWJkN2JmNDU4ZTgyYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMWQwNDZmOGViNDUzODEzNWZmZmJkZDNkNDY4ODNhYTg0NWE0ZmQyNTU4ZmJiNDE3NWIxMTZlOWVkMDUzN2QifQ"
         },
         {
-          "resource": "repo://RELEASING.md#L198-L206",
+          "resource": "repo://RELEASING.md#L225-L233",
           "version": "repo-lines-v1:sha256:d96ed8fd6996ce90db5d58a7f968db1038d841ed5c9d00d26638aa1059fe9ff4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBjNzI2ODg3MGQ0MGQ0OWQ0ZjgyMDRjNzJhYjVlODIwNGVkZGMwMzI0ZWZjNDIzMTNhY2E3MWE3NWY2NGRmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYxYTRmOWZhNDlmNjg4MGIxZDIxNTQ5NWU1ODU3MTU4NGU2MWQ2N2YxNzEyOTJkMzZjZDUzNjYyOWZkMzAxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDNlZTM3OTg2MGUyN2I4NDhkZTM2ZDUyOTA1ODAzZjFmMTZhODA4YjMwMzg3MTNiYjBlY2Y3ZGY2ZmU5ODYzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNkMjIwMTY2NTNmNjgwZTU4ZDNlZjQ5MzgwMmYxZDdlYWJhZDY1MDUxODNkMDY4ZDFjYzMyZDMwYTgxYTNlZiJ9"
         }
       ]
@@ -133,12 +161,16 @@
       "statement": "release.yml builds and packages four targets — x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin — producing the claudebar-<target>.tar.gz archives (named by target only, version segment omitted), per-archive .sha256 files, and the unified sha256.sum.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:0adc08c398675d6c0147c0583f8aa5cf65c9130778197f5e482ad02d98d94f2f"
+          "resource": "repo://.github/workflows/release.yml#L93-L120",
+          "version": "repo-lines-v1:sha256:dc21dd5cc3caf02ceb7e5f1ad64e6f91b4f0fbb81d90a010d349f1d2692e7230:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NTVlZTNlNTZiNGIwNDdkZjZjNDhiOTJlNWZjZjI5ZWUxZjQzYjZlZjNkYTcwOTc0OTI3NWUyNGFkMDExZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYzgzNThhODY3YzQ4OTFiZDYxMGYxZGY2MTgxMDk2MmQ1NGNjZTgxZjc4ZDliMmY0YmVjNzM4ZjhlYzkyY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiMzhmYTdkZWZjZjllMDk4MTllMjY1YzhjOTYyZThlNmY1NDEyZDgxNDI0YzdlOTAyMGY3YTc4YjEzZGFkNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMjBjMTBjODkzYjJlNmJjMTIyYTYxZTU1NGU3NTdkNmZjMzJiNTVlODBiNzA3YjgxNmJkNmU2NTQyOGNmNDgifQ"
         },
         {
-          "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
+          "resource": "repo://Cargo.toml#L59-L65",
+          "version": "repo-lines-v1:sha256:ef5774f7379d94a581d33365cc3b3153617e849d2c292a06069254635c2cd33c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQxOTc5ODgzOWNmN2E0ODZjNzZkNGUyZmE5NjVkYzdmMDc4YTFiM2U3ZjY5MTI1ZTEyMzI0MDVmNmQwOTdmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Q5ZjM1MjYyMzJmZGY4Zjk5ZTJkMjc1YmRhOGU4NzY4YTYwODk2MzZmYTI0OTVhNjUzOGZmNDQyNDY1ZDZjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I3MjA0ZjdiNGQxM2RhMmY0YjBhMzAxMWVkOTI5ZjkyNzYzNDgwNDgxZjM4OWIyMzkyNzE4NjYzMGMzNDRjNyJ9"
+        },
+        {
+          "resource": "repo://Cargo.toml#L76-L84",
+          "version": "repo-lines-v1:sha256:270053b6d451f2e908fefa6c250c2033cb85dd31b1ba585bc07c9d9dc63a2575:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VkZGExOGNmYmJlYTVmOWE2YzdjYTJiYWJhZTBmMmMxM2NkZjA2OTBiYTA4NjEyNDkwYTk1OTVlMDJhODNjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBiNmY0MWI1MWFmZThlZjAxZjQ3Yzg4ZmVlYTUzZjk5Yjk4OTljNjM5ODI3MmM1ODZmOGFlYjY2N2YxNzU3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY0OGZlNzAyNTY5MjYyMTkyZGJlMTg5MDQxMzJjNGE0NzI4ZGVmZWZiMGJjYzFiYmVmYmJlNTQwOGY3Y2EyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjkxNjQ3YzIyMTA2N2UyZDQ0NTYwYTBmYTZkMGQ4NTQxZGNiYTUwM2MzYzRhYWMyNWNkNDUxNGY0Njg3MzgzZiJ9"
         }
       ]
     },
@@ -147,12 +179,12 @@
       "statement": "The host job in release.yml creates the GitHub Release with a GitHub App token (via create-github-app-token) so the release: published event fires for downstream workflows — a GITHUB_TOKEN-created release would not — and the step must be reapplied after every 'dist generate'.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:0adc08c398675d6c0147c0583f8aa5cf65c9130778197f5e482ad02d98d94f2f"
+          "resource": "repo://.github/workflows/release.yml#L279-L310",
+          "version": "repo-lines-v1:sha256:e1fed7c39a0bf3105e711aa61cf8d7954dfd786fff9c1f9875983ef3f3c68a49:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMjBkMGJlMWU3NWFhMGY5OThiNTE2MWI1NzVkNDkyOTAzOGM1Y2I4NzQzNGJkZTFiN2MzZTg2MjE5NWI4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MGFmYWYzZThiY2RjY2ZhMGExMmQ5MzRjNjY2ZmFkMTNmZDI0OTQ1Y2EyZjUyYjE4ZDVlYmExOTI3OGFkMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2YjYwM2UxZGEyMGJiMjhkOThhZTE1NjkzNGVkNjJkZjBkMmU2YWQxMjgyMTg3NTUwZTY2NWE3OGRlYmU2NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMmE0ZGZhMWU4M2I2YTkwYTM1MjZlZmU0NmJkNWRmMWVlNWI3N2QxYTg2MWUzY2Q0NGE0YTIwMGEwYzMwOTcifQ"
         },
         {
-          "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:57a1cfa189093528da398155ed28ecefbbd953181e0b605aaeb41aab930aa6ec"
+          "resource": "repo://.github/workflows/release.yml#L395-L410",
+          "version": "repo-lines-v1:sha256:828a7f2fb5d85bff573c03b672c72b418f7343a1f5d97a54159ceb34ccf2a17e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NjQxMDAxNGEzNDY0ZDhkM2RlNDA5NWRlNzNmMzU5Njg5Yzk5NGEyNTE0ZTVkY2FjMmY3MjcwMTIyMjAzZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNWRmMjM3OGEyODkyYzhmMzExN2YxYjMzYWVmZDUzYzJlYjZkY2QzNmZiZGY4MjcwNWQ3NTYyNjIxZjhiZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MTdhZWFjYzZmMzRhZjhhODJmZjIyZTc4YjNiYmFiYzZkNDBmZGJjN2FmZTkyOGEwZTdiOWYwMjI0YWZjYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlYjg4ZDY2MDI1MjUyNzNkZTM2MGVkOTVjMzg0YTMwOWY4MGYxZmYxMGZmMjZjNGM1MDU5ZjcxNDZlZTdmZmQifQ"
         }
       ]
     },
@@ -161,15 +193,15 @@
       "statement": "The release workflow attests release archives best-effort (continue-on-error) and prunes older beta releases and tags by CalVer ordering while preserving newer betas and beta archives during stable releases.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml#L277-L283",
+          "resource": "repo://.github/workflows/release.yml#L279-L285",
           "version": "repo-lines-v1:sha256:79ef214a74e54bf8525dc9744d2e056945b22b8d7b7066be30ef2acca6468dd4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjMyMGQwYmUxZTc1YWEwZjk5OGI1MTYxYjU3NWQ0OTI5MDM4YzVjYjg3NDM0YmRlMWI3YzNlODYyMTk1Yjg2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA5YTZhNTFlNjY2NTA5ZDYzMzM3OGEyOTZlMzJkMGFkMWIzODU2NWU5NjEyMzZmZmM4ZjUyODMzYzM4OWYyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZiNjAzZTFkYTIwYmIyOGQ5OGFlMTU2OTM0ZWQ2MmRmMGQyZTZhZDEyODIxODc1NTBlNjY1YTc4ZGViZTY0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY5N2M3NDExNjUxNTQ0ZDZjNzA5NTk3NTE0NTYwNDQ2NjNlZmU3MmU3ZDVkNmVhNDFjYThiNDIzZDEzM2FmMSJ9"
         },
         {
-          "resource": "repo://.github/workflows/release.yml#L393-L400",
+          "resource": "repo://.github/workflows/release.yml#L410-L417",
           "version": "repo-lines-v1:sha256:e6fa9a1f7e3a99e151b895197ac30ce3f74403554463c3a2e83feb2cfe50c249:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q1ZGYyMzc4YTI4OTJjOGYzMTE3ZjFiMzNhZWZkNTNjMmViNmRjZDM2ZmJkZjgyNzA1ZDc1NjI2MjFmOGJlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU5OTA3MGE1MGMwMDRkNjFiMmFlZjVjYTBkYTMwNTg3YWUxOTliNTkxNjI5YWZkMDIxNTQzOTkwY2Q0MDEzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjg3NjJlYzQyNjA2NzM0YTg5N2E3MDM2NWM2ZTEzYzljYjY3MjIxZmYzNDhiNmY4MGM3MWNiZDE2OTkwNmZhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjcwYzE0MGFhMGI0OGVkYWVkOTZkYmUwMjhhYWM3YjJlOGExYjAyODNiZWM5OWU1MmEyODVlNjAzNDFlZDFhNyJ9"
         },
         {
-          "resource": "repo://tests/install.bats#L386-L414",
+          "resource": "repo://tests/install.bats#L402-L430",
           "version": "repo-lines-v1:sha256:c079853b801be4d8592d967ef170185437ca99e01e49a28c811fbf36ab01fbf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNTc1MTE2OGZkNTVmMjA2NDc5NWVhZDY0MmEzYjk4ZTA4NTEzY2E5M2FmZDcwMGQxZWZkMmVlZWQ0NTZkNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMjBkYjYzOGY1NmFjNDU1MDEzNzliMzBmZmNhMTViYmNjODA0OTc1MTk0OWViMTA3YzMxYzEyMTI0NmE3MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NDYzNzk0YWJiNjVkNjI0YWI1NTdhNjhjOTk2YjVkNTYyNmVmN2JlZjMyZDRmYzVjYWRjYjJlY2VkOWM0ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3M2QyNTU3Zjg1ZDZlOTcwNzU4Y2UwODcwZmZjZjZlMWQxNTkwZDI3YjFhMjE2ZmJmMTlhODFlYWVkNTk3NzIifQ"
         }
       ]
@@ -179,8 +211,8 @@
       "statement": "The Homebrew workflow publishes stable and beta formulae under distinct filenames and classes, validating the rewritten beta formula before it is pushed.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:0adc08c398675d6c0147c0583f8aa5cf65c9130778197f5e482ad02d98d94f2f"
+          "resource": "repo://.github/workflows/release.yml#L454-L524",
+          "version": "repo-lines-v1:sha256:0525268156c60a0a73d4147c9270cdb84ac772e76aa1331d9551961c3698deec:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNDkxM2MyYzMwYzkwYWY4YTIxNjcxNmQwNTQwOGQwNzNjNmZmNDgzOTNiYTFjMTY5MzU0NGUyMDExMGU4MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjOTA3OGUyZmE0ODM0ZTUyZDdmZDNkMWIwYWFhMzFhNTk3ZTE3NDMzMDUwZTZkMzQzMWVkNDg4ZjllNWQyNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjOWIwYWFjZDM2Yzg2MDJhNGZhMzEzNWQ1N2Q3MDQyZTQ2MmZjYzI2ZDRjODA5NmU5NTY1N2U3M2I2MGFiZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZmZlM2M5YjBlMjdlZjQwNjZmZThjNDBiMDRhM2IwNTQ1ODM5MzhiMTZkM2U0MjA5M2FmZDg3ZjNhZmU0NGUifQ"
         }
       ]
     },
@@ -245,12 +277,12 @@
       "statement": "cargo-dist builds an auditable binary, SHA256 checksums and Homebrew formulae; hand-maintained release workflow additions are allowed by the dist config.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml",
-          "version": "repo-file-v1:sha256:0adc08c398675d6c0147c0583f8aa5cf65c9130778197f5e482ad02d98d94f2f"
+          "resource": "repo://.github/workflows/release.yml#L1-L5",
+          "version": "repo-lines-v1:sha256:7f71b16040ba679d2c988385357d147dc8e018c7bf01362f60a540d7f24697a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA0YmI0YTAyZjVjMjczNjExYjA3MDM0YzM4NzAxMWJmYTIyMjNmZWRiOTgzNTY4ODkzZmM3YzE3ZDEzZTY2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJlZWY5MDMwZDBjNzAyOTAxMGM0NjM1Njg5ZjU4MzI4ZDEwOWU2YTg1ZWQxYTkyNDViMjBmMzk1NWI3ZGIzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTY0MDY0ZmE3NGYwMzExNmI5Yjk2M2M0YTNlN2MwZjEyMTJmMjUzNzRmYWFlNGM0MjAwMGUyYmZmN2FiMmNlNyJ9"
         },
         {
-          "resource": "repo://Cargo.toml",
-          "version": "repo-file-v1:sha256:484ff13c4933d0738852050dfcbf023556d2beb59bcb1dd203efc96bc4ffa3c6"
+          "resource": "repo://Cargo.toml#L55-L91",
+          "version": "repo-lines-v1:sha256:152c09e2d2d2ca02d8ee26c8d3577363d4ee23e05126b1baa347f0b840ff445f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OTZjODRiMjZiMWYzNDdhZGQ5YmI5ZTI4OGY5MzliYWZmYTdiMjM2ZWQwYjA0MDNhZmNkODAxMGQwZDQyNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMGQzZWVhNGFjYTU0ZDY2ZDI2MDE0ZWYzOGRkN2RhMjM5NTBkYWMzYmRjYjQ1YzRiNjAzYWE0MGE1MDZjMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMmU4NzllNjhmNDY5NmFjNDkyODFmZmYwODk1MWFlNzhlOWViMWVhOTNmYzgxZTE3Y2E4OTJkNjkzMmVlYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMWQwNDZmOGViNDUzODEzNWZmZmJkZDNkNDY4ODNhYTg0NWE0ZmQyNTU4ZmJiNDE3NWIxMTZlOWVkMDUzN2QifQ"
         }
       ]
     },
@@ -323,36 +355,82 @@
           "version": "repo-lines-v1:sha256:5f48fe702569262192dbe18904132c4a4728defefb0bcc1bbefbbe5408f7ca2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y1ZGU2YThhYmNmZjVmZjhmNzE3Yzk1OTU0NDU2MDNhOTUyYjdiYTk3YzFjMDgzZGNmZDBlNGZjY2YxYjY4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdiOWEzOThjMzhjMjU1ZDlmMWE2MDA2MjIxNTAzM2FhOTY4OTI1Y2UyZmRkMDVhZGUwYjE1NTRiODhhZDE1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRiYjEwNzRjMzZjOTFkMmE0NDgzYTU0MzdiZDFlNTJhNDQ0ZWI5YTIxNTQ2NWY3NGNlYjI1OThkZGJiMDhhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNiMDI4NzY1NDJhNWEwMzVjNmYzZWNmOWE0M2Q4ZDBiNmNjN2UxZTQ1YmQ4YWY2YjkyZDEwN2UyNzg5ZjIyYiJ9"
         },
         {
-          "resource": "repo://RELEASING.md#L69-L81",
+          "resource": "repo://RELEASING.md#L71-L83",
           "version": "repo-lines-v1:sha256:5cebbfb8fab4e78c4e27295adfd6970c3db53f3432c218629c19892ddb4ec1d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNmYwNTVjNTUyMGU0NTg3N2U2YjljOWZlYWMyOTE3ZDg2NWFkNGQ2Yjc0YmIyNTZhOGM4ZDUzYTMwODJlZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNmQyODIzMzg0MGRiZWQwNTQ5MmMyZTA0MDAzNTAzNmM5OGJjY2Q3MzBiZTY2Y2YwMzZhZDkzOWNiOTUxOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YTYwYzg3ZTY0MzVlZjljYjcwMmFhYjBkM2NiNmExNjgxMzk0MDk1NjIzNGU1ZDMzYTczNmQ4MGZlOTM0ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NmZhYjhhYTBlODljNzJhYzU1NDhhOTZhYjlmMTM0NmU1YzgzMmZlYzMyMjRkOWZiOTQ0MDkxYzQxYWQwOTcifQ"
         }
       ]
     },
     {
       "id": "claim_676006ed510742e3b321c2f583d44265",
-      "statement": "release.yml supports a workflow_dispatch dry_run mode that resolves a version-shaped tag from Cargo.toml when dispatched from a branch, builds and uploads the archives without creating a GitHub Release, attestations, or Homebrew publication; RELEASING forbids pushing throwaway tags because public channels cannot be rolled back.",
+      "statement": "release.yml supports a workflow_dispatch dry_run mode that resolves a version-shaped tag from Cargo.toml when dispatched from a branch, builds and uploads the archives without creating a GitHub Release, attestations, or Homebrew publication; dry-run dispatches use a separate -dry-run concurrency group so they cannot cancel a running real release, and RELEASING forbids pushing throwaway tags because public channels cannot be rolled back.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml#L277-L288",
-          "version": "repo-lines-v1:sha256:c285a683c11244f30d73810fe5333ab854ab03e1ca8c8a24ba9ff550d13aec41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMjBkMGJlMWU3NWFhMGY5OThiNTE2MWI1NzVkNDkyOTAzOGM1Y2I4NzQzNGJkZTFiN2MzZTg2MjE5NWI4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZGJhZTJiZDMxM2Q5MDBkYzNkZjQ4YjU5OWE0MjY4MDEwMTAyNTQ4ZWJkNzk0NjE0ODkyODE3ODc3NTc4NzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2YjYwM2UxZGEyMGJiMjhkOThhZTE1NjkzNGVkNjJkZjBkMmU2YWQxMjgyMTg3NTUwZTY2NWE3OGRlYmU2NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiODRlMDEzMmE2NmQzYjNmMjE4MGNmYWNlOTAwMmFkNTE3Mzg2NWI2MWQ2ZDFjYTQ2OGI5MDcwYjc3NzY3MjEifQ"
+          "resource": "repo://.github/workflows/release.yml#L279-L301",
+          "version": "repo-lines-v1:sha256:de135db4efea956412b0eb53ef588f030cbbed9b0eac434a5f194f119eabc76d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMjBkMGJlMWU3NWFhMGY5OThiNTE2MWI1NzVkNDkyOTAzOGM1Y2I4NzQzNGJkZTFiN2MzZTg2MjE5NWI4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MDJlZDVjZTYyZTU0MTk5YjgwMjY4NGU1NDQ4NzgzNzdlZGRkMTkyNDcwNGI4NzgwNmYyYWQ5YjA3OWM0YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2YjYwM2UxZGEyMGJiMjhkOThhZTE1NjkzNGVkNjJkZjBkMmU2YWQxMjgyMTg3NTUwZTY2NWE3OGRlYmU2NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4MjQxYjU1Y2E2M2Q4OTJiNTVmNzQ4M2FhNmViYzE3N2ZhMTlkMjkxYTlkOTc0YTI3Y2M1NDExMWYwODhiZWMifQ"
         },
         {
-          "resource": "repo://.github/workflows/release.yml#L393-L409",
-          "version": "repo-lines-v1:sha256:86bc0e7a68ba39d125949ca2e8bb398ddccade9aa69341f327a33dcfd51d5c7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNWRmMjM3OGEyODkyYzhmMzExN2YxYjMzYWVmZDUzYzJlYjZkY2QzNmZiZGY4MjcwNWQ3NTYyNjIxZjhiZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjMDg3Y2QyMDk1ZjY4NDFhMDNkZDQ1OWU5MWI1YTIzZjJlZWY2NWRiYTY3NGIyYjZkNWM1ZjBmMDQ5MDZiMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NzYyZWM0MjYwNjczNGE4OTdhNzAzNjVjNmUxM2M5Y2I2NzIyMWZmMzQ4YjZmODBjNzFjYmQxNjk5MDZmYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjY2U0M2UyMzRjMjBhYzZkMjYzZjkwYzQwOTgzNThiNDE5NGZkNmUwZjNlMzBlNGNmYjY3YzhkNjE2MzYyMjgifQ"
+          "resource": "repo://.github/workflows/release.yml#L421-L426",
+          "version": "repo-lines-v1:sha256:f3dc6673752accc047729cb8aee2d7a06dd88cb48b8e1bdd3ce40e5eae0cdd3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFkNTRhYWIwMmMxMDAzZmZjNDM2YWFmMWU4ZmE2NTBmYWVkM2VmMTllOGEwZDBiZWY5MjdkNDA0Yjk2YzZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGMwODdjZDIwOTVmNjg0MWEwM2RkNDU5ZTkxYjVhMjNmMmVlZjY1ZGJhNjc0YjJiNmQ1YzVmMGYwNDkwNmIxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjcwYzE0MGFhMGI0OGVkYWVkOTZkYmUwMjhhYWM3YjJlOGExYjAyODNiZWM5OWU1MmEyODVlNjAzNDFlZDFhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmNjZTQzZTIzNGMyMGFjNmQyNjNmOTBjNDA5ODM1OGI0MTk0ZmQ2ZTBmM2UzMGU0Y2ZiNjdjOGQ2MTYzNjIyOCJ9"
         },
         {
-          "resource": "repo://.github/workflows/release.yml#L53-L69",
-          "version": "repo-lines-v1:sha256:fe666ef2520f5f39852d561c1a719bf373651835b4aa49bce20d7943b1a92636:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNzdhNWQ5YzgxY2I2YzU4YjhjMjc0YWNhNjQwMzBhZDRlMmU4MjlkNTQzODVkNDFiYzZmOTEzMTlkYmY2MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZDg0YTIxMTUzMWUzN2UwZWU0N2RmNTYyOGIxM2MyNjE3MzdjMDRkNjFkZGRlOTYzODA4MWYyMjUwYjg5OWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjN2E5MTcyM2YwYzVmOTdmYjY0MDQ3ZjI0NzVlYTY4ZTRkNmMwMWNhNDQwZjZlZGVhYjc0YmRkYTljYmJhZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxNjE4YjMwNzMxNmFjZjgwMzM2MTM0ZGIwYzlhMjk1MjE1ZWVlMTk4YWM1NTdiYTMyYmE0YTBhZmUzYTBjOTMifQ"
+          "resource": "repo://.github/workflows/release.yml#L55-L76",
+          "version": "repo-lines-v1:sha256:fd4c6bfa8ecccb041f262df02c4033eb19794e2b7fbc8b2b82019172e97b23a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNzdhNWQ5YzgxY2I2YzU4YjhjMjc0YWNhNjQwMzBhZDRlMmU4MjlkNTQzODVkNDFiYzZmOTEzMTlkYmY2MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjN2E5MTcyM2YwYzVmOTdmYjY0MDQ3ZjI0NzVlYTY4ZTRkNmMwMWNhNDQwZjZlZGVhYjc0YmRkYTljYmJhZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkZmZhMjJhNGE3MTJhZTEzMmJjZDFlYzlhNTYxNTc0NGRiNDIyNjNkMGY0NTVkZmYxNzA3NjgxNWM3ZTQ3ZDYifQ"
         },
         {
-          "resource": "repo://RELEASING.md#L212-L235",
-          "version": "repo-lines-v1:sha256:48b949261711e66be58e66ef7426e5ed5a2dc1f29eb788b5bb7e9711ad2f9eec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMjQ5ZjJlOGIyMWU3ZWNkYTY3MjIzOWEyOTFmYzA4YTU2MTI2Mjg1ODgyZDg1YTc2NWFiZDAwMjU1MjRlNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNzQ1OGE4YTNiOTlhNzU2MzNkNzkwOGUyOTc3MmI2ZThkOTEwM2QzMDIwMzgzODkzYjk1NTE1OGMwZGZmODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzODliMmJkMTg0OWFlZDVkM2Y0NjdkZTc4YzMyOTYyYTI4NWJlZDdkNTE2Yjc1YzRkOTcyNDQ0N2MyYWNmNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5OTkxNzc5M2RlODAyMjFkOTgwYzY2ZjllMjNkMDJmOTc4YTRiNWY5OGMyMTE3Y2FhMDEzYzk0MGIxZDVjZGMifQ"
+          "resource": "repo://.github/workflows/release.yml#L7-L11",
+          "version": "repo-lines-v1:sha256:93948ebb771cf4263831fd41bde70c58175ff7edf87291d810cd02abef6d55a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRhZmUyNGRhZjM0ZDFiNWNmODNmY2FhM2Y1NmFhNGMxMDdjMDU4MDM5Yzg1N2JjYjZkNTE2ZDYyMTk0N2YwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhNzk2YTAxZjg0NThjODk5ZDViMjI4OTBlNWRmNDQ4MDNjYTRkODAxN2MzODc4ZDdmODc5NDQ0OTEyMGM4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY5NDgzNDMzMGEyOTYyYzA2MzQ3ZmZkOTQwM2UwZWQyNDAwNjFkM2IwNTg3ZGQ0YzdlN2I1ZGVhZGRjNGVlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTE4MDQ5NDljMjg2ZTNkM2JlNDhjODk1YjVlNzdkNTM5ZWU3NWJkZWE4NTY4ZGUzZGFhMWU2NDMxNmYyNjNjOSJ9"
+        },
+        {
+          "resource": "repo://RELEASING.md#L246-L280",
+          "version": "repo-lines-v1:sha256:eb35c5d41d064a90b2c2931cf74b67295a000c43c7d155365f2b0102940463ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMzMzNzRiODJmNWYyYTZlNDljOTNhMzdjMmU5MDU3ZjJhMmE4ZmY4ZGYzZjQ2NTg4ZDJkN2IwNzRlNDQ1OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZWEwYzkxMWIyZjgwYTkzZjM3N2UxNjkzZWE1MTQ1NmFkNDczZGQ4YjA2ZjA1YWFiYTkzN2E3ZTBkNmY5MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNzFkYzZlZGU1YmExYjU4NWVhODdjMmJlZWQwNjNkMWY2MDVhNjBjNzE4NWRhOTk4MGU4NjIzZTA2ZDNlZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_66ff8dd44ae94ed386368bc776e5643b",
+      "statement": "scripts/splice_changelog.py inserts the release section after the Unreleased block (falling back to directly after the next-release marker), removes bullets moved into the release section from Unreleased, drops empty ### subsections, and removes later duplicate version headings together with their section bodies; release-prep and the manual fallback both invoke it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-prep.yml#L121-L126",
+          "version": "repo-lines-v1:sha256:5479c332b9b8503fd5bcc3a83e9be95ca65a2a54284486a676b66452c7509864:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlZGQ1OGIxYjVmNGUwZDBlMzI1YThjOTQzMjFmNTk3NjhmNzc5ZDBkNzZhMTdkZGU0ZDEyYmQ4OGE0MGRhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5ZWUxZjQ0YWYxZDU0YzhjMDFlMGMyMTZjMWRlOTk1ZDVkNGU3YjRjYWU0Y2Q5NGRkZGRkOWFhNWIwMzk1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGE0OTUyYWI3YTBmOTFkZDcxNjUxOTA4ZTM1Yjg3N2E1NjQxYzZiNzM5N2Q2MTA1MWQ3NWY3MTc3ODkyMjM2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGZkYTBjNGNmNTA4MDVjYjg3OGE2NWI1ZDAyMGJkNzExZWY0NWY3M2U1N2M2ZWViNDQwOWVjYWNmZWMzNzEyYiJ9"
+        },
+        {
+          "resource": "repo://RELEASING.md#L126-L156",
+          "version": "repo-lines-v1:sha256:16ac72a1c13c1b9c59ff2cfc7cd45ddb154c69cc552d37036c7390e8b8319a7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZTAzMmI4NDgxYTFiOWY0MmJmZTM2ZGNhNGQ4OTBlMzQ4YzI3MTE2NWNmOWFlOGFiZGRhNTk2NDkxM2E1YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNDY5MjZkZGE3MGU1NTg3ZWUyMjIwY2QzZTJmOTNjOTY3ZDVlZTA2N2ViYzBjNDk1ZTMwODJkMmE3ODVmODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzMDcxYjI0MDQwNmQxYzBjZGFlMjdlM2VmZWM3N2EzZWRiZDA2MDZiNzAzZTUwNjBjNzI1MjQ3NDU4NjgxOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYjI3OTljODJlZWE4ODk5ZWMzZTFkZTkyYTYwM2NjNDZhYzY1MGUyNjEyOThkN2YyODY2MzMyM2Y2MTYzNTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eae0309d09a24ef5b13a24269b71e18d",
+      "statement": "release.yml's prerelease Install notes pin the script command to CLAUDEBAR_VERSION=<tag> CLAUDEBAR_CHANNEL=beta by replacing a placeholder from RELEASE_TAG after a quoted heredoc, describe claudebar-beta as tracking the latest beta channel (not necessarily this release), and note mise/npm track latest stable.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release.yml#L356-L398",
+          "version": "repo-lines-v1:sha256:bd25703ca5da8b3215b0a8b827e1615b6abe3b8419c88bb65e47333130094886:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MWY0NWE2YTM3ZWM2YTFjYzIyN2ZkNWQwNGYxYmVlOTdmODJiZWI1MDM2MzllNTFjY2NlODEyM2I5NjIyNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZGY4NmZjYmIwOWE5YTE2MTJiMDc4ZTVmMmI5ZjU1YzllZDc3ODMxZjU3MzUwNjM0M2Q3YjBkODllMmRlYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyNTdhMTAyNjkzZGRjNWJiNDE5NzI3MDg2ODhhN2MzZjgyZWYzZDBiYjRkOTRkMzYwNGEwZmUyNzcxMDU1YjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a84e5407c0c442ab830e5e9dad23af3",
+      "statement": "verify-install.yml and RELEASING clarify that install.sh always verifies SHA256 fatally, while build-provenance verification is best-effort only when gh is installed and authenticated; the workflow asserts installation and rendering success rather than provenance.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/verify-install.yml#L58-L80",
+          "version": "repo-lines-v1:sha256:7c630e92e78eb91a008305fe47803df602cfdca9ff712e5bb378a3dbbb7e314d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZTljZThlNjNkNjE5ZDYwY2FlZGY5OGNhMzMwNTNiZDJhMDUxNmZkNmZjYmQ5NDEzMDk0ZDEyZGRhZTIxOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZTllNDNhZmZjODlkMTMyYzVmMGZiM2RlYjc0MmMzNGZiYjU5YzMzMThlMGM2M2NkZmQ4ZGFiMDRjNGJhMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3N2ZjZWQxMjlmZmVhNWE0OWRkNzFmNjVjZjhlMmY2MjJlYWM1MmZmODZjMTY5MGZlYjhmNGJiYjcxMGVlOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmNTg1ZjMzNGEwODc0MDUyYzE0MDNkOGM2ZGJiOGZlZmI2Y2Q3ZDFiOTMyMzAzMmE3YjJlYTM4ZWMxYTk3MzkifQ"
+        },
+        {
+          "resource": "repo://RELEASING.md#L264-L280",
+          "version": "repo-lines-v1:sha256:511ecf0157f931335b1bbb601bb8449f5bd2e426aaae486ca7e415e16e9facdd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MTUwZjUyZTljZjZhY2YzZjU2NGJhNjUwZjc2ZTAyN2ZkNmYyYTg0NzRlOTJiNTVjYjlhMjAxYjQyOTNlZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZWEwYzkxMWIyZjgwYTkzZjM3N2UxNjkzZWE1MTQ1NmFkNDczZGQ4YjA2ZjA1YWFiYTkzN2E3ZTBkNmY5MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4Nzc5M2FmYjdjOGMyMGQ2MTY5ZmI0MGIyMWVjMjU4ZTcwY2IzZThjM2ZhYjlhNTIxOWQwYzNmMzFlMWY3M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://install.sh#L176-L205",
+          "version": "repo-lines-v1:sha256:53eada2f0ace46d7d92c5dd2ec04c0fdc129c4979c01a8722db4b0020e8cf023:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlOTNhMzI4ZDQ1MGU5NWE2MzI3MjRiOTI0ODg5MDkwZmIyMWE3NmJhMzJmNDE4NWQzYTcxMGJjZGJlOGZmOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZDcwZjI2MWNjYzFjOGZhYjEyYzZkOWE5MDQ1MmMyYmQyZjk4ZTkxNDBiNThhYTZhNTM2ZjY5Y2RhMzk5MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NWJmZTBhNzI0M2QxOWQ4NGViM2Y1NjY1YjI4Y2MxNzBlM2NiNDQ3YTJkNWM2YmZlNzFhYTE4OTFiODMxZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNzhhZjU0ODQ1OTVlOTIyZjRmOWEwZDQyOGNmNDc1ZWM0YmVhNTljYzllOGQwYTk1Y2JkYWUzNmJkNTljZTgifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.10.1",
-    "at": "2026-12-21T03:31:23.086Z"
+    "at": "2026-12-21T12:33:41.919Z"
   }
 }

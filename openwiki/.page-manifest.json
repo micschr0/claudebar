@@ -72,18 +72,18 @@
       "completedRunId": "9c5850bd-b243-4f9e-be5d-fabd45572dfd"
     },
     "/openwiki/operations/installation-and-distribution.md": {
-      "pageVersion": "sha256:e663e66296f98f931032be3df0081788e96a3e18458d9f0942719dd6436ff0e8",
+      "gitHead": "f3b2d8c439c5c062f74e2abd4a00485da53620b6",
+      "sourceFingerprint": "sha256:4f3a49386c1f781e8497876620bf25d39f7226e72cee8829e2b2ce828c7d5ea4",
+      "pageVersion": "sha256:460ffb072b7e48b620c549af3e3b07cfaa6d832d38ff4980fbbed3858922e67f",
       "completedBy": "opencode",
-      "completedRunId": "e31a3010-6b1d-4345-a85e-ac7d8a44740e",
-      "gitHead": "5bbc8cc7f02a3051f5e1f570abb1b042b372619d",
-      "sourceFingerprint": "sha256:d84a41c37d7d283cde9f05861ab658e1e2b747d3b8db99995fe781a5c11efdc4"
+      "completedRunId": "3c95ec22-a428-4d7c-b24d-83c542b2e547"
     },
     "/openwiki/operations/releasing.md": {
-      "gitHead": "af2b33a192cb584b46a476f5c81e6859dd08eb88",
-      "sourceFingerprint": "sha256:7750eead2445823cf3ca32a01a28f61b77e4a7e2cf26ee77a3e5ed32fb6e3a6c",
-      "pageVersion": "sha256:759fd4aec4816dfd940f2ac8cee57035a122c5162ca7fc39ffdcb67063aeffaf",
+      "gitHead": "f3b2d8c439c5c062f74e2abd4a00485da53620b6",
+      "sourceFingerprint": "sha256:4f3a49386c1f781e8497876620bf25d39f7226e72cee8829e2b2ce828c7d5ea4",
+      "pageVersion": "sha256:8b76c372ca631d7ba34ba78b8789f7c696b60e15e3c7a17ec1a738cc1611ea50",
       "completedBy": "opencode",
-      "completedRunId": "9c5850bd-b243-4f9e-be5d-fabd45572dfd"
+      "completedRunId": "3c95ec22-a428-4d7c-b24d-83c542b2e547"
     },
     "/openwiki/operations/update-command.md": {
       "gitHead": "af2b33a192cb584b46a476f5c81e6859dd08eb88",
@@ -107,11 +107,11 @@
       "completedRunId": "17b7d611-dc0d-4c6a-b5c9-223283534910"
     },
     "/openwiki/testing/overview.md": {
-      "pageVersion": "sha256:dcd3117ea52f89a2463090d20f17b61611e179e152f06550faeff306f81f2e50",
+      "gitHead": "f3b2d8c439c5c062f74e2abd4a00485da53620b6",
+      "sourceFingerprint": "sha256:4f3a49386c1f781e8497876620bf25d39f7226e72cee8829e2b2ce828c7d5ea4",
+      "pageVersion": "sha256:03e1e25d0defb5f235e0fe79507b48261e8ceeb0ce4b07e932fa9e223ed910df",
       "completedBy": "opencode",
-      "completedRunId": "e31a3010-6b1d-4345-a85e-ac7d8a44740e",
-      "gitHead": "5bbc8cc7f02a3051f5e1f570abb1b042b372619d",
-      "sourceFingerprint": "sha256:d84a41c37d7d283cde9f05861ab658e1e2b747d3b8db99995fe781a5c11efdc4"
+      "completedRunId": "3c95ec22-a428-4d7c-b24d-83c542b2e547"
     }
   }
 }

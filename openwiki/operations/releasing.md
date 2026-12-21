@@ -5,7 +5,7 @@ description: How claudebar gets from a merged PR to a published release — the 
 tags: [ci, release, cargo-dist, github-actions, calver, install, security]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-21T03:31:23.086Z
+    at: 2026-12-21T12:33:41.919Z
 sources:
   - id: openwiki-source-0b963cd19683902146103d64
     resource: repo://.github/workflows/commits.yml
@@ -31,6 +31,8 @@ sources:
     resource: repo://Cargo.toml
   - id: openwiki-source-407c9a6e527149f6896feb52
     resource: repo://cliff.toml
+  - id: openwiki-source-03ffc32a0ca502ab67c54b25
+    resource: repo://install.sh
   - id: openwiki-source-83da5ba698fd7d45b1b03670
     resource: repo://npm/publish.js
   - id: openwiki-source-a040dd20ede532da30b5abc0
@@ -39,7 +41,7 @@ sources:
     resource: repo://rust-toolchain.toml
   - id: openwiki-source-cd66c9379c5d094a08541b0b
     resource: repo://tests/install.bats
-generated: { by: "opencode", at: "2026-12-21T03:31:23.086Z" }
+generated: { by: "opencode", at: "2026-12-21T12:33:41.919Z" }
 ---
 
 # CI and release pipeline
@@ -111,8 +113,8 @@ The wiki is maintained locally and intentionally has no CI workflow.
 | `docs-links.yml` | push/PR to `main` | Installs checksum-verified lychee 0.24.2 and runs an offline Markdown link check with anchor-only fragment checking over tracked `*.md` files (excluding `openwiki/` and `video/archive/`) with read-only contents permission. |
 | `security.yml` | push/PR to `main`, dispatch | shellcheck, ruff, actionlint (1.7.12 container, warnings severity), bats, semgrep (trailofbits config), `cargo audit`, pinned-toolchain third-party notices and font-license checks, gitleaks (config via `GITLEAKS_CONFIG`), zizmor (pedantic persona, online audits). |
 | `npm-test.yml` | PRs, push touching `npm/**` | Packages the npm templates with a checksum-pinned pnpm 12.26.0 and runs `node --test npm/platform.test.js npm/publish.test.js` on Linux/glibc. |
-| `release-prep.yml` | manual dispatch with a version input; push to `main` touching `Cargo.toml` | Two jobs. `prepare` bumps Cargo.toml, syncs Cargo.lock via `cargo metadata`, generates the git-cliff changelog section and opens `chore(release): <version>`. `tag` reads the version from Cargo.toml and pushes the tag via the GitHub App token. |
-| `release.yml` | push of a tag matching `**[0-9]+.[0-9]+.[0-9]+*` (no `v` prefix), PRs, dispatch with `dry_run` | cargo-dist: plans, builds four target archives plus `sha256.sum`, hosts the GitHub Release (dry run uploads artifacts only) with best-effort attestations and a rewritten Install section, publishes the Homebrew formula, prunes superseded prereleases, announces. |
+| `release-prep.yml` | manual dispatch with a version input; push to `main` touching `Cargo.toml` | Two jobs. `prepare` bumps Cargo.toml, syncs Cargo.lock via `cargo metadata`, generates the git-cliff changelog section, splices it after Unreleased with `python3 scripts/splice_changelog.py` (removing released bullets from Unreleased), and opens `chore(release): <version>`. `tag` reads the version from Cargo.toml and pushes the tag via the GitHub App token. |
+| `release.yml` | push of a tag matching `**[0-9]+.[0-9]+.[0-9]+*` (no `v` prefix), PRs, dispatch with `dry_run` | cargo-dist: plans, builds four target archives plus `sha256.sum`, hosts the GitHub Release (dry run uploads artifacts only; dispatches use a separate `-dry-run` concurrency group so they cannot cancel a real release) with best-effort attestations and a rewritten Install section, publishes the Homebrew formula, prunes superseded prereleases, announces. |
 | `npm-release.yml` | `release: published`, dispatch with a tag input | Repackages the exact binaries from the GitHub Release archives into `@micschr0/claudebar` + four platform optionalDependency packages and publishes to npm under `latest`/`beta`. |
 | `verify-install.yml` | `release: published`, dispatch with tag input | End-to-end `install.sh` runs against published assets in a clean HOME with cargo stripped from PATH, on Linux musl x86_64/ARM64 and macOS Intel/ARM. |
 | `renovate.yml` | cron `0 3 * * *`, dispatch | Runs Renovate (pin `ghcr.io/renovatebot/renovate:45.4.0`) against `renovate.json` with a GitHub App token. |
@@ -144,8 +146,9 @@ the manifest must never be bumped on `main` unless a release is intended.
    leading zeros and existing tags), edits only the first `version = ` line of
    Cargo.toml, syncs Cargo.lock with `cargo metadata --format-version 1`
    (resolving the registry index without compiling), generates the changelog
-   section with git-cliff, and opens `chore(release): <version>` containing
-   exactly those three files.
+   section with git-cliff, splices it after Unreleased with
+   `scripts/splice_changelog.py`, and opens `chore(release): <version>`
+   containing exactly those three files.
 3. **Review/merge the PR.** The changelog bullets are commit subjects and can
    be rewritten into prose; `chore` commits (mostly Renovate) are excluded by
    `cliff.toml`.
@@ -153,6 +156,21 @@ the manifest must never be bumped on `main` unless a release is intended.
    and pushes `refs/tags/<version>` through the GitHub API using a GitHub App
    token. If the tag already exists it is a no-op (that is how a manual
    `git push --tags` and the automation coexist).
+
+### Manual fallback
+
+When the release-prep workflow is unavailable, bump `Cargo.toml`, sync
+`Cargo.lock`, and generate the changelog section on a release branch as above,
+then splice it with `python3 scripts/splice_changelog.py /tmp/section.md`. Push
+the release branch and open/merge a PR into `main` (required checks apply; the
+repository only enables squash merges) instead of pushing a release bump
+straight to `main`. After the merge, fetch `origin/main`, assert that
+`origin/main:Cargo.toml` carries the intended version, and check the remote tag
+first because the `tag` job may already have pushed it. Only when it is absent,
+create the tag on `origin/main` (`git tag "$version" origin/main` and push the
+tag) — never tag a local release-branch commit that may not have landed on the
+default branch. A stale local tag makes `git tag` refuse, and a racing manual
+tag push is rejected or sees the existing tag; neither moves a published tag.
 
 ### git-cliff changelog generation
 
@@ -166,9 +184,15 @@ drops `^chore` entirely. Two non-obvious behaviors:
   intermediate betas land in the stable section. `dist` shows only the
   `## [<version>]` section on the release page; without the rollup, a stable
   release would list just the post-beta delta.
-- The section is spliced below the `<!-- next-release -->` marker with `sed`;
-  an `awk` pass then drops duplicate version-shaped headings (keeping the
-  newest), which would otherwise abort dist's changelog parse.
+- `scripts/splice_changelog.py SECTION_FILE [CHANGELOG_FILE]` inserts the new
+  release section after the `## [Unreleased]` block so Unreleased stays at the
+  top below `<!-- next-release -->` (if Unreleased is absent, it inserts
+  directly after the marker). It removes bullets from Unreleased that appear in
+  the new release section, drops `###` subsections that become empty, and
+  removes later duplicate version headings together with their section bodies
+  until the next `## ` heading (keeping the first) — duplicate headings would
+  otherwise abort dist's changelog parse. Missing markers or a malformed section
+  fail clearly.
 - `CHANGELOG.md` is auto-detected by dist for the Release body — there is
   deliberately **no** `changelog` key in `[workspace.metadata.dist]`.
 
@@ -204,9 +228,13 @@ Release) and `custom-homebrew-app-token` (publishes the formula) → `announce`.
 `host` does not use dist's body verbatim. It splits dist's announcement on its
 deterministic headings, drops the Homebrew-only Install section, keeps the
 notes and the Download table, and splices in a channel-corrected Install block
-(script + Homebrew + mise + npm for stable; beta-channel env var and
-`claudebar-beta` formula for prereleases). The split is fail-open: without the
-headings the body passes through whole.
+(script + Homebrew + mise + npm for stable). For prereleases, the block pins
+the script command to the exact release with
+`CLAUDEBAR_VERSION=<tag> CLAUDEBAR_CHANNEL=beta` (a placeholder replaced from
+the workflow's `RELEASE_TAG` env var after a quoted heredoc), states that
+Homebrew's `claudebar-beta` formula tracks the latest beta channel and may not
+install that exact release, and notes that mise and npm track latest stable.
+The split is fail-open: without the headings the body passes through whole.
 
 ### Homebrew formula publishing
 
@@ -295,9 +323,13 @@ The installer itself resolves asset names by regex against the release JSON
 rather than hand-building filenames, rejects downloads not hosted on
 github.com, verifies the SHA256 entry before extraction (both sum formats),
 and treats GitHub artifact-attestation verification (`--signer-workflow`
-scoped to release.yml) as non-fatal defense-in-depth when `gh` is
-unauthenticated. A pinned `CLAUDEBAR_VERSION` disables the source fallback —
-a pinned install must not silently build a different checkout's version.
+scoped to release.yml) as non-fatal defense-in-depth: it runs only when `gh`
+is installed, supports `gh attestation`, and is authenticated, warns on
+failure, and skips otherwise. `verify-install.yml` therefore asserts
+installation and rendering success, not provenance; direct provenance
+verification is described in `SECURITY.md`. A pinned `CLAUDEBAR_VERSION`
+disables the source fallback — a pinned install must not silently build a
+different checkout's version.
 
 ## Security posture
 
@@ -352,8 +384,10 @@ zizmor.yml) on push/PR. Notable specifics:
   provenance attestation step is `continue-on-error` by design.
 - **Dry-run release validation replaces throwaway tags:** dispatch
   `release.yml` with `dry_run=true` from the release branch or candidate ref
-  (a non-version-shaped ref uses `Cargo.toml`'s version as the tag); inspect the
-  four archives, checksums, and version, then verify published artifacts with
-  `verify-install.yml`. Never push a throwaway CalVer tag, because any tag can
-  publish public Homebrew/npm channels that deleting it cannot roll back. Local
-  pre-flight uses `dist plan` and `dist generate --check`.
+  (a non-version-shaped ref uses `Cargo.toml`'s version as the tag); dispatches
+  use a separate concurrency group (`release-<ref>-dry-run`) so they cannot
+  cancel a running real release. Inspect the four archives, checksums, and
+  version, then verify published artifacts with `verify-install.yml`. Never push
+  a throwaway CalVer tag, because any tag can publish public Homebrew/npm
+  channels that deleting it cannot roll back. Local pre-flight uses `dist plan`
+  and `dist generate --check`.
