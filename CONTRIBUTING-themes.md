@@ -77,7 +77,8 @@ done
 ```
 
 Regenerate the promo gallery — it reads `claudebar list`, so your theme appears
-automatically:
+automatically. The generator requires Bash 4 or newer (it uses `mapfile`) and
+Python 3:
 
 ```bash
 bash scripts/gen-gallery.sh   # → docs/index.html
@@ -85,10 +86,12 @@ bash scripts/gen-gallery.sh   # → docs/index.html
 
 ## 4. Open a PR
 
-`main` is protected — branch first, then open a PR.
+`main` is protected — branch first, then follow the general PR gate in
+[`CONTRIBUTING.md`](CONTRIBUTING.md): `cargo fmt --check`,
+`cargo clippy --all-features -- -D warnings`, and `mise run test`.
 
-- Confirm `cargo test`, `cargo clippy --all-targets -- -D warnings`, and `cargo fmt --check` pass.
-- A new theme adds **6 rows** to `tests/golden/render_matrix.txt` (3 palette fixtures ×
-  2 palette styles). Review them, then accept.
+- A new theme adds **6 rows** to `tests/golden/render_matrix.txt` (3 palette
+  fixtures × 2 palette styles). Regenerate the golden with
+  `UPDATE_MATRIX=1 cargo test --test render_matrix`, then review the diff.
 - Include a screenshot of at least the `powerline` and `rounded` styles.
 - Ensure the theme is readable across all bar states (calm → over-limit).

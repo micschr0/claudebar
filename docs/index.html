@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>claudebar — a fast, themeable statusline for Claude Code</title>
-  <meta name="description" content="claudebar renders your working directory, git state, context usage, and live rate-limit countdowns into the Claude Code status line. Read-only, ~1.7 MB, renders in ~30 ms.">
+  <meta name="description" content="claudebar renders your working directory, git state, context usage, and live rate-limit countdowns into the Claude Code status line. A single native binary with no shell pipeline.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="claudebar — a fast, themeable statusline for Claude Code">
-  <meta property="og:description" content="Context, rate limits, git, model — at a glance in your terminal. ~5× faster than the bash equivalent.">
+  <meta property="og:description" content="Context, rate limits, git, model — at a glance in your terminal.">
   <meta property="og:image" content="https://micschr0.github.io/claudebar/assets/social-preview-product.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -74,8 +74,8 @@
 
   <section class="speed">
     <div class="wrap">
-      <div class="bignum">~30<span class="unit">&nbsp;ms</span></div>
-      <p class="lead">~5× faster than the bash equivalent · ~1.7&nbsp;MB · read-only — never touches your session.</p>
+      <div class="bignum">1<span class="unit">&nbsp;binary</span></div>
+      <p class="lead">One native binary · no shell pipeline · renders session JSON from stdin.</p>
       <a class="btn primary" href="https://github.com/micschr0/claudebar/releases">Get the latest release</a>
     </div>
   </section>
@@ -83,7 +83,7 @@
   <section class="features" id="configure">
     <div class="wrap">
       <h2>Configure it live, in your terminal.</h2>
-      <p class="lead">A full-screen TUI that runs against your own session data: toggle and reorder segments, preview themes and styles live, and tune thresholds without hand-editing TOML.</p>
+      <p class="lead">A full-screen TUI with a live preview of built-in sample sessions: toggle and reorder segments, preview themes and styles live, and tune thresholds without hand-editing TOML.</p>
       <figure class="feature" style="max-width:860px;margin:0 auto">
         <img src="assets/config-tui.png" alt="claudebar TUI configurator with live preview">
         <p>8 default + 3 optional segments · 16 themes · 8 styles — backed by snapshot tests, a render matrix, and 14 edge-case fixtures.</p>
@@ -108,7 +108,7 @@
       <p class="lead" style="margin-top:36px;margin-bottom:22px">Available, disabled by default:</p>
       <div class="feature-grid">
         <div class="feature"><h3>Dev Context</h3><p>Active development context — worktree, PR, agent</p></div>
-        <div class="feature"><h3>Burn</h3><p>Projected time until a rate-limit window empties, across 5 urgency levels</p></div>
+        <div class="feature"><h3>Burn</h3><p>Projected time until the five-hour limit runs out; weekly exhaustion is shown separately</p></div>
         <div class="feature"><h3>Clock</h3><p>Current time, 12h/24h auto-detected with timezone</p></div>
       </div>
     </div>

@@ -70,7 +70,6 @@ its own does not.
 | Homebrew | ✓ | ✗ |
 | `mise` | ✓ | ✓ automatic |
 | npm / pnpm | — (npm registry integrity) | ✗ |
-| `claudebar-installer.sh` (hosted) | ✓ | ✗ |
 
 <sub>✓ verified, ~ conditional, ✗ not checked</sub>
 
@@ -169,7 +168,9 @@ atomically; a failed save keeps your edits open and displays the error.
 
 <img src="screenshots/config-tui-style.png" width="860" alt="claudebar TUI style picker with live preview for each style">
 
-Or edit the TOML at `~/.config/claudebar/config.toml` directly (`claudebar edit`):
+Or edit the TOML at `$XDG_CONFIG_HOME/claudebar/config.toml`, which falls back
+to `~/.config/claudebar/config.toml` when `XDG_CONFIG_HOME` is unset
+(`claudebar edit`):
 
 ```toml
 theme = "tokyo-night"
@@ -243,11 +244,25 @@ add `--check`: it still prints the result but exits `0` on success.
 
 ```bash
 brew uninstall claudebar
-# or: rm -f ~/.claude/claudebar ~/.claude/claudebar-THIRD_PARTY_NOTICES.txt   # script install
-# or: pnpm remove -g @micschr0/claudebar   # npm / pnpm install
+# or: mise unuse -g github:micschr0/claudebar   # mise install
+# or: pnpm remove -g @micschr0/claudebar        # npm / pnpm install
 ```
 
-Then remove the `statusLine` entry from `~/.claude/settings.json`, and `~/.config/claudebar/` if you want the config gone too.
+For a script install, remove the binary, the notices, and only a PATH symlink
+that points at the installed binary:
+
+```bash
+rm -f ~/.claude/claudebar ~/.claude/claudebar-THIRD_PARTY_NOTICES.txt
+for link in /usr/local/bin/claudebar ~/.local/bin/claudebar ~/bin/claudebar; do
+  if [ -L "$link" ] && [ "$(readlink "$link")" = "$HOME/.claude/claudebar" ]; then
+    rm -f "$link"
+  fi
+done
+```
+
+Then remove the `statusLine` entry from `~/.claude/settings.json`, and the config
+directory (`$XDG_CONFIG_HOME/claudebar`, default `~/.config/claudebar`) if you
+want the config gone too.
 
 ---
 
