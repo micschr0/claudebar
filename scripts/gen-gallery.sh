@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Generate the theme×style gallery for the promo page straight from the binary.
 # Output: inline HTML cards injected into docs/index.html between GALLERY markers.
-# Re-running is deterministic (themes/styles come from `claudebar list`).
+# Re-running is deterministic: themes/styles come from `claudebar list`, the
+# render uses default config and isolated cache/home state, and the sample has no
+# absolute reset timestamps.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -12,6 +14,19 @@ A2H="$ROOT/scripts/ansi2html.py"
 
 [ -x "$BIN" ] || { echo "ERROR: binary not found at $BIN (run: cargo build --release)" >&2; exit 1; }
 [ -f "$SAMPLE" ] || { echo "ERROR: sample session missing: $SAMPLE" >&2; exit 1; }
+
+ISOLATED="$(mktemp -d)"
+trap 'rm -rf "$ISOLATED"' EXIT
+mkdir -p "$ISOLATED/home"
+touch "$ISOLATED/not-a-dir"
+# A regular file where the XDG homes' directories should be makes cache writes
+# fail, so no background update check or limit-sync state is created.
+export HOME="$ISOLATED/home"
+export XDG_CONFIG_HOME="$ISOLATED/not-a-dir"
+export XDG_CACHE_HOME="$ISOLATED/not-a-dir"
+export CLAUDEBAR_LIMIT_SYNC_DIR="$ISOLATED/not-a-dir"
+export TZ=UTC
+CONFIG="$ISOLATED/missing-config.toml"
 
 mapfile -t THEMES < <("$BIN" list | awk '/^Themes:/{f=1;next} /^Styles:/{f=0} f && NF {gsub(/^ +/,"");print}')
 mapfile -t STYLES < <("$BIN" list | awk '/^Styles:/{f=1;next} f && NF {gsub(/^ +/,"");print}')
@@ -24,7 +39,7 @@ echo '<div class="gallery-grid" id="gallery-grid">' >> "$FRAG"
 count=0
 for t in "${THEMES[@]}"; do
   for s in "${STYLES[@]}"; do
-    strip_html="$("$BIN" render --theme "$t" --style "$s" < "$SAMPLE" | python3 "$A2H")"
+    strip_html="$("$BIN" render --config "$CONFIG" --theme "$t" --style "$s" < "$SAMPLE" | python3 "$A2H")"
     {
       printf '  <figure>\n'
       printf '    <figcaption>%s · %s</figcaption>\n' "$t" "$s"

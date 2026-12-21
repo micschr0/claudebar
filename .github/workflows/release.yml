@@ -31,8 +31,8 @@ jobs:
     runs-on: "ubuntu-26.04"
     outputs:
       val: ${{ steps.plan.outputs.manifest }}
-      tag: ${{ !github.event.pull_request && github.ref_name || '' }}
-      tag-flag: ${{ !github.event.pull_request && format('--tag={0}', github.ref_name) || '' }}
+      tag: ${{ steps.resolve_tag.outputs.tag }}
+      tag-flag: ${{ steps.resolve_tag.outputs.tag_flag }}
       publishing: ${{ !github.event.pull_request }}
       dry_run: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true' }}
     env:
@@ -50,10 +50,32 @@ jobs:
         with:
           name: cargo-dist-cache
           path: ~/.cargo/bin/dist
+      - name: Resolve release tag
+        id: resolve_tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          tag=""
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            tag="$REF_NAME"
+            # Dry runs may start from a branch; dist needs a version-shaped tag.
+            if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DRY_RUN" = "true" ] &&
+              ! [[ "$tag" =~ ^[0-9]{4}\.[1-9][0-9]*\.(0|[1-9][0-9]*)(-beta\.[1-9][0-9]*)?$ ]]; then
+              tag=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
+            fi
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -n "$tag" ]; then
+            echo "tag_flag=--tag=$tag" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag_flag=" >> "$GITHUB_OUTPUT"
+          fi
       # Fork PRs lack target-repo secrets — on push: host (create release), on PR: plan (no secrets).
       - id: plan
         env:
-          DIST_CMD: ${{ (!github.event.pull_request && format('host --steps=create --tag={0}', github.ref_name)) || 'plan' }}
+          DIST_CMD: ${{ steps.resolve_tag.outputs.tag != '' && format('host --steps=create --tag={0}', steps.resolve_tag.outputs.tag) || 'plan' }}
         run: |
           dist $DIST_CMD --output-format=json > plan-dist-manifest.json
           echo "dist ran successfully"
@@ -288,6 +310,11 @@ jobs:
           cat > "$RUNNER_TEMP/block.md" <<'EOF'
           ## Install
 
+          > [!WARNING]
+          > The script runs setup automatically and replaces a different `statusLine`
+          > after backing up existing settings. Set `CLAUDEBAR_SKIP_SETUP=1` on the
+          > `bash` side of the pipe to skip setup.
+
           Script — verifies SHA256, plus provenance when `gh` is available:
 
           ```bash
@@ -331,6 +358,11 @@ jobs:
           > [!NOTE]
           > Prerelease build. Both methods install **this** release; mise and
           > npm track the latest stable — [README → Install](https://github.com/micschr0/claudebar#install).
+
+          > [!WARNING]
+          > The script runs setup automatically and replaces a different `statusLine`
+          > after backing up existing settings. Set `CLAUDEBAR_SKIP_SETUP=1` on the
+          > `bash` side of the pipe to skip setup.
 
           Script — verifies SHA256, plus provenance when `gh` is available:
 

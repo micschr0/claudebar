@@ -24,8 +24,15 @@ Then wire it into Claude Code:
 claudebar setup
 ```
 
-The binary is a native executable shipped as an optional dependency
-(`@micschr0/claudebar-<platform>`); no Node runtime or postinstall download is required.
+The native binary is shipped prebuilt in the matching
+`@micschr0/claudebar-<platform>` optional dependency; no postinstall download is
+performed. The `claudebar` command itself is a small Node launcher
+(`bin/claudebar.js`, requiring Node.js 14 or newer) that resolves the package for
+your platform and executes its binary.
+
+Because the launcher runs through Node, Node must remain available on `PATH`
+wherever `claudebar` is invoked — including Claude Code hooks created by
+`claudebar setup`.
 
 ## Support
 

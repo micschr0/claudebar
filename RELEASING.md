@@ -7,8 +7,7 @@ target archives and checksum files, then publishes them as a GitHub Release.
 build a shell installer.
 
 This document is the source of truth for **how to cut a release**. Read it before
-tagging — the version model inverted in Phase 07 and a mismatched tag fails the
-release.
+tagging — a mismatched tag fails the release.
 
 ## 1. Version model: Cargo.toml is the source of truth
 
@@ -104,65 +103,87 @@ pnpm installation on Linux/glibc before releasing.
 
 ### Manual fallback
 
-If the workflow is unavailable, do the same steps by hand:
+If the workflow is unavailable, do the same steps by hand. Pick a version such
+as `2026.8.27` (or `2026.8.20-beta.1`) and use it consistently below.
 
 1. **Bump the version** in `Cargo.toml`:
 
    ```toml
    [package]
-   version = "2026.6.25"   # new version — no leading zeros
+   version = "2026.8.27"   # new version — no leading zeros
    ```
 
 2. **Sync the lockfile and commit both files.** Run a cargo command so `Cargo.lock` picks up the new version, then commit `Cargo.toml` **and** `Cargo.lock` together. You must keep the lockfile in sync — `dist`'s `--locked`-equivalent build fails if `Cargo.lock` is stale.
 
    ```bash
-   cargo build                 # updates Cargo.lock to the new version
+   cargo metadata --format-version 1 >/dev/null   # updates Cargo.lock without compiling
    git add Cargo.toml Cargo.lock
-   git commit -m "chore(release): bump version to 2026.6.25"
+   git commit -m "chore(release): bump version to 2026.8.27"
    ```
 
 3. **Write the changelog section.** Generate it and splice it in below the `<!-- next-release -->`
    marker, then amend it into the release commit:
 
    ```bash
+   version=2026.8.27   # replace with the version from Cargo.toml (or -beta.N)
+
    # beta release (delta since the last tag):
-   git-cliff --unreleased --tag 2026.6.25 --strip all > /tmp/section.md
+   git-cliff --unreleased --tag "$version" --strip all > /tmp/section.md
 
    # stable release with betas in between — roll up everything since the last
    # stable tag. Beta tags are excluded via a patched tag_pattern, otherwise
    # those commits would sit under beta headings and dist (which shows only
    # the `## [<version>]` section on the release page) would list just the
    # post-beta delta.
+   last_stable="$(git tag -l | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)"
+   range="${last_stable:+$last_stable..}"
    sed 's/^tag_pattern = .*/tag_pattern = "[0-9]+\\\\.[0-9]+\\\\.[0-9]+$"/' cliff.toml > /tmp/cliff-stable.toml
-   git-cliff -c /tmp/cliff-stable.toml <last-stable>.. --tag 2026.6.25 --strip all > /tmp/section.md
+   git-cliff -c /tmp/cliff-stable.toml $range --tag "$version" --strip all > /tmp/section.md
 
-   sed -i '/<!-- next-release -->/r /tmp/section.md' CHANGELOG.md
+   # insert the section after the marker without GNU-only `sed -i`
+   awk '/<!-- next-release -->/ {
+     print
+     while ((getline line < "/tmp/section.md") > 0) print line
+     close("/tmp/section.md")
+     next
+   } { print }' CHANGELOG.md > /tmp/CHANGELOG.md && mv /tmp/CHANGELOG.md CHANGELOG.md
+
    # drop duplicate version headings the insert may have created (keep first)
-   awk '/^## \[[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z]+\.[0-9]+)?\]/{v=$0;sub(/\].*/,"",v);d=(v in s);s[v]=1}!d' \
-     CHANGELOG.md > /tmp/cl.md && mv /tmp/cl.md CHANGELOG.md
+   awk '
+     /^## \[[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z]+\.[0-9]+)?\]/ {
+       ver = $0; sub(/\].*/, "", ver)
+       dup = (ver in seen)
+       seen[ver] = 1
+     }
+     !dup { print }
+   ' CHANGELOG.md > CHANGELOG.md.next && mv CHANGELOG.md.next CHANGELOG.md
    git add CHANGELOG.md && git commit --amend --no-edit
    ```
+
+   Use only the beta or the stable `git-cliff` command, not both: the second
+   overwrites `/tmp/section.md`.
 
 4. **Tag the exact version.** The tag string must equal the new `Cargo.toml` version, byte-for-byte (no `v` prefix, no leading zeros):
 
    ```bash
-   git tag 2026.6.25
+   version=2026.8.27   # same value as above
+   git tag "$version"
    ```
 
 5. **Push the commit and the tag:**
 
    ```bash
-   git push
-   git push --tags
+   version=2026.8.27   # same value as above
+   git push origin main
+   git push origin "refs/tags/$version"
    ```
 
    Pushing the tag triggers `release.yml`, which builds the four archives and publishes the GitHub Release.
 
-`git push --tags` is belt-and-braces here: the `tag` job in `release-prep.yml` fires on *any* push
-to `main` that touches `Cargo.toml` and pushes the tag itself. Whichever lands first wins; the other
-is a no-op. This also means a bare `git push` of a version bump is enough to cut a release — that is
-deliberate (`Cargo.toml` is the source of truth, §1), but do not bump the manifest on `main` unless
-you mean to release.
+`git push origin main` may also trigger the `tag` job in `release-prep.yml`, which pushes the same
+tag if it does not exist yet. Whichever lands first wins; the other is a no-op. That also means a
+bare push of a version bump to `main` is enough to cut a release — deliberate (`Cargo.toml` is the
+source of truth, §1), so do not bump the manifest on `main` unless you mean to release.
 
 ## 3. Local pre-flight checks
 
@@ -185,48 +206,42 @@ Run these before tagging to catch problems without burning a tag:
   ```
 
 These static checks have a hard ceiling: they confirm the *plan* and the
-*workflow*, but only a real build, upload, and install can guarantee a working
-release. Use the smoke-tag below to close that gap.
+*workflow*, but only a dry-run build and a real release can verify the
+pipeline end-to-end. Use the checks below to close that gap.
 
-## 4. Smoke-tag verification (the end-to-end check)
+## 4. Dry-run build and release verification
 
-Push a throwaway smoke tag to verify the full pipeline end-to-end: real archives, real checksums, a correct `--version` output, and a verified `install.sh` check against `sha256.sum`. Then tear it down.
-1. **Bump to a throwaway version** (e.g. `2026.6.99`) and tag + push it:
+Never push a throwaway public tag to test the pipeline. Any CalVer tag triggers
+`release.yml`, which can create a public GitHub Release, publish the Homebrew
+formulae, and trigger npm publishing. Deleting the release and tag afterwards
+does not roll those channels back.
 
-   ```bash
-   # in Cargo.toml: version = "2026.6.99"
-   cargo build
-   git add Cargo.toml Cargo.lock
-   git commit -m "chore: smoke-tag 2026.6.99 (will be reverted)"
-   git tag 2026.6.99
-   git push && git push --tags
-   # The `tag` job in release-prep.yml also fires on this push (it watches
-   # Cargo.toml on main) and pushes the same tag — whichever lands first wins.
-   ```
+Before merging the release PR, dispatch `release.yml` in dry-run mode from the
+release branch or candidate ref. It builds all four archives and uploads them as
+workflow artifacts without creating a GitHub Release or publishing Homebrew/npm.
+When the dispatched ref is not version-shaped, the workflow uses `Cargo.toml`'s
+version as the tag:
 
-2. **Confirm the GitHub Release** for `2026.6.99` has:
-   - four `claudebar-2026.6.99-<target>.tar.gz`... *— note:* dist names archives by target only, **`claudebar-<target>.tar.gz`** (e.g. `claudebar-x86_64-unknown-linux-musl.tar.gz`), which omits the version segment. Expect four archives, one per target.
-   - the unified **`sha256.sum`** checksum file (plus per-archive `.sha256` files).
+```bash
+gh workflow run release.yml --ref <release-branch> -f dry_run=true
+```
 
-3. **Download the `x86_64-unknown-linux-musl` archive** and confirm the binary reports the tag:
+Inspect the completed workflow run's artifacts: the four
+`claudebar-<target>.tar.gz` archives, their `.sha256` files, and the unified
+`sha256.sum`. Confirm archive contents and that the binary reports the version in
+`Cargo.toml`.
 
-   ```bash
-   curl -fsSL -o claudebar.tar.gz \
-     https://github.com/micschr0/claudebar/releases/download/2026.6.99/claudebar-x86_64-unknown-linux-musl.tar.gz
-   tar -xf claudebar.tar.gz
-   ./claudebar --version   # must print 2026.6.99
-   ```
+After merging the release PR and letting the tag push publish the intended
+release, verify the published artifacts. `verify-install.yml` runs automatically
+on `release: published`; re-run or trigger it for a specific tag with:
 
-4. **Verify `install.sh` against the real release.** Run the installer (or just `download_prebuilt`) against `2026.6.99` and confirm `verify_checksum` passes — i.e. install.sh fetches `sha256.sum`, finds the `claudebar-x86_64-unknown-linux-musl.tar.gz` entry, and the archive's sha256 matches.
+```bash
+gh workflow run verify-install.yml --ref main -f tag=2026.8.27
+```
 
-5. **Tear it all down.** Delete the GitHub Release for `2026.6.99` (via the GitHub UI or `gh release delete 2026.6.99`), delete the remote tag, and revert the throwaway bump:
-
-   ```bash
-   git push origin :refs/tags/2026.6.99   # delete remote tag
-   git tag -d 2026.6.99                    # delete local tag
-   # revert the smoke-tag commit so Cargo.toml/Cargo.lock return to the real version
-   git revert --no-edit HEAD               # or reset if not yet shared
-   git push
-   ```
-
-Use this smoke-tag procedure to validate a `dist` release end-to-end. Run it after any change to the dist config, the target matrix, or `install.sh`'s download path.
+It installs with `install.sh` in a clean `HOME` on Linux and macOS, verifies the
+archive SHA256 and provenance, runs the installed binary, and exercises
+rendering. You can also download an archive and verify it directly as described
+in [SECURITY.md](SECURITY.md#verifying-a-release). Use an isolated tap or local
+registry if you need to test Homebrew/npm publication without touching the real
+channels.
