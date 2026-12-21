@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:03e1e25d0defb5f235e0fe79507b48261e8ceeb0ce4b07e932fa9e223ed910df",
+  "pageVersion": "sha256:e33caa9e77c9a230557f2e5e0ea317c00a2c64e8d493042421001abc2916899b",
   "claims": [
     {
       "id": "claim_1b1c742efda3469cbb815b33d71def93",
@@ -82,7 +82,7 @@
       "evidence": [
         {
           "resource": "repo://tests/cli_main_dispatch.rs",
-          "version": "repo-file-v1:sha256:fc890561faf6a863065b186afff580d05580fb7a4ffe0cae98800f28a468664c"
+          "version": "repo-file-v1:sha256:9d37f5589bc4d5d9b1aa9d3a14d1e719e0aa4bc31d17498265675ab72534cff4"
         },
         {
           "resource": "repo://tests/cli_smoke.rs",
@@ -100,7 +100,7 @@
         },
         {
           "resource": "repo://tests/cli_main_dispatch.rs",
-          "version": "repo-file-v1:sha256:fc890561faf6a863065b186afff580d05580fb7a4ffe0cae98800f28a468664c"
+          "version": "repo-file-v1:sha256:9d37f5589bc4d5d9b1aa9d3a14d1e719e0aa4bc31d17498265675ab72534cff4"
         }
       ]
     },
@@ -306,7 +306,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:bfa38931fc0c76e3fadb61a253ab212cd85472809af0b8e92da654f557fe02aa"
+          "version": "repo-file-v1:sha256:3d51f49d92992ce21d0de364e8129a1a4576d268b549bb7e138fcd828715087e"
         },
         {
           "resource": "repo://Cargo.toml",
@@ -324,7 +324,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:bfa38931fc0c76e3fadb61a253ab212cd85472809af0b8e92da654f557fe02aa"
+          "version": "repo-file-v1:sha256:3d51f49d92992ce21d0de364e8129a1a4576d268b549bb7e138fcd828715087e"
         }
       ]
     },
@@ -334,17 +334,17 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/security.yml",
-          "version": "repo-file-v1:sha256:90d3b6b0247dc5a95740d70a2120b9f6166afb16ef4cc680ae124a9ce03c81de"
+          "version": "repo-file-v1:sha256:86508c5e79f3ca4dc6e429fba9fd8510eae009dbfe28545a9db3aa18683579c4"
         }
       ]
     },
     {
       "id": "claim_bf8e3de1ccd1465bb8ca3ffeea47eda0",
-      "statement": "git_unavailable_returns_false in src/segment/git.rs mocks an empty PATH via raw env mutation (restoring it afterward) and asserts Git.render returns false — the safe, no-panic fallback when the git subprocess cannot spawn — complementing the parse-status unit tests that never invoke a subprocess.",
+      "statement": "The missing-Git integration test renders the same temporary repository twice. It asserts the branch appears with Git available and rendering succeeds with no Git segment when Git is unavailable, changing PATH only in the second child process so parallel tests can still run Git.",
       "evidence": [
         {
-          "resource": "repo://src/segment/git.rs",
-          "version": "repo-file-v1:sha256:8a6b3a097782d35f816bf93162ccc9dc72bc7400f0fe075600b4f20bfca96c51"
+          "resource": "repo://tests/cli_main_dispatch.rs#L106-L147",
+          "version": "repo-lines-v1:sha256:cf6f7f3d9e37d5b45aaf051ba5f954d699f8618398bc77335eda2f8509d2ba27:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyY2Q0ZGI0OGEzNTBlOGYwYjQ3OTQ0YzQ2ZTNmZmRiYmExMzJkMjI5MGE5MWQ3MDEyYjU2ZWI0NmM4YWI0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZWQ4ZTgwODRmOGRjNjEzMWNiMzM3Mzc3ZGFiYzZhOGQxYTliYjkwOWI1YjhkMmU0NzY4MjljMTY0YjQxMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1OTM3Njc5MWU2OTQ3NmY3YTA3MTg5NmRjMjViOTEzN2VmODQyM2UzZTk2MzQwY2NmYWMzMzIzZDQyY2E1MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhZDI3YjRjMmU0NTg1NTQ1ZDZiOGY4NzM0OTJlYTVkZmI0OGVjYzA2ZjA2ZDBjOGQ1Y2JhNDljOTJjZGE5ZDcifQ"
         }
       ]
     },
@@ -493,6 +493,6 @@
   ],
   "verification": {
     "by": "openwiki/0.10.1",
-    "at": "2026-12-21T12:33:41.919Z"
+    "at": "2026-12-21T20:39:36.919Z"
   }
 }

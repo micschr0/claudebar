@@ -5,7 +5,7 @@ description: How claudebar gets from a merged PR to a published release — the 
 tags: [ci, release, cargo-dist, github-actions, calver, install, security]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-21T12:33:41.919Z
+    at: 2026-12-21T20:39:36.919Z
 sources:
   - id: openwiki-source-0b963cd19683902146103d64
     resource: repo://.github/workflows/commits.yml

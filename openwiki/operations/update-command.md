@@ -5,7 +5,7 @@ description: How claudebar checks for and offers updates — the manual, offline
 tags: [update, release-channel, calver, version-comparison, caching, update-notice, install]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-21T03:31:23.086Z
+    at: 2026-12-21T20:39:36.919Z
 sources:
   - id: openwiki-source-b55a21a31ede1b56cd31a6a6
     resource: repo://src/main.rs

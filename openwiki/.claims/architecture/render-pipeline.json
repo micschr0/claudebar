@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3301b8e11d976be8d27d23531768c1879512524af9f94c589285bc6484d488c5",
+  "pageVersion": "sha256:a6f9485cfa27805e1552a8acd79c844bf561e3997e9da3128388125d3809b65c",
   "claims": [
     {
       "id": "claim_fce3354879fe41fdb6fcedbc211e32e9",
@@ -72,7 +72,7 @@
         },
         {
           "resource": "repo://src/segment/git.rs",
-          "version": "repo-file-v1:sha256:8a6b3a097782d35f816bf93162ccc9dc72bc7400f0fe075600b4f20bfca96c51"
+          "version": "repo-file-v1:sha256:b66ec5ab66063865c8dab4e2baafaa3c28a0aa835529658eb235f776001ae6da"
         },
         {
           "resource": "repo://src/segment/rate_limits.rs#L102-L150",
@@ -246,7 +246,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:04:31.708Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-21T20:39:36.919Z"
   }
 }

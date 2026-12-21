@@ -5,7 +5,7 @@ description: The layered claudebar test suite — unit tests, golden snapshots, 
 tags: [testing, determinism, golden-snapshots, render-matrix, bats, claudebar]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-21T12:33:41.919Z
+    at: 2026-12-21T20:39:36.919Z
 sources:
   - id: openwiki-source-b7aa8518c713a86013b034d8
     resource: repo://.github/workflows/docs-links.yml
@@ -39,8 +39,6 @@ sources:
     resource: repo://src/sanitize.rs
   - id: openwiki-source-5e9d0d3a793adb710baab135
     resource: repo://src/segment/context.rs
-  - id: openwiki-source-0700af36d25875a20e6db044
-    resource: repo://src/segment/git.rs
   - id: openwiki-source-f4acb0adeb73aa0d54303a27
     resource: repo://src/segment/mod.rs
   - id: openwiki-source-d498d54938db40c967e5c84b
@@ -75,7 +73,7 @@ sources:
     resource: repo://tests/STABLE-RELEASE-EVIDENCE.md
   - id: openwiki-source-85075f394bbb0adb7aeaa677
     resource: repo://tests/STABLE-RELEASE-TESTPLAN.md
-generated: { by: "opencode", at: "2026-12-21T12:33:41.919Z" }
+generated: { by: "opencode", at: "2026-12-21T20:39:36.919Z" }
 ---
 
 # Test strategy and determinism
@@ -229,6 +227,12 @@ non-interactive flows, and `update --check` including the offline-failure cache
 behavior and the many-betas/missing-stable channel handling. Unknown theme,
 style, and segment names produce a `claudebar: warning:` on stderr and fall
 back rather than erroring ([`src/main.rs`](../../src/main.rs#L66-L95)).
+
+The missing-Git test renders the same temporary repository twice. It checks
+that the branch appears with Git available and that the command still exits
+successfully with no Git segment when Git is unavailable. Only the second
+child's `PATH` changes, so parallel tests can still run Git
+([`tests/cli_main_dispatch.rs`](../../tests/cli_main_dispatch.rs#L106-L147)).
 
 [`tests/cli_smoke.rs`](../../tests/cli_smoke.rs#L1-L62) is the smallest slice:
 spawn the binary with a known fixture on stdin and assert exit-0 plus non-empty

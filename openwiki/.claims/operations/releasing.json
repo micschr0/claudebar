@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8b76c372ca631d7ba34ba78b8789f7c696b60e15e3c7a17ec1a738cc1611ea50",
+  "pageVersion": "sha256:7bf9aae70b206fc47b0c2b05031654f96430a18dee80bedfd15dfc93daf5d707",
   "claims": [
     {
       "id": "claim_470ab8ae59d04c059b04e09fbc0acbb5",
@@ -144,7 +144,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/rust.yml#L120-L141",
-          "version": "repo-lines-v1:sha256:7d539cff10b0766a44a4fba646fbfae8f0c08fca047bb2449b083ac5889a73cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OWJhMmQyNmIzNTQ2YzdmNTFhYTZjNmZhNzM3YjY1N2I3OWExZDIzMmU3YTBhNWFlZjIzOWFkNmIxZjU0YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZTYyODJhYzcxODNjZGUzZGVhMzJmYTVjMmMzZjIyMjMzMzJhMTgwNDg1Y2VkNzJlZjhlZjM1NzRmZTc1ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNmNlMDVlY2U0YzhjZjE2YjY1ODU0OTc4MzZlZWRmM2IwNmRiOTY4YWRlZjc2ZmZmOTMxMDEzMDE2YmQxMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwYTM3MDU0MDA3NDk0Y2FiNWI4YjQyMTE4N2YzOTZlMzY1YzIyZWFkMGYwODc3MTc0OTY0YWI3Y2I5ZGZhZDAifQ"
+          "version": "repo-lines-v1:sha256:d1a131ae30ea985d6e41b500b441e019be0dfff2d404e79485839f74e04e4116:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OWJhMmQyNmIzNTQ2YzdmNTFhYTZjNmZhNzM3YjY1N2I3OWExZDIzMmU3YTBhNWFlZjIzOWFkNmIxZjU0YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZTYyODJhYzcxODNjZGUzZGVhMzJmYTVjMmMzZjIyMjMzMzJhMTgwNDg1Y2VkNzJlZjhlZjM1NzRmZTc1ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNmNlMDVlY2U0YzhjZjE2YjY1ODU0OTc4MzZlZWRmM2IwNmRiOTY4YWRlZjc2ZmZmOTMxMDEzMDE2YmQxMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwYTM3MDU0MDA3NDk0Y2FiNWI4YjQyMTE4N2YzOTZlMzY1YzIyZWFkMGYwODc3MTc0OTY0YWI3Y2I5ZGZhZDAifQ"
         },
         {
           "resource": "repo://Cargo.toml#L56-L91",
@@ -264,11 +264,11 @@
         },
         {
           "resource": "repo://.github/workflows/rust.yml",
-          "version": "repo-file-v1:sha256:bfa38931fc0c76e3fadb61a253ab212cd85472809af0b8e92da654f557fe02aa"
+          "version": "repo-file-v1:sha256:3d51f49d92992ce21d0de364e8129a1a4576d268b549bb7e138fcd828715087e"
         },
         {
           "resource": "repo://.github/workflows/security.yml",
-          "version": "repo-file-v1:sha256:90d3b6b0247dc5a95740d70a2120b9f6166afb16ef4cc680ae124a9ce03c81de"
+          "version": "repo-file-v1:sha256:86508c5e79f3ca4dc6e429fba9fd8510eae009dbfe28545a9db3aa18683579c4"
         }
       ]
     },
@@ -431,6 +431,6 @@
   ],
   "verification": {
     "by": "openwiki/0.10.1",
-    "at": "2026-12-21T12:33:41.919Z"
+    "at": "2026-12-21T20:39:36.919Z"
   }
 }

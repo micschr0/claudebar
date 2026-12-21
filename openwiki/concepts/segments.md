@@ -4,8 +4,8 @@ title: Segment catalog and per-segment contracts
 description: The reference for every renderable status segment — Directory, Git, Model, Context, RateLimits, DevContext, Cost, Lines, Duration, Burn, Clock, UpdateNotice — documenting each one's input fields, emission contract, threshold gates, colors, glyphs, and live side effects.
 tags: [segments, rendering, contract, reference, thresholds, claudebar]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:04:31.708Z
+  - by: openwiki/0.10.1
+    at: 2026-12-21T20:39:36.919Z
 sources:
   - id: openwiki-source-c5edfb46b7c4acb766451a37
     resource: repo://src/model/config.rs
