@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fd55309e28d03a29a471d88adc59a3010d9e63b2a3198a6baea1bd8788a704e7",
+  "pageVersion": "sha256:4c7cd36ef24b09628492d87a34c1d083e8aa37d9017a3fec428e44da34a39217",
   "claims": [
     {
       "id": "claim_65999dbbdd0042dfa29f2ef3ded51f9f",
@@ -202,7 +202,7 @@
       "evidence": [
         {
           "resource": "repo://CONTRIBUTING-themes.md",
-          "version": "repo-file-v1:sha256:0c9f72e3f0c2b08145ed498bac1d854e07c3fd1784842e41a72db28d9fc8ba98"
+          "version": "repo-file-v1:sha256:1d9aa71ad28597d389c9a93f172962c5d2e50b0c1093b611f0355028a5df88c0"
         },
         {
           "resource": "repo://src/lib.rs#L46-L92",
@@ -247,10 +247,24 @@
           "version": "repo-file-v1:sha256:0e80d5873d8d30407e7ca74bbc4eaa46559ed464e731ac2d5439894c9c270cdf"
         }
       ]
+    },
+    {
+      "id": "claim_480d3b03f854453f85f34eb138880801",
+      "statement": "Theme contributions require Bash 4+ and Python 3 to regenerate the promo gallery, regenerate the six added matrix rows with UPDATE_MATRIX=1 cargo test --test render_matrix, and follow the general PR gate in CONTRIBUTING.md.",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING-themes.md#L79-L95",
+          "version": "repo-lines-v1:sha256:8ca476c4e4d464eb14e1e25186b3bc12142a8bbb3c237f2bbac1a4cf5c4687c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1OWM1ZDJmNzRkODY3OGRkMTg2NGFjNTU3ZDMwY2MwZGU0YjI0NTg1NTQwYTkxNjBlYjU0Y2Q2NzNlM2MyNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxOWM0YzY3MzM4NTViM2Y1ZDY5ZGI5MzVkZmI2NzUwOWE4NTZhZDY1NTcyN2RkYjk2MTVkOTk4M2FlYTg4MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwY2Y3NTZlZWIwMmI0NzQ4YmMwZDNlMWQxOGJkNTVhY2UxYzdkODI4NjU1MTczMjBkNzBjYTA4YzQ5NDQ4MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MGZkNmI5Yzg3MmQ0ZDYyMTM3ZmE4MTQ5YWRjZjI2NmRjMTZiZmVjNjNkZWY5NTU3YTk0ZTAzZWE0YTU3OGMifQ"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md#L23-L29",
+          "version": "repo-lines-v1:sha256:aba524dab874b51efb16e89cc5185caa0694f633e153a4b8b42307e319b80b40:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZmN2M3ZjE5YzE5ZGU0NmU4ZTEzMzc4ZTY2Nzg1NmViMjE3OTRjNTQ5MTk1YWUxMmY3OTkzNGFiYWRmMjRmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhkNDM2N2QxZTA4Y2Q2NDEzMmY3ZDAwNzY4YmNmYmY3NWMyYzc3Y2U1MTNhYjQwMTI3ZTUwMjUzMTU3N2U4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg2OGVmZWNlNzBkNDAzNmQ4ZmM4ZTc5NDE5OGY5NTk0OGQ4Njc2MzllOWU0Y2VjMWEyNmJmNTQ2MmJhNTczMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ5ZTBhOWIwYmMzNjI0M2UwNGM2NTE1ZTQ0N2M5NWFlMmM4OThmY2EyNmRlZWFmM2E4OWRjMTI1MDZiMmQxMSJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-13T18:04:31.708Z"
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-21T03:31:23.086Z"
   }
 }

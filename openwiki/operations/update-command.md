@@ -4,8 +4,8 @@ title: Version check and release channels
 description: How claudebar checks for and offers updates — the manual, offline-friendly `update` command that never runs on the render hot path, the channel-aware CalVer comparison behind the stable/beta split, and how the cached update badge feeds rendering.
 tags: [update, release-channel, calver, version-comparison, caching, update-notice, install]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:04:31.708Z
+  - by: openwiki/0.10.1
+    at: 2026-12-21T03:31:23.086Z
 sources:
   - id: openwiki-source-b55a21a31ede1b56cd31a6a6
     resource: repo://src/main.rs

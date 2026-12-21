@@ -4,8 +4,8 @@ title: CLI command surface
 description: The full clap command surface of the claudebar binary — render (default), config, init, list, sync, smoke, doctor, edit, update, completions, setup — how override flags resolve at the top level vs per subcommand, and the exit-code contract of every command.
 tags: [cli, clap, commands, dispatch, exit-codes, overrides, claudebar]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-13T18:19:34.701Z
+  - by: openwiki/0.10.1
+    at: 2026-12-21T03:31:23.086Z
 sources:
   - id: openwiki-source-c38906bbfa9e9c69417b11b5
     resource: repo://src/cli.rs

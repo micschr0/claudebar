@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e3571e795fa262674070d3259bee07aa93eb24270a1b8c779dc9b71621572b63",
+  "pageVersion": "sha256:12006eac6fac0225599600ea3f377a31f4b1742cf04acdc942136875e57d0010",
   "claims": [
     {
       "id": "claim_26b703167494443096772554d21d3b33",
@@ -90,8 +90,12 @@
     },
     {
       "id": "claim_f4876e209d2846e99b820b115c864113",
-      "statement": "setup.rs intentionally does NOT follow the forgiving/infallible-parse philosophy: malformed settings.json surfaces as a typed SetupError (Io or Parse) per CLAUDE.md error-handling conventions, while a missing file loads as an empty JSON object.",
+      "statement": "setup.rs intentionally does NOT follow the forgiving/infallible-parse philosophy: malformed settings.json surfaces as a typed SetupError (Io or Parse), while a missing file loads as an empty JSON object.",
       "evidence": [
+        {
+          "resource": "repo://src/setup.rs#L1-L10",
+          "version": "repo-lines-v1:sha256:c6b657bb133597013192e91a7b05ac98e311079de94422f156791a32821b6e04:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NTk3Yjc2MzBlZjEwNmE4YTc2NzE1ODVhM2YyNTVlODZjMzMwZDE0OTNlYzNlZDBhMjljMDQ5ZTQ2N2QxYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1N2NiYTFkNDdiOGUwOWM2OGVmZjY4ZTkyOGE0YmJmNjY2OThhNDEyMzMzMjI3YzUxMDgxNmVlZmNlMmVhYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0YTk1N2IzYjAyYzM0M2Y2ZWU0NTc4ODFmYmQ1YzcyNzdhNDM5YmIwOWIwMjYxYmFiMWU5MzI1MjVhZTkzYTQifQ"
+        },
         {
           "resource": "repo://src/setup.rs#L246-L295",
           "version": "repo-lines-v1:sha256:c842005e1baf41d85b7d7ac1e5d2a9ba49de400a8042685b3f4a89c16be30016:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NmUyNWIwNDVjN2ZkMjUxMDEwMzkxZTA1ODM5OTFiZDJhMzBkZTNhNmMyN2VhMjJiNTNjZDA4OTg3MTM4Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNWJhNDcyNWMwNmQzYTY4MTM2YmNkY2ZhZmZjZGY1NmE1MjgyOTI0ZDdhOTNhNjU1ZjYyZjM2MzNlOTViYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NmQxYzNhMDdjZjFmODE0ODZhMDkxMjc2NzY5NTMxMjBmMGJiMTk3NDQ3ZGMxOTcyMWYyMTRiYmQzZmFjMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYjMyZjdiOTAyMzgwNWY1ZTQ0ZGJhNTk5MmUyZWNiOTdjMmNhNGQ1NmE5MDRkYWIwNzBkM2U2ZDlkZGIxMDUifQ"
@@ -180,7 +184,7 @@
       "evidence": [
         {
           "resource": "repo://src/setup.rs",
-          "version": "repo-file-v1:sha256:afb30344f81084d03066234f4c6c52b6c40f48d7c0dc0c9bc9b46f1a1195a42f"
+          "version": "repo-file-v1:sha256:42d275ab672f2c83aafde98f79fb9cf6d59c668fa8abd544abcaa94ea162d04a"
         },
         {
           "resource": "repo://tests/cli_config_commands.rs",
@@ -243,6 +247,6 @@
   ],
   "verification": {
     "by": "openwiki/0.10.1",
-    "at": "2026-12-20T09:05:46.383Z"
+    "at": "2026-12-21T03:31:23.086Z"
   }
 }

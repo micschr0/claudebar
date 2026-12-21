@@ -5,7 +5,7 @@ description: Every way claudebar gets onto a machine — install.sh (curl | bash
 tags: [install, distribution, install.sh, homebrew, mise, npm, cargo-dist, sha256, provenance]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-20T09:05:46.383Z
+    at: 2026-12-21T03:31:23.086Z
 sources:
   - id: openwiki-source-3b8ad14d6e1db1f7ce90ccce
     resource: repo://.github/workflows/npm-release.yml
@@ -31,9 +31,11 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-3a44815832a872f4778f822b
     resource: repo://SECURITY.md
+  - id: openwiki-source-514af1f9d4353b80cbbf634c
+    resource: repo://src/paths.rs
   - id: openwiki-source-cd66c9379c5d094a08541b0b
     resource: repo://tests/install.bats
-generated: { by: "opencode", at: "2026-12-20T09:05:46.383Z" }
+generated: { by: "opencode", at: "2026-12-21T03:31:23.086Z" }
 ---
 
 # Install methods and distribution
@@ -71,25 +73,28 @@ what a user actually runs and what each path verifies.
 - `publish-prereleases = true` lets the same Homebrew job publish beta tags to
   the `-beta` branch; on ARM macOS the build is pinned to `macos-15`.
 
-Every release asset carries a GitHub artifact attestation signed by
-`release.yml`, so both SHA256 and build provenance are verifiable.
+The release workflow attempts to attach a GitHub artifact attestation to each
+`claudebar-*.tar.gz`; generation is best-effort and may be absent if the
+attestation service failed. SHA256 checksums remain the mandatory integrity
+gate, and provenance can be verified when an attestation is present.
 
 ## The install matrix
 
-| Method | SHA256 | Build provenance |
+| Method | Archive SHA256 | Build provenance |
 |---|---|---|
-| `install.sh` | ✓ fatal on mismatch | ~ needs `gh`, authenticated |
+| `install.sh` | ✓ fatal on mismatch | ~ needs `gh`, authenticated (best effort) |
 | Homebrew (`micschr0/tap`) | ✓ (formula checksum) | ✗ |
 | mise (`github:micschr0/claudebar`) | ✓ | ✓ automatic |
-| npm / pnpm (`@micschr0/claudebar`) | ✓ (ships verified binary) | ✗ |
-| `claudebar-installer.sh` (hosted) | ✓ | ✗ |
+| npm / pnpm (`@micschr0/claudebar`) | — (npm registry integrity) | ✗ |
 
 `✓` verified, `~` conditional, `✗` not checked.
 
-Homebrew and the npm packages are limited to a hash check: a matching SHA256 on
-its own does **not** prove the build's origin. Only `install.sh` (when `gh` is
-installed and authenticated) and mise verify provenance, i.e. that the binary
-was built by this repo's `release.yml` and not just any workflow in the repo.
+Homebrew is limited to the formula's hash check, and npm/pnpm rely on npm
+registry integrity for the published tarballs rather than checking the release
+archive hash. A matching hash on its own does **not** prove the build's origin.
+Only `install.sh` (when `gh` is installed and authenticated, best effort) and
+mise verify provenance, i.e. that the binary was built by this repo's
+`release.yml` and not just any workflow in the repo.
 
 ## install.sh — the documented curl | bash path
 
@@ -195,11 +200,12 @@ GitHub artifact-attestation provenance automatically — it is the only path
 
 ## npm / pnpm
 
-npm publishing repackages the exact, already-attested release binaries, so
-the npm tarballs ship the same bytes `release.yml` produced — but the packages
-themselves carry **no npm registry provenance** statement: that would attest
-the repackaging workflow rather than the build. The npm packaging job copies the binaries from those archives; it does not
-perform a separate attestation or archive SHA256 check.
+npm publishing repackages the binaries from the already-built GitHub Release
+archives, so the npm tarballs ship the same bytes `release.yml` produced. The
+npm packaging job downloads those archives over HTTPS but does not re-verify
+`sha256.sum` or their attestations; npm registry integrity covers the published
+package tarballs instead. The packages carry **no npm registry provenance**
+statement: that would attest the repackaging workflow rather than the build.
 
 ```bash
 pnpm add -g @micschr0/claudebar       # or npm i -g @micschr0/claudebar
@@ -255,12 +261,25 @@ Uninstall differs by method:
 
 ```bash
 brew uninstall claudebar                            # Homebrew
-rm -f ~/.claude/claudebar ~/.claude/claudebar-THIRD_PARTY_NOTICES.txt   # script install
+mise unuse -g github:micschr0/claudebar             # mise
 pnpm remove -g @micschr0/claudebar                  # npm / pnpm
 ```
 
-Then remove the `statusLine` entry from `~/.claude/settings.json` (and
-`~/.config/claudebar/` if desired).
+For a script install, remove the binary, the notices, and only a PATH symlink
+that points at the installed binary:
+
+```bash
+rm -f ~/.claude/claudebar ~/.claude/claudebar-THIRD_PARTY_NOTICES.txt
+for link in /usr/local/bin/claudebar ~/.local/bin/claudebar ~/bin/claudebar; do
+  if [ -L "$link" ] && [ "$(readlink "$link")" = "$HOME/.claude/claudebar" ]; then
+    rm -f "$link"
+  fi
+done
+```
+
+Then remove the `statusLine` entry from `~/.claude/settings.json`, and the
+config directory (`$XDG_CONFIG_HOME/claudebar`, default
+`~/.config/claudebar`) if desired.
 
 [shellchecked in CI]: releasing.md
 [RELEASING.md]: ../../RELEASING.md
