@@ -22,12 +22,5 @@ Use the repository's documented maintenance process to refresh generated pages a
 <!-- OPENWIKI:END -->
 
 OpenWiki is maintained locally only; there is no CI refresh workflow. See
-`OPENWIKI.md` for the setup and `openwiki/INSTRUCTIONS.md` for the repo brief;
+`openwiki/INSTRUCTIONS.md` for the repo brief and maintenance rules;
 check `openwiki/.last-update.json` before trusting the wiki's freshness.
-
-## Agent conventions
-
-- Issues and specs: GitHub via `gh`; see `docs/agents/issue-tracker.md`.
-- Triage labels: see `docs/agents/triage-labels.md`.
-- Domain docs: `GLOSSARY.md` and `docs/adr/` are optional/lazy and currently
-  absent; see `docs/agents/domain.md` when present.

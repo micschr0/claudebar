@@ -110,15 +110,15 @@ new branches gained tests. The harness for each is in the matching
   Coverage expansion is mechanical when every new branch gets a test first.
 - **No new runtime dependencies** without a discussion in the PR — the binary
   stays lean. Tests may add dev-dependencies freely.
-- **`Feature gating**: anything TUI-only stays behind `#[cfg(feature = "tui")]`
+- **Feature gating**: anything TUI-only stays behind `#[cfg(feature = "tui")]`
   so a `--no-default-features` build is render-only.
 - **Module docs** (`//!`) on every module; `///` on every `pub` item; non-obvious
   guards get a `//` comment explaining why.
 
 ## Reporting issues
 
-Use the GitHub issue templates. For security reports, follow `SECURITY.md` —
-do not file a public issue.
+Use the GitHub issue tracker for bug reports and feature requests. For security
+reports, follow `SECURITY.md` — do not file a public issue.
 
 ## Commit hygiene
 

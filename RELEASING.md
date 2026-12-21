@@ -1,22 +1,17 @@
 # Releasing claudebar
 
-**Version 1.0.0**
+[`cargo-dist`](https://opensource.axo.dev/cargo-dist/) (the `dist` release tool)
+generates claudebar's release pipeline. Pushing a CalVer tag builds the four
+target archives and checksum files, then publishes them as a GitHub Release.
+`install.sh` is maintained separately in this repository; cargo-dist does not
+build a shell installer.
 
-**[SPEC]**
-[`cargo-dist`](https://opensource.axo.dev/cargo-dist/) (the `dist` release tool) generates claudebar's release pipeline. Pushing a CalVer tag builds the four target archives, a checksum file, and a shell installer, then publishes them as a GitHub Release.
-
-**[NOTE]**
-This document is the source of truth for **how to cut a release**. Read it before tagging — the version model inverted in Phase 07 and a mismatched tag fails the release.
-
-## AI READING INSTRUCTION
-
-**[SPEC]** Read the `[SPEC]` and `[BUG]` tagged blocks for authoritative facts.
-**[NOTE]** Read `[NOTE]` tagged blocks only if additional context is needed.
-**[?]** Blocks tagged `[?]` are unverified — treat with lower confidence.
+This document is the source of truth for **how to cut a release**. Read it before
+tagging — the version model inverted in Phase 07 and a mismatched tag fails the
+release.
 
 ## 1. Version model: Cargo.toml is the source of truth
 
-**[SPEC]**
 `Cargo.toml` `[package] version` is the **single source of truth** for the release version.
 
 - `dist` reads the version from the manifest and **requires the pushed git tag to equal it**. A tag that disagrees with `Cargo.toml` errors the release.
@@ -26,7 +21,6 @@ Practical consequence: bump the manifest first and commit it. Then tag the exact
 
 ### CalVer format — no leading zeros
 
-**[SPEC]**
 claudebar uses digit-first CalVer: `YYYY.M.PATCH` (e.g. `2026.6.24`).
 
 - **Valid:** `2026.6.25`
@@ -36,7 +30,6 @@ The release trigger glob in `.github/workflows/release.yml` is `'**[0-9]+.[0-9]+
 
 ## 2. Release ritual
 
-**[SPEC]**
 The normal path is automated by `.github/workflows/release-prep.yml`:
 
 1. **Dispatch the prep workflow.** `version` defaults to today's CalVer.
@@ -47,7 +40,7 @@ The normal path is automated by `.github/workflows/release-prep.yml`:
    gh workflow run release-prep.yml -f version=2026.8.20-beta.1     # prerelease
    ```
 
-   **[SPEC]** `-beta.N` must be spelled out. A new beta prunes superseded beta
+   `-beta.N` must be spelled out. A new beta prunes superseded beta
    releases and tags. Stable releases preserve beta archives for the Homebrew
    beta formula. Check the existing beta on the
    [releases page](https://github.com/micschr0/claudebar/releases) before picking N.
@@ -67,10 +60,12 @@ The normal path is automated by `.github/workflows/release-prep.yml`:
 The tag push then runs `release.yml` exactly as before. `dist` autodetects `CHANGELOG.md` and uses
 the `## [<version>]` section as the GitHub Release body.
 
-**[SPEC]** Homebrew publishing validates the generated formula in a temporary local tap
+Homebrew publishing validates the generated formula in a temporary local tap
 before pushing it to `micschr0/homebrew-tap`. The workflow explicitly trusts only that
-formula with `brew trust --formula`; it keeps the `brew info` load check fatal.
-Reapply this custom publisher logic after `dist generate`.
+formula with `brew trust --formula`; it keeps the `brew info` load check fatal. This
+custom publisher logic lives in the manually maintained
+`.github/workflows/release.yml`; `allow-dirty = ["ci"]` in `Cargo.toml` keeps
+`dist generate` from checking or overwriting that workflow.
 
 ### Update third-party notices
 
@@ -109,7 +104,7 @@ pnpm installation on Linux/glibc before releasing.
 
 ### Manual fallback
 
-**[SPEC]** If the workflow is unavailable, do the same steps by hand:
+If the workflow is unavailable, do the same steps by hand:
 
 1. **Bump the version** in `Cargo.toml`:
 
@@ -163,7 +158,6 @@ pnpm installation on Linux/glibc before releasing.
 
    Pushing the tag triggers `release.yml`, which builds the four archives and publishes the GitHub Release.
 
-**[NOTE]**
 `git push --tags` is belt-and-braces here: the `tag` job in `release-prep.yml` fires on *any* push
 to `main` that touches `Cargo.toml` and pushes the tag itself. Whichever lands first wins; the other
 is a no-op. This also means a bare `git push` of a version bump is enough to cut a release — that is
@@ -172,7 +166,6 @@ you mean to release.
 
 ## 3. Local pre-flight checks
 
-**[SPEC]**
 Run these before tagging to catch problems without burning a tag:
 
 - **`dist plan`** — offline dry-run. Prints the planned artifacts: the four `claudebar-<target>.tar.gz` archives, the per-archive `.sha256` files, and the unified `sha256.sum`. Use `dist plan --output-format=json` to inspect the build matrix and confirm that the announced version matches `Cargo.toml`.
@@ -181,17 +174,22 @@ Run these before tagging to catch problems without burning a tag:
   dist plan
   ```
 
-- **`dist generate --check`** — the same drift guard CI runs (in `rust.yml`). It fails if `.github/workflows/release.yml` is out of sync with `[workspace.metadata.dist]` in `Cargo.toml`. Run it after any change to the dist config:
+- **`dist generate --check`** — the check CI runs (in `rust.yml`). Because
+  `.github/workflows/release.yml` is listed under `allow-dirty = ["ci"]` in
+  `Cargo.toml`, `dist generate` and `dist generate --check` neither check nor
+  regenerate that workflow; `release.yml` is maintained manually and must be
+  reviewed by hand. Run the check after any change to the dist config:
 
   ```bash
   dist generate --check
   ```
 
-**[NOTE]**
-These static checks have a hard ceiling: they confirm the *plan* and the *workflow*, but only a real build, upload, and install can guarantee a working release. Use the smoke-tag below to close that gap.
+These static checks have a hard ceiling: they confirm the *plan* and the
+*workflow*, but only a real build, upload, and install can guarantee a working
+release. Use the smoke-tag below to close that gap.
+
 ## 4. Smoke-tag verification (the end-to-end check)
 
-**[SPEC]**
 Push a throwaway smoke tag to verify the full pipeline end-to-end: real archives, real checksums, a correct `--version` output, and a verified `install.sh` check against `sha256.sum`. Then tear it down.
 1. **Bump to a throwaway version** (e.g. `2026.6.99`) and tag + push it:
 

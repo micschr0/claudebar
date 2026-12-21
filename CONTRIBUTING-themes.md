@@ -1,21 +1,11 @@
 # Contributing a theme
 
-**Version 1.1.0**
-
-**[SPEC]**
 claudebar ships **16 built-in themes**. Adding one is a single `pub const` plus one
 registry line — both in `src/themes/mod.rs`. No per-theme file, no runtime config,
 no parsing: claudebar compiles themes into the binary.
 
-## AI READING INSTRUCTION
-
-**[SPEC]** Read the `[SPEC]` and `[BUG]` tagged blocks for authoritative facts.
-**[NOTE]** Read `[NOTE]` tagged blocks only if additional context is needed.
-**[?]** Blocks tagged `[?]` are unverified — treat with lower confidence.
-
 ## 1. Add the theme const
 
-**[SPEC]**
 All themes live in [`src/themes/mod.rs`](src/themes/mod.rs) as `pub const` values.
 Copy an existing const (e.g. `CATPPUCCIN`) and change the indices. A `Theme` has
 **22 colour slots**; omitting one is a compile error.
@@ -51,7 +41,6 @@ pub const MY_THEME: Theme = Theme {
 `Color(N)` is an **xterm-256 palette index** (0–255). Pick the index nearest to
 your hex colour.
 
-**[SPEC]**
 Two invariants are enforced by tests, so check them before opening a PR:
 
 - `bar_ok`, `bar_warn` and `bar_crit` must be **pairwise distinct** — otherwise the
@@ -61,7 +50,6 @@ Two invariants are enforced by tests, so check them before opening a PR:
 
 ## 2. Register it (1 line)
 
-**[SPEC]**
 Add one arm to the `registry!` block at the bottom of `src/themes/mod.rs`. The macro
 generates `NAMES`, `get()`, and the distinctness test from this list — there is
 nothing else to update.
@@ -78,7 +66,6 @@ Unknown names fall back to `TOKYO_NIGHT`, which is also the default in `Config::
 
 ## 3. Preview every style at once
 
-**[SPEC]**
 Build and render your theme across all **8 styles**:
 
 ```bash
@@ -98,7 +85,6 @@ bash scripts/gen-gallery.sh   # → docs/index.html
 
 ## 4. Open a PR
 
-**[SPEC]**
 `main` is protected — branch first, then open a PR.
 
 - Confirm `cargo test`, `cargo clippy --all-targets -- -D warnings`, and `cargo fmt --check` pass.

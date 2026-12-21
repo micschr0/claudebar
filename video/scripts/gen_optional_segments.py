@@ -144,7 +144,7 @@ TARGET_HEIGHT = 112  # match the existing seg-directory/git/model crops
 def bbox_crop(png_path):
     """Flatten the transparent corners onto the pill's own flat background
     (matches the existing opaque RGB crops -- no seam when embedded in a
-    second rounded card, see PILL-DESIGN-NOTES.md) and normalize height."""
+    second rounded card, see ../archive/PILL-DESIGN-NOTES.md) and normalize height."""
     from PIL import Image
 
     im = Image.open(png_path).convert("RGBA")

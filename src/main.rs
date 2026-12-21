@@ -681,7 +681,7 @@ fn run_update(check: bool, channel: claudebar::update::Channel) -> ExitCode {
                 println!("Latest stable release: {s}");
             }
             println!();
-            println!("Install/update: https://github.com/micschr0/claudebar#installation");
+            println!("Install/update: https://github.com/micschr0/claudebar#install");
             if is_beta {
                 println!();
                 println!(
