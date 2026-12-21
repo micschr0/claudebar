@@ -37,15 +37,25 @@ description = "Generate lcov.info (for Codecov/Coveralls upload)"
 run = "cargo llvm-cov --locked --all-features --lcov --output-path lcov.info && :"
 
 [tasks.lint]
-description = "Clippy + shellcheck + ruff + actionlint + zizmor + gitleaks"
+description = "Format, Clippy, ShellCheck, Ruff, actionlint, zizmor, gitleaks"
 run = [
-  "cargo clippy -- -D warnings",
+  "cargo fmt --all --check",
+  "cargo clippy --locked --all-targets --all-features -- -D warnings",
+  "cargo clippy --locked --no-default-features -- -D warnings",
   "shellcheck -S warning install.sh scripts/*.sh",
   "ruff check scripts/",
-  "actionlint .github/workflows/*.yml",
+  "SHELLCHECK_OPTS='-S warning' actionlint -config-file .github/actionlint.yaml .github/workflows/*.yml",
   "zizmor .github/workflows/*.yml",
   "gitleaks detect -v && :",
 ]
+
+[tasks.check-scripts]
+description = "Run Bats tests for installer and scripts"
+run = "bats tests/*.bats && :"
+
+[tasks.check-docs]
+description = "Check Markdown links with Lychee 0.24.2"
+run = "bash scripts/check_docs_links.sh && :"
 
 [tasks.render]
 description = "Render a fixture: mise run render -- typical"

@@ -19,6 +19,17 @@ setup() {
   [ "$status" -eq 0 ]
 }
 
+@test "syntax check: bash -n check_docs_links.sh" {
+  run bash -n "$SCRIPTS/check_docs_links.sh"
+  [ "$status" -eq 0 ]
+}
+
+@test "check_docs_links fails clearly when lychee is missing" {
+  run env PATH="/usr/bin:/bin" bash "$SCRIPTS/check_docs_links.sh" "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"lychee 0.24.2"* ]]
+}
+
 @test "gen-gallery fails fast when the binary is missing" {
   run env CLAUDEBAR_BIN="/nonexistent/claudebar" bash "$SCRIPTS/gen-gallery.sh"
   [ "$status" -eq 1 ]
