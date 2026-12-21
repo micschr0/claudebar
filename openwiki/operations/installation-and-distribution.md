@@ -5,7 +5,7 @@ description: Every way claudebar gets onto a machine — install.sh (curl | bash
 tags: [install, distribution, install.sh, homebrew, mise, npm, cargo-dist, sha256, provenance]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-21T03:31:23.086Z
+    at: 2026-12-21T03:42:02.292Z
 sources:
   - id: openwiki-source-3b8ad14d6e1db1f7ce90ccce
     resource: repo://.github/workflows/npm-release.yml
@@ -35,7 +35,7 @@ sources:
     resource: repo://src/paths.rs
   - id: openwiki-source-cd66c9379c5d094a08541b0b
     resource: repo://tests/install.bats
-generated: { by: "opencode", at: "2026-12-21T03:31:23.086Z" }
+generated: { by: "opencode", at: "2026-12-21T03:42:02.292Z" }
 ---
 
 # Install methods and distribution
@@ -161,6 +161,10 @@ Its mechanics:
   target, else source build (only when no version was pinned), else exit 1 with
   help to install Rust / wait for a prebuilt release.
 
+The same script supports `--uninstall`: it removes `$BIN_DEST` and the
+third-party notices file, and deletes a PATH symlink only when its target is
+exactly `$BIN_DEST` (other links and files are left untouched).
+
 `verify-install.yml` (in CI) exercises the real script end-to-end in a clean
 `HOME` with `cargo` stripped from `PATH` so a silently broken prebuilt cannot
 slip through to the source fallback; the unit-test half lives in
@@ -265,17 +269,9 @@ mise unuse -g github:micschr0/claudebar             # mise
 pnpm remove -g @micschr0/claudebar                  # npm / pnpm
 ```
 
-For a script install, remove the binary, the notices, and only a PATH symlink
-that points at the installed binary:
-
-```bash
-rm -f ~/.claude/claudebar ~/.claude/claudebar-THIRD_PARTY_NOTICES.txt
-for link in /usr/local/bin/claudebar ~/.local/bin/claudebar ~/bin/claudebar; do
-  if [ -L "$link" ] && [ "$(readlink "$link")" = "$HOME/.claude/claudebar" ]; then
-    rm -f "$link"
-  fi
-done
-```
+For a script install, run `bash install.sh --uninstall` (or pipe the script to
+`bash -s -- --uninstall`); it removes the binary, notices, and only PATH
+symlinks whose target is the installed binary.
 
 Then remove the `statusLine` entry from `~/.claude/settings.json`, and the
 config directory (`$XDG_CONFIG_HOME/claudebar`, default

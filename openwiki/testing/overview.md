@@ -5,7 +5,7 @@ description: The layered claudebar test suite — unit tests, golden snapshots, 
 tags: [testing, determinism, golden-snapshots, render-matrix, bats, claudebar]
 verified:
   - by: openwiki/0.10.1
-    at: 2026-12-21T03:31:23.086Z
+    at: 2026-12-21T03:42:02.292Z
 sources:
   - id: openwiki-source-b7aa8518c713a86013b034d8
     resource: repo://.github/workflows/docs-links.yml
@@ -75,7 +75,7 @@ sources:
     resource: repo://tests/STABLE-RELEASE-EVIDENCE.md
   - id: openwiki-source-85075f394bbb0adb7aeaa677
     resource: repo://tests/STABLE-RELEASE-TESTPLAN.md
-generated: { by: "opencode", at: "2026-12-21T03:31:23.086Z" }
+generated: { by: "opencode", at: "2026-12-21T03:42:02.292Z" }
 ---
 
 # Test strategy and determinism
@@ -286,8 +286,11 @@ Shell-level behavior is covered by bats suites, run in CI as
   keeps archive notices, clears stale notices for legacy archives, refuses a
   non-regular destination, and restores previous notices when notices or binary
   replacement fails; `install_from_source` installs `docs/THIRD_PARTY_NOTICES.txt`
-  and leaves the existing binary untouched on a notices failure. The networked
-  happy path is covered separately by `.github/workflows/verify-install.yml`.
+  and leaves the existing binary untouched on a notices failure. It also covers
+  `uninstall_claudebar` removing the binary, notices, and only symlinks that
+  point at it while preserving unrelated links, plus `main --uninstall`
+  skipping dependency checks and installation. The networked happy path is
+  covered separately by `.github/workflows/verify-install.yml`.
 - **`demo_repos.bats`** ([`tests/demo_repos.bats`](../../tests/demo_repos.bats#L1-L71))
   runs `scripts/make_demo_repos.sh` once and asserts the deterministic git-state
   contract the README screenshots depend on: per-repo branch name, ahead/behind

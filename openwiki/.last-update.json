@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-21T03:36:50.472Z",
+  "updatedAt": "2026-12-21T03:42:59.660Z",
   "command": "update",
-  "gitHead": "af2b33a192cb584b46a476f5c81e6859dd08eb88",
+  "gitHead": "5bbc8cc7f02a3051f5e1f570abb1b042b372619d",
   "model": "host-agent/opencode",
   "status": "complete",
-  "layoutFingerprint": "a26a30590acaf4fa94168acb87aef6ed97bdfa974cbe38c22d9814a7890760a6",
+  "layoutFingerprint": "72831bf1cbd8fe719b94453d04e896b03d54638248adfd36f464489c7ece5caf",
   "language": "en"
 }
