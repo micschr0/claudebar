@@ -262,8 +262,23 @@ Inspect the completed workflow run's artifacts: the four
 `Cargo.toml`.
 
 After merging the release PR and letting the tag push publish the intended
-release, verify the published artifacts. `verify-install.yml` runs automatically
-on `release: published`; re-run or trigger it for a specific tag with:
+release, verify the published artifacts. A release is complete only after this
+command exits 0:
+
+```bash
+mise run release-verify -- 2026.8.27
+```
+
+It checks the GitHub release assets and prerelease flag, verifies one downloaded
+archive's checksum and binary version (attempting provenance verification first,
+with the same best-effort behavior as `install.sh`), confirms all npm packages
+and dist-tags, and requires a successful `verify-install` run for the tag
+(including a manual run dispatched with `-f tag=<version>`). It is read-only and
+needs `gh`, `npm`/Node.js, and network access. Homebrew and mise resolution are not checked
+here; keep the remaining checks from
+[`tests/STABLE-RELEASE-TESTPLAN.md`](tests/STABLE-RELEASE-TESTPLAN.md).
+
+`verify-install.yml` runs automatically on `release: published`; re-run or trigger it for a specific tag with:
 
 ```bash
 gh workflow run verify-install.yml --ref main -f tag=2026.8.27

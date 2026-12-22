@@ -125,6 +125,17 @@ printf "%s\n" "usage: mise run release-beta -- 2026.8.20-beta.1 (one version end
 exit 1
 ' release-beta'''
 
+[tasks.release-verify]
+description = "Verify GitHub release, npm, and installer checks: mise run release-verify -- 2026.8.20"
+run = '''
+exec sh -ec '
+if [ "$#" -ne 1 ]; then
+  printf "%s\n" "usage: mise run release-verify -- 2026.8.20" >&2
+  exit 1
+fi
+exec bash scripts/release_verify.sh "$1"
+' release-verify'''
+
 [tasks.demo-repos]
 description = "Create demo git repos used by screenshot generator"
 run = "bash scripts/make_demo_repos.sh && :"
