@@ -1024,7 +1024,7 @@ rustc_version 0.4.1
   LICENSE-APACHE: 954f335b8baf5e1a
   LICENSE-MIT: 8d1f81ea4e87111d
 
-rustix 1.1.6
+rustix 1.1.7
   Source: registry+https://github.com/rust-lang/crates.io-index
   License: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
   Release build targets: x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin
