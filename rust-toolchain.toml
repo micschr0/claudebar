@@ -2,6 +2,6 @@
 # sections of docs/THIRD_PARTY_NOTICES.txt are reproducible and checkable.
 # Bump deliberately, then regenerate the notices.
 [toolchain]
-channel = "1.100.1"
+channel = "1.101.0"
 components = ["rustfmt", "clippy"]
 targets = ["x86_64-unknown-linux-musl"]
