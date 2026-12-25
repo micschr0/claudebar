@@ -1,4 +1,5 @@
 name: Verify install.sh
+run-name: Verify install.sh ${{ github.event.release.tag_name || inputs.tag || 'latest' }}
 
 # End-to-end install.sh against published release assets — catches asset-naming mismatches before users hit 404s.
 on:

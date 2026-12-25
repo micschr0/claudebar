@@ -4,6 +4,9 @@ claudebar is a Rust statusline renderer for Claude Code. Follow `CONTRIBUTING.md
 for development, validation, and commit rules; security reports go through
 `SECURITY.md`, not public issues.
 
+A release is complete only after `mise run release-verify -- <version>` exits 0;
+see `RELEASING.md` for the channel checks.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki

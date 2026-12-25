@@ -76,6 +76,7 @@ a separator is passed as an argument; `:::` can run the tasks in parallel.
 default. Pass an explicit version with `mise run release -- 2026.8.20`.
 For a prerelease, pass one version ending in `-beta.<digits>`, for example
 `mise run release-beta -- 2026.8.20-beta.1`. The workflow validates the full CalVer.
+A release is complete only after `mise run release-verify -- <version>` exits 0.
 
 ## Coverage discipline
 
