@@ -1273,7 +1273,7 @@ thiserror 1.0.69
   LICENSE-APACHE: 85ad950cce8752f7
   LICENSE-MIT: 30fefc3a7d6a0041
 
-thiserror 2.0.24
+thiserror 2.0.27
   Source: registry+https://github.com/rust-lang/crates.io-index
   License: MIT OR Apache-2.0
   Release build targets: x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin
@@ -1287,7 +1287,7 @@ thiserror-impl 1.0.69
   LICENSE-APACHE: 85ad950cce8752f7
   LICENSE-MIT: 30fefc3a7d6a0041
 
-thiserror-impl 2.0.24
+thiserror-impl 2.0.27
   Source: registry+https://github.com/rust-lang/crates.io-index
   License: MIT OR Apache-2.0
   Release build targets: x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin
